@@ -47,7 +47,7 @@ Fair clues before the reveal: (1) Nara never found out who pulled her out of the
 22. Every page said the same thing. "I love you." Six years of pages. One for every day since the water.
 23. In this town, you can only say it once. Juno said his before I could hear it… and he's been writing it ever since.
 
-## Stage 3 · Character and world bible (FOR APPROVAL)
+## Stage 3 · Character and world bible (APPROVED; same narrator for every line, dreamcore at 50%)
 
 ### Characters (locked: same model, outfit, hair and proportions in every shot)
 All humans use the classic blocky build (one-piece torso, arms and legs; hands at the ends of the arms; shoes painted on) and the pretty face style.
@@ -108,3 +108,77 @@ All humans use the classic blocky build (one-piece torso, arms and legs; hands a
 - Camera: wide establishing shots of each place, medium two-shots for Nara and Juno, close-ups saved for the big moments (the silent lips, the Book, "I love you", the notebook).
 - Soft glow, light vignette, gentle depth blur; no strong colour filter. Captions: one word, ALL CAPS, yellow. No subtitle on the end card.
 - Audio options for you: (a) the narrator voice from the other Nara videos (male), or a female voice for Nara, since she tells this one; (b) Mira's one line in her own voice; (c) music: the dreamcore track at 50% is the only one you have uploaded; upload a softer track if you want one.
+
+## Look sheet: out/midnight-sea/once-look.jpg
+
+## Stage 4 · Scene plan (FOR APPROVAL)
+62 scenes (about 1.5–3 s each) + end card, about 140 s. Times are estimates; they lock to the voice file.
+Wide shots establish every place; medium two-shots for Nara and Juno; close-ups only on the key beats (the silent lips, the Book, "I love you", the notebook).
+
+| # | Narration covered | What we see | Camera | ≈ s |
+|---|---|---|---|---|
+| 1 | "In this town, you can only say 'I love you'…" | HOOK: the Book of Once in a sunbeam; a name writes itself in glowing gold ink | Slow push-in | 2.2 |
+| 2 | "…once in your whole life." | Hollow Bay at golden hour: rooftops, the pier, the sea | Aerial glide | 2.0 |
+| 3 | "Say it a second time…" | A man on a porch smiles at his wife | Medium two-shot | 1.8 |
+| 4 | "…and your voice just stops. Your lips move, but nothing comes out." | He tries again: his lips move, no sound; she laughs softly | Close on his face | 3.0 |
+| 5 | "Every Once is written in the Book at the old library:" | The old library's front: tall windows, ivy, golden light | Wide, low | 2.4 |
+| 6 | "who said it, and to whom." | Inside: shelves to the ceiling, sunbeams, the lectern | Wide crane down | 2.2 |
+| 7 | "The ink appears by itself." | A new line inks itself across the page | Insert | 1.8 |
+| 8 | "So people save it." | Couples walking along the seawall at sunset | Wide | 1.6 |
+| 9 | "My grandma saved hers for sixty years…" | Grandma by Grandpa's bed, holding his hand, lamp light | Medium wide | 2.4 |
+| 10 | "…and said it on Grandpa's last day." | She leans close; he smiles; a soft golden glow as she says it | Medium two-shot | 2.4 |
+| 11 | "I was saving mine for Juno." | Nara on the seawall at golden hour, watching someone | Medium wide | 1.8 |
+| 12 | "My best friend since we were five." | Juno skipping stones at the shoreline | Wide | 1.8 |
+| 13 | "He calls me Vale. He always has." | He turns and waves: "Vale!" | Medium | 2.0 |
+| 14 | "I've loved him since I was nine." | The two walking along the beach, the sun low behind them | Wide tracking | 2.2 |
+| 15 | "That was the year I fell off the pier." | FLASHBACK (grey): young Nara at the end of the pier, wind | Wide | 2.0 |
+| 16 | (continues) | She slips and falls; a splash | Wide | 1.4 |
+| 17 | "Someone pulled me out of the water…" | Underwater: her small hand, light above, a blurry YELLOW shape diving toward her (clue) | Underwater | 2.4 |
+| 18 | "…I never found out who." | Present: Nara at the same spot on the pier, looking down at the water | Medium wide | 2.2 |
+| 19 | "Juno never said it. Not on my birthday." | Nara's porch: a cake with candles; Juno gives her a gift; she waits, hopeful | Medium two-shot | 2.8 |
+| 20 | "Not when I cried on his shoulder." | A bench on the seawall at dusk: she cries on his shoulder | Wide | 2.2 |
+| 21 | "He just squeezed my hand…" | Their hands; he squeezes hers | Insert | 1.6 |
+| 22 | "…and wrote something in his little black notebook." | He writes in a small black notebook | Medium | 2.2 |
+| 23 | "He never let me read it." | She leans to look; he closes it with a smile | Medium two-shot | 1.8 |
+| 24 | "Then Mira moved to town." | Moving boxes outside the library; Mira carries a box of books, waves | Wide | 2.0 |
+| 25 | "Her family runs the library." | Mira inside, putting books on a shelf, sunbeams | Medium wide | 1.8 |
+| 26 | "And Juno started going there every afternoon." | Juno walks into the library; across the street, Nara watches | Wide, over Nara's shoulder | 2.4 |
+| 27 | "Everyone said he'd use his Once at the Lantern Festival." | Townsfolk stringing lanterns in the park, whispering, glancing at Juno | Wide | 2.8 |
+| 28 | "I didn't have to ask who it was for." | Through the library window: Juno and Mira laughing over a book | Nara's POV through glass | 2.0 |
+| 29 | (continues) | Nara turns away, hurt | Medium | 1.4 |
+| 30 | "At the festival," | The creek at night: floating lanterns, the arched bridge, the crowd | Aerial wide | 2.0 |
+| 31 | "I saw them together on the bridge." | Juno and Mira on the bridge, talking | Wide, from the crowd | 2.0 |
+| 32 | "Then he saw me." | Juno turns and sees Nara | Medium | 1.4 |
+| 33 | "He walked over, took a breath…" | He walks through the crowd and stops in front of her | Wide → medium | 2.4 |
+| 34 | "…and his lips moved. No sound." | His lips move silently, lantern light on his face (clue: the rule) | Close-up | 2.2 |
+| 35 | "Just the music, I told myself." | Nara forces a smile, lantern bokeh behind her | Medium | 2.0 |
+| 36 | "I couldn't look at them. I ran home." | She runs through the crowd; Juno is left alone on the path | Wide | 2.6 |
+| 37 | "The next morning, I went to the library." | Morning light: Nara walking up to the library | Wide | 2.2 |
+| 38 | "I had to know if he'd said it to her." | Inside, she walks up to the lectern in the sunbeams | Wide | 2.2 |
+| 39 | "I opened the Book of Once…" | She opens the huge book | Over her shoulder | 1.8 |
+| 40 | "…to the letter J." | Pages turn; the "J" page | Insert | 1.4 |
+| 41 | "And there it was." | Her finger runs down the names | Insert | 1.4 |
+| 42 | "'Juno. Age nine. To Nara Vale.'" | The line, glowing faintly gold | Close-up insert | 2.4 |
+| 43 | "The date… was the day I fell off the pier." | The date → match cut to the grey splash | Insert → flashback | 2.4 |
+| 44 | "He pulled me out." | FLASHBACK: young Juno, yellow raincoat, drags young Nara onto the beach | Wide | 1.8 |
+| 45 | "I wasn't breathing." | She lies still; he kneels over her, crying | Medium | 1.6 |
+| 46 | "And he said it, with the only Once he'd ever have…" | His lips say it; a soft golden glow | Medium close | 2.6 |
+| 47 | "…to a girl who couldn't hear him." | She coughs awake as grown-ups run up; he slips away unseen | Wide | 2.4 |
+| 48 | "Mira found me crying over the book." | Mira walks up behind Nara at the lectern | Wide | 2.0 |
+| 49 | "'He comes here every day,' she said." | Mira speaks gently | Medium two-shot | 2.0 |
+| 50 | "'Asking if there's any way to say it twice.'" | Juno at the reading table, surrounded by old books, searching | Wide | 2.4 |
+| 51 | "There isn't." | Mira shakes her head; Nara closes the book | Medium | 1.4 |
+| 52 | "I found him at the end of the pier." | Nara runs down the pier at golden hour | Wide | 2.0 |
+| 53 | "The place he never goes." | Juno sits alone at the very end, notebook in hand | Wide, behind him | 2.0 |
+| 54 | "So I said mine." | She stops in front of him; he stands up | Medium two-shot | 1.6 |
+| 55 | "'I love you.' Out loud." | She says it, with a soft golden glow | Medium close | 2.0 |
+| 56 | "My one and only." | Far away, the Book of Once: a new line inks itself, "Nara Vale · 15 · to Juno" | Insert | 2.0 |
+| 57 | "He opened his mouth… and nothing came out." | His lips move, no sound, tears | Close-up | 2.4 |
+| 58 | "Of course it didn't." | Nara smiles through tears | Medium | 1.4 |
+| 59 | "So he handed me his little black notebook." | He holds out the notebook | Medium two-shot | 2.0 |
+| 60 | "Every page said the same thing. 'I love you.'" | The notebook opens: "I love you" in his handwriting | Insert | 2.6 |
+| 61 | "Six years of pages. One for every day since the water." | Pages flip: "I love you", over and over; she hugs it | Insert → medium | 3.4 |
+| 62 | "In this town, you can only say it once. Juno said his before I could hear it… and he's been writing it ever since." | They hold hands at the end of the pier; the sun sets; the camera rises away over the bay | Wide → aerial pull-back | 7.0 |
+| — | (end card) | "ONLY ONCE" over the sunset | Locked | 2.5 |
+
+Clues on screen: the yellow shape underwater (17), the notebook (22–23), the silent lips at the festival (34), the pier he never goes to (53).

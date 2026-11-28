@@ -62,7 +62,7 @@
     #include <fog_vertex>
   }`;
   const SEA_FS = `
-  uniform float uTime; uniform float uRed; uniform float uSpread; uniform vec2 uOrigin; uniform vec3 uMoonDir; uniform vec3 uMoonCol; uniform vec3 uSky;
+  uniform float uTime; uniform float uRed; uniform float uSpread; uniform vec2 uOrigin; uniform vec3 uMoonDir; uniform vec3 uMoonCol; uniform vec3 uSky; uniform vec3 uWater;
   uniform vec4 uRecoil; uniform float uGlow;
   varying vec3 vW; varying vec3 vN; varying float vCrest;
   #include <fog_pars_fragment>
@@ -76,7 +76,7 @@
     float red = uRed * smoothstep(uSpread, uSpread - 26.0, d);
     float front = uRed * exp(-pow((d - uSpread) / 5.0, 2.0)) * step(1.0, uSpread) * (1.0 - step(9000.0, uSpread));
     float n = noise(vW.xz * 0.12 + vec2(uTime * 0.05, -uTime * 0.04)) * 0.6 + noise(vW.xz * 0.5 - uTime * 0.1) * 0.4;
-    vec3 ink = vec3(0.012, 0.013, 0.016) + uSky * fres * 0.6;
+    vec3 ink = uWater + uSky * fres * 0.6;
     vec3 blood = mix(vec3(0.30, 0.01, 0.012), vec3(0.62, 0.03, 0.025), n) * (0.75 + 0.25 * (1.0 - vCrest));
     blood = mix(blood, vec3(0.03, 0.0, 0.0), smoothstep(0.72, 1.0, vCrest));          // black wave crests
     vec3 col = mix(ink, blood, red);
@@ -305,7 +305,7 @@
       vertexShader: SEA_VS, fragmentShader: SEA_FS, fog: true,
       uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, {
         uTime: { value: 0 }, uRed: { value: 0 }, uSpread: { value: 99999 }, uOrigin: { value: new THREE.Vector2(10, 260) }, uMoonDir: { value: moonDir },
-        uMoonCol: { value: new THREE.Color('#ffb0a0') }, uSky: { value: new THREE.Color('#3a0a0a') }, uRecoil: { value: new THREE.Vector4(0, 0, 2.5, 0) }, uAmp: { value: 0.22 }, uGlow: { value: 1 } }]),
+        uMoonCol: { value: new THREE.Color('#ffb0a0') }, uSky: { value: new THREE.Color('#3a0a0a') }, uWater: { value: new THREE.Vector3(0.012, 0.013, 0.016) }, uRecoil: { value: new THREE.Vector4(0, 0, 2.5, 0) }, uAmp: { value: 0.22 }, uGlow: { value: 1 } }]),
     });
     const seaGeo = new THREE.PlaneGeometry(700, 520, 220, 200); seaGeo.rotateX(-Math.PI / 2); seaGeo.translate(0, 0, 250);
     const sea = new THREE.Mesh(seaGeo, seaM); sea.frustumCulled = false; G.add(sea);
@@ -367,6 +367,7 @@
         if (u.origin) seaM.uniforms.uOrigin.value.set(u.origin[0], u.origin[1]);
         const rc = u.recoil || [0, 0, 2.5, 0]; seaM.uniforms.uRecoil.value.set(rc[0], rc[1], rc[2], rc[3]);
         seaM.uniforms.uGlow.value = u.glow ?? 1; seaM.uniforms.uAmp.value = u.amp ?? 0.22;
+        if (u.water) seaM.uniforms.uWater.value.set(u.water[0], u.water[1], u.water[2]); else seaM.uniforms.uWater.value.set(0.012, 0.013, 0.016);   // daytime water colour (default: the black night sea)
         if (env) { moonDir.copy(env.skyDir || env.sunDir); seaM.uniforms.uSky.value.set(env.preset.horizon); seaM.uniforms.uMoonCol.value.set(env.preset.discCol || env.preset.sunCol); }
         seaGlow.intensity = red * (u.seaLight ?? 0.9);
         if (env) env.hemi.groundColor.set(RT.mixColor(env.preset.hemiGround, '#7a0c08', red));

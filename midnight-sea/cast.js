@@ -25,7 +25,7 @@
       ? C.faceStyle({ skin: COL.skin, sclera: '#070405', iris: '#000000', ring: '#ff2618', noShine: true, brow: COL.hair, browW: 12, lashes: true, bags: true })
       : C.faceStyle({ skin: COL.skin, iris: '#3a2214', brow: COL.hair, browW: 12, lashes: true, bags: true, lidBias: 0.12 });
     return C.build({
-      name: o.shadow ? 'NaraShadow' : 'Nara', r6: ref, skin: COL.skin, shoes: COL.shoes, seed: 21, expression: o.expression || (o.shadow ? 'blank' : 'determined'),
+      name: o.shadow ? 'NaraShadow' : 'Nara', r6: ref, scale: o.kid ? 0.78 : 1, headScale: o.kid ? 1.12 : 1, skin: COL.skin, shoes: COL.shoes, seed: 21, expression: o.expression || (o.shadow ? 'blank' : 'determined'),
       dims: { uw: 2.08, ud: 1.06, lw: 1.96, ld: 1.02, aw: 0.78, ad: 0.8 },        // the hoodie is oversized
       face,
       clothes: {
@@ -217,7 +217,7 @@
     const COL = { skin: '#d9a67f', hair: '#2e1c12', coat: '#efbd2b', trim: '#c9921a', jeans: '#34506f', boots: '#26262b', tee: '#2b3a44' };
     const sh = (g, f, c, seed) => { if (f !== 'top' && f !== 'bottom') P.cloth(g, c, { seed }); };
     return C.build({
-      name: 'Juno', r6: true, skin: COL.skin, shoes: COL.boots, seed: 31, expression: o.expression || 'smirk',
+      name: 'Juno', r6: true, scale: o.kid ? 0.78 : 1, headScale: o.kid ? 1.12 : 1, skin: COL.skin, shoes: COL.boots, seed: 31, expression: o.expression || 'smirk',
       dims: { uw: 2.06, ud: 1.04, lw: 1.98, ld: 1.0, aw: 0.78, ad: 0.8 },          // the raincoat is roomy
       face: C.faceStyle({ pretty: 'm', skin: COL.skin, iris: '#5f7a3e', irisDark: '#1e2c14', irisLight: '#9fba78', brow: '#22150d', lip: '#b77a66', ink: '#181010' }),
       clothes: {
@@ -359,5 +359,99 @@
     });
   }
 
-  RT.cast = { nara, milo, whale, bram, odell, pike, sleeper, phone, juno, scarecrow };
+  // ---------- ONLY ONCE: MIRA (15, the new girl; her family runs the library) ----------
+  // warm brown skin, green eyes, round thin glasses, light freckles; copper-red hair in one long braid over her right
+  // shoulder; sage-green cardigan over a cream blouse, brown corduroy trousers, brown loafers. Kind and bookish.
+  const glasses = (rig, col = '#3a2c22', y = 0.0) => {      // thin round rims on the face, a bridge and the arms to the ears
+    const m = RT.metal(col), G = new THREE.Group(); G.position.set(0, y, 0.6);
+    for (const s of [-1, 1]) { const r = RT.mesh(new THREE.TorusGeometry(0.16, 0.018, 6, 20), m, false); r.position.x = s * 0.23; G.add(r);
+      const arm = RT.mesh(new THREE.BoxGeometry(0.02, 0.02, 0.6), m, false); arm.position.set(s * 0.39, 0.02, -0.3); G.add(arm); }
+    const br = RT.mesh(new THREE.BoxGeometry(0.14, 0.022, 0.02), m, false); br.position.y = 0.04; G.add(br);
+    rig.headTop.add(G); return G;
+  };
+  function mira(o = {}) {
+    const COL = { skin: '#b07a52', hair: '#8e3f22', card: '#8ea787', blouse: '#efe6d3', pants: '#6a4a33', shoes: '#4a3020' };
+    const sh = (g, f, c, seed) => { if (f !== 'top' && f !== 'bottom') P.cloth(g, c, { seed }); };
+    return C.build({
+      name: 'Mira', r6: true, skin: COL.skin, shoes: COL.shoes, seed: 47, expression: o.expression || 'smiling',
+      face: C.faceStyle({ pretty: 'f', skin: COL.skin, iris: '#4f7f4a', irisDark: '#1d3318', irisLight: '#8fbf7c', brow: '#5a2a16', blush: true, freckles: true, lip: '#b8616a', ink: '#1a1110' }),
+      clothes: {
+        torso(g, f, c) {
+          if (f === 'top' || f === 'bottom') return D.rect(g, c, 0, 0, 1, 1, f === 'top' ? COL.card : COL.pants);
+          D.rect(g, c, 0, 0, 1, 1, COL.card);
+          if (f === 'front') { D.rect(g, c, 0.36, 0, 0.64, 0.9, COL.blouse); D.poly(g, c, [[0.36, 0], [0.5, 0.1], [0.64, 0]], '#f7f1e3');
+            for (let k = 0; k < 4; k++) D.circle(g, c, 0.5, 0.2 + k * 0.17, 3.5, '#cfc3a8'); D.line(g, c, 0.36, 0, 0.36, 0.9, RT.shade(COL.card, -0.2), 4); D.line(g, c, 0.64, 0, 0.64, 0.9, RT.shade(COL.card, -0.2), 4); }
+          for (let y = 0.05; y < 0.86; y += 0.06) D.line(g, c, 0, y, 1, y, 'rgba(0,0,0,0.05)', 2);           // knit
+          D.rect(g, c, 0, 0.86, 1, 0.92, RT.shade(COL.card, -0.15)); D.rect(g, c, 0, 0.92, 1, 1, COL.pants);
+          sh(g, f, c, 51);
+        },
+        arm(g, f, c) { if (f === 'bottom') return D.rect(g, c, 0, 0, 1, 1, COL.card); bands(g, c, [[0.82, COL.card], [0.9, RT.shade(COL.card, -0.15)]]); sh(g, f, c, 52); },
+        leg(g, f, c) {
+          if (f === 'top' || f === 'bottom') return D.rect(g, c, 0, 0, 1, 1, f === 'top' ? COL.pants : COL.shoes);
+          bands(g, c, [[0.86, COL.pants], [1, COL.shoes]]); for (let x = 0.08; x < 1; x += 0.12) D.line(g, c, x, 0, x, 0.85, 'rgba(0,0,0,0.12)', 3);   // corduroy
+          sh(g, f, c, 53);
+        },
+      },
+      build(rig, d) {
+        const hm = RT.plastic(COL.hair, { roughness: 0.5 }), Sh = P.Shard;
+        const strand = (bx, by, bz, a, L, w, dd = 0.12) => Sh(w, L, dd, bx + Math.sin(a) * L / 2, by - Math.cos(a) * L / 2, bz, 0, 0, Math.PI + a);
+        const hp = [H(1.38, 0.4, 1.32, 0, 0.5, -0.02, 0, 0, 0, 0.18), H(1.38, 1.0, 0.3, 0, 0.02, -0.5, 0, 0, 0, 0.14), H(0.14, 0.8, 1.0, 0.69, 0.06, -0.1), H(0.14, 0.8, 1.0, -0.69, 0.06, -0.1)];
+        [[-0.46, 0.5, 0.34, 0.3], [-0.24, 0.35, 0.3, 0.28], [0.36, -0.45, 0.32, 0.28], [0.52, -0.55, 0.36, 0.26]].forEach(([x, a, L, w]) => hp.push(strand(x, 0.5, 0.63, a, L, w)));   // bangs parted in the middle, swept to the sides
+        rig.headTop.add(merged(hp, hm));
+        // the braid: over her right shoulder, down to her chest (a chain of beads)
+        const braid = []; for (let k = 0; k < 8; k++) braid.push(Ball(0.17 - k * 0.008, -0.62 - k * 0.02, -0.35 - k * 0.24, 0.32 + Math.min(k, 3) * 0.04, 1, 1.2, 0.85));
+        braid.push(H(0.16, 0.12, 0.16, -0.78, -2.27, 0.44, 0, 0, 0, 0.04)); rig.headTop.add(merged(braid, hm));
+        rig.headTop.add(merged([H(0.18, 0.08, 0.18, -0.77, -2.17, 0.44, 0, 0, 0, 0.03)], RT.plastic('#e8d7a8')));   // hair tie
+        glasses(rig);
+      },
+    });
+  }
+
+  // ---------- ONLY ONCE: GRANDMA and GRANDPA (memory shot) ----------
+  function grandma(o = {}) {
+    const COL = { skin: '#e1b694', hair: '#c9c6c2', card: '#a48bb8', dress: '#5a5370', shoes: '#3a3030' };
+    return C.build({
+      name: 'Grandma', r6: true, skin: COL.skin, shoes: COL.shoes, seed: 61, expression: o.expression || 'smiling',
+      face: C.faceStyle({ pretty: 'f', skin: COL.skin, iris: '#6a5a4a', brow: '#9a948e', wrinkles: true, lidBias: 0.12, lip: '#c07a7a', blush: true, ink: '#2a1e1a' }),
+      clothes: P.genericClothes({ top: 'sweater', shirt: COL.card, pants: COL.dress, shoes: COL.shoes, skin: COL.skin, belt: COL.dress }),
+      build(rig) {
+        const hm = RT.plastic(COL.hair, { roughness: 0.6 });
+        rig.headTop.add(merged([H(1.36, 0.4, 1.3, 0, 0.5, -0.03, 0, 0, 0, 0.2), H(1.36, 0.7, 0.3, 0, 0.15, -0.5, 0, 0, 0, 0.12), H(0.13, 0.5, 0.95, 0.68, 0.2, -0.1), H(0.13, 0.5, 0.95, -0.68, 0.2, -0.1), Ball(0.32, 0, 0.62, -0.45)], hm));
+        glasses(rig, '#8a7a6a');
+      },
+    });
+  }
+  function grandpa(o = {}) {
+    const COL = { skin: '#dcae8c', pj: '#9fb4c9', stripe: '#6d86a1' };
+    return C.build({
+      name: 'Grandpa', r6: true, skin: COL.skin, shoes: COL.skin, seed: 67, expression: o.expression || 'smiling',
+      face: C.faceStyle({ pretty: 'm', skin: COL.skin, iris: '#5a6a7a', brow: '#e8e6e2', wrinkles: true, lidBias: 0.18, mustache: '#efeeea', ink: '#2a1e1a' }),
+      clothes: {
+        torso(g, f, c) { D.rect(g, c, 0, 0, 1, 1, COL.pj); if (f !== 'top' && f !== 'bottom') for (let x = 0.08; x < 1; x += 0.16) D.rect(g, c, x, 0, x + 0.05, 1, COL.stripe); },
+        arm(g, f, c) { D.rect(g, c, 0, 0, 1, 1, COL.pj); if (f !== 'top' && f !== 'bottom') for (let x = 0.15; x < 1; x += 0.3) D.rect(g, c, x, 0, x + 0.1, 0.86, COL.stripe); },
+        leg(g, f, c) { D.rect(g, c, 0, 0, 1, 1, COL.pj); if (f !== 'top' && f !== 'bottom') for (let x = 0.15; x < 1; x += 0.3) D.rect(g, c, x, 0, x + 0.1, 1, COL.stripe); },
+      },
+      build(rig) { rig.headTop.add(merged([H(0.12, 0.3, 0.6, 0.68, -0.05, -0.15), H(0.12, 0.3, 0.6, -0.68, -0.05, -0.15), H(1.2, 0.26, 0.2, 0, -0.08, -0.6)], RT.plastic('#e4e2de', { roughness: 0.7 }))); },
+    });
+  }
+  // ---------- townsfolk (background only): classic build, pretty faces, plain clothes ----------
+  function townsfolk(seed = 1, o = {}) {
+    const r = RT.rng(seed * 31 + 7), pick = (a) => a[Math.floor(r() * a.length)];
+    const skin = pick(['#e0b48e', '#c99a72', '#a8714a', '#8a5a3a', '#f0cba8']), hair = pick(['#2a1d18', '#5a3a22', '#8a6a3a', '#1b1513', '#b89a6a', '#d0ccc6']);
+    const shirt = o.shirt || pick(['#7a8a9a', '#a0705a', '#6a7a5a', '#c0a070', '#8a6a8a', '#5a6a8a', '#b0605a']), pants = pick(['#3a3a44', '#4a3a2a', '#2a3a5a', '#5a5a5a']);
+    const female = o.female ?? r() < 0.5;
+    return C.build({
+      name: 'Townsfolk' + seed, r6: true, skin, shoes: '#2a2420', seed: 80 + seed, expression: o.expression || 'neutral',
+      face: C.faceStyle({ pretty: female ? 'f' : 'm', skin, iris: pick(['#4a3020', '#3a5a6a', '#5a6a3a']), brow: RT.shade(hair, -0.2), blush: female, wrinkles: !!o.old, ink: '#1a1110' }),
+      clothes: P.genericClothes({ top: pick(['shirt', 'sweater', 'tee', 'vest']), shirt, vest: RT.shade(shirt, -0.3), pants, shoes: '#2a2420', skin, belt: '#2a1d14' }),
+      build(rig) {
+        const hm = RT.plastic(hair, { roughness: 0.6 });
+        const Pc = [H(1.36, 0.36, 1.3, 0, 0.5, -0.02, 0, 0, 0, 0.18), H(1.36, female ? 1.0 : 0.6, 0.3, 0, female ? 0.02 : 0.22, -0.5, 0, 0, 0, 0.12), H(0.13, female ? 0.9 : 0.5, 0.95, 0.68, female ? 0.02 : 0.22, -0.1), H(0.13, female ? 0.9 : 0.5, 0.95, -0.68, female ? 0.02 : 0.22, -0.1)];
+        if (female) Pc.push(Ball(0.28, 0, 0.55, -0.5));
+        rig.headTop.add(merged(Pc, hm));
+      },
+    });
+  }
+
+  RT.cast = { nara, milo, whale, bram, odell, pike, sleeper, phone, juno, scarecrow, mira, grandma, grandpa, townsfolk };
 })();

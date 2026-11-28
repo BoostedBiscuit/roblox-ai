@@ -26,6 +26,13 @@
     fogDay: { top: '#aeb9c3', horizon: '#dde3e7', sunCol: '#eef0f2', sunDir: [0.35, 0.82, 0.3], sunDisc: 0,
       fog: '#d2d8dc', fogNear: 5, fogFar: 62, hemiSky: '#e8edf1', hemiGround: '#82765a', hemi: 1.15,
       sun: '#fff4e4', sunI: 0.9, fill: '#e3e8ee', fillI: 0.38, exposure: 1.02 },
+    // ONLY ONCE: golden hour (warm low sun over the bay), the festival at dusk (deep blue, lanterns), the flashback (cold grey)
+    golden: { top: '#6f8fbf', horizon: '#f4c48e', sunCol: '#ffb36a', sunDir: [-0.55, 0.2, 0.8], discDir: [-0.55, 0.12, 0.82], sunDisc: 1, discCol: '#fff0c8', discScale: 0.9, glowScale: 420,
+      fog: '#e8c9a3', fogNear: 40, fogFar: 420, hemiSky: '#f4ddc0', hemiGround: '#6a5a48', hemi: 0.95, sun: '#ffc88c', sunI: 1.7, fill: '#ffdab4', fillI: 0.35, exposure: 1.02 },
+    festival: { top: '#0b1230', horizon: '#2b3b6e', sunCol: '#4a5a90', sunDir: [0.3, 0.6, -0.4], sunDisc: 0,
+      fog: '#1a2244', fogNear: 18, fogFar: 140, hemiSky: '#4a5a8c', hemiGround: '#18181f', hemi: 0.6, sun: '#8a9ad0', sunI: 0.35, fill: '#ffb070', fillI: 0.25, exposure: 1.0 },
+    flashback: { top: '#87919b', horizon: '#b9bfc5', sunCol: '#c8ccd0', sunDir: [0.2, 0.7, -0.3], sunDisc: 0,
+      fog: '#a9b0b7', fogNear: 14, fogFar: 170, hemiSky: '#c8d0d8', hemiGround: '#55575a', hemi: 1.0, sun: '#d8dce0', sunI: 0.5, fill: '#c8d0d8', fillI: 0.35, exposure: 1.0 },
     // the Capital: bright, clean, slightly cool, glossy
     capitalDay: { top: '#2f6fd6', horizon: '#bfe0ff', sunCol: '#fff3d6', sunDir: [0.45, 0.55, -0.45], sunDisc: 1,
       fog: '#cfe6ff', fogNear: 150, fogFar: 1600, hemiSky: '#cfe3ff', hemiGround: '#9a8f80', hemi: 0.8,

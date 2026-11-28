@@ -257,6 +257,9 @@
       }
     }
     if ((E.creases || 0) >= 1) { g.strokeStyle = 'rgba(40,25,20,0.35)'; g.lineWidth = 3; g.beginPath(); g.moveTo(cx - 8, ey - ry - 46 + (E.brow || 0)); g.lineTo(cx - 3, ey - ry - 26 + (E.brow || 0)); g.moveTo(cx + 8, ey - ry - 46 + (E.brow || 0)); g.lineTo(cx + 3, ey - ry - 26 + (E.brow || 0)); g.stroke(); }
+    if (st.wrinkles) { g.strokeStyle = 'rgba(110,60,45,0.4)'; g.lineWidth = 3;
+      for (const s of [-1, 1]) { const x = cx + s * (sp + rx + 6); for (const k of [-1, 0, 1]) { g.beginPath(); g.moveTo(x, ey + k * 9); g.lineTo(x + s * 14, ey + k * 14); g.stroke(); }
+        g.beginPath(); g.moveTo(cx + s * 52, ey + 70); g.quadraticCurveTo(cx + s * 66, ey + 104, cx + s * 54, ey + 128); g.stroke(); } }
     // nose: a small soft shadow stroke
     g.strokeStyle = 'rgba(120,60,45,0.42)'; g.lineWidth = 4; g.beginPath(); g.moveTo(cx + 5, ey + 54); g.quadraticCurveTo(cx + 11, ey + (F ? 72 : 76), cx + 1, ey + (F ? 76 : 80)); g.stroke();
     // mouth
@@ -265,6 +268,7 @@
     const line = (fn, w = 4.5) => { g.strokeStyle = ink; g.lineWidth = w; g.beginPath(); fn(); g.stroke(); };
     const fill = (fn, tongue) => { g.fillStyle = '#3a1416'; g.beginPath(); fn(); g.fill(); g.save(); g.beginPath(); fn(); g.clip(); g.fillStyle = '#fbf7f0'; g.fillRect(cx - mw, my - 30, mw * 2, 9); if (tongue) { g.fillStyle = '#d86a76'; g.beginPath(); g.ellipse(cx, tongue, mw * 0.32, 11, 0, 0, Math.PI * 2); g.fill(); } g.restore(); g.strokeStyle = ink; g.lineWidth = 4; g.beginPath(); fn(); g.stroke(); };
     const m = open && ['soft', 'line', 'wavy', 'frown', 'smirk'].includes(E.mouth) ? 'talk' : E.mouth;
+    if (st.mustache) { g.fillStyle = st.mustache; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(cx + s * 30, my - 22, 34, 14, s * -0.25, 0, Math.PI * 2); g.fill(); } }
     switch (m) {
       case 'soft':
         if (F) { g.fillStyle = lip; g.globalAlpha = 0.75; g.beginPath(); g.ellipse(cx, my + 9, mw * 0.32, 6, 0, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1; }

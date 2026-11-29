@@ -53,7 +53,7 @@ Fair clues before the reveal: (1) the rule is stated up front: both must be fift
 29. Wren's thread showed up a week later. Tied to the boy who runs the ski lift.
 30. In this town, the thread ties itself in your person's knot. I'd been wearing his since I was five.
 
-## Stage 3 · Character and world bible (DRAFT; same narrator for every line, music: dreamcore at 50 %)
+## Stage 3 · Character and world bible (APPROVED; same narrator for every line, music: dreamcore at 50 %)
 
 ### Characters (locked: same model, outfit, hair and proportions in every shot)
 All humans use the classic blocky R6 build (one-piece torso, arms and legs; hands at the ends of the arms; shoes painted on) and the pretty face style.
@@ -103,7 +103,7 @@ All humans use the classic blocky R6 build (one-piece torso, arms and legs; hand
 - Light snow falling in most shots.
 
 **Our street** (the climax)
-- One snowy street running gently downhill. Top: Juno's house (blue wooden house, his bedroom window upstairs with a snowy windowsill). Across the road and down the hill, in order: the library, Wren's house (white with green shutters), then Nara's house at the bottom (red-brown wood, her attic bedroom window with cream curtains).
+- One snowy street running gently downhill. Top: Juno's house (blue wooden house, his bedroom window on the ground floor, facing the street, with a snowy windowsill). Across the road and down the hill, in order: the library, Wren's house (white with green shutters), then Nara's house at the bottom (red-brown wood, her attic bedroom window with cream curtains).
 - So the midnight thread crosses the road, runs past the library and Wren's house, and reaches Nara's window last.
 
 **Nara's attic bedroom**
@@ -133,3 +133,76 @@ All humans use the classic blocky R6 build (one-piece torso, arms and legs; hand
 - Flashback (age 5): bright winter afternoon with a slightly faded, softer look.
 - Camera: wide establishing shots of each place, medium two-shots, close-ups kept for the knots, the wrist and the final moment (no face above about 20 % of the frame height). Smooth glides inside a place, dissolves between places.
 - Captions: one word, ALL CAPS, yellow. End card: "STUCK WITH YOU" + "Follow for more." (no subtitle).
+
+## Stage 4 · Scene plan (DRAFT)
+64 scenes (about 1–3 s each) + end card, about 138 s. Times are estimates; they lock to the voice file.
+Wide shots establish every place; medium two-shots for people; close-ups only for the knots, the wrists and the final moment.
+Emotional arc: wonder (the rule) → warmth (Nara and Juno) → letdown (no thread) → doubt and jealousy (Wren) → heartbreak (she gives up the string) → shock and joy (the thread) → warm laugh (the knot) → happy ending.
+
+| # | Narration covered | What we see | Camera | ≈ s |
+|---|---|---|---|---|
+| 1 | "In this town, when you turn fifteen," | HOOK: Pinecrest at night under snow; dozens of glowing red threads criss-cross the rooftops between windows | Slow aerial glide | 2.0 |
+| 2 | "a red thread appears on your wrist." | A teen's wrist: a red spark circles it and leaves a glowing thread | Insert | 1.8 |
+| 3 | "It ties you to the one person you're stuck with. Forever." | A teen couple walks down a snowy street, a glowing thread between their wrists | Medium wide, tracking | 2.6 |
+| 4 | "Everyone can see it." | Passers-by glance at the thread; a little kid points | Wide | 1.2 |
+| 5 | "Nothing can cut it." | A boy tries scissors on his thread; the blades pass straight through | Medium | 1.4 |
+| 6 | "But it only appears once you and your person are both fifteen." | A girl with a "15" birthday cake stares at her bare wrist: nothing yet | Medium | 2.8 |
+| 7 | "And it always ties itself in your person's knot." | A thread ties itself into a neat bow on a wrist; pan to her boyfriend's sneakers, laced in the same bow | Insert → tilt | 2.9 |
+| 8 | "I've worn a red string on my wrist since I was five." | Nara's wrist and the old red string; reveal Nara in her attic room | Insert → medium | 2.6 |
+| 9 | "Juno tied it on me on the frozen lake," | FLASHBACK (bright, soft): five-year-old Juno ties the string on five-year-old Nara's wrist on the frozen lake | Medium two-shot | 2.6 |
+| 10 | "so I'd never get lost in the snow." | The two little kids walk hand in hand across the white lake | Wide | 2.4 |
+| 11 | "A messy double knot." | The knot on her string: an uneven bow with one long tail | Insert | 1.2 |
+| 12 | "He ties everything like that. His boots. His scarf." | Present: Juno on his porch ties his boot laces, then his scarf, in the same messy knot | Medium | 2.4 |
+| 13 | "Me." | Juno flicks the knot on Nara's wrist; she rolls her eyes, smiling | Medium two-shot | 1.3 |
+| 14 | "Juno's my best friend." | Nara and Juno walk down the snowy main street, laughing | Wide, tracking | 1.8 |
+| 15 | "He's exactly one month younger than me… and I never let him forget it." | She flicks snow at him; he clutches his chest, pretending to be hurt | Medium two-shot | 2.8 |
+| 16 | "On my fifteenth birthday," | Nara's attic room at night: a small cake with a "15" candle | Medium wide | 1.6 |
+| 17 | "I stayed up until midnight. I didn't even blink." | Nara on her bed staring at her wrist; the alarm clock reads 11:59 | Medium | 2.0 |
+| 18 | "Nothing came." | The clock flips to 12:00… her wrist: only the old string. She slumps | Insert → medium | 1.8 |
+| 19 | "At school, everyone's wrists were glowing." | The school hallway: students with glowing threads on their wrists | Wide | 2.0 |
+| 20 | "Threads ran down the halls, out the windows, all across town." | Outside: threads stream out of the school windows, over the snowy yard and away over the town | Wide crane up | 2.4 |
+| 21 | "Mine just had the old string." | Nara at her locker pulls her hoodie sleeve over the old string | Medium | 1.9 |
+| 22 | "\"Maybe your person isn't fifteen yet,\" Juno said." | Juno leans on the locker next to her, talking | Medium two-shot | 2.5 |
+| 23 | "He didn't look at me when he said it." | Juno looks down at his boots; Nara studies him | Medium | 2.1 |
+| 24 | "Then Wren moved to Pinecrest." | A moving van on the snowy street; Wren steps out holding a box | Wide | 1.8 |
+| 25 | "Fifteen. No thread. Waiting… just like me." | Wren glances at her bare wrist, then shyly across the street at Nara; Nara looks at her own wrist | Medium | 2.4 |
+| 26 | "And suddenly, everywhere Juno went, Wren was there." | Juno walks out of school; Wren hurries to catch up beside him | Wide | 1.8 |
+| 27 | "The library." | Juno and Wren at the reading table by the fireplace | Wide | 1.1 |
+| 28 | "The ice rink." | Juno and Wren skating under the string lights | Wide | 1.1 |
+| 29 | "The cable car home." | Their cable car glides over the pines; Nara watches from below | Wide, low | 1.6 |
+| 30 | "I saw them whispering behind the bookshelves." | Library: Juno and Wren whisper between shelves; Nara peeks from the end of the row | Medium | 2.8 |
+| 31 | "When I walked in, Juno hid a piece of red string behind his back." | Juno whips his hand behind his back: a red string full of knots (clue) | Medium → insert | 2.9 |
+| 32 | "Everyone did the math. Two people waiting." | Classmates whisper and glance at Juno and Wren at the next table | Medium wide | 1.6 |
+| 33 | "One birthday left. His." | A wall calendar in Nara's room, one date circled: JUNO | Insert | 1.4 |
+| 34 | "\"Do you think he'd mind?\" Wren asked me. \"Being stuck with me?\"" | Rink-side bench: Wren, shy and hopeful, asks Nara | Medium two-shot | 3.3 |
+| 35 | "I said I didn't know." | Nara forces a shrug | Medium | 1.4 |
+| 36 | "I knew exactly how much I'd mind." | Nara alone on the frozen lake, looking at her old string, snow falling | Wide | 1.9 |
+| 37 | "The night before his birthday, Juno asked me to be there at midnight." | Evening, outside Juno's house in the porch light: he asks, hopeful | Medium two-shot | 2.6 |
+| 38 | "I said I was busy." | Nara walks away down the street; Juno watches her go | Wide | 2.0 |
+| 39 | "Instead, I took off my old string." | Her hands untie the string | Insert | 2.0 |
+| 40 | "Ten years, and I'd never taken it off." | Her bare wrist; her face | Medium | 2.1 |
+| 41 | "I left it on his windowsill with a note." | Night: she sets the string and a folded note on Juno's snowy windowsill | Medium | 2.0 |
+| 42 | "\"You're not stuck with me.\"" | The note in her handwriting beside the string | Insert | 1.6 |
+| 43 | "Then I ran home" | Nara runs down the dark street, past the library and Wren's house | Wide | 1.8 |
+| 44 | "and shut the curtains." | In her room she yanks the curtains closed | Medium | 1.3 |
+| 45 | "I didn't want to see where his thread would go." | She sits on the bed with her back to the window; the clock reads 11:59 | Medium wide | 1.8 |
+| 46 | "At midnight," | The clock flips to 12:00 | Insert | 1.0 |
+| 47 | "the snow on our street turned red." | The whole street glows red on the snow | Wide | 1.5 |
+| 48 | "A thread shot out of Juno's window." | A red spark streaks out of Juno's window (Juno silhouetted inside) | Medium wide | 1.4 |
+| 49 | "Across the road. Past the library." | Following the spark across the road and past the library | Tracking | 1.5 |
+| 50 | "Past Wren's house…" | Wren at her window watches it pass, and smiles | Medium wide | 1.5 |
+| 51 | "…and straight through my curtains." | Red light bursts through Nara's curtains; she turns | Medium | 1.6 |
+| 52 | "It wrapped around my wrist, right where the old string used to be." | The glowing thread wraps her left wrist | Insert | 2.8 |
+| 53 | "And it tied itself. A messy double knot." | The knot ties itself: uneven bow, one long tail. Nara gasps | Insert → medium | 2.9 |
+| 54 | "Someone was banging on my door." | Her porch at night: the door shakes; the thread runs from her window down to Juno outside | Wide | 1.6 |
+| 55 | "Juno. Out of breath. Holding my old string." | She opens the door: Juno panting, breath clouds, the old string in his hand | Medium two-shot | 2.2 |
+| 56 | "\"Wren was teaching me a proper knot,\" he said." | Juno holds up the practice string full of neat knots | Medium | 2.4 |
+| 57 | "\"In case it was you. I wanted it to look nice.\"" | Juno, embarrassed, rubs the back of his neck | Medium | 2.8 |
+| 58 | "It didn't. The thread had tied his knot. The messy one." | Their two wrists side by side: the same messy knot | Insert | 3.0 |
+| 59 | "He tied my old string back on, right over the thread." | His hands tie the old string over the glowing thread | Insert | 2.4 |
+| 60 | "\"Guess you're stuck with me.\"" | Juno grins; Nara laughs through tears; snow falls in the porch light | Medium two-shot | 2.0 |
+| 61 | "Wren's thread showed up a week later." | Daylight, the ski lift station: a spark leaves Wren's wrist | Wide | 1.8 |
+| 62 | "Tied to the boy who runs the ski lift." | The ski lift boy looks at his wrist as the thread arrives; they both grin shyly | Medium two-shot | 2.6 |
+| 63 | "In this town, the thread ties itself in your person's knot." | Dusk: Nara and Juno walk across the frozen lake, a glowing thread between their wrists | Wide | 2.6 |
+| 64 | "I'd been wearing his since I was five." | Close on their joined wrists (old string over the thread), then the camera rises over Pinecrest | Insert → aerial rise | 2.6 |
+| END | (music only) | "STUCK WITH YOU" + "Follow for more." over the snowy town | Hold | 3.0 |

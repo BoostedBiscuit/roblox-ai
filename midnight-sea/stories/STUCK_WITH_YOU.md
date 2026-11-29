@@ -134,7 +134,7 @@ All humans use the classic blocky R6 build (one-piece torso, arms and legs; hand
 - Camera: wide establishing shots of each place, medium two-shots, close-ups kept for the knots, the wrist and the final moment (no face above about 20 % of the frame height). Smooth glides inside a place, dissolves between places.
 - Captions: one word, ALL CAPS, yellow. End card: "STUCK WITH YOU" + "Follow for more." (no subtitle).
 
-## Stage 4 · Scene plan (DRAFT)
+## Stage 4 · Scene plan (APPROVED; rendered: out/midnight-sea/stuck-with-cover.mp4)
 64 scenes (about 1–3 s each) + end card, about 138 s. Times are estimates; they lock to the voice file.
 Wide shots establish every place; medium two-shots for people; close-ups only for the knots, the wrists and the final moment.
 Emotional arc: wonder (the rule) → warmth (Nara and Juno) → letdown (no thread) → doubt and jealousy (Wren) → heartbreak (she gives up the string) → shock and joy (the thread) → warm laugh (the knot) → happy ending.

@@ -59,5 +59,466 @@ time    sound                     volume  options
 =====================================================================================
 -->
 </head>
-<body></body>
+<body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../common.js"></script>
+<script src="../mood.js"></script>
+<script src="../characters.js"></script>
+<script src="../animations.js"></script>
+<script src="../camera.js"></script>
+<script src="../player.js"></script>
+<script src="../post.js"></script>
+<script src="../pinecrest.js"></script>
+<script src="../cast.js"></script>
+<script src="../audio/voice/stuck_narration.js"></script>
+<script>
+(function () {
+  'use strict';
+  const RT = window.RT, A = RT.anim, { clamp, lerp, ease, easeOut } = RT;
+  const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+  const NAR = window.RT_NARRATION.stuck, L = (n) => NAR.lines[n], S = (n) => L(n).start;
+  const W = (n, word, nth = 0) => { const cl = (x) => x.toLowerCase().replace(/[^a-z']/g, ''), ws = L(n).words;
+    let m = ws.filter((x) => cl(x.w) === word); if (!m.length) m = ws.filter((x) => cl(x.w).startsWith(word));
+    if (!m[nth]) throw new Error('no word ' + word + ' in line ' + n); return m[nth].start; };
+  const TITLE_T = 142.0, DURATION = 145.6;
+
+  // ---------- world: Pinecrest (snow), Nara's attic, the school hallway, the log library ----------
+  const renderer = RT.mood.renderer(null, { pixelRatio: 1 });
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 9 / 16, 0.05, 2400);
+  const env = RT.mood.create(scene, renderer, { mood: 'snowDay', shadowSize: 2048 });
+  const pc = RT.pine.town(scene), attic = RT.pine.attic(scene, { at: [500, 0, 0] }), hall = RT.pine.hallway(scene, { at: [600, 0, 0] }), lib = RT.pine.library(scene, { at: [700, 0, 0] });
+  const post = RT.post.create(renderer);
+  const SP = pc.spots, AT = attic.spots, HL = hall.spots, LB = lib.spots, HS = pc.houses;
+  const LAKE = SP.lake, SW = 0.12;                                                     // sidewalk top
+
+  // ---------- cast ----------
+  const nara = RT.cast.nara({ style: 'ref', noBracelet: true }), juno = RT.cast.juno({ winter: true }), wren = RT.cast.wren(), lift = RT.cast.liftBoy();
+  const kidN = RT.cast.nara({ style: 'ref', small: true, noBracelet: true }), kidJ = RT.cast.juno({ small: true, winter: true });
+  const folk = []; for (let k = 0; k < 12; k++) folk.push(RT.cast.townsfolk(k + 21, { female: k % 2 === 0, winter: true }));
+  const CAST = [nara, juno, wren, lift, kidN, kidJ, ...folk]; for (const c of CAST) scene.add(c);
+  const head = (ch, dy = 0) => { ch.rig.head.updateWorldMatrix(true, false); return new THREE.Vector3().setFromMatrixPosition(ch.rig.head.matrixWorld).add(V3(0, dy, 0)); };
+  const handW = (ch, side) => { const h = side === 'L' ? ch.rig.handL : ch.rig.handR; h.updateWorldMatrix(true, false); return new THREE.Vector3().setFromMatrixPosition(h.matrixWorld); };
+  const fwd = (ch, d = 1) => V3(Math.sin(ch.rotation.y) * d, 0, Math.cos(ch.rotation.y) * d);
+  const side = (ch, d) => V3(Math.cos(ch.rotation.y) * d, 0, -Math.sin(ch.rotation.y) * d);      // + = the character's left
+  const put = (ch, x, y, z, yaw) => { ch.position.set(x, y, z); ch.rotation.set(0, yaw, 0); ch.visible = true; };
+  const yawTo = (a, b) => Math.atan2(b.x - a.x, b.z - a.z);
+  function walk(ch, pts, speed, t0, t, o = {}) {
+    const p = A.path(pts, speed, t0, o.stride || 0.6)(t), y = o.y ? o.y(p.x, p.z) : (o.y0 ?? 0.01);
+    ch.position.set(p.x, y, p.z); ch.rotation.set(0, o.yaw ?? p.yaw, 0); ch.visible = true;
+    const P = A.pose(o.run ? 'run' : 'walk', t, { phase: p.phase, amp: o.amp || 0.6 }); if (o.P) Object.assign(P, o.P); A.apply(ch, P); return p;
+  }
+  const SIT = (t, o = {}) => Object.assign(A.pose('sit', t, { slump: 0.2 }), { lRf: 1.57 }, o);
+  const _bb = new THREE.Box3(), _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3();
+  function settle(ch, y, arms = false) {
+    ch.updateMatrixWorld(true); const r = ch.rig; let low = 1e9;
+    for (const m of [r.upper, r.legL.children[0], r.legR.children[0], ...(arms ? [r.armL.children[0], r.armR.children[0]] : [])]) low = Math.min(low, _bb.setFromObject(m).min.y);
+    ch.position.y += y - low; ch.updateMatrixWorld(true);
+  }
+  const talk = (ch, t, a, b) => { const on = t > a && t < b; ch.rig.setMouth(on && Math.sin(t * 13) > -0.1); if (on) { ch.rig.neck.rotation.x += Math.sin(t * 7.3) * 0.04; ch.rig.neck.rotation.y += Math.sin(t * 3.1) * 0.03; } };
+
+  // ---------- the strings, the threads, the props ----------
+  const stringM = RT.plastic('#b3262b', { roughness: 0.85 }), glowM = new THREE.MeshBasicMaterial({ color: '#ff3030', toneMapped: false });
+  const naraString = RT.pine.band(nara, 'L', stringM, { messy: true, knot: 0.24 }), kidString = RT.pine.band(kidN, 'L', stringM, { messy: true, knot: 0.24 });
+  const naraThread = RT.pine.band(nara, 'L', glowM, { messy: true, pad: 0.12, y: 0.3, knot: 0.24 }), junoThread = RT.pine.band(juno, 'L', glowM, { messy: true, pad: 0.12, y: 0.3, knot: 0.24 });
+  const wrenThread = RT.pine.band(wren, 'L', glowM, { messy: false, pad: 0.12, y: 0.3 }), liftThread = RT.pine.band(lift, 'L', glowM, { messy: false, pad: 0.12, y: 0.3 });
+  const folkThread = folk.map((f) => RT.pine.band(f, 'L', glowM, { messy: false, pad: 0.1, y: 0.25 }));
+  const coupleShoeKnot = RT.pine.knot(RT.plastic('#f0ede4'), false, 0.12); folk[1].rig.legR.add(coupleShoeKnot); coupleShoeKnot.position.set(0, -folk[1].rig.dims.ul * 0.9, folk[1].rig.dims.gd / 2 + 0.04);
+  const bandOf = (b) => { b.updateWorldMatrix(true, true); return b.userData.knot.getWorldPosition(new THREE.Vector3()); };
+  const _q = new THREE.Quaternion();
+  const knotN = (b) => { b.updateWorldMatrix(true, true); b.userData.knot.getWorldQuaternion(_q); return V3(0, 0, 1).applyQuaternion(_q).normalize(); };
+  const insertCam = (b, d = 0.75, up = 0.12) => bandOf(b).addScaledVector(knotN(b), d).add(V3(0, up, 0));   // straight at the knot
+  const TH = []; for (let k = 0; k < 14; k++) TH.push(RT.pine.thread(scene, { radius: 0.014, sparkSize: 0.35 }));
+  const BIG = []; for (let k = 0; k < 18; k++) BIG.push(RT.pine.thread(scene, { radius: 0.05, spark: false }));
+  const MID = RT.pine.thread(scene, { radius: 0.03, sparkSize: 0.9 });
+  const sag = (a, b, dip = 0.35, n = 4) => { const out = []; for (let i = 0; i <= n; i++) { const u = i / n, p = a.clone().lerp(b, u); p.y -= Math.sin(u * Math.PI) * dip; out.push(p); } return out; };
+  const arc = (a, b, lift2) => { const m = a.clone().lerp(b, 0.5); m.y += lift2; return [a, a.clone().lerp(m, 0.5).add(V3(0, lift2 * 0.3, 0)), m, m.clone().lerp(b, 0.5).add(V3(0, lift2 * 0.3, 0)), b]; };
+  // the town's threads over the roofs (the hook) and from the school windows (scene 20)
+  const roofPairs = [[HS.n1.spots.attic, HS.s2.spots.win], [HS.n3.spots.win, HS.s6.spots.attic], [HS.n4.spots.attic, HS.s1.spots.attic], [HS.n5.spots.win, HS.n6.spots.attic], [HS.n6.spots.win, HS.s2.spots.attic], [HS.s1.spots.win, HS.n4.spots.win], [HS.n1.spots.win, HS.n5.spots.attic], [HS.s6.spots.win, HS.n3.spots.attic]];
+  const schoolPts = []; for (let k = 0; k < 9; k++) schoolPts.push([V3(-59.8, k % 2 ? 5.6 : 2.4, -10.5 + (k % 7) * 3.5), V3(-30 + k * 9, 9 + (k % 3) * 2, (k % 2 ? -1 : 1) * (18 + k * 3))]);
+  // props: scissors, a "15" cupcake, the note, Juno's practice string, the loose old string, snow puffs, breath clouds
+  const scissors = new THREE.Group(); { const m = RT.metal('#c8ccd2'); for (const s2 of [-1, 1]) { const b = RT.mesh(new THREE.BoxGeometry(0.035, 0.42, 0.015), m, false); b.position.y = 0.21; b.rotation.z = s2 * 0.18; scissors.add(b); const h = RT.mesh(new THREE.TorusGeometry(0.06, 0.016, 6, 12), RT.plastic('#d03030'), false); h.position.set(s2 * 0.05, -0.05, 0); scissors.add(h); } }
+  const cupcake = new THREE.Group(); { cupcake.add(RT.mesh(new THREE.CylinderGeometry(0.13, 0.1, 0.14, 12), RT.plastic('#e8b0c0')).translateY(0.07)); cupcake.add(RT.mesh(new THREE.SphereGeometry(0.13, 12, 8), RT.plastic('#fff4f0')).translateY(0.16));
+    const cn = RT.mesh(new THREE.BoxGeometry(0.05, 0.12, 0.02), RT.plastic('#6ab0e0')); cn.position.y = 0.3; cupcake.add(cn); const fl = RT.mesh(new THREE.ConeGeometry(0.02, 0.06, 6), new THREE.MeshBasicMaterial({ color: '#ffd070', toneMapped: false }), false); fl.position.y = 0.39; cupcake.add(fl); }
+  const noteT = RT.canvasTexture(256, 160, (g) => { g.fillStyle = '#fbf7ee'; g.fillRect(0, 0, 256, 160); g.strokeStyle = 'rgba(80,120,180,0.3)'; for (let y = 40; y < 160; y += 26) { g.beginPath(); g.moveTo(10, y); g.lineTo(246, y); g.stroke(); }
+    g.fillStyle = '#2a2a5a'; g.font = 'italic 700 30px "DejaVu Serif", Georgia, serif'; g.textAlign = 'center'; g.fillText("You're not", 128, 70); g.fillText('stuck with me.', 128, 110); });
+  const note = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.21), new THREE.MeshStandardMaterial({ map: noteT, roughness: 0.9, side: THREE.DoubleSide })); scene.add(note); note.userData.noClip = true;
+  const looseString = new THREE.Group(); { const pts = []; for (let k = 0; k <= 12; k++) pts.push(V3(Math.sin(k * 0.9) * 0.05, -k * 0.025, Math.cos(k * 0.7) * 0.03)); looseString.add(RT.mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 0.012, 5), stringM, false)); const kk = RT.pine.knot(stringM, true, 0.035); kk.position.set(0, -0.3, 0); looseString.add(kk); }
+  const practice = new THREE.Group(); { const pts = []; for (let k = 0; k <= 10; k++) pts.push(V3((k - 5) * 0.045, Math.sin(k) * 0.01, 0)); practice.add(RT.mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 20, 0.012, 5), stringM, false));
+    for (const x of [-0.14, 0, 0.14]) { const kk = RT.pine.knot(stringM, false, 0.03); kk.position.set(x, 0, 0.01); practice.add(kk); } }
+  const puffTex = RT.canvasTexture(64, 64, (g) => { const gr = g.createRadialGradient(32, 32, 2, 32, 32, 30); gr.addColorStop(0, 'rgba(255,255,255,0.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
+  const puff = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTex, transparent: true, depthWrite: false })); puff.userData.noDepth = puff.userData.noClip = true; scene.add(puff);
+  const breath = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTex, transparent: true, depthWrite: false, opacity: 0.6 })); breath.userData.noDepth = breath.userData.noClip = true; scene.add(breath);
+  for (const o of [scissors, cupcake, looseString, practice]) o.userData.noClip = true;
+
+  // ---------- places ----------
+  const JDOOR = SP.juno.door, JWIN = SP.juno.win, JSILL = SP.juno.sill, NDOOR = SP.nara.door, NATTIC = SP.nara.attic, WDOOR = SP.wren.door;
+  const RINK = LAKE.clone(), BENCH = SP.rinkBench, LIFT = V3(60.5, 0, -24.6);
+  const MIDPATH = [JWIN.clone().add(V3(0, 0, 0.1)), V3(JWIN.x + 3.2, 2.5, -1.8), V3(-11, 2.9, 3.4), V3(-5, 3.1, 4.7), V3(9, 3.4, 4.75), V3(19.5, 4.3, 4.5), NATTIC.clone().add(V3(0, 0, 0.05))];
+  const T48 = S(21) - 0.05, T51 = S(22) + 0.55;                          // the midnight thread: out of Juno's window → through Nara's curtains
+  const midK = (t) => clamp((t - T48) / (T51 - T48), 0, 1);
+
+  const shots = RT.camera.list([
+    // 1–7. THE RULE: threads over the roofs at night; one appears on a wrist; a couple; everyone sees it; scissors pass through; a girl waiting; the knot
+    { t0: 0.0, sc: 1, set: 'night', cast: 'none', roofs: true, pos: [[-12, 44, 62], [-6, 36, 50]], look: [[0, 1, -4], [2, 2, -2]], fov: [50, 48], fx: { aperture: 0, bloom: 0.85 } },
+    { t0: W(0, 'a') - 0.15, sc: 2, set: 'night', cast: 'appear', pos: () => bandOf(folkThread[0]).add(V3(0.3, 0.55, 0.6)), look: () => bandOf(folkThread[0]), fov: [42, 42], focusDist: 0.86, maxFace: 0, fx: { bloom: 0.9 } },
+    { t0: S(1) - 0.3, sc: 3, set: 'day', cast: 'couple', pos: () => folk[0].position.clone().lerp(folk[1].position, 0.5).add(V3(5.8, 1.5, 0.3)), look: () => folk[0].position.clone().lerp(folk[1].position, 0.5).add(V3(0, 1.2, 0)), fov: [44, 42], focusOn: () => head(folk[0]) },
+    { t0: W(1, 'everyone') - 0.15, sc: 4, set: 'day', cast: 'couple', glance: true, pos: [[40.5, 2.3, 4.0]], look: [[33, 1.2, -1.2]], fov: [50, 48], focusDist: 7 },
+    { t0: W(1, 'nothing') - 0.12, sc: 5, set: 'day', cast: 'scissors', pos: () => head(folk[2], -0.6).add(V3(-0.9, 0.2, 2.6)), look: () => handW(folk[2], 'L').add(V3(0, 0.2, 0)), fov: [42, 40], focusOn: () => handW(folk[2], 'L') },
+    { t0: S(2) - 0.3, sc: 6, set: 'day', cast: 'waiting', pos: () => head(folk[3], -0.5).add(V3(0.5, 0.15, -3.2)), look: () => head(folk[3], -0.55), fov: [42, 40], focusOn: () => head(folk[3]) },
+    { t0: W(2, 'and') - 0.12, sc: 7, set: 'day', cast: 'knotDemo', pos: (lt, p) => lt < 1.0 ? folk[0].position.clone().add(V3(1.2, 1.35, -2.4)) : folk[1].position.clone().add(V3(1.9, 0.55, 0.5)), look: (lt, p) => lt < 1.0 ? bandOf(folkThread[0]).lerp(head(folk[0], -0.3), 0.3) : coupleShoeKnot.getWorldPosition(new THREE.Vector3()), fov: [44, 40], focusDist: 2.4, maxFace: 0 },
+    // 8–13. the old string: Nara in her attic; the five-year-olds on the frozen lake; the messy knot; Juno's boots and scarf; "Me."
+    { t0: S(3) - 0.35, sc: 8, set: 'atticDay', cast: 'atticWrist', pos: (lt, p) => AT.BED.clone().add(V3(lerp(1.6, 1.9, p), 1.05, lerp(1.9, 2.3, p))), look: () => bandOf(naraString).lerp(head(nara, -0.2), 0.45), fov: [46, 46], focusOn: () => head(nara) },
+    { t0: W(3, 'juno') - 0.15, sc: 9, set: 'flash', cast: 'kidTie', pos: () => kidN.position.clone().lerp(kidJ.position, 0.5).add(V3(0.4, 1.1, 2.8)), look: () => kidN.position.clone().lerp(kidJ.position, 0.5).add(V3(0, 0.75, 0)), fov: [44, 42], focusOn: () => head(kidN) },
+    { t0: W(3, 'so') - 0.12, sc: 10, set: 'flash', cast: 'kidWalk', pos: () => LAKE.clone().add(V3(-1, 3.0, 16)), look: () => kidN.position.clone().add(V3(0.5, 0.6, 0)), fov: [46, 44], focusDist: 12 },
+    { t0: S(4) - 0.35, sc: 11, set: 'day', cast: 'porch', insert: true, pos: () => bandOf(naraString).add(V3(-0.25, 0.5, -0.6)), look: () => bandOf(naraString), fov: [40, 40], focusDist: 0.8, maxFace: 0 },
+    { t0: W(4, 'he') - 0.12, sc: 12, set: 'day', cast: 'porch', tying: true, pos: () => head(juno, -0.8).add(V3(1.7, 0.4, 2.6)), look: () => head(juno, -0.9), fov: [44, 42], focusOn: () => head(juno) },
+    { t0: W(4, 'me') - 0.2, sc: 13, set: 'day', cast: 'porch', flick: true, pos: () => head(nara, -0.4).lerp(head(juno, -0.4), 0.5).add(V3(3.0, 0.25, 0.4)), look: () => head(nara, -0.5).lerp(head(juno, -0.5), 0.5), fov: [44, 42], focusOn: () => head(nara) },
+    // 14–15. best friends: walking the main street; snow flicked, a fake wound
+    { t0: S(5) - 0.35, sc: 14, set: 'day', cast: 'walkMain', pos: () => nara.position.clone().lerp(juno.position, 0.5).add(V3(6.0, 1.5, 0.2)), look: () => nara.position.clone().lerp(juno.position, 0.5).add(V3(0, 1.25, 0)), fov: [44, 42], focusOn: () => head(nara) },
+    { t0: W(5, "he's") - 0.12, sc: 15, set: 'day', cast: 'snowFlick', pos: (lt, p) => V3(-7.6, 1.65, lerp(4.6, 4.3, p)), look: () => head(nara, -0.45).lerp(head(juno, -0.45), 0.5), fov: [46, 44], focusOn: () => head(nara) },
+    // 16–18. her fifteenth birthday: the cake; waiting at 11:59; 12:00, nothing
+    { t0: S(6) - 0.35, sc: 16, set: 'attic', cast: 'cake', pos: () => AT.DESK.clone().add(V3(0.3, 0.85, 1.9)), look: () => AT.DESK.clone().add(V3(-0.6, 0.45, 0.2)), fov: [52, 50], focusOn: () => head(nara) },
+    { t0: W(6, 'i') - 0.12, sc: 17, set: 'attic', cast: 'waitBed', clock: '11:59', pos: () => AT.CENTER.clone().add(V3(1.7, 1.6, 0.7)), look: () => head(nara, -0.5), fov: [46, 44], focusOn: () => head(nara) },
+    { t0: S(7) - 0.4, sc: 18, set: 'attic', cast: 'waitBed', clock: '12:00', slump: true, pos: (lt, p) => lt < 0.6 ? AT.CLOCK.clone().add(V3(0.15, 0.12, 0.65)) : AT.CENTER.clone().add(V3(1.4, 1.5, 0.3)), look: (lt, p) => lt < 0.6 ? AT.CLOCK.clone().add(V3(0, 0.08, 0)) : bandOf(naraString).lerp(head(nara), 0.4), fov: [40, 46], focusDist: 1.3, maxFace: 0 },
+    // 19–23. school: glowing wrists, threads out of the windows; her old string; "maybe your person isn't fifteen yet"
+    { t0: S(8) - 0.35, sc: 19, set: 'hall', cast: 'hallThreads', pos: (lt, p) => HL.CENTER.clone().add(V3(lerp(-11.5, -10.6, p), 1.8, 0.4)), look: () => HL.CENTER.clone().add(V3(2, 1.25, -0.3)), fov: [52, 50], focusDist: 7 },
+    { t0: W(8, 'threads') - 0.12, sc: 20, set: 'day', cast: 'none', school: true, pos: [[-47, 2.2, 13], [-44, 9.5, 18]], look: [[-58, 3.6, 0], [-40, 6.5, -2]], fov: [54, 52], focusDist: 18, fx: { aperture: 0.15 } },
+    { t0: W(8, 'mine') - 0.15, sc: 21, set: 'hall', cast: 'lockers', sleeve: true, pos: () => head(nara, -0.5).add(V3(0.5, 0.05, -2.6)), look: () => head(nara, -0.65), fov: [44, 42], focusOn: () => head(nara) },
+    { t0: S(9) - 0.35, sc: 22, set: 'hall', cast: 'lockers', junoTalk: true, pos: () => V3(HL.CENTER.x + 0.35, 1.75, HL.CENTER.z - 1.85), look: () => head(nara, -0.5).lerp(head(juno, -0.5), 0.5), fov: [56, 54], focusOn: () => head(juno) },
+    { t0: W(9, 'he') - 0.12, sc: 23, set: 'hall', cast: 'lockers', lookDown: true, pos: () => head(juno, -0.6).add(V3(-0.8, 0.1, -2.6)), look: () => head(juno, -0.75), fov: [44, 42], focusOn: () => head(juno) },
+    // 24–29. Wren: the moving van; waiting too; everywhere Juno went: school door, library, ice rink, cable car
+    { t0: S(10) - 0.35, sc: 24, set: 'day', cast: 'van', pos: [[-1.5, 2.2, -4.4], [-0.8, 2.1, -4.2]], look: [[5.4, 1.3, 2.6]], fov: [50, 48], focusOn: () => head(wren) },
+    { t0: W(10, 'fifteen') - 0.15, sc: 25, set: 'day', cast: 'acrossStreet', pos: [[8.9, 1.75, 1.0]], look: () => head(wren, -0.4), fov: [44, 42], focusOn: () => head(wren) },
+    { t0: S(11) - 0.35, sc: 26, set: 'day', cast: 'schoolOut', pos: [[-46.5, 1.9, 5.4]], look: [[-55.5, 1.25, 0.6]], fov: [48, 46], focusOn: () => head(juno) },
+    { t0: W(11, 'the') - 0.12, sc: 27, set: 'lib', cast: 'libTable', pos: () => LB.CENTER.clone().add(V3(1.6, 2.2, 3.0)), look: () => LB.TABLE.clone().add(V3(0, 1.1, 0)), fov: [50, 48], focusDist: 4.5 },
+    { t0: W(11, 'the', 1) - 0.12, sc: 28, set: 'day', cast: 'skate', pos: () => RINK.clone().add(V3(4, 2.8, 13)), look: () => RINK.clone().add(V3(0, 1.1, 0)), fov: [48, 46], focusDist: 13, fx: { aperture: 0.2 } },
+    { t0: W(11, 'the', 2) - 0.12, sc: 29, set: 'dusk', cast: 'cableWatch', pos: () => nara.position.clone().add(V3(2.2, 0.45, 3.6)), look: () => head(nara).lerp(pc.cabin.position.clone().add(V3(0, -1.5, 0)), 0.3), fov: [60, 58], focusOn: () => head(nara), fx: { aperture: 0.2 } },
+    // 30–33. whispering in the library; the red string behind his back; everyone did the math; his birthday on her calendar
+    { t0: S(12) - 0.35, sc: 30, set: 'lib', cast: 'whisper', pos: () => head(nara, 0.15).add(V3(0.75, 0.1, 1.5)), look: () => head(juno, -0.3).lerp(head(wren, -0.3), 0.5), fov: [44, 42], focusOn: () => head(juno) },
+    { t0: W(12, 'when') - 0.12, sc: 31, set: 'lib', cast: 'whisper', hide: true, pos: () => V3(LB.AISLE.x + 0.9, 1.85, LB.AISLE.z + 2.3), look: () => handW(juno, 'R').lerp(head(juno, -0.4), 0.5), fov: [50, 48], focusOn: () => head(juno) },
+    { t0: S(13) - 0.35, sc: 32, set: 'hall', cast: 'gossip', pos: () => HL.CENTER.clone().add(V3(-6.5, 1.8, -1.2)), look: () => HL.CENTER.clone().add(V3(1.5, 1.4, 0.8)), fov: [48, 46], focusDist: 4.5 },
+    { t0: W(13, 'one') - 0.12, sc: 33, set: 'atticDay', cast: 'none', pos: (lt, p) => AT.CAL.clone().add(V3(0.08, 0.02, lerp(-1.1, -0.9, p))), look: () => AT.CAL.clone().add(V3(0.0, -0.04, 0)), fov: [40, 38], focusDist: 1.0 },
+    // 34–36. the rink bench: "do you think he'd mind?"; a shrug; alone on the lake
+    { t0: S(14) - 0.35, sc: 34, set: 'day', cast: 'bench', wrenTalk: true, pos: () => BENCH.clone().add(V3(0.0, 1.95, 5.4)), look: () => BENCH.clone().add(V3(0, 1.55, 0)), fov: [46, 44], focusOn: () => head(wren) },
+    { t0: S(15) - 0.35, sc: 35, set: 'day', cast: 'bench', shrug: true, pos: () => head(nara, -0.4).add(V3(0.9, 0.05, 2.8)), look: () => head(nara, -0.55), fov: [42, 40], focusOn: () => head(nara) },
+    { t0: W(15, 'i', 2) - 0.12, sc: 36, set: 'day', cast: 'alone', pos: () => nara.position.clone().add(V3(-5.5, 2.4, 7.5)), look: () => nara.position.clone().add(V3(0, 1.1, 0)), fov: [46, 44], focusDist: 9 },
+    // 37–38. the night before his birthday: "be there at midnight?" — "I'm busy."
+    { t0: S(16) - 0.35, sc: 37, set: 'night', cast: 'ask', pos: () => head(nara, -0.4).lerp(head(juno, -0.4), 0.5).add(V3(3.2, 0.2, 0.9)), look: () => head(nara, -0.5).lerp(head(juno, -0.5), 0.5), fov: [46, 44], focusOn: () => head(juno) },
+    { t0: W(16, 'i') - 0.12, sc: 38, set: 'night', cast: 'ask', leaving: true, pos: [[JDOOR.x - 2.4, 2.4, -3.2]], look: [[JDOOR.x + 8, 1.0, 0.6]], fov: [50, 48], focusOn: () => head(nara) },
+    // 39–42. she takes off the old string; the windowsill; the note
+    { t0: S(17) - 0.35, sc: 39, set: 'attic', cast: 'untie', pos: () => AT.BED.clone().add(V3(1.5, 1.0, 1.9)), look: () => handW(nara, 'L').lerp(head(nara, -0.3), 0.4), fov: [46, 46], focusOn: () => head(nara) },
+    { t0: W(17, 'ten') - 0.12, sc: 40, set: 'attic', cast: 'untie', bare: true, pos: () => head(nara, -0.55).add(V3(0.6, 0.05, 2.4)), look: () => head(nara, -0.7), fov: [44, 42], focusOn: () => head(nara) },
+    { t0: S(18) - 0.35, sc: 41, set: 'night', cast: 'sill', pos: () => JSILL.clone().add(V3(2.4, 0.45, 1.15)), look: () => JSILL.clone().add(V3(-0.3, 0.15, 0.3)), fov: [48, 46], focusDist: 2.6 },
+    { t0: W(18, "you're") - 0.12, sc: 42, set: 'night', cast: 'sill', noteOnly: true, pos: () => note.position.clone().add(V3(0.0, 0.5, 0.32)), look: () => note.position.clone(), fov: [50, 50], focusDist: 0.6, maxFace: 0 },
+    // 43–46. she runs home; shuts the curtains; back to the window; midnight
+    { t0: S(19) - 0.35, sc: 43, set: 'night', cast: 'runHome', pos: () => nara.position.clone().add(V3(-2.5, 2.2, -6.0)), look: () => nara.position.clone().add(V3(1.0, 1.0, 0)), fov: [48, 46], focusOn: () => head(nara), fx: { motion: 0.35 } },
+    { t0: W(19, 'and') - 0.12, sc: 44, set: 'attic', cast: 'curtains', pos: () => AT.CENTER.clone().add(V3(1.3, 1.5, 2.2)), look: () => AT.WINDOW.clone().add(V3(0, -0.45, 0.2)), fov: [52, 50], focusOn: () => head(nara) },
+    { t0: W(19, 'i', 1) - 0.12, sc: 45, set: 'attic', cast: 'backToWindow', clock: '11:59', pos: () => AT.CENTER.clone().add(V3(0.9, 1.6, 2.3)), look: () => head(nara, -0.55).add(V3(-0.2, 0, 0)), fov: [52, 50], focusOn: () => head(nara) },
+    { t0: S(20) - 0.35, sc: 46, set: 'attic', cast: 'backToWindow', clock: '12:00', pos: () => AT.CLOCK.clone().add(V3(0.12, 0.12, 0.6)), look: () => AT.CLOCK.clone().add(V3(0, 0.08, 0)), fov: [40, 40], focusDist: 0.62, maxFace: 0 },
+    // 47–53. midnight: the snow turns red; the thread shoots out of Juno's window, across the road, past the library, past Wren's house, through her curtains; it ties itself
+    { t0: W(20, 'the') - 0.12, sc: 47, set: 'night', cast: 'none', red: true, pos: [[3, 16, -24], [2, 14, -20]], look: [[2, 1, 4]], fov: [52, 50], fx: { aperture: 0 } },
+    { t0: S(21) - 0.3, sc: 48, set: 'night', cast: 'none', red: true, mid: true, pos: [[JWIN.x + 2.6, 2.3, -1.0]], look: () => JWIN.clone().add(V3(0.6, 0, 0.6)), fov: [48, 46], focusDist: 5 },
+    { t0: W(21, 'across') - 0.12, sc: 49, set: 'night', cast: 'none', red: true, mid: true, pos: (lt, p) => MID.spark.position.clone().add(V3(-2.0, 1.2, -5.5)), look: () => MID.spark.position.clone().add(V3(1.2, -0.4, 0.6)), fov: [52, 50], focusDist: 6, cut: true },
+    { t0: W(21, 'past', 1) - 0.12, sc: 50, set: 'night', cast: 'wrenPorch', red: true, mid: true, pos: [[WDOOR.x - 3.4, 2.1, 0.6]], look: () => head(wren, -0.1).add(V3(-1.2, 0.8, -0.3)), fov: [48, 46], focusOn: () => head(wren) },
+    { t0: S(22) - 0.25, sc: 51, set: 'attic', cast: 'backToWindow', redRoom: true, pos: () => AT.CENTER.clone().add(V3(1.2, 1.55, 1.5)), look: () => head(nara, -0.3).lerp(AT.WINDOW, 0.35), fov: [50, 48], focusOn: () => head(nara) },
+    { t0: S(23) - 0.3, sc: 52, set: 'attic', cast: 'wrap', redRoom: true, pos: () => AT.BED.clone().add(V3(1.7, 1.25, 2.3)), look: () => bandOf(naraThread).lerp(AT.WINDOW, 0.35), fov: [50, 50], focusOn: () => bandOf(naraThread) },
+    { t0: W(23, 'and') - 0.12, sc: 53, set: 'attic', cast: 'wrap', tie: true, redRoom: true, pos: (lt, p) => bandOf(naraThread).add(V3(lerp(0.3, 1.3, p), lerp(0.55, 1.0, p), lerp(0.6, 2.9, p))), look: (lt, p) => bandOf(naraThread).lerp(head(nara, -0.3), p * 0.7), fov: [42, 50], focusOn: () => bandOf(naraThread), maxFace: 0.24 },
+    // 54–60. Juno at her door, out of breath, with her old string; the proper knot; the messy one; "Guess you're stuck with me."
+    { t0: S(24) - 0.35, sc: 54, set: 'night', cast: 'porchNight', knock: true, pos: [[NDOOR.x - 3.6, 2.2, -0.6], [NDOOR.x - 3.3, 2.15, -0.3]], look: () => NDOOR.clone().add(V3(0, 1.9, 0)), fov: [52, 50], focusOn: () => head(juno) },
+    { t0: W(24, 'juno') - 0.12, sc: 55, set: 'night', cast: 'porchNight', open: true, pos: () => head(nara, -0.45).lerp(head(juno, -0.45), 0.5).add(V3(-3.1, 0.2, 0.2)), look: () => head(nara, -0.55).lerp(head(juno, -0.55), 0.5), fov: [46, 44], focusOn: () => head(juno) },
+    { t0: S(25) - 0.35, sc: 56, set: 'night', cast: 'porchNight', open: true, showPractice: true, pos: () => head(juno, -0.5).add(V3(-2.3, 0.15, 0.8)), look: () => head(juno, -0.55).lerp(handW(juno, 'R'), 0.35), fov: [44, 42], focusOn: () => head(juno) },
+    { t0: W(25, 'in') - 0.12, sc: 57, set: 'night', cast: 'porchNight', open: true, shy: true, pos: () => head(juno, -0.5).add(V3(2.3, 0.15, 0.8)), look: () => head(juno, -0.6), fov: [44, 42], focusOn: () => head(juno) },
+    { t0: S(26) - 0.35, sc: 58, set: 'night', cast: 'porchNight', open: true, wrists: true, pos: () => bandOf(naraThread).lerp(bandOf(junoThread), 0.5).add(V3(0, 0.95, -3.7)), look: () => bandOf(naraThread).lerp(bandOf(junoThread), 0.5).add(V3(0, 0.6, 0)), fov: [54, 54], focusDist: 3.7, maxFace: 0 },
+    { t0: S(27) - 0.35, sc: 59, set: 'night', cast: 'porchNight', open: true, retie: true, pos: () => bandOf(naraThread).add(V3(-0.3, 0.6, -0.6)), look: () => bandOf(naraThread), fov: [44, 44], focusDist: 0.9, maxFace: 0 },
+    { t0: W(27, 'guess') - 0.3, sc: 60, set: 'night', cast: 'porchNight', open: true, happy: true, pos: (lt, p) => head(nara, -0.45).lerp(head(juno, -0.45), 0.5).add(V3(0.2, 0.2, lerp(-4.6, -4.2, p))), look: () => head(nara, -0.65).lerp(head(juno, -0.65), 0.5), fov: [50, 48], focusOn: () => head(juno) },
+    // 61–62. a week later: Wren's thread, to the boy who runs the ski lift
+    { t0: S(28) - 0.45, sc: 61, set: 'day', cast: 'lift', pos: () => wren.position.clone().add(V3(-2.6, 1.8, 4.2)), look: () => wren.position.clone().add(V3(1.2, 1.2, -0.6)), fov: [48, 46], focusOn: () => head(wren) },
+    { t0: W(28, 'tied') - 0.12, sc: 62, set: 'day', cast: 'lift', pos: (lt, p) => head(wren, -0.5).lerp(head(lift, -0.5), 0.5).add(V3(0.2, 0.35, lerp(6.6, 6.1, p))), look: () => head(wren, -0.6).lerp(head(lift, -0.6), 0.5), fov: [46, 44], focusOn: () => head(lift) },
+    // 63–64. dusk on the frozen lake, the thread between them; their wrists; the camera rises over Pinecrest
+    { t0: S(29) - 0.45, sc: 63, set: 'dusk', cast: 'lakeWalk', pos: () => nara.position.clone().lerp(juno.position, 0.5).add(V3(-7.5, 2.2, 3.5)), look: () => nara.position.clone().lerp(juno.position, 0.5).add(V3(0, 1.2, 0)), fov: [48, 46], focusOn: () => head(nara) },
+    { t0: W(29, "i'd") - 0.15, sc: 64, set: 'dusk', cast: 'lakeWalk', handHold: true, ease: 'in', pos: (lt, p) => { const a = bandOf(naraThread).add(V3(-0.6, 0.35, 1.2)), b = LAKE.clone().add(V3(-20, 46, 60)); return a.lerp(b, p); }, look: (lt, p) => bandOf(naraThread).lerp(LAKE.clone().add(V3(-8, 0, -20)), p), fov: [40, 52], focusDist: 1.4, maxFace: 0, moveDur: 4.6 },
+  ]);
+  for (const s of shots.shots) s.t1 = shots.shots[s.i + 1] ? shots.shots[s.i + 1].t0 : DURATION;
+  function shotOf(sc) { return shots.shots.find((x) => x.sc === sc); }
+
+  // ---------- the world at time t ----------
+  const tmpV = new THREE.Vector3();
+  function frame(t, so, noCam) {
+    const s = so || shots.at(t), lt = t - s.t0, set = s.set, C = s.cast;
+    const inside = set === 'attic' || set === 'atticDay' || set === 'hall' || set === 'lib';
+    env.set(set === 'night' || set === 'attic' ? 'snowNight' : set === 'dusk' ? 'snowDusk' : 'snowDay');
+    if (inside) { env.sun.intensity = 0; env.hemi.intensity = 0.1; env.fill.intensity = 0.1; }
+    attic.setLit(set === 'attic' || set === 'atticDay'); hall.setLit(set === 'hall'); lib.setLit(set === 'lib'); lib.update(t);
+    attic.sky.material.color.set(set === 'atticDay' ? '#cfe0f0' : '#1b2a52');
+    pc.setNight(set === 'night' ? 1 : set === 'dusk' ? 0.55 : 0); pc.update(t, { snowAround: inside ? null : camera, snow: set === 'flash' ? 0.6 : 1, cableU: s.cast === 'cableWatch' ? 0.035 + (t - s.t0) * 0.006 : undefined });
+    attic.setCurtains(s.sc >= 44 && s.sc <= 53 ? 1 : 0.15); attic.setRed(s.redRoom ? clamp((t - S(22) + 0.2) / 0.4, 0, 1) : 0); attic.drawClock(s.clock || (s.sc >= 46 ? '12:00' : '11:59'));
+    attic.cake.visible = s.sc >= 16 && s.sc <= 18;
+    pc.redGlow.intensity = s.red ? 3.2 * clamp((t - S(20) - 0.4) / 0.6, 0, 1) : 0; pc.van.visible = s.sc === 24 || s.sc === 25;
+    // reset
+    for (const c of CAST) { c.visible = false; c.rig.setEyes(null); c.rig.setMouth(false); c.rotation.set(0, 0, 0); }
+    for (const th of TH) th.hide(); for (const th of BIG) th.hide(); MID.hide();
+    for (const b of [naraString, kidString, naraThread, junoThread, wrenThread, liftThread, ...folkThread]) { b.visible = false; b.scale.setScalar(1); b.userData.knot.scale.setScalar(1); }
+    naraString.visible = !(s.sc >= 39 && s.sc <= 58) || (s.sc === 39 && lt < 1.0);           // she unties it in 39; Juno ties it back on in 59
+    for (const o of [scissors, cupcake, looseString, practice]) o.parent && o.parent.remove(o); note.visible = false; puff.visible = false; breath.visible = false;
+    coupleShoeKnot.visible = true;
+
+    // 1: the town's threads over the roofs
+    if (s.roofs) roofPairs.forEach(([a, b], k) => BIG[k].set(arc(a, b, 4 + a.distanceTo(b) * 0.12), 1, 1, 0.07));
+    if (s.school) schoolPts.forEach(([a, b], k) => BIG[k].set(arc(a, b, 3), clamp((lt + 0.4 - k * 0.08) / 1.2, 0, 1), 0.6, 0.06));
+    // 2: one appears on a wrist (a girl on her porch at night: the spark circles, the thread leaves)
+    if (C === 'appear') { put(folk[0], 30, SW, -4.4, 0.4); A.apply(folk[0], Object.assign(A.pose('idle', t), { aLf: 1.1, aLo: -0.2, hx: 0.5, hy: -0.2 })); folk[0].rig.setFace('shocked');
+      const k = clamp((t - W(0, 'appears') + 0.1) / 0.7, 0, 1); folkThread[0].visible = k > 0.05; folkThread[0].scale.setScalar(lerp(0.4, 1, ease(k))); folkThread[0].userData.knot.scale.setScalar(ease(clamp(k * 1.4 - 0.4, 0, 1)));
+      if (k > 0.3) { const a = bandOf(folkThread[0]); TH[0].set([a, a.clone().add(V3(0.8, 0.9, 1.2)), a.clone().add(V3(4, 5, 7)), a.clone().add(V3(14, 9, 20))], clamp((k - 0.3) / 0.7, 0, 1), 1, 0.014); } }
+    // 3–4, 7: a couple, their thread; passers-by glance (left wrists; neat knots)
+    if (C === 'couple' || C === 'knotDemo') {
+      const walking = C === 'couple', x0 = 26 + (walking ? (t - S(1) + 0.3) * 0.95 : 4);
+      if (walking) { walk(folk[0], [[26, -0.95], [40, -0.95]], 0.95, S(1) - 0.3, t, { amp: 0.45 }); walk(folk[1], [[26, 0.95], [40, 0.95]], 0.95, S(1) - 0.3, t, { amp: 0.45 }); }
+      else { put(folk[0], 30, 0.01, -0.95, Math.PI / 2 - 0.3); put(folk[1], 30, 0.01, 0.95, Math.PI / 2 + 0.3); A.apply(folk[0], Object.assign(A.pose('idle', t), { aLf: 1.0, hx: 0.45, hy: -0.4 })); A.apply(folk[1], A.pose('idle', t + 1)); }
+      folk[0].rig.setFace('smiling'); folk[1].rig.setFace('smiling'); folkThread[0].visible = folkThread[1].visible = true;
+      if (C === 'knotDemo') { const k = clamp((t - s.t0 - 0.1) / 0.6, 0, 1); folkThread[0].userData.knot.scale.setScalar(ease(k)); folkThread[0].userData.knot.rotation.z = (1 - k) * 2.5; }
+      TH[1].set(sag(bandOf(folkThread[0]), bandOf(folkThread[1]), 0.45, 6), 1, 0.6);
+      if (s.glance) [[31, -4.4, Math.PI * 0.95], [33.2, -4.4, Math.PI * 1.05], [36, 4.4, 0.1]].forEach(([x, z, yw], k) => { put(folk[4 + k], x, SW, z, yw); A.apply(folk[4 + k], Object.assign(A.pose('idle', t + k), { hy: k === 2 ? -0.6 : 0.4, aRf: k === 2 ? 1.6 + Math.sin(t * 6) * 0.05 : 0, aRo: k === 2 ? 0.3 : 0 })); folk[4 + k].rig.setFace('smiling'); folkThread[4 + k].visible = true;
+        TH[2 + k].set(arc(bandOf(folkThread[4 + k]), bandOf(folkThread[4 + k]).add(V3(-18 + k * 9, 4, z > 0 ? 22 : -24)), 4), 1, 0.5); });
+    }
+    // 5: scissors pass straight through
+    if (C === 'scissors') { put(folk[2], 38, SW, -4.4, 0.15); A.apply(folk[2], Object.assign(A.pose('idle', t), { aLf: 0.9, aLo: -0.25, aRf: 1.0, aRo: -0.45, hx: 0.45 })); folk[2].rig.setFace('determined'); folkThread[2].visible = true;
+      const a = bandOf(folkThread[2]); TH[2].set(arc(a, a.clone().add(V3(12, 3, 24)), 3), 1, 0.6);
+      folk[2].rig.hold('R', scissors); scissors.position.set(0, -0.05, 0.15); scissors.rotation.set(-1.2, 0, 0.4 + Math.sin(t * 6) * 0.25); }
+    // 6: waiting: a girl with a "15" cupcake looks at her bare wrist
+    if (C === 'waiting') { put(folk[3], 42.5, SW, 4.4, Math.PI); A.apply(folk[3], Object.assign(A.pose('idle', t), { aRf: 1.0, aLf: 1.15, aLo: -0.2, hx: 0.45, hy: 0.1 })); folk[3].rig.setFace('worried'); folk[3].rig.hold('R', cupcake); cupcake.position.set(0, -0.05, 0.25); }
+    // 8: the old string, in her attic
+    if (C === 'atticWrist') { put(nara, AT.BED.x + 0.2, 0, AT.BED.z + 0.05, 0); A.apply(nara, SIT(t, { aLf: 0.95, aLo: -0.1, hx: 0.45, hy: -0.1 })); settle(nara, AT.BED.y + 0.1); nara.rig.setFace('smiling'); }
+    // 9–10: FLASHBACK (age 5) on the frozen lake: he ties the string on her wrist; hand in hand across the ice
+    if (C === 'kidTie') { const c0 = LAKE.clone().add(V3(-4, 0.04, 2)); put(kidN, c0.x - 0.55, 0.04, c0.z, Math.PI / 2 - 0.25); put(kidJ, c0.x + 0.55, 0.04, c0.z + 0.05, -Math.PI / 2 + 0.25);
+      A.apply(kidN, Object.assign(A.pose('idle', t), { aLf: 1.0, aLo: 0.1, hx: 0.25 })); A.apply(kidJ, Object.assign(A.pose('idle', t + 1), { aLf: 0.95, aRf: 1.0, aLo: -0.25, aRo: -0.2, hx: 0.4, eL: 0.4 })); kidN.rig.setFace('smiling'); kidJ.rig.setFace('smirk');
+      const k = clamp((t - s.t0 - 0.3) / 1.2, 0, 1); kidString.visible = k > 0.02; kidString.scale.setScalar(lerp(1.3, 1, ease(k))); kidString.userData.knot.scale.setScalar(ease(clamp(k * 1.5 - 0.5, 0, 1))); }
+    if (C === 'kidWalk') { const p = walk(kidN, [[LAKE.x - 6, LAKE.z + 4], [LAKE.x + 5, LAKE.z - 2]], 0.8, s.t0 - 0.6, t, { y0: 0.04, amp: 0.4 }); walk(kidJ, [[LAKE.x - 5.6, LAKE.z + 4.95], [LAKE.x + 5.4, LAKE.z - 1.05]], 0.8, s.t0 - 0.6, t, { y0: 0.04, amp: 0.4, P: { aRf: 0.35, aRo: 0.15 } }); kidString.visible = true; kidN.rig.setFace('smiling'); kidJ.rig.setFace('smiling'); }
+    // 11–13: Juno's porch: the knot; his boots and scarf; he flicks the knot on her wrist
+    if (C === 'porch') { put(juno, JDOOR.x + 0.3, 0.32, JDOOR.z + 0.3, 0.15); put(nara, JDOOR.x + 0.5, s.tying ? 0.01 : SW, JDOOR.z + (s.tying ? 2.55 : 1.75), Math.PI + 0.1);
+      const tie = s.tying ? lt : 0, boots = s.tying && tie < 0.95, scarfT = s.tying && tie >= 0.95;
+      if (boots) A.apply(juno, Object.assign(A.pose('idle', t), { lean: 0.75, wx: 0.25, aLf: 1.25, aRf: 1.3, aLo: -0.1, aRo: -0.1, hx: 0.5, lLf: 0.15 }));
+      else if (scarfT) A.apply(juno, Object.assign(A.pose('idle', t), { aLf: 2.2, aRf: 2.1, aLo: -0.45, aRo: -0.45, hx: 0.35 + Math.sin(t * 9) * 0.04 }));
+      else if (s.flick) { const k = Math.sin(clamp((lt - 0.1) / 0.6, 0, 1) * Math.PI); A.apply(juno, Object.assign(A.pose('idle', t), { aRf: 0.2 + 1.0 * k, aRo: -0.15 * k, hx: 0.2 })); }
+      else A.apply(juno, A.pose('idle', t));
+      A.apply(nara, Object.assign(A.pose('idle', t + 1), { aLf: s.insert ? 0.95 : s.flick ? 0.85 : 0.2, aLo: -0.1, hy: s.flick ? 0.25 * Math.sin(clamp(lt / 0.8, 0, 1) * Math.PI) : 0, hx: s.insert ? 0.45 : 0 })); if (s.insert || s.flick) settle(nara, SW);
+      juno.rig.setFace(s.flick ? 'smirk' : 'neutral'); nara.rig.setFace(s.flick && lt > 0.35 ? 'unimpressed' : 'smiling'); }
+    // 14–15: best friends on the main street; snow flicked, a fake wound
+    if (C === 'walkMain') { walk(nara, [[-17, 0.95], [-6, 0.95]], 1.05, s.t0 - 0.4, t, { amp: 0.5 }); walk(juno, [[-17, -0.95], [-6, -0.95]], 1.05, s.t0 - 0.4, t, { amp: 0.5 }); nara.rig.setFace('smiling'); juno.rig.setFace('smiling'); talk(juno, t, s.t0 + 0.3, s.t0 + 1.4); }
+    if (C === 'snowFlick') { put(nara, -8.2, 0.01, 0.95, -Math.PI / 2 + 0.15); put(juno, -6.3, 0.01, 0.95, Math.PI / 2 - 0.15);
+      const k = clamp((lt - 0.15) / 0.35, 0, 1), hit = clamp((lt - 0.55) / 0.3, 0, 1); A.apply(nara, Object.assign(A.pose('idle', t), { aRf: 0.3 + 1.4 * Math.sin(k * Math.PI * 0.8), aRo: -0.1 }));
+      A.apply(juno, Object.assign(A.pose('idle', t + 1), { lean: -0.22 * hit, aLf: 1.6 * hit, aLo: -0.55 * hit, aRf: 0.4 * hit, hx: -0.25 * hit })); nara.rig.setFace('smirk'); juno.rig.setFace(hit > 0.3 ? 'shocked' : 'smiling');
+      if (k > 0 && hit < 1) { puff.visible = true; const a = handW(nara, 'R'), b = head(juno, -0.6); puff.position.copy(a.lerp(b, clamp((lt - 0.3) / 0.35, 0, 1))); puff.scale.setScalar(0.25 + hit * 0.6); puff.material.opacity = 1 - hit; } }
+    // 16–18: her fifteenth birthday in the attic: cake; 11:59; 12:00 and nothing
+    if (C === 'cake') { put(nara, AT.DESK.x - 1.15, 0, AT.DESK.z + 0.5, Math.PI / 2 + 0.35); A.apply(nara, Object.assign(A.pose('idle', t), { aLf: 0.25, aRf: 0.25, hx: 0.35 })); nara.rig.setFace('smiling'); }
+    if (C === 'waitBed') { put(nara, AT.BED.x + 0.2, 0, AT.BED.z + 0.05, 0); const sl = s.slump ? ease(clamp((lt - 0.7) / 0.6, 0, 1)) : 0;
+      A.apply(nara, SIT(t, { aLf: 1.05 - 0.6 * sl, aLo: -0.12, hx: 0.5 + 0.2 * sl, wx: 0.1 + 0.25 * sl })); settle(nara, AT.BED.y + 0.1); nara.rig.setFace(sl > 0.3 ? 'sad' : 'neutral'); }
+    // 19: school: glowing wrists; threads run down the hall and out of the windows
+    if (C === 'hallThreads') [[-7, 1.1, Math.PI], [-4.6, -0.9, 0.2], [-1.8, 1.2, Math.PI + 0.3], [0.8, -1.0, 0.1], [3.4, 1.0, Math.PI - 0.2], [6.2, -0.8, -0.3]].forEach(([dx, dz, yw], k) => {
+      const f = folk[k]; put(f, HL.CENTER.x + dx, 0, HL.CENTER.z + dz, yw); A.apply(f, Object.assign(A.pose('idle', t + k), { aLf: k % 2 ? 0.5 : 0.15, hy: k % 3 ? 0.3 : -0.3 })); f.rig.setFace('smiling'); folkThread[k].visible = true;
+      const a = bandOf(folkThread[k]), b = k % 2 ? V3(HL.CENTER.x + dx + (k % 4 ? 3 : -3), 2.2, HL.CENTER.z - 8) : V3(HL.CENTER.x + 13 + k, 1.6, HL.CENTER.z + (k % 4 ? 0.6 : -0.4)); TH[k].set(sag(a, b, 0.4, 5), 1, 0.9); });
+    // 21–23: Nara at the lockers; Juno; "maybe your person isn't fifteen yet"
+    if (C === 'lockers') { put(nara, HL.CENTER.x - 0.6, 0, HL.CENTER.z + 1.05, Math.PI); A.apply(nara, Object.assign(A.pose('idle', t), { aLf: 0.25, aRf: 0.25, hy: s.lookDown || s.junoTalk ? -0.45 : 0 }));
+      if (s.sleeve) { const k = clamp((lt - 0.2) / 0.5, 0, 1); A.apply(nara, Object.assign(A.pose('idle', t), { aLf: 0.7, aRf: 0.85 * k + 0.2, aRo: -0.55 * k, hx: 0.45 })); naraString.visible = k < 0.7; nara.rig.setFace('sad'); }
+      else nara.rig.setFace(s.lookDown ? 'worried' : 'neutral');
+      if (!s.sleeve) { put(juno, HL.CENTER.x + 1.3, 0, HL.CENTER.z + 1.05, Math.PI); A.apply(juno, Object.assign(A.pose('idle', t + 1), { lean: -0.05, hx: s.lookDown ? 0.55 : 0.15, hy: s.lookDown ? 0.1 : 0.4, aLf: 0.1 })); juno.rig.setFace(s.lookDown ? 'sad' : 'neutral'); if (s.junoTalk) talk(juno, t, S(9) + 0.05, W(9, 'said') + 0.1); naraString.visible = false; } }
+    // 24–26: Wren arrives; waiting too; outside the school
+    if (C === 'van') { const p = walk(wren, [[4.4, 1.0], [4.8, 3.2], [5.8, 4.3]], 0.9, s.t0 - 0.1, t, { y: (x, z) => z > 3 ? SW : 0.01, amp: 0.4, P: { aLf: 1.35, aRf: 1.35, aLo: -0.25, aRo: -0.25 } }); wren.rig.setFace('smiling'); wren.rig.hold('R', cupcake); cupcake.visible = false;
+      const box = cupcake; box.visible = false; }
+    if (C === 'acrossStreet') { put(wren, 8.6, SW, 4.3, Math.PI - 0.1); put(nara, 11.6, SW, -4.3, -0.15); const k = clamp((lt - 0.2) / 0.5, 0, 1);
+      A.apply(wren, Object.assign(A.pose('idle', t), { aLf: 1.0 * (1 - k) + 0.1, hx: 0.45 * (1 - k), hy: 0.35 * k })); wren.rig.setFace(k > 0.5 ? 'smiling' : 'neutral');
+      A.apply(nara, Object.assign(A.pose('idle', t + 1), { aLf: 0.9, hx: 0.4 })); nara.rig.setFace('sad'); }
+    if (C === 'schoolOut') { walk(juno, [[-59.2, 0.5], [-48, 0.6]], 1.05, s.t0 - 0.2, t, { amp: 0.5 }); walk(wren, [[-59.2, -1.6], [-50, -1.35]], 1.35, s.t0 - 0.2, t, { amp: 0.6 }); juno.rig.setFace('smiling'); wren.rig.setFace('smiling'); talk(wren, t, s.t0 + 0.6, s.t1); }
+    // 27–29: the library table; the ice rink; the cable car (Nara watching from below)
+    if (C === 'libTable') { put(juno, LB.CHAIR_N.x, 0, LB.CHAIR_N.z + 0.05, 0); A.apply(juno, SIT(t, { aLf: 1.45, aRf: 1.45, aLo: -0.08, aRo: -0.08, hx: 0.2 })); settle(juno, LB.SEAT_TOP + 0.005);
+      put(wren, LB.CHAIR_S2.x, 0, LB.CHAIR_S2.z - 0.05, Math.PI); A.apply(wren, SIT(t, { aLf: 1.45, aRf: 1.45, aLo: -0.08, aRo: -0.08, hx: 0.1, hz: 0.1 })); settle(wren, LB.SEAT_TOP + 0.005); juno.rig.setFace('smiling'); wren.rig.setFace('smiling'); talk(wren, t, s.t0 + 0.1, s.t1); }
+    if (C === 'skate') { const u = (t - s.t0) * 1.4; put(juno, RINK.x - 3 + u, 0.04, RINK.z + 0.8, Math.PI / 2 - 0.1); put(wren, RINK.x - 3.4 + u, 0.04, RINK.z - 1.5, Math.PI / 2 + 0.1);
+      for (const [c, ph] of [[juno, 0], [wren, 1.6]]) A.apply(c, Object.assign(A.pose('walk', t, { phase: t * 3.2 + ph, amp: 0.3 }), { lean: 0.12, aLo: 0.35, aRo: 0.35 })); juno.rig.setFace('smiling'); wren.rig.setFace('smiling'); }
+    if (C === 'cableWatch') { put(nara, -29, 0.01, -30.5, Math.PI + 0.35); A.apply(nara, Object.assign(A.pose('idle', t), { hx: -0.35, aLf: 0.1 })); nara.rig.setFace('sad'); }
+    // 30–31: whispering between the shelves; the red string behind his back
+    if (C === 'whisper') { put(juno, LB.AISLE.x - 0.5, 0, LB.AISLE.z, Math.PI / 2); put(wren, LB.AISLE.x + 0.68, 0, LB.AISLE.z - 0.05, -Math.PI / 2); put(nara, LB.ROWEND.x, 0, LB.ROWEND.z + 0.6, Math.PI);
+      const hideK = s.hide ? ease(clamp((lt - 0.15) / 0.35, 0, 1)) : 0;
+      A.apply(juno, Object.assign(A.pose('idle', t), { aRf: lerp(0.9, -0.15, hideK), aRo: -0.1, aLf: 0.2, hx: 0.15, hy: s.hide ? -0.9 * hideK : 0 })); juno.rig.hold('R', practice); practice.position.set(0, -0.05, 0.12); practice.rotation.set(0, 0, 1.5);
+      A.apply(wren, Object.assign(A.pose('idle', t + 1), { aLf: 0.6, aRf: 0.6, aLo: -0.3, aRo: -0.3, hz: 0.12 })); A.apply(nara, Object.assign(A.pose('idle', t + 2), { lean: 0.06 }));
+      juno.rig.setFace(s.hide ? 'shocked' : 'smiling'); wren.rig.setFace('smiling'); nara.rig.setFace(s.hide ? 'worried' : 'sad'); if (!s.hide) { talk(juno, t, s.t0 + 0.2, s.t0 + 1.2); talk(wren, t, s.t0 + 1.4, s.t1 - 0.2); } }
+    // 32: classmates whisper, glancing down the hall at Juno and Wren
+    if (C === 'gossip') { [[-3.3, 0.75, Math.PI * 0.6], [-1.5, 0.8, -Math.PI * 0.55], [-2.4, -0.9, Math.PI * 0.15]].forEach(([dx, dz, yw], k) => { put(folk[6 + k], HL.CENTER.x + dx, 0, HL.CENTER.z + dz, yw); A.apply(folk[6 + k], Object.assign(A.pose('idle', t + k), { lean: 0.08, hz: k === 1 ? 0.2 : -0.15 })); folk[6 + k].rig.setFace('smirk'); talk(folk[6 + k], t, s.t0 + 0.2 + k * 0.4, s.t0 + 0.6 + k * 0.4); folkThread[6 + k].visible = true; });
+      put(juno, HL.CENTER.x + 3.4, 0, HL.CENTER.z + 0.6, -Math.PI / 2 - 0.2); put(wren, HL.CENTER.x + 2.3, 0, HL.CENTER.z + 0.75, Math.PI / 2 + 0.2); A.apply(juno, A.pose('idle', t)); A.apply(wren, A.pose('idle', t + 1)); juno.rig.setFace('smiling'); wren.rig.setFace('smiling'); }
+    // 34–36: the rink bench; a shrug; alone on the lake
+    if (C === 'bench') { put(wren, BENCH.x - 0.92, 0, BENCH.z + 0.05, 0); put(nara, BENCH.x + 0.92, 0, BENCH.z + 0.05, 0);
+      A.apply(wren, SIT(t, { aLf: 0.6, aRf: 0.6, aLo: -0.2, aRo: -0.2, hy: -0.4, hx: 0.12 })); wren.rig.setFace('worried'); if (s.wrenTalk) talk(wren, t, S(14), S(14) + 0.6), talk(wren, t, W(14, 'being') - 0.05, L(14).end);
+      const sh = s.shrug ? Math.sin(clamp((lt - 0.1) / 0.6, 0, 1) * Math.PI) : 0; A.apply(nara, SIT(t, { aLf: 0.5, aRf: 0.5, aLo: 0.25 * sh, aRo: 0.25 * sh, hy: 0.35, hz: 0.15 * sh, wx: 0.05 }));
+      nara.rig.setFace(s.shrug ? 'unimpressed' : 'neutral'); settle(wren, 1.0 + 0.005); settle(nara, 1.0 + 0.005); }
+    if (C === 'alone') { put(nara, LAKE.x - 9, 0.04, LAKE.z + 7, -0.6); A.apply(nara, Object.assign(A.pose('idle', t), { aLf: 0.95, aLo: -0.1, hx: 0.5 })); nara.rig.setFace('sad'); }
+    // 37–38: the night before his birthday
+    if (C === 'ask') { put(juno, JDOOR.x + 0.3, 0.32, JDOOR.z + 0.3, 0.15); A.apply(juno, Object.assign(A.pose('idle', t), { aLf: 0.25, aRf: 0.5, hx: 0.05 })); juno.rig.setFace(s.leaving ? 'sad' : 'smiling'); if (!s.leaving) talk(juno, t, S(16) + 0.4, W(16, 'midnight') + 0.4);
+      if (s.leaving) walk(nara, [[JDOOR.x + 0.4, -3.6], [JDOOR.x + 2.5, -1.2], [JDOOR.x + 12, 0.9]], 1.15, s.t0 - 0.2, t, { y: (x, z) => z < -3 ? SW : 0.01, amp: 0.45 });
+      else { put(nara, JDOOR.x + 0.4, SW, JDOOR.z + 1.75, Math.PI + 0.1); A.apply(nara, Object.assign(A.pose('idle', t + 1), { aLf: 0.2, hx: 0.25 })); } nara.rig.setFace('sad'); }
+    // 39–40: she unties the old string in her attic
+    if (C === 'untie') { put(nara, AT.BED.x + 0.2, 0, AT.BED.z + 0.05, 0); const k = clamp((lt - 0.2) / 0.9, 0, 1);
+      A.apply(nara, SIT(t, { aLf: s.bare ? 0.75 : 1.0, aRf: s.bare ? 0.6 : 1.05, aLo: -0.1, aRo: -0.42, hx: 0.5 })); settle(nara, AT.BED.y + 0.1); nara.rig.setFace('sad');
+      if (!s.bare) { naraString.userData.knot.scale.setScalar(1 - ease(k)); naraString.scale.setScalar(1 + 0.25 * k); naraString.visible = k < 0.95; if (k > 0.8) { nara.rig.hold('R', looseString); looseString.position.set(0, -0.05, 0.1); } }
+      else { nara.rig.hold('R', looseString); looseString.position.set(0, -0.05, 0.1); } }
+    // 41–42: his windowsill, the string and the note
+    if (C === 'sill') { put(nara, JSILL.x + 0.1, SW, JSILL.z + 1.15, Math.PI); const k = ease(clamp((lt - 0.1) / 0.7, 0, 1)); A.apply(nara, Object.assign(A.pose('idle', t), { aRf: 1.25 * (1 - k) + 0.15, aLf: 0.2, hx: 0.3 })); nara.rig.setFace('sad');
+      scene.add(looseString); looseString.position.copy(JSILL).add(V3(0.15, 0.02, 0.05)); looseString.rotation.set(Math.PI / 2, 0, 0.4); note.visible = true; note.position.copy(JSILL).add(V3(-0.25, 0.02, 0.06)); note.rotation.set(-Math.PI / 2 + 0.25, 0, 0.1);
+      if (s.noteOnly) nara.visible = false; }
+    // 43–46: running home; curtains; back to the window
+    if (C === 'runHome') { walk(nara, [[JDOOR.x + 6, 3.65], [NDOOR.x - 1.5, 3.65]], 4.2, s.t0 - 2.2, t, { run: true, y0: SW }); nara.rig.setFace('crying'); }
+    if (C === 'curtains') { put(nara, AT.WINDOW.x, 0, AT.BED.z + 0.15, Math.PI); A.apply(nara, Object.assign(A.pose('idle', t), { lLf: -1.25, lRf: -1.2, aLf: 2.45, aRf: 2.45, aLo: 0.4 - 0.32 * clamp(lt / 0.5, 0, 1), aRo: 0.4 - 0.32 * clamp(lt / 0.5, 0, 1), hx: -0.15 })); settle(nara, AT.BED.y + 0.1); nara.rig.setFace('crying'); }
+    if (C === 'backToWindow') { put(nara, AT.BED.x + 0.15, 0, AT.BED.z + 0.25, 0); const turnK = s.redRoom ? ease(clamp((t - S(22) + 0.1) / 0.5, 0, 1)) : 0;
+      A.apply(nara, SIT(t, { aLf: 0.55, aRf: 0.55, aLo: -0.25, aRo: -0.25, hx: s.redRoom ? 0.05 : 0.45, hy: 1.1 * turnK, turn: 0.5 * turnK, wx: 0.25 })); settle(nara, AT.BED.y + 0.1); nara.rig.setFace(s.redRoom ? 'shocked' : 'crying'); }
+    // 47–50: the midnight thread over our street
+    if (s.mid) { MID.set(MIDPATH, midK(t), 1, 0.03); }
+    if (C === 'wrenPorch') { put(wren, WDOOR.x, 0.32, WDOOR.z + 0.15, Math.PI); A.apply(wren, Object.assign(A.pose('idle', t), { hx: -0.3, hy: 0.5, aLf: 0.3, aRf: 0.3 })); wren.rig.setFace('smiling'); }
+    // 52–53: the thread wraps her wrist and ties itself (it comes in through the curtains)
+    if (C === 'wrap') { put(nara, AT.BED.x + 0.15, 0, AT.BED.z + 0.25, 0); const tie = s.tie ? clamp((lt - 0.1) / 0.8, 0, 1) : 0, wrapK = s.tie ? 1 : clamp((lt - 0.2) / 1.6, 0, 1);
+      A.apply(nara, SIT(t, { aLf: 1.05, aLo: -0.1, hx: 0.5 - 0.3 * tie, hy: 0.15 })); settle(nara, AT.BED.y + 0.1); nara.rig.setFace(s.tie && tie > 0.6 ? 'shocked' : 'neutral');
+      naraThread.visible = true; naraThread.scale.setScalar(lerp(1.5, 1, ease(wrapK))); naraThread.userData.knot.scale.setScalar(s.tie ? ease(tie) : 0); naraThread.userData.knot.rotation.z = (1 - tie) * 3;
+      const a = bandOf(naraThread); TH[0].set([AT.WINDOW.clone().add(V3(0, -0.1, 0.12)), AT.WINDOW.clone().add(V3(0, -0.5, 0.8)), a.clone().add(V3(0, 0.35, -0.5)), a], 1, 1, 0.012); }
+    // 54–60: at her door
+    if (C === 'porchNight') {
+      put(juno, NDOOR.x - 0.1, SW, NDOOR.z - 1.45, 0.05); juno.rotation.y = s.open ? 0.0 : -0.1; junoThread.visible = true;
+      const pant = 0.05 * Math.sin(t * 9); A.apply(juno, Object.assign(A.pose('idle', t), { lean: 0.12 + pant, hx: 0.1, aRf: s.knock ? 1.2 + 0.25 * Math.sin(t * 16) : 0.5, aRo: -0.1, aLf: 0.25 }));
+      if (s.open) { put(nara, NDOOR.x + 0.05, 0.32, NDOOR.z + 0.35, Math.PI); naraThread.visible = true; A.apply(nara, Object.assign(A.pose('idle', t + 1), { aLf: 0.3, hx: 0.1 })); }
+      const sideBySide = s.wrists || s.retie || s.happy;
+      if (sideBySide) { put(nara, NDOOR.x - 0.95, 0.32, NDOOR.z - 0.35, Math.PI); put(juno, NDOOR.x + 0.95, 0.32, NDOOR.z - 0.35, Math.PI);
+        A.apply(nara, Object.assign(A.pose('idle', t + 1), { aLf: s.wrists ? 0.85 : s.retie ? 0.95 : 0.25, aLo: s.wrists ? -0.55 : s.retie ? -0.5 : 0, hx: s.happy ? -0.05 : 0.35, hy: s.happy ? -0.2 : 0 })); }
+      if (s.knock) { const a = bandOf(junoThread); TH[0].set([a, a.clone().add(V3(0.1, 1.2, 0.8)), NATTIC.clone().add(V3(0, -0.5, -0.6)), NATTIC.clone().add(V3(0, 0, 0.05))], 1, 1, 0.016); }
+      else { TH[0].set(sag(bandOf(junoThread), bandOf(naraThread), 0.35, 6), 1, 1, 0.014); }
+      if (!s.retie && !s.happy) { juno.rig.hold('R', looseString); looseString.position.set(0, -0.05, 0.12); }
+      if (s.showPractice) { A.apply(juno, Object.assign(A.pose('idle', t), { aRf: 1.55, aRo: -0.2, hx: 0.15, aLf: 0.25 })); juno.rig.hold('R', practice); practice.position.set(0, -0.05, 0.12); practice.rotation.set(0, 0, 1.4); looseString.parent && looseString.parent.remove(looseString); }
+      if (s.shy) A.apply(juno, Object.assign(A.pose('idle', t), { aRf: 2.7, aRo: -0.35, hx: 0.3, hz: -0.12, aLf: 0.25 }));
+      if (s.wrists) A.apply(juno, Object.assign(A.pose('idle', t), { aLf: 0.85, aLo: 0.18, hx: 0.35 }));
+      if (s.retie) { const k = clamp((lt - 0.15) / 1.4, 0, 1); juno.rotation.y = -Math.PI / 2 + 0.25; A.apply(juno, Object.assign(A.pose('idle', t), { aLf: 1.15, aRf: 1.25, aLo: -0.3, aRo: -0.15, hx: 0.5, lean: 0.1 })); naraString.visible = k > 0.05; naraString.scale.setScalar(lerp(1.3, 1, ease(k))); naraString.userData.knot.scale.setScalar(ease(clamp(k * 1.4 - 0.4, 0, 1))); }
+      if (s.happy) { naraString.visible = true; A.apply(nara, Object.assign(A.pose('idle', t + 1), { aLf: 0.25, hx: -0.05, hy: -0.25, hz: 0.06 * Math.sin(t * 3) })); A.apply(juno, Object.assign(A.pose('idle', t), { aRf: 0.25, hx: -0.05, hy: 0.3 })); }
+      juno.rig.setFace(s.happy ? 'smiling' : s.shy ? 'smiling' : 'shocked'); nara.rig.setFace(s.happy ? 'smiling' : s.retie ? 'crying' : 'shocked');
+      if (s.happy) talk(juno, t, W(27, 'guess') - 0.05, L(27).end); if (s.showPractice || s.shy) talk(juno, t, s.t0 + 0.2, s.t1 - 0.2);
+      breath.visible = !s.retie && !s.wrists; if (breath.visible) { const ph = (t * 1.3) % 1; breath.position.copy(head(juno, -0.15)).add(fwd(juno, 0.35 + ph * 0.5)).add(V3(0, ph * 0.2, 0)); breath.scale.setScalar(0.2 + ph * 0.45); breath.material.opacity = 0.55 * (1 - ph); } }
+    // 61–62: Wren and the boy who runs the ski lift
+    if (C === 'lift') { put(wren, LIFT.x - 1.0, 0.01, LIFT.z + 0.3, Math.PI / 2 - 0.35); put(lift, LIFT.x + 0.85, 0.01, LIFT.z + 0.35, -Math.PI / 2 + 0.35); wrenThread.visible = true;
+      const k = clamp((t - S(28) + 0.1) / 1.6, 0, 1); liftThread.visible = k > 0.95; A.apply(wren, Object.assign(A.pose('idle', t), { aLf: 0.9, hx: 0.3 * (1 - k) })); A.apply(lift, Object.assign(A.pose('idle', t + 1), { aLf: k > 0.9 ? 1.0 : 0.15, hx: k > 0.9 ? 0.35 : 0 }));
+      const a = bandOf(wrenThread), b = liftThread.visible ? bandOf(liftThread) : handW(lift, 'L'); TH[0].set(sag(a, b, 0.3, 5), k, 1, 0.014); wren.rig.setFace(k > 0.9 ? 'smiling' : 'shocked'); lift.rig.setFace(k > 0.9 ? 'smiling' : 'neutral'); }
+    // 63–64: dusk on the frozen lake, hand in hand, the thread between them
+    if (C === 'lakeWalk') { const p0 = [[LAKE.x - 0.93, LAKE.z - 12], [LAKE.x - 0.93, LAKE.z + 2]], p1 = [[LAKE.x + 0.92, LAKE.z - 12], [LAKE.x + 0.92, LAKE.z + 2]];
+      walk(nara, p0, 0.85, S(29) - 2.5, t, { y0: 0.04, amp: 0.4, P: { aRf: 0.3, aRo: 0.12 } }); walk(juno, p1, 0.85, S(29) - 2.5, t, { y0: 0.04, amp: 0.4, P: { aLf: 0.3, aLo: 0.12 } });
+      naraString.visible = naraThread.visible = junoThread.visible = true; nara.rig.setFace('smiling'); juno.rig.setFace('smiling');
+      TH[0].set(sag(bandOf(naraThread), bandOf(junoThread), 0.45, 6), 1, 1, 0.016); }
+    for (const c of CAST) { c.rig.update(t); if (!c.visible) c.position.y = -999; }
+    if (noCam) return;
+    placeCamera(s, t);
+    for (const b of [naraString, kidString, naraThread, junoThread, wrenThread, liftThread, ...folkThread]) RT.pine.faceKnot(b, camera.position);
+    camera.getWorldDirection(tmpV);
+    env.follow(camera); env.shadowFocus(camera.position.x + tmpV.x * 6, camera.position.y + tmpV.y * 6, camera.position.z + tmpV.z * 6, s.sc === 1 || s.sc === 47 || s.sc === 64 ? 60 : 16);
+  }
+
+  // ---------- the camera: glides within a place, dissolves between places, gentle drift, faces never too close ----------
+  const GLIDE = 0.55, XF = 0.4, MAX_FACE = 0.2, tmpCam = new THREE.PerspectiveCamera(45, 9 / 16, 0.05, 2400);
+  const prevOf = (s) => (s.i > 0 ? shots.shots[s.i - 1] : null);
+  const still = (s) => Array.isArray(s.pos) && s.pos.length === 1 && (typeof s.look === 'function' || s.look.length === 1);
+  function camAt(cam, s, t) {
+    const r = RT.camera.apply(cam, s, t);
+    if (still(s)) { r.pos.lerp(r.look, 0.04 * RT.ease((t - s.t0) / Math.max(0.5, s.t1 - s.t0))); cam.position.copy(r.pos); cam.lookAt(r.look); }
+    return r;
+  }
+  const place = (s) => (s.set === 'atticDay' ? 'attic' : s.set === 'night' || s.set === 'day' || s.set === 'dusk' ? 'out' : s.set);
+  function transOf(s) {
+    if (s.trans) return s.trans;
+    const pr = prevOf(s);
+    if (!pr || s.cut) return (s.trans = 'cut');
+    if (pr.set !== s.set || s.dissolve) return (s.trans = 'fade');
+    frame(s.t0, s, true); tmpCam.aspect = camera.aspect;
+    const a = camAt(tmpCam, pr, s.t0), b = camAt(tmpCam, s, s.t0);
+    const oa = a.pos.clone().sub(a.look).normalize(), ob = b.pos.clone().sub(b.look).normalize();
+    const da = a.pos.distanceTo(a.look), db = b.pos.distanceTo(b.look);
+    const far = a.look.distanceTo(b.look) > 2.5 * Math.max(1, Math.min(da, db)) || a.pos.distanceTo(b.pos) > 10;
+    return (s.trans = oa.dot(ob) < 0.35 || far ? 'fade' : 'glide');
+  }
+  function limitFace(s) {
+    const lim = s.maxFace ?? MAX_FACE; if (!lim) return;
+    camera.updateMatrixWorld(); camera.getWorldDirection(_v3);
+    let best = 0, depth = 0;
+    for (const ch of CAST) { if (!ch.visible || ch.position.y < -500) continue;
+      ch.rig.head.updateWorldMatrix(true, false); _bb.setFromObject(ch.rig.head); const c = _bb.getCenter(_v1);
+      const cc = _v2.copy(c).project(camera); if (cc.z > 1 || cc.z < -1 || Math.abs(cc.x) > 0.62 || Math.abs(cc.y) > 0.9) continue;
+      const f = Math.abs(_v2.set(c.x, _bb.max.y, c.z).project(camera).y - _v2.set(c.x, _bb.min.y, c.z).project(camera).y) / 2;
+      if (f > best) { best = f; depth = c.clone().sub(camera.position).dot(_v3); } }
+    if (!(best > lim && depth > 0)) return;
+    const want = depth * (best / lim - 1), room = s.maxBack ?? (s.set === 'attic' || s.set === 'atticDay' ? 1.2 : s.set === 'lib' || s.set === 'hall' ? 1.2 : 99), back = Math.min(want, room);
+    camera.position.addScaledVector(_v3, -back); camera.updateMatrixWorld();
+    const rest = (best * depth / (depth + back)) / lim;
+    if (rest > 1.001) { camera.fov = Math.min(72, 2 * Math.atan(Math.tan((camera.fov * Math.PI) / 360) * rest) * 180 / Math.PI); camera.updateProjectionMatrix(); }
+  }
+  const ROOMS = { attic: [497.35, 502.65, 0.25, 3.3, -2.75, 2.75], atticDay: [497.35, 502.65, 0.25, 3.3, -2.75, 2.75], hall: [587.4, 612.6, 0.3, 3.3, -1.95, 1.95], lib: [694.85, 705.15, 0.3, 4.1, -4.2, 4.2] };
+  function keepInside(s) { const b = ROOMS[s.set]; if (!b) return; const p = camera.position; p.set(clamp(p.x, b[0], b[1]), clamp(p.y, b[2], b[3]), clamp(p.z, b[4], b[5])); }
+  function placeCamera(s, t) {
+    tmpCam.aspect = camera.aspect;
+    const r = camAt(camera, s, t), pr = prevOf(s), lt = t - s.t0, BL = Math.min(GLIDE, (s.t1 - s.t0) * 0.6);
+    if (pr && lt < BL && transOf(s) === 'glide') {
+      const a = camAt(tmpCam, pr, t), k = RT.ease(lt / BL);
+      const Lk = a.look.clone().lerp(r.look, k), oa = a.pos.clone().sub(a.look), ob = r.pos.clone().sub(r.look), da = oa.length(), db = ob.length();
+      const dir = oa.normalize().clone().lerp(ob.normalize(), k); if (dir.lengthSq() < 1e-4) dir.copy(ob);
+      camera.position.copy(Lk).addScaledVector(dir.normalize(), lerp(da, db, k)); camera.lookAt(Lk);
+      camera.fov = lerp(a.fov, r.fov, k); camera.updateProjectionMatrix();
+    }
+    limitFace(s); keepInside(s);
+  }
+
+  // natural colours; the flashback a little faded; a soft white flash into and out of the memory
+  function fxAt(t, so) {
+    const s = so || shots.at(t), fx = Object.assign({ grade: 0, bloom: s.set === 'night' ? 0.75 : 0.45, vignette: 0.3, grain: 0.04, aperture: 0.55, t }, s.fx);
+    if (s.focusOn) fx.focus = camera.position.distanceTo(s.focusOn()); else if (s.focusDist) fx.focus = s.focusDist;
+    if (s.set === 'flash') { fx.vignette = 0.45; fx.grain = 0.07; fx.mono = 0.3; }
+    return fx;
+  }
+  function drawShot(s, t) {
+    const dt = 1 / 30;
+    if (t - dt >= 0) { frame(t - dt, s); post.capturePrev(camera); } else post.clearPrev();
+    frame(t, s); post.render(scene, camera, fxAt(t, s));
+  }
+  let fadeCv = null, decided = false;
+  function fadeLayer() {
+    if (fadeCv) return fadeCv;
+    if (!renderer.domElement.parentNode) return null;
+    fadeCv = document.createElement('canvas'); fadeCv.width = renderer.domElement.width; fadeCv.height = renderer.domElement.height;
+    fadeCv.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:0;';
+    renderer.domElement.after(fadeCv); return fadeCv;
+  }
+  function render(t) {
+    window.__t = t;
+    if (!decided) { decided = true; shots.shots.forEach(transOf); }
+    const s = shots.at(t), pr = prevOf(s), lt = t - s.t0, fv = fadeLayer(), XL = Math.min(XF, (s.t1 - s.t0) * 0.6);
+    if (fv) {
+      if (pr && lt < XL && transOf(s) === 'fade') {
+        drawShot(pr, t);
+        if (fv.width !== renderer.domElement.width || fv.height !== renderer.domElement.height) { fv.width = renderer.domElement.width; fv.height = renderer.domElement.height; }
+        const c = fv.getContext('2d'); c.clearRect(0, 0, fv.width, fv.height); c.drawImage(renderer.domElement, 0, 0, fv.width, fv.height);
+        fv.style.opacity = (1 - RT.ease(lt / XL)).toFixed(3);
+      } else fv.style.opacity = '0';
+    }
+    drawShot(s, t);
+  }
+  const memoryCuts = () => shots.shots.filter((x, i) => i && ((x.set === 'flash') !== (shots.shots[i - 1].set === 'flash'))).map((x) => x.t0);
+  const white = (t) => { let w = 0; for (const c of memoryCuts()) w = Math.max(w, clamp(1 - Math.abs(t - c) / 0.18, 0, 1) * 0.5); return w; };
+  const black = (t) => Math.max(clamp(1 - t / 0.3, 0, 1), t > TITLE_T ? 0.45 * clamp((t - TITLE_T) / 0.5, 0, 1) : 0);
+
+  for (const o of [note]) o.userData.noClip = true;
+  window.__clip = { scene, cast: CAST, frame: (t) => { if (!decided) { decided = true; shots.shots.forEach(transOf); } frame(t); }, camera, shotAt: (t) => shots.at(t), duration: DURATION };
+  window.__shots = () => shots.shots.map((x) => [x.sc, +x.t0.toFixed(2), +x.t1.toFixed(2), transOf(x)]);
+  RT.player.start({
+    name: 'stuck', duration: DURATION, renderer, scene, camera, frame, render, narration: NAR, speakers: {},
+    black, white, audio: '../audio/mix/stuck_mix.mp3',
+    title: { t0: TITLE_T + 0.1, html: '<div class="t1" style="color:#ffe9e4;text-shadow:0 0 calc(var(--u)*6) rgba(255,60,60,.55),0 calc(var(--u)*.6) calc(var(--u)*1.2) #000">STUCK WITH YOU</div><div class="t3" style="color:#ffe45c">Follow for more.</div>' },
+    menu: { title: 'Stuck With You', sub: 'In this town, when you turn fifteen, a red thread appears on your wrist.' },
+    thumbnail(n) {
+      render(n === '2' ? 111.6 : 102.6);
+      const d = document.createElement('div');
+      d.style.cssText = 'position:absolute;left:4%;right:4%;top:' + (n === '2' ? '8%' : '9%') + ';text-align:center;font:900 calc(var(--u)*12) Montserrat,Arial Black,sans-serif;line-height:1.02;color:#fff;-webkit-text-stroke:calc(var(--u)*1.3) #000;paint-order:stroke fill;text-shadow:0 calc(var(--u)*.9) 0 #000';
+      d.innerHTML = n === '2' ? 'IT TIED<br><span style="color:#ff5a5a">HIS KNOT</span>' : 'WHO IS<br><span style="color:#ff5a5a">MY THREAD</span><br>TIED TO?';
+      document.getElementById('stage').appendChild(d);
+    },
+  });
+})();
+</script>
+</body>
 </html>

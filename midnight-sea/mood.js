@@ -33,6 +33,13 @@
       fog: '#1a2244', fogNear: 18, fogFar: 140, hemiSky: '#4a5a8c', hemiGround: '#18181f', hemi: 0.6, sun: '#8a9ad0', sunI: 0.35, fill: '#ffb070', fillI: 0.25, exposure: 1.0 },
     flashback: { top: '#87919b', horizon: '#b9bfc5', sunCol: '#c8ccd0', sunDir: [0.2, 0.7, -0.3], sunDisc: 0,
       fog: '#a9b0b7', fogNear: 14, fogFar: 170, hemiSky: '#c8d0d8', hemiGround: '#55575a', hemi: 1.0, sun: '#d8dce0', sunI: 0.5, fill: '#c8d0d8', fillI: 0.35, exposure: 1.0 },
+    // STUCK WITH YOU (Pinecrest): soft bright snow day, deep blue snowy night, pink-gold dusk over the snow
+    snowDay: { top: '#9db3c9', horizon: '#e7edf2', sunCol: '#fff8ee', sunDir: [0.35, 0.62, 0.45], sunDisc: 0,
+      fog: '#e1e8ee', fogNear: 40, fogFar: 520, hemiSky: '#eef3f8', hemiGround: '#aab4c0', hemi: 1.0, sun: '#fff6ea', sunI: 1.15, fill: '#e2ebf4', fillI: 0.3, exposure: 0.98 },
+    snowNight: { top: '#070e26', horizon: '#1c2b55', sunCol: '#6a80c0', sunDir: [-0.3, 0.75, -0.4], sunDisc: 0,
+      fog: '#15203e', fogNear: 30, fogFar: 300, hemiSky: '#5a6ea8', hemiGround: '#2a3148', hemi: 0.75, sun: '#a8bcff', sunI: 0.5, fill: '#ffb070', fillI: 0.12, exposure: 1.0 },
+    snowDusk: { top: '#5a6ea6', horizon: '#f1b48e', sunCol: '#ffb07a', sunDir: [0.75, 0.16, 0.62], discDir: [0.75, 0.1, 0.65], sunDisc: 1, discCol: '#ffe6c8', discScale: 0.8, glowScale: 380,
+      fog: '#e6c0aa', fogNear: 50, fogFar: 420, hemiSky: '#ead2da', hemiGround: '#8a8aa2', hemi: 0.9, sun: '#ffbf92', sunI: 1.25, fill: '#c8d2f2', fillI: 0.3, exposure: 1.0 },
     // the Capital: bright, clean, slightly cool, glossy
     capitalDay: { top: '#2f6fd6', horizon: '#bfe0ff', sunCol: '#fff3d6', sunDir: [0.45, 0.55, -0.45], sunDisc: 1,
       fog: '#cfe6ff', fogNear: 150, fogFar: 1600, hemiSky: '#cfe3ff', hemiGround: '#9a8f80', hemi: 0.8,

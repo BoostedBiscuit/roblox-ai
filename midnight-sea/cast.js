@@ -25,7 +25,7 @@
       ? C.faceStyle({ skin: COL.skin, sclera: '#070405', iris: '#000000', ring: '#ff2618', noShine: true, brow: COL.hair, browW: 12, lashes: true, bags: true })
       : C.faceStyle({ skin: COL.skin, iris: '#3a2214', brow: COL.hair, browW: 12, lashes: true, bags: true, lidBias: 0.12 });
     return C.build({
-      name: o.shadow ? 'NaraShadow' : 'Nara', r6: ref, scale: o.kid ? 0.78 : 1, headScale: o.kid ? 1.12 : 1, skin: COL.skin, shoes: COL.shoes, seed: 21, expression: o.expression || (o.shadow ? 'blank' : 'determined'),
+      name: o.shadow ? 'NaraShadow' : 'Nara', r6: ref, scale: o.small ? 0.6 : o.kid ? 0.78 : 1, headScale: o.small ? 1.26 : o.kid ? 1.12 : 1, skin: COL.skin, shoes: COL.shoes, seed: 21, expression: o.expression || (o.shadow ? 'blank' : 'determined'),
       dims: { uw: 2.08, ud: 1.06, lw: 1.96, ld: 1.02, aw: 0.78, ad: 0.8 },        // the hoodie is oversized
       face,
       clothes: {
@@ -46,7 +46,7 @@
         },
         arm(g, f, c, info) {
           if (f === 'bottom') return D.rect(g, c, 0, 0, 1, 1, Hd);
-          if (info && info.classic) { bands(g, c, [[0.8, COL.hoodie], [0.9, Hd]]); for (let x = 0.05; x < 1; x += 0.1) D.line(g, c, x, 0.81, x, 0.87, 'rgba(0,0,0,0.18)', 2); if (info.side === 'L') D.rect(g, c, 0, 0.875, 1, 0.9, COL.red); }   // red string bracelet on the LEFT wrist
+          if (info && info.classic) { bands(g, c, [[0.8, COL.hoodie], [0.9, Hd]]); for (let x = 0.05; x < 1; x += 0.1) D.line(g, c, x, 0.81, x, 0.87, 'rgba(0,0,0,0.18)', 2); if (info.side === 'L' && !o.noBracelet) D.rect(g, c, 0, 0.875, 1, 0.9, COL.red); }   // red string bracelet on the LEFT wrist (STUCK WITH YOU: a removable 3D string instead)
           else { bands(g, c, [[0.88, COL.hoodie], [1, Hd]]); for (let x = 0.05; x < 1; x += 0.1) D.line(g, c, x, 0.89, x, 0.99, 'rgba(0,0,0,0.18)', 2); }
           if (P.outer && P.outer(f, info)) D.stitch(g, c, 0.5, 0.05, 0.5, 0.84);
           shade(g, f, c, 6);
@@ -217,7 +217,7 @@
     const COL = { skin: '#d9a67f', hair: '#2e1c12', coat: '#efbd2b', trim: '#c9921a', jeans: '#34506f', boots: '#26262b', tee: '#2b3a44' };
     const sh = (g, f, c, seed) => { if (f !== 'top' && f !== 'bottom') P.cloth(g, c, { seed }); };
     return C.build({
-      name: 'Juno', r6: true, scale: o.kid ? 0.78 : 1, headScale: o.kid ? 1.12 : 1, skin: COL.skin, shoes: COL.boots, seed: 31, expression: o.expression || 'smirk',
+      name: 'Juno', r6: true, scale: o.small ? 0.6 : o.kid ? 0.78 : 1, headScale: o.small ? 1.26 : o.kid ? 1.12 : 1, skin: COL.skin, shoes: COL.boots, seed: 31, expression: o.expression || 'smirk',
       dims: { uw: 2.06, ud: 1.04, lw: 1.98, ld: 1.0, aw: 0.78, ad: 0.8 },          // the raincoat is roomy
       face: C.faceStyle({ pretty: 'm', skin: COL.skin, iris: '#5f7a3e', irisDark: '#1e2c14', irisLight: '#9fba78', brow: '#22150d', lip: '#b77a66', ink: '#181010' }),
       clothes: {
@@ -239,8 +239,10 @@
           bands(g, c, [[0.8, COL.coat], [0.9, COL.trim]]); sh(g, f, c, 12);
         },
         leg(g, f, c) {
-          if (f === 'top' || f === 'bottom') return D.rect(g, c, 0, 0, 1, 1, f === 'top' ? COL.jeans : COL.boots);
-          bands(g, c, [[0.84, COL.jeans], [0.93, COL.boots], [1, '#ecebe6']]); D.line(g, c, 0.25, 0.86, 0.75, 0.86, '#ecebe6', 3);   // dark sneakers, white soles
+          if (f === 'top' || f === 'bottom') return D.rect(g, c, 0, 0, 1, 1, f === 'top' ? COL.jeans : (o.winter ? '#2a2220' : COL.boots));
+          if (o.winter) { bands(g, c, [[0.7, COL.jeans], [0.95, '#6a4630'], [1, '#2a2220']]); D.rect(g, c, 0, 0.7, 1, 0.74, '#8a6448');   // brown snow boots
+            if (f === 'front') for (let k = 0; k < 4; k++) { const y = 0.76 + k * 0.045; D.line(g, c, 0.36, y, 0.64, y + 0.03, '#d8c098', 3); D.line(g, c, 0.64, y, 0.36, y + 0.03, '#d8c098', 3); } }
+          else { bands(g, c, [[0.84, COL.jeans], [0.93, COL.boots], [1, '#ecebe6']]); D.line(g, c, 0.25, 0.86, 0.75, 0.86, '#ecebe6', 3); }   // dark sneakers, white soles
           sh(g, f, c, 13);
         },
       },
@@ -261,6 +263,68 @@
         const leaves = new THREE.Group(); const r = RT.rng(5);
         for (let k = 0; k < 4; k++) { const l = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 0.62), leafM); l.position.set(-0.4 + k * 0.28, 0.65 + r() * 0.15, 0.1 - r() * 0.4); l.rotation.set(r() - 0.5, r() * 3, (r() - 0.5) * 1.6); leaves.add(l); }
         leaves.visible = false; rig.headTop.add(leaves); rig.props.leaves = leaves;
+        if (o.winter && RT.pine) {   // STUCK WITH YOU: the green scarf and the boot laces, all in his messy double knot
+          const sc = RT.plastic('#2f5a3e', { roughness: 0.95 }), big = o.small ? 1.3 : 1, scarf = new THREE.Group(); scarf.position.set(0, d.uh - 0.08, 0); scarf.scale.setScalar(big); rig.waist.add(scarf);
+          const ring = RT.mesh(RT.roundedBoxGeometry(d.uw * 0.78, 0.36, d.ud + 0.16, 0.12, 2), sc); scarf.add(ring);
+          for (const [x, L, rz] of [[0.16, 1.15, 0.06], [0.42, 0.8, -0.1]]) { const t = RT.mesh(RT.roundedBoxGeometry(0.34, L, 0.09, 0.04, 2), sc); t.position.set(x, -L / 2 - 0.12, d.ud / 2 + 0.1); t.rotation.z = rz; scarf.add(t); }
+          for (let k = 0; k < 3; k++) { const fr = RT.mesh(new THREE.BoxGeometry(0.34, 0.05, 0.1), RT.plastic('#244a32')); fr.position.set(0.16, -1.22 + k * 0.06, d.ud / 2 + 0.1); scarf.add(fr); }
+          const sk = RT.pine.knot(sc, true, 0.2); sk.position.set(0.28, -0.12, d.ud / 2 + 0.17); scarf.add(sk); rig.props.scarfKnot = sk;
+          const lace = RT.plastic('#d8c098', { roughness: 0.9 });
+          for (const leg of [rig.legL, rig.legR]) { const k = RT.pine.knot(lace, true, 0.11); k.position.set(0, -d.ul * 0.73, d.gd / 2 + 0.04); leg.add(k); }
+        }
+      },
+    });
+  }
+  // a knitted beanie with a pom-pom (head units)
+  function beanie(rig, col, o = {}) {
+    const m = RT.plastic(col, { roughness: 0.95 }), rim = RT.plastic(o.rim || RT.shade(col, -0.12), { roughness: 0.95 });
+    rig.headTop.add(merged([H(1.46, 0.66, 1.4, 0, 0.66, -0.02, 0, 0, 0, 0.3)], m)); rig.headTop.add(merged([H(1.5, 0.26, 1.44, 0, 0.36, -0.02, 0, 0, 0, 0.1)], rim));
+    if (o.pom !== false) rig.headTop.add(merged([Ball(0.24, 0, 1.08, -0.04)], RT.plastic(o.pomCol || '#f6f2ea', { roughness: 1 })));
+  }
+
+  // ---------- STUCK WITH YOU: WREN (the new girl) ----------
+  function wren(o = {}) {
+    const COL = { skin: '#f3d6c4', hair: '#ead58e', puff: '#8fc3e8', puffD: '#6fa6d0', neck: '#f6f4ee', pants: '#8a8f96', boots: '#f2f1ec', beanie: '#efe6d2' };
+    return C.build({
+      name: 'Wren', r6: true, skin: COL.skin, shoes: COL.boots, seed: 73, expression: o.expression || 'smiling',
+      dims: { uw: 2.1, ud: 1.1, lw: 1.96, ld: 1.0, aw: 0.82, ad: 0.84 },     // the puffer jacket is roomy
+      face: C.faceStyle({ pretty: 'f', skin: COL.skin, iris: '#7f9bb5', irisDark: '#2c3e52', irisLight: '#b8cde0', brow: '#bfa77e', blush: true, freckles: true, lip: '#d98a8f', ink: '#1a1416' }),
+      clothes: {
+        torso(g, f, c) {
+          if (f === 'top' || f === 'bottom') return D.rect(g, c, 0, 0, 1, 1, f === 'top' ? COL.puff : COL.pants);
+          D.rect(g, c, 0, 0, 1, 1, COL.puff); for (let y = 0.12; y < 0.86; y += 0.14) D.line(g, c, 0, y, 1, y, COL.puffD, 4);      // quilted puffer
+          if (f === 'front') { D.rect(g, c, 0.38, 0, 0.62, 0.1, COL.neck); D.line(g, c, 0.5, 0.08, 0.5, 0.88, '#d8dde2', 3); }    // white turtleneck, zip
+          D.rect(g, c, 0, 0.88, 1, 1, COL.pants); P.cloth(g, c, { seed: 74 });
+        },
+        arm(g, f, c) { if (f === 'bottom') return D.rect(g, c, 0, 0, 1, 1, COL.puffD); bands(g, c, [[0.84, COL.puff], [0.9, COL.puffD]]); for (let y = 0.15; y < 0.82; y += 0.16) D.line(g, c, 0, y, 1, y, COL.puffD, 4); P.cloth(g, c, { seed: 75 }); },
+        leg(g, f, c) { if (f === 'top' || f === 'bottom') return D.rect(g, c, 0, 0, 1, 1, f === 'top' ? COL.pants : '#d8d6d0'); bands(g, c, [[0.74, COL.pants], [0.97, COL.boots], [1, '#cfccc4']]); D.rect(g, c, 0, 0.74, 1, 0.78, '#e2ded6'); P.cloth(g, c, { seed: 76, folds: 3 }); },
+      },
+      build(rig) {
+        const hm = RT.plastic(COL.hair, { roughness: 0.5 }), Sh = P.Shard;
+        const strand = (bx, by, bz, a, L, w, dd = 0.12) => Sh(w, L, dd, bx + Math.sin(a) * L / 2, by - Math.cos(a) * L / 2, bz, 0, 0, Math.PI + a);
+        // platinum chin-length bob: full sides and back to the chin, straight fringe
+        const hp = [H(1.4, 0.42, 1.34, 0, 0.48, -0.02, 0, 0, 0, 0.18), H(1.42, 1.15, 0.32, 0, -0.08, -0.52, 0, 0, 0, 0.14), H(0.18, 1.12, 1.08, 0.7, -0.08, -0.06, 0, 0, 0, 0.08), H(0.18, 1.12, 1.08, -0.7, -0.08, -0.06, 0, 0, 0, 0.08)];
+        for (let k = 0; k < 6; k++) hp.push(strand(-0.5 + k * 0.2, 0.46, 0.64, (k - 2.5) * 0.04, 0.3, 0.24));
+        rig.headTop.add(merged(hp, hm));
+        beanie(rig, COL.beanie, { pomCol: '#ffffff' });
+      },
+    });
+  }
+  // ---------- STUCK WITH YOU: the ski lift boy (one shot) ----------
+  function liftBoy(o = {}) {
+    const COL = { skin: '#f0c8a8', hair: '#b5561e', jacket: '#24324f', stripe: '#e8792a', pants: '#2e3036', boots: '#3a2a20' };
+    return C.build({
+      name: 'LiftBoy', r6: true, skin: COL.skin, shoes: COL.boots, seed: 79, expression: o.expression || 'smiling',
+      face: C.faceStyle({ pretty: 'm', skin: COL.skin, iris: '#5a7a4a', brow: '#9a4a1a', freckles: true, lip: '#c08070', ink: '#1a1110' }),
+      clothes: {
+        torso(g, f, c) { if (f === 'top' || f === 'bottom') return D.rect(g, c, 0, 0, 1, 1, f === 'top' ? COL.jacket : COL.pants); D.rect(g, c, 0, 0, 1, 1, COL.jacket); D.rect(g, c, 0, 0.36, 1, 0.46, COL.stripe); if (f === 'front') D.line(g, c, 0.5, 0, 0.5, 0.88, '#151d30', 3); D.rect(g, c, 0, 0.9, 1, 1, COL.pants); P.cloth(g, c, { seed: 80 }); },
+        arm(g, f, c) { if (f === 'bottom') return D.rect(g, c, 0, 0, 1, 1, COL.jacket); bands(g, c, [[0.86, COL.jacket], [0.9, COL.stripe]]); P.cloth(g, c, { seed: 81 }); },
+        leg(g, f, c) { if (f === 'top' || f === 'bottom') return D.rect(g, c, 0, 0, 1, 1, f === 'top' ? COL.pants : COL.boots); bands(g, c, [[0.76, COL.pants], [1, COL.boots]]); P.cloth(g, c, { seed: 82, folds: 3 }); },
+      },
+      build(rig) {
+        const hm = RT.plastic(COL.hair, { roughness: 0.55 });
+        rig.headTop.add(merged([H(1.38, 0.4, 1.3, 0, 0.5, -0.02, 0, 0, 0, 0.18), H(1.38, 0.6, 0.3, 0, 0.2, -0.5, 0, 0, 0, 0.12), H(0.13, 0.5, 0.95, 0.68, 0.22, -0.1), H(0.13, 0.5, 0.95, -0.68, 0.22, -0.1), H(1.2, 0.2, 0.2, 0, 0.32, 0.6, 0.3, 0, 0, 0.06)], hm));
+        beanie(rig, '#e8792a', { pom: false, rim: '#c45e1a' });
       },
     });
   }
@@ -443,15 +507,16 @@
     return C.build({
       name: 'Townsfolk' + seed, r6: true, skin, shoes: '#2a2420', seed: 80 + seed, expression: o.expression || 'neutral',
       face: C.faceStyle({ pretty: female ? 'f' : 'm', skin, iris: pick(['#4a3020', '#3a5a6a', '#5a6a3a']), brow: RT.shade(hair, -0.2), blush: female, wrinkles: !!o.old, ink: '#1a1110' }),
-      clothes: P.genericClothes({ top: pick(['shirt', 'sweater', 'tee', 'vest']), shirt, vest: RT.shade(shirt, -0.3), pants, shoes: '#2a2420', skin, belt: '#2a1d14' }),
+      clothes: P.genericClothes({ top: o.winter ? 'sweater' : pick(['shirt', 'sweater', 'tee', 'vest']), shirt: o.winter ? (o.shirt || pick(['#4a5a7a', '#7a4a3a', '#5a6a5a', '#8a7a5a', '#3a4a5a', '#6a5a7a', '#a0583a'])) : shirt, vest: RT.shade(shirt, -0.3), pants, shoes: '#2a2420', skin, belt: '#2a1d14' }),
       build(rig) {
         const hm = RT.plastic(hair, { roughness: 0.6 });
         const Pc = [H(1.36, 0.36, 1.3, 0, 0.5, -0.02, 0, 0, 0, 0.18), H(1.36, female ? 1.0 : 0.6, 0.3, 0, female ? 0.02 : 0.22, -0.5, 0, 0, 0, 0.12), H(0.13, female ? 0.9 : 0.5, 0.95, 0.68, female ? 0.02 : 0.22, -0.1), H(0.13, female ? 0.9 : 0.5, 0.95, -0.68, female ? 0.02 : 0.22, -0.1)];
         if (female) Pc.push(Ball(0.28, 0, 0.55, -0.5));
         rig.headTop.add(merged(Pc, hm));
+        if (o.winter && r() < 0.75) beanie(rig, pick(['#c0392b', '#2c5e8a', '#e8c05a', '#3a6a4a', '#8a5a9a', '#e8e2d6', '#5a5a6a']), { pom: r() < 0.6 });
       },
     });
   }
 
-  RT.cast = { nara, milo, whale, bram, odell, pike, sleeper, phone, juno, scarecrow, mira, grandma, grandpa, townsfolk };
+  RT.cast = { nara, milo, whale, bram, odell, pike, sleeper, phone, juno, scarecrow, mira, grandma, grandpa, townsfolk, wren, liftBoy, beanie };
 })();

@@ -64,7 +64,7 @@
     for (let y = 0.4; y < 5; y += 0.45) { const r = RT.mesh(new THREE.BoxGeometry(0.7, 0.05, 0.06), panelM); r.position.set(0, y, 0); ladder.add(r); }
     // reading table with chairs (right side), a green banker's lamp
     box(3.2, 0.12, 1.4, 3.6, 1.55, 2.6, panelM); for (const [x, z] of [[2.2, 2.0], [5.0, 2.0], [2.2, 3.2], [5.0, 3.2]]) box(0.12, 1.5, 0.12, x, 0.75, z, panelM);
-    for (const [x, z, r] of [[2.6, 1.4, 0], [4.6, 1.4, 0], [2.6, 3.8, Math.PI], [4.6, 3.8, Math.PI]]) { const ch = new THREE.Group(); ch.position.set(x, 0, z); ch.rotation.y = r; G.add(ch);
+    for (const [x, z, r] of [[2.9, 1.4, 0], [4.3, 1.4, 0], [2.9, 3.8, Math.PI], [4.3, 3.8, Math.PI]]) { const ch = new THREE.Group(); ch.position.set(x, 0, z); ch.rotation.y = r; G.add(ch);
       const seat = RT.mesh(new THREE.BoxGeometry(0.8, 0.1, 0.8), panelM); seat.position.y = 0.95; ch.add(seat); const back = RT.mesh(new THREE.BoxGeometry(0.8, 1.0, 0.1), panelM); back.position.set(0, 1.45, -0.4); ch.add(back); }
     const lampG = new THREE.Group(); lampG.position.set(4.6, 1.61, 2.6); G.add(lampG);
     lampG.add(RT.mesh(new THREE.CylinderGeometry(0.12, 0.16, 0.06, 12), RT.metal('#b08a3a')));
@@ -148,7 +148,7 @@
     for (const s of [-1, 1]) { const g = RT.mesh(new THREE.BoxGeometry(120, 1, 50), grass, false); g.position.set(0, -0.5, s * 27.2); g.receiveShadow = true; G.add(g);
       const b = RT.mesh(new THREE.BoxGeometry(120, 0.2, 1.6), bankM, false); b.position.set(0, -0.35, s * 2.3); b.rotation.x = s * 0.55; G.add(b); }
     const bed = RT.mesh(new THREE.BoxGeometry(120, 0.2, 5), bankM, false); bed.position.y = -1.0; G.add(bed);
-    const water = new THREE.Mesh(new THREE.PlaneGeometry(120, 4.6), new THREE.MeshStandardMaterial({ color: '#0d1a2a', roughness: 0.08, metalness: 0.6 })); water.rotation.x = -Math.PI / 2; water.position.y = -0.55; G.add(water);
+    const water = new THREE.Mesh(new THREE.PlaneGeometry(120, 4.6), new THREE.MeshStandardMaterial({ color: '#0d1a2a', roughness: 0.08, metalness: 0.6 })); water.rotation.x = -Math.PI / 2; water.position.y = -0.55; G.add(water); water.userData.water = true;
     // the arched bridge across the creek (deck along z), with railings
     const woodM = new THREE.MeshStandardMaterial({ map: woodTex('#7a5a3a', 'rgba(0,0,0,0.25)', 8), roughness: 0.85 });
     const archY = (z) => 0.05 + 0.9 * Math.cos((z / 4.2) * Math.PI / 2);
@@ -161,17 +161,19 @@
     const trunkM = RT.plastic('#3a2a1e', { roughness: 1 }), leafM = RT.plastic('#2a4a2a', { roughness: 1 });
     const trees = [];
     for (let k = 0; k < 22; k++) { const side = k % 2 ? 1 : -1, x = (r() - 0.5) * 50, z = side * (5 + r() * 14); const t = new THREE.Group(); t.position.set(x, 0, z); G.add(t); trees.push(t);
-      t.add(RT.mesh(new THREE.CylinderGeometry(0.22, 0.3, 3.2, 6), trunkM).translateY(1.6)); for (let b = 0; b < 3; b++) { const s = RT.mesh(new THREE.IcosahedronGeometry(1.5 + r() * 0.6, 0), leafM); s.position.set((r() - 0.5) * 1.4, 3.6 + b * 0.8, (r() - 0.5) * 1.4); t.add(s); } }
+      t.add(RT.mesh(new THREE.CylinderGeometry(0.22, 0.3, 4.4, 6), trunkM).translateY(2.2)); for (let b = 0; b < 3; b++) { const rad = 1.5 + r() * 0.6, s = RT.mesh(new THREE.IcosahedronGeometry(rad, 0), leafM); s.position.set((r() - 0.5) * 1.4, 2.8 + rad + b * 0.8, (r() - 0.5) * 1.4); t.add(s); } }   // canopy above head height
     const lanternCols = ['#ff9a3a', '#ffcf5a', '#ff6a4a', '#ffb0c0', '#ffd890'];
     const glowM = (c) => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 1.8, roughness: 0.6, toneMapped: false });
     // strings of paper lanterns: from the bridge's end posts to the trees, sagging
     const lanterns = [];
-    const string = (a, b, n) => { const pts = []; for (let i = 0; i <= 20; i++) { const u = i / 20, p = a.clone().lerp(b, u); p.y -= Math.sin(u * Math.PI) * 0.9; pts.push(p); }
+    const string = (a, b, n, sag = 0.35) => { const pts = []; for (let i = 0; i <= 20; i++) { const u = i / 20, p = a.clone().lerp(b, u); p.y -= Math.sin(u * Math.PI) * sag; pts.push(p); }
       const line = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 20, 0.012, 3, false), RT.plastic('#2a2018')); G.add(line);
-      for (let i = 1; i < n; i++) { const u = i / n, p = a.clone().lerp(b, u); p.y -= Math.sin(u * Math.PI) * 0.9 + 0.22; const l = RT.mesh(new THREE.SphereGeometry(0.16, 10, 8), glowM(lanternCols[(i + n) % lanternCols.length]), false); l.scale.y = 1.25; l.position.copy(p); G.add(l); lanterns.push(l); } };
-    for (const s of [-1, 1]) for (const zz of [-4.2, 4.2]) { const t = trees[Math.floor(r() * trees.length)]; const a = V3(s * 1.25, archY(zz) + 1.15, zz), b = V3(s * 7 + (r() - 0.5) * 3, 3.6, zz + Math.sign(zz) * (3 + r() * 3)); string(a, b, 7); }
-    string(V3(-1.25, archY(0) + 1.15, 0), V3(-9, 3.8, -6), 9); string(V3(1.25, archY(0) + 1.15, 0), V3(9, 3.8, 6), 9);
-    string(V3(-12, 3.6, 6), V3(12, 3.6, 7), 14); string(V3(-12, 3.6, -7), V3(12, 3.6, -6), 14);
+      for (let i = 1; i < n; i++) { const u = i / n, p = a.clone().lerp(b, u); p.y -= Math.sin(u * Math.PI) * sag + 0.22; const l = RT.mesh(new THREE.SphereGeometry(0.16, 10, 8), glowM(lanternCols[(i + n) % lanternCols.length]), false); l.scale.y = 1.25; l.position.copy(p); G.add(l); lanterns.push(l); } };
+    // the strings hang from lantern poles on the bridge, high enough to walk under (lowest lantern ≈ 3.1)
+    const pole = (x, z) => { const y0 = archY(z), h = 3.55 - y0, m = RT.mesh(new THREE.BoxGeometry(0.12, h, 0.12), woodM); m.position.set(x, y0 + h / 2, z); G.add(m); return V3(x, 3.5, z); };
+    for (const s of [-1, 1]) for (const zz of [-4.2, 4.2]) { const t = trees[Math.floor(r() * trees.length)]; const a = pole(s * 1.25, zz), b = V3(s * 7 + (r() - 0.5) * 3, 3.9, zz + Math.sign(zz) * (3 + r() * 3)); string(a, b, 7); }
+    string(pole(-1.25, 0), V3(-9, 4.0, -6), 9); string(pole(1.25, 0), V3(9, 4.0, 6), 9);
+    string(V3(-12, 3.75, 6), V3(12, 3.75, 7), 14); string(V3(-12, 3.75, -7), V3(12, 3.75, -6), 14);
     // floating lanterns on the creek
     const floaters = [];
     for (let k = 0; k < 26; k++) { const f = new THREE.Group(); f.add(RT.mesh(new THREE.BoxGeometry(0.28, 0.24, 0.28), glowM(lanternCols[k % lanternCols.length]), false)); f.userData = { x: (r() - 0.5) * 40, z: (r() - 0.5) * 3.2, v: 0.12 + r() * 0.15, ph: r() * 6 }; G.add(f); floaters.push(f); }
@@ -205,7 +207,7 @@
     // the bed (head against the back wall), blanket, pillow; nightstand with a lamp; a chair beside the bed
     box(2.0, 0.5, 3.4, -0.8, 0.45, -1.2, woodM); box(2.1, 1.3, 0.15, -0.8, 0.95, -2.95, woodM);
     const mattress = box(1.9, 0.3, 3.2, -0.8, 0.85, -1.2, new THREE.MeshStandardMaterial({ color: '#f2eee6', roughness: 1 }));
-    const blanket = box(1.95, 0.12, 2.2, -0.8, 1.05, -0.65, new THREE.MeshStandardMaterial({ color: '#8a5a6a', roughness: 1 }));
+    const blanket = RT.mesh(RT.roundedBoxGeometry(1.95, 0.5, 2.3, 0.18, 3), new THREE.MeshStandardMaterial({ color: '#8a5a6a', roughness: 1 })); blanket.position.set(-0.8, 1.2, -0.7); blanket.userData.noClip = true; G.add(blanket);
     box(1.2, 0.22, 0.6, -0.8, 1.12, -2.5, new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 1 }));
     box(0.7, 0.8, 0.6, 0.7, 0.4, -2.5, woodM);
     const lamp = new THREE.Group(); lamp.position.set(0.7, 0.8, -2.5); G.add(lamp);
@@ -213,11 +215,11 @@
     const shade = RT.mesh(new THREE.CylinderGeometry(0.16, 0.3, 0.32, 14, 1, true), new THREE.MeshStandardMaterial({ color: '#fff0d0', emissive: '#ffc070', emissiveIntensity: 0.9, side: THREE.DoubleSide })); shade.position.y = 0.55; lamp.add(shade);
     const lampL = new THREE.PointLight('#ffc27a', 1.6, 9, 1.4); lampL.position.set(0.7, 1.5, -2.3); lampL.castShadow = true; G.add(lampL);
     const amb = new THREE.HemisphereLight('#c8d4f0', '#5a4030', 0.45); G.add(amb);
-    const chair = new THREE.Group(); chair.position.set(0.85, 0, -1.0); chair.rotation.y = -Math.PI / 2; G.add(chair);
+    const chair = new THREE.Group(); chair.position.set(1.05, 0, -1.0); chair.rotation.y = -Math.PI / 2; G.add(chair);
     const seat = RT.mesh(new THREE.BoxGeometry(0.9, 0.1, 0.9), woodM); seat.position.y = 0.88; chair.add(seat); const back = RT.mesh(new THREE.BoxGeometry(0.9, 1.0, 0.1), woodM); back.position.set(0, 1.38, -0.45); chair.add(back);
     const photo = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.4), new THREE.MeshStandardMaterial({ color: '#b89a72' })); photo.position.set(-2.4, 2.2, -D / 2 + 0.12); G.add(photo);
     const P = (x, y, z) => V3(x, y, z).add(at);
-    return { group: G, lights: [lampL, amb], spots: { BED: P(-0.8, 1.0, -1.2), PILLOW: P(-0.8, 1.15, -2.4), CHAIR: P(0.85, 0, -1.0) }, update() {}, setLit(on) { lampL.visible = amb.visible = on; } };
+    return { group: G, lights: [lampL, amb], spots: { BED: P(-0.8, 1.0, -1.2), PILLOW: P(-0.8, 1.15, -2.4), CHAIR: P(1.05, 0, -1.0), MATTRESS_TOP: 1.0, CHAIR_TOP: 0.93 }, update() {}, setLit(on) { lampL.visible = amb.visible = on; } };
   }
 
 
@@ -241,8 +243,12 @@
     box(2.6, 3.4, 0.12, 0, 1.9, 0.04, RT.plastic('#4a2a1a', { roughness: 0.7 })); box(0.06, 3.3, 0.14, 0, 1.9, 0.1, RT.metal('#c9a24a'));
     for (const x of [-1.8, 1.8]) box(0.5, 4.6, 0.5, x, 2.3, 0.3, trimM);
     for (let k = 0; k < 3; k++) box(4.4 - k * 0.3, 0.2, 1.2 - k * 0.3, 0, 0.1 + k * 0.2, 0.9 - k * 0.15, trimM);
-    const signT = RT.canvasTexture(512, 96, (g) => { g.fillStyle = '#1e2a22'; g.fillRect(0, 0, 512, 96); g.fillStyle = '#e8c870'; g.font = '800 54px "DejaVu Serif", Georgia, serif'; g.textAlign = 'center'; g.fillText('HOLLOW BAY LIBRARY', 256, 66); });
-    const sign = new THREE.Mesh(new THREE.PlaneGeometry(5.4, 1.0), new THREE.MeshStandardMaterial({ map: signT, roughness: 0.6 })); sign.position.set(0, 4.75, 0.2); G.add(sign);
+    const signT = RT.canvasTexture(512, 224, (g) => { g.fillStyle = '#1e2a22'; g.fillRect(0, 0, 512, 224); g.strokeStyle = '#c9a24a'; g.lineWidth = 8; g.strokeRect(10, 10, 492, 204);
+      g.fillStyle = '#e8c870'; g.textAlign = 'center';
+      const fit = (txt, px, y) => { g.font = `800 ${px}px "DejaVu Serif", Georgia, serif`; const w = g.measureText(txt).width; if (w > 440) g.font = `800 ${Math.floor(px * 440 / w)}px "DejaVu Serif", Georgia, serif`; g.fillText(txt, 256, y); };   // always inside the frame
+      fit('HOLLOW BAY', 66, 98); fit('LIBRARY', 60, 176); });
+    box(3.0, 1.38, 0.1, 0, 4.55, 0.33, darkM);
+    const sign = new THREE.Mesh(new THREE.PlaneGeometry(2.9, 1.27), new THREE.MeshStandardMaterial({ map: signT, roughness: 0.6 })); sign.position.set(0, 4.55, 0.385); G.add(sign);
     // ivy patches
     const ivyM = new THREE.MeshStandardMaterial({ color: '#3d6a30', roughness: 1 }), r = RT.rng(5);
     for (let k = 0; k < 160; k++) { const x = (r() < 0.5 ? -1 : 1) * (5.6 + r() * 1.4), y = r() * 8.5; const l = RT.mesh(new THREE.IcosahedronGeometry(0.18 + r() * 0.12, 0), ivyM, false); l.position.set(x, y, 0.15 + r() * 0.1); G.add(l); }

@@ -111,7 +111,7 @@ All humans use the classic blocky build (one-piece torso, arms and legs; hands a
 
 ## Look sheet: out/midnight-sea/once-look.jpg
 
-## Stage 4 · Scene plan (APPROVED)
+## Stage 4 · Scene plan (APPROVED; rendered: out/midnight-sea/once-with-cover.mp4)
 62 scenes (about 1.5–3 s each) + end card, about 140 s. Times are estimates; they lock to the voice file.
 Wide shots establish every place; medium two-shots for Nara and Juno; close-ups only on the key beats (the silent lips, the Book, "I love you", the notebook).
 

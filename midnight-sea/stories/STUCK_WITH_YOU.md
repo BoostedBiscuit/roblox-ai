@@ -208,3 +208,12 @@ Emotional arc: wonder (the rule) → warmth (Nara and Juno) → letdown (no thre
 | END | (music only) | "STUCK WITH YOU" + "Follow for more." over the snowy town | Hold | 3.0 |
 
 Music: the dreamcore track at 50 % under scenes 1–59. LOVE SONG (the user's love_song.mp3, about a 10–13 s clip): it fades in on "Guess you're stuck with me" (scene 60) as the dreamcore fades out, plays under scenes 60–64 (dipping under the narrator) and swells into the end card, fading out with the video. Which part of the song (file: midnight-sea/audio/music/love_song.mp3, 3:49): CHOSEN: C, from 3:00 (the final big part). It dips under the narrator on the last lines and plays full over the end card.
+
+## YouTube version (love song removed)
+
+YouTube Shorts blocked the video: its copyright check matched `love_song.mp3`.
+`out/midnight-sea/stuck-yt.mp4` and `stuck-yt-with-cover.mp4` use only dreamcore, which plays through the ending. To rebuild them, use this cue sheet and then run `--audio-only` and `--cover 1`:
+
+    0.00    music:dreamcore           0.50    from=0 fadein=1.0 duck=0.75 fadeout=144.0-145.6
+
+The original version, with the love song from 129.3 s, is unchanged in `stuck.mp4` and `stuck-with-cover.mp4`.

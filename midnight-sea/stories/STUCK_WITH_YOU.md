@@ -217,3 +217,12 @@ YouTube Shorts blocked the video: its copyright check matched `love_song.mp3`.
     0.00    music:dreamcore           0.50    from=0 fadein=1.0 duck=0.75 fadeout=144.0-145.6
 
 The original version, with the love song from 129.3 s, is unchanged in `stuck.mp4` and `stuck-with-cover.mp4`.
+
+## Instrumental version (made at your request)
+
+`out/midnight-sea/stuck-yt-instrumental.mp4` and `stuck-yt-instrumental-with-cover.mp4` use `love_song_instrumental.mp3`, the instrumental you uploaded. It is the same song as `love_song.mp3` without the vocals, so YouTube may still block it.
+To rebuild, keep the dreamcore line from the original cue sheet and change the love song line to:
+
+    129.30  music:love_song_instrumental 0.60 from=177.8 fadein=1.6 duck=0.55
+
+Then run `--audio-only` and `--cover 1`.

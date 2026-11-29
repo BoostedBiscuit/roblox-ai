@@ -206,3 +206,5 @@ Emotional arc: wonder (the rule) → warmth (Nara and Juno) → letdown (no thre
 | 63 | "In this town, the thread ties itself in your person's knot." | Dusk: Nara and Juno walk across the frozen lake, a glowing thread between their wrists | Wide | 2.6 |
 | 64 | "I'd been wearing his since I was five." | Close on their joined wrists (old string over the thread), then the camera rises over Pinecrest | Insert → aerial rise | 2.6 |
 | END | (music only) | "STUCK WITH YOU" + "Follow for more." over the snowy town | Hold | 3.0 |
+
+Music: the dreamcore track at 50 % under scenes 1–59. LOVE SONG (the user's love_song.mp3, about a 10–13 s clip): it fades in on "Guess you're stuck with me" (scene 60) as the dreamcore fades out, plays under scenes 60–64 (dipping under the narrator) and swells into the end card, fading out with the video. Which 10 s of the song: chosen when the file arrives (a warm part, not mid-word).

@@ -1,7 +1,8 @@
 // Narration with ElevenLabs (the channel's voice; the free Kokoro version is kept as scripts/voice-kokoro.mjs).
 // Usage: node scripts/voice.mjs ep2 [voice_id] [speed]        add --dry to only count the characters (nothing is sent)
 // Voice + settings: voice.json. Key: ELEVENLABS_API_KEY (never written to any file).
-// Reads episodes/<ep>/shots.json (each shot: "text", optional "say" = how it is spoken, "_" joins words, e.g. "eighteen_seventy-five" for "1875"),
+// Reads episodes/<ep>/shots.json (each shot: "text", optional "say" = how it is spoken, "_" joins words, e.g. "eighteen_seventy-five" for "1875",
+//   optional "pause" = extra seconds of silence after the shot, no credits),
 // writes (same files as the Kokoro version, so the rest of the skill is unchanged):
 //   public/<ep>/voice.wav       the whole narration, no dead air (gap between lines from voice.json)
 //   episodes/<ep>/timing.json   per shot: start, end (s) + per word: start, end (for one-word captions), from ElevenLabs' own timestamps
@@ -88,8 +89,9 @@ for (const j of jobs) {
     timing.push({ id: c.p.s.id, start: +(t + c.at).toFixed(3), end: +(t + end).toFixed(3), words: ws });
     console.log(c.p.s.id, (end - c.at).toFixed(2) + "s", c.p.s.text);
   });
-  parts.push(x, new Float32Array(Math.round(GAP * SR)));
-  t += dur + GAP;
+  const pause = Number(j.parts[j.parts.length - 1].s.pause || 0);   // "pause": extra seconds of silence after this shot (e.g. after "Alam mo ba?")
+  parts.push(x, new Float32Array(Math.round((GAP + pause) * SR)));
+  t += dur + GAP + pause;
 }
 const all = new Float32Array(parts.reduce((n, p) => n + p.length, 0)); let o = 0; for (const p of parts) { all.set(p, o); o += p.length; }
 const k = 0.89 / (all.reduce((m, v) => Math.max(m, Math.abs(v)), 0) || 1);   // peak -1 dB

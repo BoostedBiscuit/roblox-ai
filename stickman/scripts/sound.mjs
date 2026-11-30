@@ -1,10 +1,12 @@
 // Music + ambience + sound effects, all made in code (free, no licence worries).
 // Usage: node scripts/sound.mjs ep1   -> public/ep1/bed.wav (everything except the voice)
-// Music styles ("mood" in sound.json): none = light pizzicato · "eerie" · "musicbox" · "heartbeat" · "piano" · "dark"
+// Uploaded music: "musicFile": "audio/music/song.mp3" (+ "musicFrom": seconds to skip), looped if short. Otherwise
+// music styles ("mood" in sound.json): none = light pizzicato · "eerie" · "musicbox" · "heartbeat" · "piano" · "dark"
 // Reads episodes/<ep>/timing.json (shot start times) and episodes/<ep>/sound.json:
 //   { "bpm": 108, "key": "D", "music": 0.16, "amb": { "<shot id>": "wind" | "pub" | "room" | "desk" },
 //     "sfx": [ { "shot": 12, "at": 0.9, "type": "coin" }, ... ] }
 import fs from "node:fs";
+import { spawnSync as run } from "node:child_process";
 import path from "node:path";
 
 const ep = process.argv[2] || "ep1";
@@ -43,7 +45,13 @@ const beat = 60 / (S.bpm || 108);
 const mus = { L: new Float32Array(N), R: new Float32Array(N) };
 const addM = (buf, t0, g, pan = 0) => { const o = Math.round(t0 * SR); for (let i = 0; i < buf.length && o + i < N; i++) { mus.L[o + i] += buf[i] * g * (1 - Math.max(0, pan)); mus.R[o + i] += buf[i] * g * (1 + Math.min(0, pan)); } };
 let mel = 4;
-if (S.mood === "musicbox") {   // a broken music box: a minor lullaby (harmonic minor), a little out of tune and wobbling, over a low drone
+if (S.musicFile) {   // the owner's uploaded track instead of code-made music: "musicFile": "audio/music/x.mp3", "musicFrom": seconds to skip
+  const bin = run("ffmpeg", ["-version"]).status === 0 ? ["ffmpeg"] : ["npx", "remotion", "ffmpeg"];
+  const r = run(bin[0], [...bin.slice(1), "-v", "error", "-ss", String(S.musicFrom || 0), "-stream_loop", "-1", "-i", S.musicFile, "-t", String(total), "-af", "loudnorm=I=-16:TP=-2", "-ac", "2", "-ar", String(SR), "-f", "f32le", "-"], { maxBuffer: 1 << 30 });
+  if (r.status !== 0) throw new Error("could not read " + S.musicFile + ": " + r.stderr);
+  const f = new Float32Array(r.stdout.buffer, r.stdout.byteOffset, r.stdout.length / 4);
+  for (let i = 0; i < N && 2 * i + 1 < f.length; i++) { mus.L[i] += f[2 * i]; mus.R[i] += f[2 * i + 1]; }
+} else if (S.mood === "musicbox") {   // a broken music box: a minor lullaby (harmonic minor), a little out of tune and wobbling, over a low drone
   const box = (f, dur = 1.4) => { const n = Math.round(dur * SR), o = new Float32Array(n); for (let i = 0; i < n; i++) { const t = i / SR, w = 1 + 0.006 * Math.sin(2 * Math.PI * 0.6 * t);
     o[i] = (Math.sin(2 * Math.PI * f * w * t) + 0.45 * Math.sin(2 * Math.PI * f * 3.01 * t) * Math.exp(-t * 9) + 0.25 * Math.sin(2 * Math.PI * f * 5.4 * t) * Math.exp(-t * 14)) * Math.exp(-t * 3.5) * Math.min(1, t * 900); } return o; };
   const bars = [[0, 3, 7, 12, 10, 7, 3, 7], [-4, 0, 3, 8, 7, 3, 0, 3], [-7, -4, 0, 5, 3, 0, -4, 0], [-5, -1, 2, 7, 5, 2, -1, 2]];

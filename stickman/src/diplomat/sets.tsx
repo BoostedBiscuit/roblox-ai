@@ -27,6 +27,8 @@ export const LOOKS: Record<string, Look> = {
   warDusk: { sky: sky("#1a1f33", "#3a4058", "#6a6f80", "#4a5068", true), fog: "#444a60", fogNear: 14, fogFar: 80,
     sun: { pos: [-10, 14, 10], color: "#aab4d8", intensity: 1.0, shadow: 34 }, hemi: { sky: "#7a86a8", ground: "#2a2438", intensity: 0.6 },
     ambient: 0.1, exposure: 1.2, aperture: 0.45, warm: "#e0c0a0", cool: "#3a4a8a", vignette: 0.75, saturation: 0.5 },
+  opener: { fog: "#FFC93C", fogNear: 30, fogFar: 90, sun: { pos: [3, 8, 6], color: "#fff4e0", intensity: 2.2, shadow: 6 }, hemi: { sky: "#fff2d0", ground: "#c88a2a", intensity: 1.0 },
+    ambient: 0.15, exposure: 1.0, aperture: 0.2, warm: "#ffb070", cool: "#a86a2a", vignette: 0.3, saturation: 1.1 },
   park: { sky: sky("#2f6fd6", "#6fa6f0", "#cfe2ff", "#ffffff"), fog: "#c6d8f0", fogNear: 40, fogFar: 170,
     sun: { pos: [16, 18, 12], color: "#ffe2b8", intensity: 3.3, shadow: 34 }, hemi: { sky: "#a8c8ff", ground: "#5a7a4a", intensity: 1.05 },
     ambient: 0.1, exposure: 1.05, aperture: 0.4, warm: "#ffb070", cool: "#5a3fc8", vignette: 0.45, saturation: 1.22 },
@@ -338,5 +340,14 @@ export const Marker: React.FC<{ pos: V3 }> = ({ pos }) => (
     <Box size={[1.5, 1.9, 0.12]} pos={[0, 1.9, 0.12]} rot={[-0.08, 0, 0]} color="#1f3a2a" />
     <Sign lines={["DOMINICAN HILL"]} pos={[0, 2.55, 0.22]} w={1.3} h={0.32} bg="#1f3a2a" fg="#e9d79a" />
     {Array.from({ length: 7 }).map((_, i) => <Box key={i} size={[i % 3 === 2 ? 0.8 : 1.15, 0.05, 0.02]} pos={[0, 2.25 - i * 0.16, 0.2]} color="#c9b87a" shadow={false} />)}
+  </group>
+);
+
+// the channel opener ("Alam mo ba?"): the mascot on his own yellow, like the profile picture
+export const Opener: React.FC<{ children?: React.ReactNode }> = ({ children }) => (
+  <group>
+    <mesh position={[0, 4, -4]}><planeGeometry args={[60, 30]} /><meshStandardMaterial color="#FFC93C" emissive="#FFC93C" emissiveIntensity={0.5} /></mesh>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[60, 60]} /><meshStandardMaterial color="#f5bd36" /></mesh>
+    {children}
   </group>
 );

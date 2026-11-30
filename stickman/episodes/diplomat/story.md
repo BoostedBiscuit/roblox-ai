@@ -5,6 +5,7 @@ Channel rules: one mascot (the only character on screen), Tagalog, the Filipino 
 
 ## Script
 
+Alam mo ba?
 Ang sikat na "haunted" na hotel sa Baguio… labing-apat na taon lang pala naging hotel.
 Nagsimula ito noong 1913, sa tuktok ng Dominican Hill.
 Nagpatayo ang mga paring Dominikano ng bahay-pahingahan, para sa mga pari at madre.

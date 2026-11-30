@@ -1,8 +1,7 @@
 {
- "mood": "eerie",
  "key": "A",
  "bpm": 72,
- "music": 0.15,
+ "music": 0.6,
  "amb": {
   "1": "wind",
   "2": "wind",
@@ -108,5 +107,8 @@
    "type": "ding"
   }
  ],
- "lufs": -14
+ "lufs": -14,
+ "musicFile": "audio/music/creepy_song.mp3",
+ "musicFrom": 3.0,
+ "bedDb": 15
 }

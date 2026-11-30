@@ -6,7 +6,7 @@ import { Toon } from "../engine/Toon";
 import type { ToonPose } from "../engine/draw";
 import { Box, Sign, Cyl } from "../engine/kit";
 import { MASCOT } from "../channel/mascot";
-import { Hill, Corridor, Lobby, Marker, LOOKS, inside } from "./sets";
+import { Hill, Corridor, Lobby, Marker, Opener, LOOKS, inside } from "./sets";
 
 export type Shot = { look: Look; cam: CamKeys; focus: number; Body: React.FC<{ dur: number }> };
 const useT = () => { const f = useCurrentFrame(); const { fps } = useVideoConfig(); return f / fps; };
@@ -26,6 +26,9 @@ const Chained: React.FC = () => (
 );
 
 export const SHOTS: Record<number, Shot> = {
+  // 0 · the channel opener: "Alam mo ba?" (the mascot close-up on his yellow, curious face)
+  0: { look: L.opener, focus: 2.3, cam: { from: [0, 1.3, 3.0], to: [0, 1.36, 2.2], lookFrom: [0, 1.05, 0], lookTo: [0, 1.12, 0], fov: 45, ease: "out" },
+    Body: B(() => <Opener><Me pos={[0, 0, 0]} pose={{ eyes: "curious", talk: true, armR: "point" }} /></Opener>) },
   // 1–2 · today: the dark hotel on the hill, the mascot at the gate
   1: { look: L.ruin, focus: 30, cam: { from: [24, 14, 62], to: [9, 5.5, 33], lookFrom: [0, 4, 2], lookTo: [0, 4.2, 8], fov: 55, ease: "out" },
     Body: B(() => <Hill era="ruin"><Me pos={[1.2, 0, 18.4]} pose={{ eyes: "curious", mouth: "o" }} /></Hill>) },

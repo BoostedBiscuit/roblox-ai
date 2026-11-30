@@ -61,7 +61,7 @@ Fair clues for the twist:
 
 End card: THE REAPING TRIALS · EPISODE 5 · TEN SECONDS · COMING SOON · Follow so you don't miss it.
 
-## Stage 3 · Characters & world (DRAFT, waiting for approval)
+## Stage 3 · Characters & world (APPROVED)
 Look sheet: `out/reaping-trials/ep4-look.jpg` (page: `previews/ep4-look.html`, shots: `node reaping-trials/tools/ep4-look.js <outDir> <views.json>`).
 
 **Cast** (same models as episodes 1–3)
@@ -86,6 +86,92 @@ Look sheet: `out/reaping-trials/ep4-look.jpg` (page: `previews/ep4-look.html`, s
 - New: the Farm Road at dawn, with Juno's trap: cut wheat stuck into straw over the road so the field seems to run on, a narrow trail through it, a scuffed patch at Rhea's feet where the dirt road shows; when the bell is about to ring the road glows red under the straw.
 
 **Light**: Arena night (episode 3), the kitchen at night (almost dark; the lamp does the lighting, a thin moonbeam through the back window), and dawn (low warm sun, pink-gold sky).
+
+## Stage 4 · Scene plan (DRAFT, waiting for approval)
+About 1:55–2:05 with the end card (times are set from the real voice later). Narrator captions as in episodes 1–3 (`*word*` = yellow).
+Transitions: glides and dissolves; dips only at the place changes. Faces stay medium-size (no giant face close-ups).
+**P** = the lamp on screen (product).
+
+### Part 1 · The light (lines 1–6, night)
+| # | Line | Shot |
+|---|---|---|
+| 1 | 1 "In this town?" | Night drone high over the Arena under the glowing dome; far away, one cool-white light: Rhea's house. Glide down. **P** (the glow) |
+| 2 | 1 "…is *bait.*" | Push in over the wheat to the lit window. **P** |
+| 3 | 2 "My name is Rhea Vance…" | The barn door (where episode 3 ended): Rhea stands up from her hay bale, Juno beside her. |
+| 4 | 2 "…called my name." | Over Rhea's shoulder across the dark field to the distant window. |
+| 5 | 3 Pip: "Rhea? Is that you?" | The house, wider; the voice sounds faintly like a radio (a fair clue). |
+| 6 | 4 Juno: "Rhea, wait… It's a *trap.*" | Side two-shot: Juno grabs Rhea's arm. |
+| 7 | 5 "I didn't care. I ran." | Rhea pulls free and runs into the wheat; low camera in the stalks as she passes. |
+| 8 | 6 "Juno followed me…" | Tracking behind both, running through moonlit wheat, dome lines overhead. |
+| 9 | 6 "…every row looked the same." | Straight down from high above: two tiny figures in a sea of dark wheat, the light ahead. |
+
+### Part 2 · The house (lines 7–14)
+| # | Line | Shot |
+|---|---|---|
+| 10 | 7 "The front door was open." | Porch: the door ajar, cool light spilling out; Rhea steps up. Dissolve inside. |
+| 11 | 7 "…coming from the kitchen." | From behind Rhea in the doorway: the kitchen glowing. **P** |
+| 12 | 8 "A little white lamp, hanging on the hook where Mom always hangs hers." | **Product hero, about 3 s:** slow push-in and half orbit around the lamp on its hook, then tilt down to Rhea looking up at it. **P** |
+| 13 | 9 "But Pip wasn't there." | Wide: empty chairs, Pip's drawing "ME + RHEA" on the wall. **P** (hanging, top of frame) |
+| 14 | 9 "Just a walkie-talkie on the table." | The walkie on the table, its red LED dark. |
+| 15 | 10 Pip (radio): "Rhea… what if they pick me?" | The LED blinks with the voice; Rhea's reaction (medium shot). |
+| 16 | 11 "That was the morning of the Choosing. Word for word." | **Memory:** a soft, faded sunrise shot of Rhea and Pip in the wheat (episode 1's morning, same line). |
+| 17 | 11 "The Capital records *everything.*" | Back in the kitchen: slow push to a tiny Capital camera on the top shelf, red dot watching. (New little prop.) |
+| 18 | 12 "And Juno didn't even look surprised." | Juno in the doorway, calm, eyes on the walkie, then on Rhea. |
+| 19 | 13 Dax: "Knock, knock, farm girl." | Outside: Dax steps onto the porch from the dark and knocks twice with his sword hilt. |
+| 20 | 14 "Dax. Right outside the door." | Inside: Rhea and Juno freeze, heartbeat. |
+
+### Part 3 · The lamp (lines 15–20)
+| # | Line | Shot |
+|---|---|---|
+| 21 | 15 "I clicked the lamp down to its lowest light." | Rhea lifts the lamp off the hook, *click*: the room drops to dim. **P** (low) |
+| 22 | 15 "Just enough to see Juno's face." | Both crouched by the counter, faces softly lit by the lamp in Rhea's hand. **P** (low) |
+| 23 | 16 Juno: "Back window. It's already open." | Juno points; the back window, curtains moving in the breeze. |
+| 24 | 17 "The door creaked open." | The door swings in slowly; Dax's shape in the doorway. |
+| 25 | 17 "Dax stepped in, sword first." | Low angle: the sword tip enters the frame first, then Dax. |
+| 26 | 18 "I clicked the lamp twice." | Rhea's hand, *click, click*. **P** |
+| 27 | 18 "Full brightness. Right in his eyes." | From Dax's side: Rhea thrusts the lamp up, it blazes to full, white flash. **P** (full) |
+| 28 | 19 Dax: "Argh! I can't see!" | Dax shields his eyes and stumbles back into the door frame, lit bright white. |
+| 29 | 20 "We dove out the window…" | Outside the back of the house: Rhea then Juno dive out of the window, the lamp in Rhea's hand. **P** |
+| 30 | 20 "…until we reached the windmill." | They run across the grass toward the windmill, the lamp bobbing. **P** (low) |
+
+### Part 4 · The windmill (lines 21–23, night)
+| # | Line | Shot |
+|---|---|---|
+| 31 | 21 "That night, Juno told me about her little sister, Ivy." | Wide: the two sit at the foot of the windmill, the lamp on low between them, the fan turning slowly. **P** |
+| 32 | 21 "Eight years old. Scared of the dark." | Juno, medium shot, sad, lit by the lamp. |
+| 33 | 22 Juno: "Ivy would love that lamp." | The lamp on the ground glowing; Juno's hand near it. **P** |
+| 34 | 23 "Later, something crackled inside her bag." | Later: Juno asleep; her backpack beside her, a faint red blink inside. |
+| 35 | 23 "…just static from the dome." | Juno half awake, shrugging at the dome's shimmering lines. |
+
+### Part 5 · The shortcut (lines 24–30, dawn)
+| # | Line | Shot |
+|---|---|---|
+| 36 | 24 "At sunrise, Juno found us a shortcut back to the barn." | The sky turns pink over the windmill and the field; Juno points west. |
+| 37 | 24 "Straight through the wheat." | Behind them on the narrow trail through the wheat; Rhea carries the lamp (off). **P** |
+| 38 | 25 "Then I saw it, sticking out of her bag." | Rhea's view: Juno's backpack ahead, push in. |
+| 39 | 25 "A walkie-talkie. The twin of the one in my kitchen." | The walkie in the pack; a quick dissolve to the kitchen walkie and back (same shape). |
+| 40 | 26 Vire (radio): "Well done, Juno. The bell rings in ten seconds." | The pack walkie's LED blinks; Juno stops walking. |
+| 41 | 27 "I looked down." | From above, Rhea looks at her feet. |
+| 42 | 27 "Under the straw… was the *road.*" | Her foot scuffs the straw: the dirt road shows, and it starts to glow red. |
+| 43 | 27 "She'd hidden it… Traps." | Crane up: the straw patch lies across the road, which runs straight on north and south; Juno has stepped off into the real wheat. |
+| 44 | 28 Rhea: "Juno… what did you do?" | Rhea, medium shot, hurt. |
+| 45 | 29 Juno: "I'm sorry, Rhea. He has my *sister.*" | Juno, medium shot, the walkie in her hand. |
+| 46 | 30 "And the bell began to ring." | The bell tower far away swings; the red glow races along the roads toward Rhea; slow push in on her standing on the glowing road, the lamp in her hand. **P** |
+| 47 | end card | THE REAPING TRIALS · EPISODE 5 · TEN SECONDS · COMING SOON · Follow so you don't miss it. Over a slow drone shot of the field. |
+
+The lamp is on screen in 20 of the 47 shots, with one 3-second hero moment (12) and both brightness tricks (21–22 and 26–28).
+
+### Sound (your files only)
+- Music: `dreamcore` at 50 % under the whole episode, dipping under the voice (series rule).
+- Night: `wind_night`; dawn: `wind_wheat`, `birds_morning`; the dome: `forcefield_hum` (low).
+- Running: `running_steps`, `footsteps_grass`. Knocks: `body_thump` ×2. Lamp clicks: `trap_click` (×1 at line 15, ×2 at line 18). Walkie key: `mic_tap`.
+- Tension: `heartbeat` (lines 14 and 27), `braam_hit` (line 11 "records everything", line 27 the road), `riser` (line 26), `bell_noon` (line 30), `title_boom` (end card), `whoosh` on the big moves.
+- Walkie voices (lines 3, 10, 26): the same Adam recording with a radio filter (processing only, no new sound file).
+- Not in your files: a door creak and radio static. Those moments use the sounds above; if you upload a creak or a static sound, I'll use them.
+
+### Thumbnails (two options, as before)
+1. Rhea on the glowing red road at dawn, Juno behind her holding the walkie: **"SHE BETRAYED ME?!"**
+2. The lamp blazing at full in Dax's face: **"ONE CLICK."**
 
 ## Product notes
 - The look is copied from the listing photo: a white tube, blue end caps, a blue loop handle on top. No brand name is shown on the listing, so none appears on screen.

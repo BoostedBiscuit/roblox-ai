@@ -229,7 +229,8 @@
     const fence = (x0, z0, x1, z1) => { const n = Math.max(1, Math.round(Math.hypot(x1 - x0, z1 - z0) / 2.6)), ang = Math.atan2(x1 - x0, z1 - z0), L = Math.hypot(x1 - x0, z1 - z0) / n;
       for (let k = 0; k <= n; k++) { const x = lerp(x0, x1, k / n), z = lerp(z0, z1, k / n); B.add(railM, boxG(0.2, 1.25, 0.2), M(x, 0.62, z, 0, 0, (RT.hash(k + x) - 0.5) * 0.08)); }
       for (const y of [0.55, 1.0]) for (let k = 0; k < n; k++) { const x = lerp(x0, x1, (k + 0.5) / n), z = lerp(z0, z1, (k + 0.5) / n); B.add(railM, boxG(0.12, 0.12, L + 0.15), M(x, y + (RT.hash(k * 3 + y) - 0.5) * 0.06, z, 0, ang, 0)); } };
-    fence(FIELD.x0, FIELD.z0, -6, FIELD.z0); fence(10, FIELD.z0, FIELD.x1, FIELD.z0); fence(FIELD.x1, FIELD.z0, FIELD.x1, 47.5); fence(FIELD.x1, 58.5, FIELD.x1, FIELD.z1);   // (open gaps: where the square meets the field, and a broken stretch by the ditch)
+    fence(FIELD.x0, FIELD.z0, -6, FIELD.z0); fence(10, FIELD.z0, FIELD.x1, FIELD.z0); fence(FIELD.x1, FIELD.z0, FIELD.x1, 47.5);
+    if (o.strawRoad) { fence(FIELD.x1, 58.5, FIELD.x1, o.strawRoad.z0 - 1.5); fence(FIELD.x1, o.strawRoad.z1 + 1.5, FIELD.x1, FIELD.z1); } else fence(FIELD.x1, 58.5, FIELD.x1, FIELD.z1);   // (open gaps: where the square meets the field, and a broken stretch by the ditch)
     const DITCH = { x: 35.6, z0: 30, z1: 90 };                                                    // a shallow drainage ditch between the fence and the Farm Road
     const ditchM = RT.plastic('#7a6040', { roughness: 0.95 });
     B.add(ditchM, boxG(1.4, 0.06, DITCH.z1 - DITCH.z0), M(DITCH.x, -0.35, (DITCH.z0 + DITCH.z1) / 2));
@@ -326,9 +327,50 @@
     // the far fields beyond the town (more wheat to the horizon, sparser)
     for (let i = 0; i < 9000; i++) { const x = -260 + r() * 520, z = 200 + r() * 160; pts.push([x, z]); }
     for (let i = 0; i < 6000; i++) { const x = -260 + r() * 150, z = 14 + r() * 190; if (!onRoad(x, z) && x < -105) pts.push([x, z]); }
+    // Episode 4: Juno's trap. Cut wheat stuck into straw over a stretch of the Farm Road, so the field seems to run on;
+    // a narrow trail (her "shortcut") crosses it at STRAW.zc
+    let STRAW = null;
+    if (o.strawRoad) {
+      const sr = RT.rng(4404), S0 = o.strawRoad; STRAW = { x0: 33.6, x1: 43.2, z0: S0.z0, z1: S0.z1, zc: (S0.z0 + S0.z1) / 2, x: 38, trail: S0.trail ?? 0.75 };
+      for (let x = STRAW.x0 + 0.3; x < STRAW.x1; x += 0.8) for (let z = STRAW.z0 + 0.3; z < STRAW.z1; z += 0.8) {
+        const jx = x + (sr() - 0.5) * 0.6, jz = z + (sr() - 0.5) * 0.6;
+        if (Math.abs(jz - STRAW.zc) < STRAW.trail) continue;
+        if (jx > 41.5 && sr() < (jx - 41.5) / 1.7) continue;
+        STRAW.pts = STRAW.pts || []; STRAW.pts.push([jx, jz]);
+      }
+    }
     const wheat = new THREE.InstancedMesh(cardG, wheatM, pts.length);
     pts.forEach(([x, z], i) => { dm.position.set(x, ground(x, z) - 0.05, z); dm.rotation.set(0, r() * 3.14, 0); const s = 0.85 + r() * 0.35; dm.scale.set(s, 0.9 + r() * 0.35, s); dm.updateMatrix(); wheat.setMatrixAt(i, dm.matrix); c.setHSL(0.11 + r() * 0.025, 0.6 + r() * 0.2, 0.7 + r() * 0.14); wheat.setColorAt(i, c); });
     wheat.instanceColor.needsUpdate = true; wheat.receiveShadow = true; wheat.castShadow = false; G.add(wheat);
+    if (STRAW) {
+      // the trail carries on into the real field (those stalks are hidden, not removed, so the random numbers stay the same)
+      pts.forEach(([x, z], i) => { if (x > FIELD.x1 - 16 && x < FIELD.x1 + 1 && Math.abs(z - STRAW.zc) < STRAW.trail) { wheat.getMatrixAt(i, dm.matrix); dm.matrix.decompose(dm.position, dm.quaternion, dm.scale); dm.scale.set(0, 0, 0); dm.updateMatrix(); wheat.setMatrixAt(i, dm.matrix); } });
+      wheat.instanceMatrix.needsUpdate = true;
+      const fr = RT.rng(4406), fp = STRAW.pts || [], fake = new THREE.InstancedMesh(cardG, wheatM, Math.max(1, fp.length));
+      fp.forEach(([x, z], i) => { dm.position.set(x, ground(x, z) + 0.02, z); dm.rotation.set(0, fr() * 3.14, 0); const sc = 0.85 + fr() * 0.35; dm.scale.set(sc, 0.9 + fr() * 0.35, sc); dm.updateMatrix(); fake.setMatrixAt(i, dm.matrix); c.setHSL(0.11 + fr() * 0.025, 0.6 + fr() * 0.2, 0.7 + fr() * 0.14); fake.setColorAt(i, c); });
+      if (fake.instanceColor) fake.instanceColor.needsUpdate = true; fake.receiveShadow = true; G.add(fake);
+    }
+    if (STRAW) {
+      const sr = RT.rng(4405), SW = STRAW.x1 - STRAW.x0, SL = STRAW.z1 - STRAW.z0;
+      const strawTex = RT.canvasTexture(512, 512, (g) => {
+        g.clearRect(0, 0, 512, 512);
+        for (let i = 0; i < 3800; i++) {
+          const x = sr() * 512, y = sr() * 512, a = (sr() - 0.5) * 1.2 + (sr() < 0.5 ? 0 : Math.PI / 2), l = 8 + sr() * 22, v = 170 + sr() * 70;
+          const hx = (x / 512) * SW + STRAW.x0, hz = (y / 512) * SL + STRAW.z0;
+          const hR = (o.strawRoad.holeR ?? 0.8) + sr() * 0.12, ex = hx + Math.cos(a) * l * SW / 512, ez = hz + Math.sin(a) * l * SL / 512, hX = o.strawRoad.holeX ?? 38.4;
+          if (Math.hypot(hx - hX, hz - STRAW.zc) < hR || Math.hypot(ex - hX, ez - STRAW.zc) < hR || Math.hypot((hx + ex) / 2 - hX, (hz + ez) / 2 - STRAW.zc) < hR) continue;
+          g.strokeStyle = `rgba(${v | 0},${(v * 0.8) | 0},${(v * 0.42) | 0},${0.75 + sr() * 0.25})`; g.lineWidth = 1.6 + sr() * 1.6;
+          g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke();
+        }
+      });
+      const strawM = new THREE.MeshStandardMaterial({ map: strawTex, alphaTest: 0.35, transparent: false, roughness: 0.9, side: THREE.DoubleSide });
+      // the ground has a small bump here that sits above the road, so a strip of the same (glowing) road surface goes under the straw
+      const rp = new THREE.Mesh(new THREE.PlaneGeometry(4.0, 44), roadM); rp.rotation.x = -Math.PI / 2; rp.position.set(38, 0.12, STRAW.zc); rp.receiveShadow = true; G.add(rp);
+      for (const [dy, sx] of [[0.15, 0], [0.175, 0.37]]) {
+        const sm = new THREE.Mesh(new THREE.PlaneGeometry(SW, SL), strawM); sm.rotation.x = -Math.PI / 2; sm.rotation.z = sx ? Math.PI : 0;
+        sm.position.set((STRAW.x0 + STRAW.x1) / 2, dy, (STRAW.z0 + STRAW.z1) / 2); sm.receiveShadow = true; G.add(sm);
+      }
+    }
     // ---- trees around the town and on the hills (round + pines), instanced ----
     const treePos = [];
     for (let i = 0; i < 900; i++) { const a = r() * 6.28, d = 180 + Math.pow(r(), 0.7) * 520, x = Math.cos(a) * d, z = Math.sin(a) * d; if (z > 195 && z < 365 && Math.abs(x) < 265) continue; treePos.push([x, ground(x, z), z]); }
@@ -420,9 +462,9 @@
     });
     const dome = new THREE.Mesh(new THREE.SphereGeometry(o.domeRadius || 700, 64, 32, 0, Math.PI * 2, 0, Math.PI / 2), domeM); dome.renderOrder = 5; dome.frustumCulled = false; G.add(dome);
     // ---- the night: house light (warm window + a point light), lit windows here and there are dark (nobody lives here) ----
-    const winGlow = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.85), new THREE.MeshBasicMaterial({ color: '#ffd27a', transparent: true, opacity: 0 }));
+    const winGlow = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.85), new THREE.MeshBasicMaterial({ color: o.houseLightColor || '#ffd27a', transparent: true, opacity: 0 }));
     winGlow.position.copy(WINDOW).add(new THREE.Vector3(-0.02, 0, 0)); winGlow.rotation.y = -Math.PI / 2; G.add(winGlow);
-    const houseLamp = new THREE.PointLight('#ffc070', 0, 18, 1.5); houseLamp.position.copy(WINDOW).add(new THREE.Vector3(-1.2, 0, 0)); G.add(houseLamp);
+    const houseLamp = new THREE.PointLight(o.houseLightColor || '#ffc070', 0, 18, 1.5); houseLamp.position.copy(WINDOW).add(new THREE.Vector3(-1.2, 0, 0)); G.add(houseLamp);
     // ---- update ----
     G.update = (t, u = {}) => {
       sway.value = t; domeM.uniforms.time.value = t; domeM.uniforms.strength.value = u.domeStrength ?? (0.75 + 0.5 * (u.night || 0));
@@ -436,7 +478,7 @@
       const nt = u.netT ?? -1; wire.visible = nt < 0;
       net.visible = nt < 0.25; net.position.y = nt < 0 ? BH - 0.55 : BH - 0.55 - (BH - 1.2) * Math.min(1, (nt / 0.25) ** 2);
     };
-    G.spots = { SQUARE, PLATFORMS, plats, PILE: new THREE.Vector3(0, 0, 0), bags, BELL, bell, FIELD, DITCH, FARM_ROAD: { x: 38 }, MAIN_Z: -6, BARN, BW, BD, BH, BARN_WIRE, net, HOUSE, HOUSE_YAW, WINDOW, MILL, roads, onRoad, ground, houses, dome, domeM, bigTrees: bigT };
+    G.spots = { STRAW, SQUARE, PLATFORMS, plats, PILE: new THREE.Vector3(0, 0, 0), bags, BELL, bell, FIELD, DITCH, FARM_ROAD: { x: 38 }, MAIN_Z: -6, BARN, BW, BD, BH, BARN_WIRE, net, HOUSE, HOUSE_YAW, WINDOW, MILL, roads, onRoad, ground, houses, dome, domeM, bigTrees: bigT };
     return G;
   }
 

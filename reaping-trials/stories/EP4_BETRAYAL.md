@@ -7,7 +7,7 @@ Narrator and every character line: Adam, `rant=1.3` (as in episodes 1–3).
 "In this town? Every light in the dark is bait."
 Product (Shopee affiliate, the only one): the rechargeable LED emergency lamp from the user's listing screenshot.
 
-## Stage 2 · Story bible (DRAFT, waiting for approval)
+## Stage 2 · Story bible (APPROVED)
 
 | | |
 |---|---|
@@ -27,7 +27,7 @@ Fair clues for the twist:
 4. Juno's little sister is scared of the dark ("Ivy would love that lamp").
 5. Something crackles in Juno's bag at night; she says it's static from the dome.
 
-## Stage 2 · Script (DRAFT, waiting for approval)
+## Stage 2 · Script (APPROVED)
 1. **narrator:** In this town? Every light in the dark is *bait.*
 2. **narrator:** My name is Rhea Vance. Last night, a light turned on in my house… and my little brother called my name.
 3. **pip:** Rhea? Is that you?
@@ -60,6 +60,32 @@ Fair clues for the twist:
 30. **narrator:** And the bell began to ring.
 
 End card: THE REAPING TRIALS · EPISODE 5 · TEN SECONDS · COMING SOON · Follow so you don't miss it.
+
+## Stage 3 · Characters & world (DRAFT, waiting for approval)
+Look sheet: `out/reaping-trials/ep4-look.jpg` (page: `previews/ep4-look.html`, shots: `node reaping-trials/tools/ep4-look.js <outDir> <views.json>`).
+
+**Cast** (same models as episodes 1–3)
+| Who | In this episode |
+|---|---|
+| Rhea Vance | Narrator. Carries the lamp by its handle from the kitchen on. |
+| Juno Castell | Her scrap backpack hides the twin walkie: inside at night (the "static"), poking out at dawn (line 25). |
+| Dax Morrow | Sword in hand; only in the house scene. Shields his eyes when the lamp goes to full. |
+| Vire | Voice only, through Juno's walkie (line 26). |
+| Pip | Voice only: from the house (line 3) and the recording on the walkie (line 10). |
+| Ivy | Only mentioned, never shown. |
+
+**Props**
+- The LED lamp (product, from the listing): white tube, blue end caps, blue loop handle, no brand on screen. Levels used: mid (the light Rhea sees from the field, hanging on Mom's hook), low (line 15, and on the ground at the windmill), full (line 18). Its own glow plus a cool-white light that really lights the room.
+- Two plain walkie-talkies (no brand), with a red LED that blinks when a voice plays.
+- Dax's sword (from episode 3).
+
+**Places**
+- The Arena at night (as episode 3), with Rhea's house window now glowing the lamp's cool white.
+- New: the kitchen inside Rhea's house: table and chairs, the hook on the middle beam, wood stove, shelves, Pip's drawing ("ME + RHEA"), coats by the door, the back window already pushed open (curtains moving), the front door to the porch.
+- The windmill and water tank by the house, at night.
+- New: the Farm Road at dawn, with Juno's trap: cut wheat stuck into straw over the road so the field seems to run on, a narrow trail through it, a scuffed patch at Rhea's feet where the dirt road shows; when the bell is about to ring the road glows red under the straw.
+
+**Light**: Arena night (episode 3), the kitchen at night (almost dark; the lamp does the lighting, a thin moonbeam through the back window), and dawn (low warm sun, pink-gold sky).
 
 ## Product notes
 - The look is copied from the listing photo: a white tube, blue end caps, a blue loop handle on top. No brand name is shown on the listing, so none appears on screen.

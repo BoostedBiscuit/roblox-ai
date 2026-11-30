@@ -115,10 +115,31 @@ for (const [id, kind] of Object.entries(S.amb || {})) {
   if (kind === "pub") { const m = lowpass(noise(d, (t) => (0.75 + 0.25 * Math.sin(t * 2.1)) * Math.min(1, t / 0.15, (d - t) / 0.2)), 420); add(m, a, 0.14); }
   if (kind === "room") { add(lowpass(noise(d, (t) => Math.min(1, t / 0.08, (d - t) / 0.1)), 300), a, 0.12); }
   if (kind === "desk") add(lowpass(noise(d, (t) => Math.min(1, t / 0.08, (d - t) / 0.1)), 200), a, 0.06);
+  if (kind === "night" || kind === "nightIn") {   // crickets (chirp trains) + wind through leaves; "nightIn" = heard from inside a car (duller)
+    const k = kind === "night" ? 1 : 0.35;
+    for (let c = 0; c < 4; c++) { const f = 3900 + c * 450 + rnd() * 200; const n = Math.round(d * SR), o = new Float32Array(n);
+      for (let i = 0; i < n; i++) { const tt = i / SR, train = Math.sin(2 * Math.PI * (1.6 + c * 0.3) * tt + c) > 0.2 ? 1 : 0, pulse = Math.max(0, Math.sin(2 * Math.PI * 30 * tt)) ** 3;
+        o[i] = Math.sin(2 * Math.PI * f * tt) * train * pulse * Math.min(1, tt / 0.1, (d - tt) / 0.1); }
+      add(o, a, 0.012 * k, (c % 2 ? 0.5 : -0.5)); }
+    const leaves = bandpass(noise(d, (t) => (0.4 + 0.6 * Math.sin(t * 0.9 + +id) ** 2) * Math.min(1, t / 0.1, (d - t) / 0.12)), 700, 3200);
+    add(leaves, a, 0.05 * (kind === "night" ? 1 : 0.4), 0.2);
+  }
+  if (kind === "car") { const hum = new Float32Array(Math.round(d * SR)); for (let i = 0; i < hum.length; i++) { const tt = i / SR; hum[i] = (Math.sin(2 * Math.PI * 48 * tt) + 0.5 * Math.sin(2 * Math.PI * 96 * tt + 1)) * Math.min(1, tt / 0.1, (d - tt) / 0.1); }
+    add(hum, a, 0.05); add(lowpass(noise(d, (t) => Math.min(1, t / 0.1, (d - t) / 0.1)), 300), a, 0.08); }
 }
 
 // ---- sound effects ----
 const FX = {
+  engine: (c) => { const d = c.dur || 3, n = Math.round(d * SR), o = new Float32Array(n); let ph = 0;   // a car engine passing / running (rises and falls)
+    for (let i = 0; i < n; i++) { const tt = i / SR, env = Math.sin((Math.PI * tt) / d) ** 0.8, f = 38 + 18 * env; ph += (2 * Math.PI * f) / SR;
+      o[i] = (Math.sign(Math.sin(ph)) * 0.3 + Math.sin(ph * 2) * 0.4 + Math.sin(ph * 0.5) * 0.3) * env; } const nz = lowpass(noise(d, (t) => Math.sin((Math.PI * t) / d) ** 0.8), 500); return lowpass(o, 700).map((v, i) => v + nz[i] * 0.5); },
+  door: () => { const th = tone(110, 50, 0.3, 14), cl = bandpass(noise(0.05, (t, d) => 1 - t / d), 1500, 5000); const o = new Float32Array(Math.round(0.4 * SR)); for (let i = 0; i < th.length; i++) o[i] += th[i]; for (let i = 0; i < cl.length; i++) o[Math.round(0.02 * SR) + i] += cl[i] * 1.2; return o; },
+  typewriter: (c) => { const d = c.dur || 2, o = new Float32Array(Math.round(d * SR)); let t = 0; while (t < d - 0.1) { const k = bandpass(noise(0.03, (tt, dd) => (1 - tt / dd) ** 2), 1800, 6000), at = Math.round(t * SR); for (let i = 0; i < k.length && at + i < o.length; i++) o[at + i] += k[i] * (0.7 + rnd() * 0.5); t += 0.07 + rnd() * 0.12; }
+    const b = bell(2093, 0.8); const at = Math.round((d - 0.15) * SR); for (let i = 0; i < b.length && at + i < o.length; i++) o[at + i] += b[i] * 0.25; return o; },
+  screech: () => { const d = 1.3, n = Math.round(d * SR), o = new Float32Array(n); let ph = 0; for (let i = 0; i < n; i++) { const tt = i / SR, f = 1250 - 300 * (tt / d) + 40 * Math.sin(tt * 38); ph += (2 * Math.PI * f) / SR; o[i] = Math.sin(ph) * Math.min(1, tt / 0.04) * (1 - tt / d) ** 0.6; }
+    const nz = bandpass(noise(d, (t) => (1 - t / d) ** 0.7), 1800, 4200); return o.map((v, i) => v * 0.6 + nz[i] * 0.7); },
+  drone: (c) => { const d = c.dur || 2.5, n = Math.round(d * SR), o = new Float32Array(n); for (let i = 0; i < n; i++) { const tt = i / SR, env = Math.min(1, tt / (d * 0.8)) ** 2 * Math.min(1, (d - tt) / 0.06);
+    o[i] = (Math.sin(2 * Math.PI * 41 * tt) + 0.7 * Math.sin(2 * Math.PI * 61.7 * tt) + 0.4 * Math.sin(2 * Math.PI * 82.5 * tt)) * env; } return o; },
   boom: () => { const o = tone(70, 28, 1.6, 2.2); const n = lowpass(noise(1.4, (t, d) => Math.exp(-t * 3) * Math.min(1, t / 0.005)), 600); return o.map((v, i) => v * 1.2 + (n[i] || 0) * 1.4); },
   chain: () => { const o = new Float32Array(Math.round(0.8 * SR)); for (let k = 0; k < 9; k++) { const c = bell(1800 + rnd() * 1400, 0.12); const at = Math.round((k * 0.07 + rnd() * 0.03) * SR); for (let i = 0; i < c.length && at + i < o.length; i++) o[at + i] += c[i] * (0.5 + rnd() * 0.5); } return o; },
   creak: () => { const n = Math.round(1.1 * SR), o = new Float32Array(n); let ph = 0; for (let i = 0; i < n; i++) { const t = i / SR, f = 180 + 120 * Math.sin(t * 5) + 60 * Math.sin(t * 13); ph += (2 * Math.PI * f) / SR; o[i] = (Math.sign(Math.sin(ph)) * 0.4 + Math.sin(ph * 3) * 0.3) * Math.sin((Math.PI * t) / 1.1) ** 2 * (rnd() < 0.25 ? 0.4 : 1); } return lowpass(o, 1800); },
@@ -137,11 +158,11 @@ const FX = {
 };
 // 2026-11-05 user: effects were too loud -> all about 5 dB lower
 const SFXK = 0.4;   // 2026-11-05 user (2nd time): effects still too loud → 0.56 → 0.4
-const GAIN = { boom: 0.9 * SFXK, chain: 0.3 * SFXK, creak: 0.3 * SFXK, step: 0.45 * SFXK, ding: 0.35 * SFXK, whoosh: 0.35 * SFXK, coin: 0.25 * SFXK, pop: 0.12 * SFXK, thump: 0.6 * SFXK, knock: 0.35 * SFXK, tick: 0.18 * SFXK, hoof: 0.22 * SFXK, chatter: 0.12 * SFXK, bite: 0.25 * SFXK, shimmer: 0.12 * SFXK };
+const GAIN = { engine: 0.55 * SFXK, door: 0.7 * SFXK, typewriter: 0.4 * SFXK, screech: 0.35 * SFXK, drone: 0.8 * SFXK, boom: 0.9 * SFXK, chain: 0.3 * SFXK, creak: 0.3 * SFXK, step: 0.45 * SFXK, ding: 0.35 * SFXK, whoosh: 0.35 * SFXK, coin: 0.25 * SFXK, pop: 0.12 * SFXK, thump: 0.6 * SFXK, knock: 0.35 * SFXK, tick: 0.18 * SFXK, hoof: 0.22 * SFXK, chatter: 0.12 * SFXK, bite: 0.25 * SFXK, shimmer: 0.12 * SFXK };
 for (const c of S.sfx || []) {
   const t0 = shotStart(c.shot) + (c.at || 0);
   const n = c.repeat || 1;
-  for (let k = 0; k < n; k++) add(FX[c.type](), t0 + k * (c.every || 0.25) + (c.jitter ? rnd() * c.jitter : 0), (c.gain ?? 1) * GAIN[c.type], c.pan || 0);
+  for (let k = 0; k < n; k++) add(FX[c.type](c), t0 + k * (c.every || 0.25) + (c.jitter ? rnd() * c.jitter : 0), (c.gain ?? 1) * GAIN[c.type], c.pan || 0);
 }
 
 // ---- final mix: voice at a loud, clear level, everything else BED_DB under it, soft limiter ----
@@ -155,7 +176,15 @@ const bedMono = new Float32Array(N); for (let i = 0; i < N; i++) bedMono[i] = (L
 const vg = 10 ** ((-17 - med(vox)) / 20), bg = 10 ** ((-17 - (S.bedDb ?? 17) - med(bedMono)) / 20);
 const ML = new Float32Array(N), MR = new Float32Array(N);
 const lim = (v) => (Math.abs(v) < 0.7 ? v : Math.sign(v) * (0.7 + 0.28 * Math.tanh((Math.abs(v) - 0.7) / 0.28)));
-for (let i = 0; i < N; i++) { ML[i] = lim(vox[i] * vg + L[i] * bg); MR[i] = lim(vox[i] * vg + R[i] * bg); }
+// "silence": [{ "shot": 31, "at": -0.7, "len": 0.7 }] = no music/ambience/effects there (e.g. the breath before the last line)
+const hush = new Float32Array(N).fill(1);
+for (const w of S.silence || []) { const a0 = shotStart(w.shot) + (w.at || 0), a1 = a0 + (w.len || 0.6); for (let i = Math.max(0, Math.round((a0 - 0.05) * SR)); i < Math.min(N, Math.round((a1 + 0.05) * SR)); i++) { const t = i / SR; hush[i] = Math.min(hush[i], Math.max(0, Math.min(1, Math.max((a0 - t) / 0.05, (t - a1) / 0.05)))); } }
+// "duckDb": the bed drops this many dB while the voice is speaking (fast in, slow out), so every word stays clear
+const duck = new Float32Array(N).fill(1);
+if (S.duckDb) { const depth = 1 - 10 ** (-S.duckDb / 20), att = Math.exp(-1 / (0.015 * SR)), rel = Math.exp(-1 / (0.3 * SR)); let env = 0;
+  const peak = vox.reduce((m, v) => Math.max(m, Math.abs(v)), 0) || 1;
+  for (let i = 0; i < N; i++) { const x = Math.abs(vox[i]) / peak; env = x > env ? att * env + (1 - att) * x : rel * env + (1 - rel) * x; duck[i] = 1 - depth * Math.min(1, env / 0.12); } }
+for (let i = 0; i < N; i++) { const k = bg * hush[i] * duck[i]; ML[i] = lim(vox[i] * vg + L[i] * k); MR[i] = lim(vox[i] * vg + R[i] * k); }
 const wr = (f, A, B) => { const b = Buffer.alloc(44 + N * 4); b.write("RIFF", 0); b.writeUInt32LE(36 + N * 4, 4); b.write("WAVEfmt ", 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(2, 22);
   b.writeUInt32LE(SR, 24); b.writeUInt32LE(SR * 4, 28); b.writeUInt16LE(4, 32); b.writeUInt16LE(16, 34); b.write("data", 36); b.writeUInt32LE(N * 4, 40);
   for (let i = 0; i < N; i++) { b.writeInt16LE(Math.round(Math.max(-1, Math.min(1, A[i])) * 32767), 44 + i * 4); b.writeInt16LE(Math.round(Math.max(-1, Math.min(1, B[i])) * 32767), 46 + i * 4); } fs.writeFileSync(f, b); };

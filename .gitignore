@@ -19,3 +19,4 @@ stickman/out/
 stickman/episodes/*/out/
 stickman/public/*/*.wav
 stickman/ref/
+stickman/public/*/bed.wav

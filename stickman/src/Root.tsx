@@ -9,6 +9,7 @@ import { DiplomatCover } from "./diplomat/Cover";
 import { DiplomatCast } from "./diplomat/CastSheet";
 import { BaleteCast } from "./balete/CastSheet";
 import { BaleteEpisode, BaleteShot, totalFrames as baleteFrames } from "./balete/Episode";
+import { BaleteCover } from "./balete/Cover";
 
 export const Root: React.FC = () => (
   <>
@@ -22,6 +23,7 @@ export const Root: React.FC = () => (
     <Composition id="DiplomatCast" component={DiplomatCast} width={1920} height={1080} fps={30} durationInFrames={1} />
     <Composition id="Balete" component={BaleteEpisode} width={1080} height={1920} fps={30} durationInFrames={baleteFrames(30)} defaultProps={{ captions: true }} />
     <Composition id="BaleteShot" component={BaleteShot} width={1080} height={1920} fps={30} durationInFrames={300} defaultProps={{ id: 1 }} />
+    <Composition id="BaleteCover" component={BaleteCover} width={1080} height={1920} fps={30} durationInFrames={1} />
     <Composition id="BaleteCast" component={BaleteCast} width={1920} height={1080} fps={30} durationInFrames={1} />
     <Composition id="MascotSheet" component={MascotSheet} width={1080} height={1920} fps={30} durationInFrames={30} />
     <Composition id="Shot" component={ShotStill} width={1080} height={1920} fps={30} durationInFrames={300} defaultProps={{ id: 1 }} />

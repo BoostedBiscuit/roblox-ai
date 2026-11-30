@@ -22,18 +22,23 @@ const clipDir = path.join("episodes", ep, "voice");
 const ffmpeg = (a, opts = {}) => { const bin = spawnSync("ffmpeg", ["-version"]).status === 0 ? ["ffmpeg"] : ["npx", "remotion", "ffmpeg"];
   const r = spawnSync(bin[0], [...bin.slice(1), "-hide_banner", "-loglevel", "error", ...a], { maxBuffer: 1 << 30, ...opts }); if (r.status !== 0) throw new Error("ffmpeg failed: " + r.stderr); return r.stdout; };
 
-// what is sent to ElevenLabs, and the cache key of each line
+// what is sent to ElevenLabs: one request per SENTENCE (shots are joined until one ends with . ? or !), so a sentence split
+// over two shots is still read in one breath; the shots are cut apart again with the word timestamps.
 const settings = { model_id: cfg.model_id, stability: cfg.stability, similarity_boost: cfg.similarity_boost, style: cfg.style, use_speaker_boost: cfg.use_speaker_boost, speed };
-const jobs = shots.map((s) => {
-  const tokens = (s.say ?? s.text).trim().split(/\s+/), spoken = tokens.map((t) => t.replace(/_/g, " ")).join(" ");
+const groups = []; let cur = [];
+for (const s of shots) { cur.push(s); if (/[.?!]["”']?$/.test(s.text.trim())) { groups.push(cur); cur = []; } }
+if (cur.length) groups.push(cur);
+const jobs = groups.map((g) => {
+  const parts = g.map((s) => ({ s, tokens: (s.say ?? s.text).trim().split(/\s+/) }));
+  const tokens = parts.flatMap((p) => p.tokens), spoken = tokens.map((t) => t.replace(/_/g, " ")).join(" ");
   const key = crypto.createHash("sha1").update(JSON.stringify({ spoken, voiceId, settings })).digest("hex").slice(0, 10);
-  const base = path.join(clipDir, `s${String(s.id).padStart(2, "0")}_${key}`);
-  return { s, tokens, spoken, mp3: base + ".mp3", al: base + ".json" };
+  const id = (n) => String(n).padStart(2, "0"), base = path.join(clipDir, `s${id(g[0].id)}${g.length > 1 ? "-" + id(g[g.length - 1].id) : ""}_${key}`);
+  return { parts, tokens, spoken, mp3: base + ".mp3", al: base + ".json", label: g.map((s) => s.id).join("+") };
 });
 const todo = jobs.filter((j) => !fs.existsSync(j.mp3) || !fs.existsSync(j.al));
 const need = todo.reduce((n, j) => n + j.spoken.length, 0);
 const credits = (() => { try { return JSON.parse(fs.readFileSync(CREDITS, "utf8")); } catch { return { used: 0, log: [] }; } })();
-console.log(`${ep}: ${jobs.length} lines, ${todo.length} to generate = ${need} characters (credits.json: ${credits.used} used, MAX_CHARS ${MAX}), voice ${voiceId}, speed ${speed}`);
+console.log(`${ep}: ${shots.length} shots in ${jobs.length} sentences, ${todo.length} to generate = ${need} characters (credits.json: ${credits.used} used, MAX_CHARS ${MAX}), voice ${voiceId}, speed ${speed}`);
 if (DRY) process.exit(0);
 if (need && credits.used + need > MAX) throw new Error(`CREDIT GUARD: needs ${need} characters, ${credits.used} already used, MAX_CHARS is ${MAX}. Nothing was sent.`);
 
@@ -46,13 +51,13 @@ for (const j of todo) {
     method: "POST", headers: { "xi-api-key": key, "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({ text: j.spoken, model_id, voice_settings: vs }),
   });
-  if (!res.ok) throw new Error(`ElevenLabs HTTP ${res.status} on shot ${j.s.id}: ${(await res.text()).slice(0, 300)}`);
+  if (!res.ok) throw new Error(`ElevenLabs HTTP ${res.status} on shots ${j.label}: ${(await res.text()).slice(0, 300)}`);
   const r = await res.json();
   fs.writeFileSync(j.mp3, Buffer.from(r.audio_base64, "base64"));
   fs.writeFileSync(j.al, JSON.stringify({ text: j.spoken, alignment: r.alignment }));
-  credits.used += j.spoken.length; credits.log.push({ date: new Date().toISOString(), video: "stickman " + ep, line: j.s.id, chars: j.spoken.length });
+  credits.used += j.spoken.length; credits.log.push({ date: new Date().toISOString(), video: "stickman " + ep, shots: j.label, chars: j.spoken.length });
   fs.writeFileSync(CREDITS, JSON.stringify(credits, null, 2));
-  console.log(`  shot ${j.s.id}: ${j.spoken.length} chars generated (credits used: ${credits.used}/${MAX})`);
+  console.log(`  shots ${j.label}: ${j.spoken.length} chars generated (credits used: ${credits.used}/${MAX})`);
 }
 
 // clip → mono float samples (tempo applied), trimmed of silence; word times from ElevenLabs' character timestamps
@@ -71,16 +76,20 @@ function tokenTimes(j, al) {
 const parts = [], timing = []; let t = 0;
 for (const j of jobs) {
   const raw = decode(j.mp3), [a, b] = trimRange(raw), x = raw.slice(a, b), dur = x.length / SR, off = a / SR;
-  const tt = tokenTimes(j, JSON.parse(fs.readFileSync(j.al, "utf8")).alignment).map((o) => ({ start: o.start / tempo - off, end: o.end / tempo - off }));
-  const words = j.s.text.trim().split(/\s+/);
-  if (words.length !== tt.length) console.log(`  ⚠ shot ${j.s.id}: "text" has ${words.length} words, "say" has ${tt.length}: caption times spread evenly. Join words in "say" with _ so the counts match.`);
-  const starts = words.map((_, i) => tt[words.length === tt.length ? i : Math.floor((i * tt.length) / words.length)].start);
-  for (let i = 0; i < starts.length; i++) starts[i] = Math.min(Math.max(0, starts[i], i ? starts[i - 1] + 0.06 : 0), dur);
-  const ws = words.map((w, i) => ({ w, start: +(t + starts[i]).toFixed(3), end: +(t + (i + 1 < starts.length ? starts[i + 1] : dur)).toFixed(3) }));
-  timing.push({ id: j.s.id, start: +t.toFixed(3), end: +(t + dur).toFixed(3), words: ws });
+  const tt = tokenTimes(j, JSON.parse(fs.readFileSync(j.al, "utf8")).alignment).map((o) => ({ start: Math.max(0, o.start / tempo - off), end: o.end / tempo - off }));
+  let k = 0;   // first token of each shot
+  const cuts = j.parts.map((p, i) => { const c = { p, k, at: i === 0 ? 0 : Math.max(0, tt[k].start - 0.04) }; k += p.tokens.length; return c; });
+  cuts.forEach((c, i) => {
+    const end = i + 1 < cuts.length ? cuts[i + 1].at : dur, my = tt.slice(c.k, c.k + c.p.tokens.length), words = c.p.s.text.trim().split(/\s+/);
+    if (words.length !== my.length) console.log(`  ⚠ shot ${c.p.s.id}: "text" has ${words.length} words, "say" has ${my.length}: caption times spread evenly. Join words in "say" with _ so the counts match.`);
+    const starts = words.map((_, w) => (my[words.length === my.length ? w : Math.floor((w * my.length) / words.length)] || { start: c.at }).start);
+    for (let w = 0; w < starts.length; w++) starts[w] = Math.min(Math.max(c.at, starts[w], w ? starts[w - 1] + 0.06 : 0), end);
+    const ws = words.map((wd, w) => ({ w: wd, start: +(t + starts[w]).toFixed(3), end: +(t + (w + 1 < starts.length ? starts[w + 1] : end)).toFixed(3) }));
+    timing.push({ id: c.p.s.id, start: +(t + c.at).toFixed(3), end: +(t + end).toFixed(3), words: ws });
+    console.log(c.p.s.id, (end - c.at).toFixed(2) + "s", c.p.s.text);
+  });
   parts.push(x, new Float32Array(Math.round(GAP * SR)));
   t += dur + GAP;
-  console.log(j.s.id, dur.toFixed(2) + "s", j.s.text);
 }
 const all = new Float32Array(parts.reduce((n, p) => n + p.length, 0)); let o = 0; for (const p of parts) { all.set(p, o); o += p.length; }
 const k = 0.89 / (all.reduce((m, v) => Math.max(m, Math.abs(v)), 0) || 1);   // peak -1 dB

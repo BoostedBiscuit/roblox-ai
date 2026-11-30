@@ -1,0 +1,9 @@
+{
+  "_note": "Watermark: width/x/y are fractions of the 1080 x 1920 frame. Diplomat Hotel: top-left so it stays inside the Shorts/Reels safe zone (nothing in the right 15 % or bottom 20 %).",
+  "name": "Blocktale Studios",
+  "opacity": 0.4,
+  "width": 0.3,
+  "x": 0.05,
+  "y": 0.105,
+  "onRender": true
+}

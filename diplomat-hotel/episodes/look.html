@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diplomat Hotel · look test</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<!--
+LOOK TEST (8 s, one view per second): the hill at night with one lit window · the courtyard in 1913 (sepia, friars)
+· refugees climbing to the gate (WWII grey-blue) · soldier silhouettes at the gate · the 1970s entrance (sign, guests, Tony from behind)
+· a maid in the corridor · tourists at the rooftop cross (day, skyline) · the corridor at night (phone flashlight, a hooded figure).
+Stills:  node diplomat-hotel/tools/render.js diplomat-look --stills
+-->
+</head>
+<body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../common.js"></script>
+<script src="../mood.js"></script>
+<script src="../camera.js"></script>
+<script src="../player.js"></script>
+<script src="../post.js"></script>
+<script src="../baguio.js"></script>
+<script src="../cartoon.js"></script>
+<script>
+(function () {
+  'use strict';
+  const RT = window.RT, V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+  const renderer = RT.mood.renderer(null, { pixelRatio: 1 });
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(50, 9 / 16, 0.1, 3000);
+  const env = RT.mood.create(scene, renderer, { mood: 'studio', shadowSize: 2048 });
+  const W = RT.baguio.build(scene), SP = W.spots, TOP = SP.TOP, C = SP.CORR;
+  const post = RT.post.create(renderer);
+  const T = RT.toon;
+  const cast = {
+    friar1: T.make('friar', { expr: 'smile' }), friar2: T.make('friar', { expr: 'neutral' }), friar3: T.make('friar', { expr: 'smile' }),
+    man: T.make('man40s', { expr: 'worried' }), woman: T.make('woman40s', { expr: 'worried' }), child: T.make('child40s', { expr: 'scared' }),
+    sol1: T.make('soldierShadow'), sol2: T.make('soldierShadow'), sol3: T.make('soldierShadow'),
+    gm: T.make('guestMan70s', { expr: 'smile' }), gw: T.make('guestWoman70s', { expr: 'smile' }), bell: T.make('bellhop', { expr: 'smile' }), tony: T.make('tonyBack'),
+    maid: T.make('maid', { expr: 'worried' }), tour1: T.make('tourist', { expr: 'smile' }), tour2: T.make('guestWoman70s', { expr: 'smile', spec: { body: '#e8505b', sleeve: '#e8505b', beads: null, bigHair: false, dress: false, pantsDark: true } }),
+    tourN: T.make('tourist', { expr: 'scared' }), hooded: T.make('friarShadow'),
+  };
+  for (const k in cast) scene.add(cast[k]);
+  // phone flashlight: a spotlight + a soft visible beam
+  const flash = new THREE.SpotLight('#f4f1ff', 0, 40, 0.38, 0.55, 1.4); scene.add(flash); scene.add(flash.target);
+  const beam = new THREE.Mesh(new THREE.ConeGeometry(2.6, 18, 24, 1, true).translate(0, -9, 0).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#dfe6ff', transparent: true, opacity: 0.07, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
+  beam.userData.noDepth = true; scene.add(beam);
+  const put = (c, x, y, z) => { c.position.set(x, y, z); c.visible = true; };
+  const VIEWS = [
+    { mood: 'night', cam: [46, TOP + 16, 108], look: [0, TOP + 7, 10], fov: 46, tint: '#8a9ac0', u: { windows: (i, w) => (w.front && i === 11 ? 1 : 0), fogOpacity: 0.55, fogColor: '#9fb3d0' },
+      fx: { sat: 0.7, tint: '#9db8ff', tintAmt: 0.45, shadowCol: '#0a1630', shadowAmt: 0.6, bloom: 0.9, vignette: 0.6, grain: 0.08 }, cast: {} },
+    { mood: 'sepia', cam: [-11.5, TOP + 2.3, 7.6], look: [1, TOP + 1.8, -1.5], fov: 52, tint: '#ffffff', u: { fogOpacity: 0.15 },
+      fx: { sepia: 0.62, tint: '#ffd9a0', tintAmt: 0.15, bloom: 0.5, vignette: 0.5, grain: 0.16, focusOn: [-4, TOP + 1.5, 2.5], aperture: 0.35 },
+      cast: { friar1: [-4, TOP, 2.5], friar2: [-1.5, TOP, 3.4], friar3: [3, TOP, -3] } },
+    { mood: 'wwii', cam: [6, TOP - 3, 84], look: [0, TOP + 2, 52], fov: 48, tint: '#b2b8c4', u: { fogOpacity: 0.45, fogColor: '#c0c8d4' },
+      fx: { sat: 0.4, tint: '#a9bbd6', tintAmt: 0.5, contrast: 0.95, shadowCol: '#0c1424', shadowAmt: 0.45, vignette: 0.6, grain: 0.12, bloom: 0.4, focusOn: [2, TOP - 5, 70], aperture: 0.3 },
+      cast: { man: [1.5, null, 69], woman: [3.2, null, 71], child: [0.5, null, 71.5] } },
+    { mood: 'wwii', cam: [2.5, TOP + 1.3, 60], look: [0, TOP + 2.2, 48], fov: 50, tint: '#5c6270', u: { fogOpacity: 0.45, fogColor: '#c0c8d4' },
+      fx: { sat: 0.35, tint: '#a9bbd6', tintAmt: 0.55, contrast: 1.0, shadowCol: '#0c1424', shadowAmt: 0.5, vignette: 0.7, grain: 0.12 },
+      cast: { sol1: [-2.2, TOP, 49.5], sol2: [0.4, TOP, 50.2], sol3: [2.8, TOP, 49.3] } },
+    { mood: 'seventies', cam: [7, TOP + 2.4, 36], look: [0, TOP + 4.5, 21], fov: 52, tint: '#ffe4c4', u: { windows: () => 1, sign: 1, lamps: 1, hotelLight: 1, fogOpacity: 0.2, fogColor: '#c8a8a0' },
+      fx: { sat: 1.12, tint: '#ffcf9a', tintAmt: 0.25, bloom: 1.0, vignette: 0.5, grain: 0.1, focusOn: [0, TOP + 1.5, 25], aperture: 0.25 },
+      cast: { gm: [2.2, TOP, 25.5], gw: [3.4, TOP, 26], bell: [-2.5, TOP, 24.8], tony: [-0.4, TOP, 27.2] } },
+    { mood: 'corridor', cam: [-0.6, C.y + 1.1, -6], look: [0.3, C.y + 1.8, -24], fov: 54, tint: '#e8d8c0', u: { lampsCorr: 1, fogOpacity: 0 },
+      fx: { sat: 0.95, tint: '#ffd9a8', tintAmt: 0.15, bloom: 0.9, vignette: 0.6, grain: 0.1, focusOn: [0.4, C.y + 1, -15], aperture: 0.35 },
+      cast: { maid: [0.4, C.y, -15] } },
+    { mood: 'day', cam: [-6.5, TOP + 13.4, 9.5], look: [2, TOP + 12.5, 40], fov: 56, tint: '#ffffff', u: { fogOpacity: 0.12, cityLights: 0 },
+      fx: { sat: 1.18, contrast: 1.05, bloom: 0.4, vignette: 0.3, grain: 0.05, focusOn: [-1.5, TOP + 12, 14.5], aperture: 0.25 },
+      cast: { tour1: [-1.6, SP.CROSS.y, 14.6], tour2: [1.8, SP.CROSS.y, 15.2] } },
+    { mood: 'nightFog', cam: [0.4, C.y + 1.45, -3.5], look: [0, C.y + 1.4, -50], fov: 50, tint: '#6c7898', u: { lampsCorr: 0, fogOpacity: 0, endGlow: '#5a6c8c' }, flash: true,
+      fx: { sat: 0.6, tint: '#9db8ff', tintAmt: 0.5, shadowCol: '#060c1c', shadowAmt: 0.6, bloom: 0.9, vignette: 0.75, grain: 0.12 },
+      cast: { tourN: [0.6, C.y, -5.2], hooded: [0, C.y, -58] } },
+  ];
+  let cur = VIEWS[0];
+  function frame(t) {
+    const v = VIEWS[Math.min(VIEWS.length - 1, Math.floor(t))]; cur = v;
+    env.set(RT.baguio.MOODS[v.mood]);
+    W.update(t, v.u);
+    camera.fov = v.fov; camera.position.set(...v.cam); camera.lookAt(...v.look); camera.updateProjectionMatrix();
+    for (const k in cast) cast[k].visible = false;
+    for (const [k, p] of Object.entries(v.cast)) { const c = cast[k]; put(c, p[0], p[1] == null ? W.ground(p[0], p[2]) : p[1], p[2]); c.setTint(v.tint); c.pose({ walk: k.startsWith('friar') || ['man', 'woman', 'child', 'maid'].includes(k) ? t * 6 + p[0] : null, t }); c.face(camera); }
+    flash.intensity = v.flash ? 5 : 0; beam.visible = !!v.flash;
+    if (v.flash) { const c = cast.tourN; flash.position.set(c.position.x - 0.2, c.position.y + 1.3, c.position.z - 0.2); flash.target.position.set(-0.6, c.position.y + 1.2, c.position.z - 30); beam.position.copy(flash.position); beam.lookAt(flash.target.position); }
+    env.follow(camera); env.shadowFocus(v.look[0], v.look[1], v.look[2], 40);
+  }
+  function render(t) {
+    post.clearPrev(); frame(t);
+    const fx = Object.assign({ grade: 0, t }, cur.fx);
+    if (fx.focusOn) { fx.focus = camera.position.distanceTo(V3(...fx.focusOn)); }
+    post.render(scene, camera, fx);
+  }
+  RT.player.start({ name: 'look', duration: VIEWS.length, renderer, scene, camera, frame, render, narration: { lines: [] }, speakers: {},
+    black: () => 0, white: () => 0, menu: { title: 'Diplomat Hotel', sub: 'look test' }, stills: VIEWS.map((_, i) => i + 0.5) });
+})();
+</script>
+</body>
+</html>

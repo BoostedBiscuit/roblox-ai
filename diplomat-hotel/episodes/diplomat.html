@@ -1,0 +1,290 @@
+<!--
+=====================================================================================
+ANG HOTEL SA TUKTOK NG DOMINICAN HILL · a true-story Filipino horror Short (Tagalog narration)
+1080 × 1920 · 30 fps · about 60–70 s
+Narration: node diplomat-hotel/tools/narrate.js diplomat      Render: node diplomat-hotel/tools/render.js diplomat-diplomat
+NARRATION syntax (Diplomat Hotel tools): [shown|spoken] = respelling for the voice only · {speed=0.9 gain=-3} = per-line voice speed / mix level
+
+=== VOICE ===
+Narrator  yWnF5eFXku7WqBV6sBto
+=== END ===
+
+=== NARRATION ===  (Tagalog, as written by the user; scene 8 corrected with the user's OK: Agpaoa died in 1982, the hotel closed in 1987)
+at     who       text
+0.35   narrator  Sa Baguio, may hotel na halos apatnapung taon nang sarado. Pero sabi ng mga taga-roon… hindi pa rin ito bakante.
++0.9   narrator  Itinayo ito ng mga paring Dominikano noong 1913, bilang bahay-pahingahan sa tuktok ng burol.
++0.8   narrator  Pero nang dumating ang World War II, dito tumakbo ang mga pamilyang tumatakas sa mga sundalong Hapones.
++0.7   narrator  Ayon sa mga kuwento, nang marating sila ng mga sundalo… marami raw ang hindi na nakalabas.
++0.9   narrator  Noong dekada '70, ginawa itong Diplomat Hotel, na pinamahalaan ng kilalang faith healer na si Tony Agpaoa.
++0.7   narrator  Pero ayon sa mga empleyado at bisita, may iba pang nakatira roon.
++0.8   narrator  Mga paring naka-hood na sabay-sabay na naglalakad. Mga sundalong nakatayo sa dilim. At iyak ng sanggol… kahit tanghaling-tapat.
++0.9   narrator  Noong 1982, pumanaw si Agpaoa. Pagsapit ng 1987, nagsara na rin ang hotel. {speed=0.92 gain=-1}
++0.9   narrator  Ngayon, Dominican Heritage Hill and Nature Park na ang tawag dito. Pinupuntahan na ng mga turista. {speed=0.9 gain=-2}
++1.2   narrator  Pero kung bibisita ka… umalis ka na bago dumilim. {speed=0.82 gain=-4}
+=== END ===
+
+=== CUE SHEET ===
+time    sound                     volume  options
+=== END ===
+=====================================================================================
+-->
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Ang Hotel sa Tuktok ng Dominican Hill</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  /* end card: small centred text inside the safe zone */
+  #endcard{position:absolute;left:15%;right:15%;top:50%;transform:translateY(-50%);text-align:center;opacity:0;pointer-events:none;
+    font:600 calc(var(--u)*4.1) Inter,system-ui,sans-serif;line-height:1.45;color:#e9edf5;letter-spacing:.01em;}
+</style>
+</head>
+<body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../common.js"></script>
+<script src="../mood.js"></script>
+<script src="../camera.js"></script>
+<script src="../player.js"></script>
+<script src="../post.js"></script>
+<script src="../baguio.js"></script>
+<script src="../cartoon.js"></script>
+<script src="../audio/voice/diplomat_narration.js"></script>
+<script>
+(function () {
+  'use strict';
+  const RT = window.RT, { clamp, lerp, ease, easeOut } = RT, V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+  const sm = (a, b, x) => RT.smooth(a, b, x);
+  // ---------- narration timing (scene n = line n-1) ----------
+  const NAR = window.RT_NARRATION.diplomat, L = (n) => NAR.lines[n], S = (n) => L(n).start, E = (n) => L(n).end;
+  const W = (n, w, k = 0) => { const ws = L(n).words.filter((x) => x.w.toLowerCase().replace(/[^\p{L}\p{N}']/gu, '') === w); if (!ws[k]) throw new Error(`word "${w}" (#${k}) not in line ${n + 1}`); return ws[k].start; };
+  const END_T = E(9) + 0.75, CARD = 2.6, LOOP = 0.9, DURATION = +(END_T + CARD + LOOP).toFixed(2);
+  // ---------- renderer, world, post ----------
+  const renderer = RT.mood.renderer(null, { preserve: true, pixelRatio: 1 });
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(50, 9 / 16, 0.1, 3000);
+  const env = RT.mood.create(scene, renderer, { mood: 'studio', shadowSize: 2048 });
+  const WD = RT.baguio.build(scene), SP = WD.spots, TOP = SP.TOP, C = SP.CORR, ground = WD.ground;
+  const post = RT.post.create(renderer);
+  const T = RT.toon;
+  // ---------- cast (all the same cartoon style; silhouettes for the soldiers and the hooded friars) ----------
+  const many = (kind, n, o) => Array.from({ length: n }, (_, i) => T.make(kind, Object.assign({}, o, typeof o === 'function' ? o(i) : {})));
+  const cast = {
+    friars: [T.make('friar', { expr: 'smile' }), T.make('friar', { expr: 'neutral' }), T.make('friar', { expr: 'smile' }), T.make('friar', { expr: 'neutral' })],
+    fam: [T.make('man40s', { expr: 'worried' }), T.make('woman40s', { expr: 'worried' }), T.make('child40s', { expr: 'scared' }), T.make('man40s', { expr: 'scared', spec: { body: '#c9b28a', bundle: null } }), T.make('woman40s', { expr: 'scared', spec: { body: '#9db3a8', bundle: null } }), T.make('child40s', { expr: 'worried', spec: { body: '#b98f6c' } })],
+    soldiers: [T.make('soldierShadow'), T.make('soldierShadow'), T.make('soldierShadow'), T.make('soldierShadow'), T.make('soldierShadow')],
+    guests: [T.make('guestMan70s', { expr: 'smile' }), T.make('guestWoman70s', { expr: 'smile' }), T.make('guestMan70s', { expr: 'neutral', spec: { body: '#3f5a7a', sleeve: '#3f5a7a', lapels: '#2c4058' } }), T.make('guestWoman70s', { expr: 'smile', spec: { body: '#6aa84f', sleeve: '#6aa84f' } })],
+    bell: T.make('bellhop', { expr: 'smile' }), tony: T.make('tonyBack'), maid: T.make('maid', { expr: 'worried' }),
+    hooded: [T.make('friarShadow'), T.make('friarShadow'), T.make('friarShadow'), T.make('friarShadow'), T.make('friarShadow')],
+    tourists: [T.make('tourist', { expr: 'smile' }), T.make('guestWoman70s', { expr: 'smile', spec: { body: '#e8505b', sleeve: '#e8505b', beads: null, bigHair: false, dress: false, pantsDark: true } }), T.make('man40s', { expr: 'smile', spec: { body: '#f2c14e', sleeve: '#f2c14e', bundle: null, collar: null, pantsDark: true } })],
+    nightTourist: T.make('tourist', { expr: 'scared' }), ghost: T.make('friarShadow'),
+  };
+  const ALL = [].concat(...Object.values(cast).map((v) => (Array.isArray(v) ? v : [v])));
+  for (const c of ALL) scene.add(c);
+  // phone flashlight: spotlight + a faint visible beam
+  const flash = new THREE.SpotLight('#f4f1ff', 0, 46, 0.36, 0.55, 1.3); scene.add(flash); scene.add(flash.target);
+  const beam = new THREE.Mesh(new THREE.ConeGeometry(2.8, 22, 24, 1, true).translate(0, -11, 0).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#dfe6ff', transparent: true, opacity: 0.06, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false }));
+  beam.userData.noDepth = true; scene.add(beam);
+  const put = (c, x, y, z) => { c.position.set(x, y == null ? ground(x, z) : y, z); c.visible = true; return c; };
+  // ---------- moods: the 3D light (baguio.js MOODS) + the picture's grade (post.js) + the flat sprites' tint ----------
+  const LOOKS = {
+    night:     { fx: { sat: 0.7, tint: '#9db8ff', tintAmt: 0.45, shadowCol: '#0a1630', shadowAmt: 0.6, bloom: 0.9, vignette: 0.62, grain: 0.08 }, tint: '#8a9ac0', fog: ['#9fb3d0', 0.55], city: 1 },
+    sepia:     { fx: { sepia: 0.62, tint: '#ffd9a0', tintAmt: 0.15, bloom: 0.5, vignette: 0.5, grain: 0.16 }, tint: '#ffffff', fog: ['#fff4de', 0.18], city: 0, cityOff: true },
+    wwii:      { fx: { sat: 0.4, tint: '#a9bbd6', tintAmt: 0.5, contrast: 0.95, shadowCol: '#0c1424', shadowAmt: 0.45, vignette: 0.62, grain: 0.12, bloom: 0.4 }, tint: '#b2b8c4', fog: ['#c0c8d4', 0.5], city: 0, cityOff: true },
+    seventies: { fx: { sat: 1.12, tint: '#ffcf9a', tintAmt: 0.25, bloom: 1.0, vignette: 0.5, grain: 0.1 }, tint: '#ffe4c4', fog: ['#c8a8a0', 0.22], city: 1 },
+    corridor:  { fx: { sat: 0.95, tint: '#ffd9a8', tintAmt: 0.15, bloom: 0.9, vignette: 0.6, grain: 0.1 }, tint: '#e8d8c0', fog: ['#000', 0], city: 1 },
+    corrDark:  { fx: { sat: 0.55, tint: '#9db8ff', tintAmt: 0.4, shadowCol: '#060c1c', shadowAmt: 0.55, bloom: 0.8, vignette: 0.72, grain: 0.12 }, tint: '#59647e', fog: ['#000', 0], city: 1, mood: 'corridor' },
+    noon:      { fx: { sat: 0.6, tint: '#d8e4ff', tintAmt: 0.25, bloom: 1.1, vignette: 0.6, grain: 0.12 }, tint: '#b8c0d0', fog: ['#000', 0], city: 1, mood: 'corridor' },
+    day:       { fx: { sat: 1.18, contrast: 1.05, bloom: 0.4, vignette: 0.3, grain: 0.05 }, tint: '#ffffff', fog: ['#ffffff', 0.12], city: 1 },
+    nightFog:  { fx: { sat: 0.6, tint: '#9db8ff', tintAmt: 0.5, shadowCol: '#060c1c', shadowAmt: 0.6, bloom: 0.9, vignette: 0.75, grain: 0.12 }, tint: '#6c7898', fog: ['#000', 0], city: 1 },
+  };
+  // ---------- characters over time ----------
+  const RC = SP.roadCurve, roadAt = (u, side = 0) => { const p = RC.getPointAt(clamp(u, 0, 1)), tan = RC.getTangentAt(clamp(u, 0, 1)); return V3(p.x + tan.z * side, 0, p.z - tan.x * side); };
+  function stage(t, s) {
+    for (const c of ALL) c.visible = false;
+    const look = LOOKS[s.lk];
+    const tint = look.tint;
+    const walk = (c, phase) => c.pose({ walk: phase, t });
+    switch (s.scene) {
+      case 1: break;
+      case 2: {   // friars walk slowly round the fountain; one reads by the arcade
+        cast.friars.forEach((c, i) => { if (i < 3) { const a = t * 0.16 + i * 2.1, r = 6.6; put(c, Math.cos(a) * r, TOP, Math.sin(a) * r * 0.62); walk(c, t * 4.2 + i); } else { put(c, -11.4, TOP, -6.5); c.pose({ t }); } });
+        break; }
+      case 3: {   // two families climb the road to the gate (dusk), then through the gate
+        const k = t - s.t0;
+        cast.fam.forEach((c, i) => { const fam = i < 3 ? 0 : 1, lat = ((i % 3) - 1) * 0.95;
+          let p;
+          if (s.part === 'road') p = roadAt(0.27 - k * 0.0065 - fam * 0.03 - (i % 3) * 0.006, lat);
+          else if (s.part === 'gate') p = V3(lat, 0, 57 - k * 1.35 + fam * 3.2 + (i % 3) * 0.7);
+          else p = roadAt(0.05 - k * 0.006 - fam * 0.02 + (i % 3) * 0.005, lat);
+          put(c, p.x, null, p.z); walk(c, t * 5.2 + i * 1.3); });
+        if (s.part === 'far') { cast.fam.forEach((c) => (c.visible = false)); cast.soldiers.forEach((c, i) => { const p = roadAt(0.43 - (t - s.t0) * 0.006 + Math.floor(i / 2) * 0.012, (i % 2) * 1.4 - 0.7); put(c, p.x, null, p.z); walk(c, t * 4 + i); }); }
+        break; }
+      case 4: {   // soldiers standing at the gate, still
+        cast.soldiers.slice(0, 3).forEach((c, i) => { put(c, -2.4 + i * 2.5, TOP, 49.4 + (i % 2) * 0.6); c.pose({ t: 0 }); });
+        break; }
+      case 5: {   // the 1970s entrance: guests, a bellhop, Tony Agpaoa seen from behind
+        const g = cast.guests; put(g[0], 2.2, TOP, 25.5); put(g[1], 3.4, TOP, 26.1); put(g[2], -3.6, TOP, 26.6); put(g[3], -4.8, TOP, 25.9);
+        g.forEach((c, i) => c.pose({ t: t + i, talk: Math.sin(t * 6 + i) > 0.6 ? 1 : 0 }));
+        put(cast.bell, -2.1, TOP, 23.6).pose({ t }); put(cast.tony, -0.2, TOP, 27.6).pose({ t });
+        break; }
+      case 6: {   // a maid walks the long corridor; the lamps flicker
+        const z = -40 + (t - s.sceneStart) * 1.7; put(cast.maid, 0.35, C.y, z); walk(cast.maid, t * 4.6);
+        break; }
+      case 7: {
+        if (s.part === 'friars') cast.hooded.forEach((c, i) => { put(c, (i % 2 ? 0.75 : -0.75), C.y, -31 + (t - s.t0) * 1.25 - i * 1.4); walk(c, t * 3.6); });
+        if (s.part === 'soldier') { const d = SP.DOORS[3]; put(cast.soldiers[0], C.w / 2 - 0.5, C.y, d.z); cast.soldiers[0].pose({ t: 0 }); }
+        break; }
+      case 8: break;
+      case 9: {   // tourists on the rooftop at the cross, one taking a photo
+        const y = SP.CROSS.y, tr = cast.tourists; put(tr[0], -1.8, y, 14.4).pose({ t, armUp: 1 }); put(tr[1], 2.1, y, 15.4).pose({ t: t + 1 }); put(tr[2], 3.6, y, 13.8).pose({ t: t + 2, expr: 'smile' });
+        break; }
+      case 10: {  // night, fog in the corridor: a tourist with a phone flashlight; far away, a hooded figure stands still
+        const z = -2.2 - (t - s.sceneStart) * 0.9; put(cast.nightTourist, 0.55, C.y, z); walk(cast.nightTourist, t * 2.6);
+        put(cast.ghost, 0, C.y, -58.5).pose({ t: 0 }); cast.ghost.scale.setScalar(1.15);
+        break; }
+    }
+    for (const c of ALL) if (c.visible) c.setTint(c.kind === 'friarShadow' || c.kind === 'soldierShadow' ? '#ffffff' : tint);
+  }
+  const faceAll = () => { for (const c of ALL) if (c.visible) c.face(camera); };
+  // ---------- windows, lamps, sign over time ----------
+  const FW = SP.FRONT_WINDOWS, HOOK_WIN = FW[FW.length - 3];
+  function worldState(t, s) {
+    const u = { city: LOOKS[s.lk].city ? true : false, cityLights: s.lk === 'night' || s.lk === 'seventies' ? 1 : 0, fogColor: LOOKS[s.lk].fog[0], fogOpacity: LOOKS[s.lk].fog[1] };
+    if (LOOKS[s.lk].cityOff) u.city = false;
+    if (s.scene === 1) { const on = sm(3.9, 4.15, t) * (1 - sm(5.4, 5.7, t)); u.windows = (i, w) => (w === HOOK_WIN ? on : 0); }
+    if (s.scene === 5) { u.windows = (i) => (RT.hash(i * 3.7) < 0.8 ? 1 : 0); u.sign = 1; u.lamps = 1; u.hotelLight = 1; }
+    if (s.scene === 8) { const t0 = S(7) + 0.4, step = 0.22; u.windows = (i, w) => { const k = FW.indexOf(w); const order = k >= 0 ? k : 18 + (i % 40); return RT.hash(i * 3.7) < 0.8 && t < t0 + order * step ? 1 : 0; };
+      u.sign = t < t0 + 20 * step ? 1 : t < t0 + 20 * step + 0.25 ? 0.3 : 0; u.signOff = true; u.lamps = t < t0 + 18 * step ? 1 : 0; u.hotelLight = 1 - sm(t0, t0 + 22 * step, t); }
+    if (s.scene === 3 || s.scene === 4) u.gateOpen = s.scene === 3 ? 1 : 0;
+    // corridor lamps: steady, flicker in scene 6, out in 7, dead in 10
+    if (s.scene === 6) u.lampsCorr = (i, tt) => { const z = -40 + (tt - s.sceneStart) * 1.7, near = Math.abs((-4 - i * 8) - z) < 9; const fl = near && RT.hash(Math.floor(tt * 18) + i) < 0.35 ? 0.15 : 1; return i === 3 && tt > W(5, 'may') ? 0.05 : fl; };
+    if (s.scene === 7) u.lampsCorr = (i, tt) => (s.part === 'room' ? 0.2 : RT.hash(Math.floor(tt * 14) + i) < 0.5 ? 0.12 : 0.5);
+    if (s.scene === 10) { u.lampsCorr = 0; u.endGlow = '#7f93b8'; }
+    if (s.part === 'room') u.roomGlow = '#f6f2e6';
+    if (s.part === 'soldier') u.doorGlow = 1;
+    if (s.doorLight) u.doorLight = 1.4;
+    if (s.fogOp != null) u.fogOpacity = s.fogOp;
+    return u;
+  }
+
+  // =====================================================================================
+  // SHOTS: every 2–4 s, never static. look = LOOKS key · mood = baguio MOODS key (default look) · tr: undefined = dissolve, 'cut'
+  // =====================================================================================
+  const FR = (x, z, dy) => V3(x, ground(x, z) + dy, z);
+  const DOORZ = SP.DOORS[3].z, ROOMP = SP.ROOM;
+  const shots = RT.camera.list([
+    // 1 · HOOK: fast glide up through the pines, the building out of the mist, one window lights up and goes dark
+    { t0: 0, scene: 1, lk: 'night', pos: () => null, glide: [FR(34, 120, 3), V3(20, TOP + 13, 76)], look3: [V3(14, TOP + 3, 50), V3(0, TOP + 6, 8)], ease: 'out', moveDur: 3.4, fov: [56, 48] },
+    { t0: 3.0, scene: 1, lk: 'night', pos: [[30, TOP + 9, 82], [21, TOP + 7.5, 63]], look: [[2, TOP + 6, 18], [HOOK_WIN.pos.x * 0.6, TOP + 6, 19]], fov: [46, 42], fogOp: 0.3 },
+    { t0: W(0, 'pero') - 0.35, scene: 1, lk: 'night', pos: [[-19, TOP + 1.0, 37], [-15, TOP + 1.1, 34]], look: [[-6, TOP + 9.5, 18], [-4, TOP + 10.5, 18]], fov: [58, 54], fogOp: 0.3 },
+    // 2 · 1913, sepia: friars in the courtyard on a sunny day
+    { t0: S(1) - 0.45, scene: 2, lk: 'sepia', mood: 'sepia', pos: [[7, TOP + 20, 15], [4, TOP + 11, 8]], look: [[0, TOP + 1, -1]], fov: [50, 48], tr: 'fade' },
+    { t0: W(1, 'noong') - 0.25, scene: 2, lk: 'sepia', mood: 'sepia', pos: [[-12.6, TOP + 1.3, 6.8], [-11.6, TOP + 1.45, 7.6]], look: [[1, TOP + 2.4, -0.5], [0, TOP + 2.6, 0]], fov: [56, 54], focusOn: () => cast.friars[0].position },
+    { t0: W(1, 'bilang') - 0.15, scene: 2, lk: 'sepia', mood: 'sepia', pos: [[42, TOP + 5, 72], [34, TOP + 8, 60]], look: [[0, TOP + 6, 4], [0, TOP + 7, 2]], fov: [44, 42] },
+    // 3 · WWII, grey-blue dusk: families climb the hill and go through the gate
+    { t0: S(2) - 0.45, scene: 3, lk: 'wwii', mood: 'wwii', part: 'road', track: { u0: 0.27, side: -6.5, dy: 2.6 }, fov: [50, 48], tr: 'fade' },
+    { t0: W(2, 'dito') - 0.2, scene: 3, part: 'gate', lk: 'wwii', mood: 'wwii', pos: [[3.2, TOP + 1.0, 45.6], [2.8, TOP + 1.0, 46.4]], look: [[0, TOP + 1.7, 56], [0, TOP + 1.7, 55]], fov: [54, 52] },
+    { t0: W(2, 'sundalong') - 0.35, scene: 3, part: 'far', lk: 'wwii', mood: 'wwii', pos: () => { const p = roadAt(0.355, -1.2); return V3(p.x, ground(p.x, p.z) + 0.9, p.z); }, look: () => { const p = roadAt(0.44, 0); return V3(p.x, ground(p.x, p.z) + 1.6, p.z); }, fov: [46, 44], fogOp: 0.35 },
+    // 4 · soldiers at the gate (silhouettes, no violence) · push in on the closed door
+    { t0: S(3) - 0.4, scene: 4, lk: 'wwii', mood: 'wwii', pos: [[2.6, TOP + 0.8, 60], [2.0, TOP + 0.85, 57]], look: [[0, TOP + 2.7, 48], [0, TOP + 2.8, 48]], fov: [52, 50] },
+    { t0: W(3, 'marami') - 0.3, scene: 4, lk: 'wwii', mood: 'wwii', pos: [[0, TOP + 1.9, 35], [0, TOP + 2.3, 28.4]], look: [[0, TOP + 2.6, 22.4]], fov: [50, 46], doorLight: 1 },
+    // 5 · the 1970s: the hotel lit, the sign, guests at the entrance, Tony Agpaoa from behind
+    { t0: S(4) - 0.45, scene: 5, lk: 'seventies', mood: 'seventies', pos: [[32, TOP + 6, 72], [24, TOP + 4.5, 58]], look: [[0, TOP + 5, 18], [0, TOP + 5.5, 19]], fov: [46, 44], tr: 'fade' },
+    { t0: W(4, 'ginawa') - 0.15, scene: 5, lk: 'seventies', mood: 'seventies', pos: [[8.5, TOP + 2.3, 37], [6.4, TOP + 2.4, 33.5]], look: [[0, TOP + 4.6, 22], [0, TOP + 5.2, 22]], fov: [54, 52], focusOn: () => cast.guests[0].position },
+    { t0: W(4, 'faith') - 0.3, scene: 5, lk: 'seventies', mood: 'seventies', pos: [[-3.0, TOP + 2.2, 35], [-2.2, TOP + 2.2, 33.4]], look: [[0.2, TOP + 2.4, 24], [0.3, TOP + 2.6, 24]], fov: [52, 50], focusOn: () => cast.tony.position },
+    // 6 · a maid in the long corridor, the lamps flicker
+    { t0: S(5) - 0.4, scene: 6, lk: 'corridor', mood: 'corridor', pos: () => V3(0.7, C.y + 1.55, cast.maid.position.z + 4.8), look: () => V3(0.2, C.y + 1.4, cast.maid.position.z - 2), fov: [52, 52], tr: 'fade', focusOn: () => cast.maid.position },
+    { t0: W(5, 'may') - 0.2, scene: 6, lk: 'corridor', mood: 'corridor', pos: () => V3(-0.9, C.y + 0.45, cast.maid.position.z - 2.6), look: () => V3(0.1, C.y + 2.6, cast.maid.position.z + 12), fov: [58, 58] },
+    // 7 · montage (silhouettes only): hooded friars marching · a soldier shadow in a doorway · an empty room (a baby's cry)
+    { t0: S(6) - 0.35, scene: 7, part: 'friars', lk: 'corrDark', mood: 'corridor', pos: [[0.3, C.y + 0.7, -22], [0.3, C.y + 0.75, -22.6]], look: [[0, C.y + 1.7, -34]], fov: [54, 52], hit: 0.15, tr: 'cut' },
+    { t0: W(6, 'sundalong') - 0.4, scene: 7, part: 'soldier', lk: 'corrDark', mood: 'corridor', pos: [[-1.3, C.y + 1.4, DOORZ + 4.6], [-1.1, C.y + 1.4, DOORZ + 4.0]], look: [[C.w / 2 - 0.4, C.y + 1.3, DOORZ]], fov: [50, 48], hit: 0.12, tr: 'cut' },
+    { t0: W(6, 'iyak') - 0.35, scene: 7, part: 'room', lk: 'noon', mood: 'corridor', pos: [[C.w / 2 - 0.5, C.y + 1.7, ROOMP.z - 2.2], [C.w / 2 + 0.6, C.y + 1.6, ROOMP.z - 1.6]], look: [[ROOMP.x + 1.6, C.y + 0.9, ROOMP.z + 1.1]], fov: [52, 50], hit: 0.12, tr: 'cut' },
+    // 8 · the lights go off one by one; the sign dies
+    { t0: S(7) - 0.45, scene: 8, lk: 'night', pos: [[0, TOP + 6, 74], [0, TOP + 7, 62]], look: [[0, TOP + 6, 10], [0, TOP + 6.5, 10]], fov: [46, 44], tr: 'fade', fogOp: 0.12 },
+    { t0: W(7, 'pagsapit') - 0.2, scene: 8, lk: 'night', pos: [[11, TOP + 3, 43], [7.5, TOP + 3.6, 38.5]], look: [[0, TOP + 6.5, 20], [0, TOP + 7, 20]], fov: [52, 50], fogOp: 0.12 },
+    // 9 · present day: tourists at the rooftop cross, Baguio behind them
+    { t0: S(8) - 0.45, scene: 9, lk: 'day', mood: 'day', pos: [[-10, TOP + 22, 0], [-5.5, TOP + 16.5, 7.5]], look: [[0.5, TOP + 12.5, 22], [0.5, TOP + 12.5, 24]], fov: [52, 52], tr: 'fade' },
+    { t0: W(8, 'pinupuntahan') - 0.2, scene: 9, lk: 'day', mood: 'day', pos: [[9.5, SP.CROSS.y + 1.9, 12.4], [8.6, SP.CROSS.y + 1.9, 12.8]], look: [[-4, SP.CROSS.y + 2.6, 21], [-4.5, SP.CROSS.y + 2.8, 22]], fov: [56, 54], focusOn: () => cast.tourists[1].position },
+    // 10 · night fog in the corridor: the flashlight sweeps; far away, a hooded figure stands still · slow push · cut to black
+    { t0: S(9) - 0.5, scene: 10, lk: 'nightFog', mood: 'nightFog', pos: () => V3(1.6, C.y + 1.3, cast.nightTourist.position.z + 2.6), look: () => V3(0.2, C.y + 1.5, cast.nightTourist.position.z - 18), fov: [54, 52], tr: 'fade' },
+    { t0: W(9, 'umalis') - 0.3, scene: 10, lk: 'nightFog', mood: 'nightFog', pos: [[0, C.y + 1.5, -12], [0, C.y + 1.45, -34]], look: [[0, C.y + 1.4, -58.5]], fov: [42, 34], moveDur: END_T - W(9, 'umalis') + 0.3 },
+    // 11 · end card (black + text), then the loop: back into the opening pine shot
+    { t0: END_T, scene: 11, lk: 'night', pos: () => null, endCard: true, tr: 'cut' },
+  ]);
+  for (const s of shots.shots) { s.t1 = shots.shots[s.i + 1] ? shots.shots[s.i + 1].t0 : DURATION; s.sceneStart = shots.shots.find((x) => x.scene === s.scene).t0; }
+  const FIRST = shots.shots[0];
+
+  // ---------- camera for a shot at time t ----------
+  const P0 = new THREE.Vector3(), L0 = new THREE.Vector3();
+  function placeCamera(s, t) {
+    if (s.glide) {    // scene 1 opening (and the loop's last frames): already moving at t = 0
+      const lt = Math.max(0, t - s.t0), p = easeOut(clamp(lt / s.moveDur, 0, 1)) * 0.86 + 0.14 * clamp(lt / s.moveDur, 0, 1);
+      P0.copy(s.glide[0]).lerp(s.glide[1], p); L0.copy(s.look3[0]).lerp(s.look3[1], p);
+      P0.x += Math.sin(lt * 1.3) * 0.25; camera.fov = lerp(s.fov[0], s.fov[1], p); camera.position.copy(P0); camera.lookAt(L0); camera.updateProjectionMatrix(); return;
+    }
+    if (s.track) {    // alongside the families on the road
+      const k = t - s.t0, u = s.track.u0 - k * 0.0065 + 0.012, p = roadAt(u, s.track.side), q = roadAt(u - 0.025, 0);
+      camera.position.set(p.x, ground(p.x, p.z) + s.track.dy, p.z); camera.lookAt(q.x, ground(q.x, q.z) + 1.4, q.z); camera.fov = s.fov[0]; camera.updateProjectionMatrix(); return;
+    }
+    RT.camera.apply(camera, s, t);
+    if (s.hit != null) { const h = t - s.t0 - s.hit; if (h > 0) { const a = 0.09 * Math.exp(-h * 5); camera.position.x += Math.sin(h * 63) * a; camera.position.y += Math.sin(h * 47 + 1) * a * 0.7; camera.rotation.z += Math.sin(h * 55) * a * 0.12; } }
+  }
+  // ---------- one picture ----------
+  const fadeCv = { el: null, ctx: null };
+  function stageAt(t, s) {
+    const look = LOOKS[s.lk];
+    if (s.endCard) { stageAt(0, FIRST); return { fx: Object.assign({ grade: 0 }, LOOKS.night.fx) }; }
+    env.set(RT.baguio.MOODS[s.mood || look.mood || s.lk] || RT.baguio.MOODS.night);
+    WD.update(t, worldState(t, s));
+    stage(t, s);
+    placeCamera(s, t);
+    faceAll();
+    // the phone flashlight (scene 10): a slow sweep across the corridor
+    const fl = s.scene === 10; flash.intensity = fl ? 6 : 0; beam.visible = fl;
+    if (fl) { const c = cast.nightTourist, sw = Math.sin(t * 1.1) * 2.2; flash.position.set(c.position.x - 0.25, c.position.y + 1.35, c.position.z - 0.3); flash.target.position.set(sw, c.position.y + 1.1, c.position.z - 30); flash.target.updateMatrixWorld(); beam.position.copy(flash.position); beam.lookAt(flash.target.position); }
+    env.follow(camera);
+    const dir = camera.getWorldDirection(new THREE.Vector3()); const aim = camera.position.clone().addScaledVector(dir, 20);
+    env.shadowFocus(aim.x, aim.y, aim.z, s.scene >= 6 && s.scene <= 7 || s.scene === 10 ? 20 : 60);
+    const fx = Object.assign({ grade: 0, t }, look.fx);
+    if (s.focusOn) { fx.focus = camera.position.distanceTo(s.focusOn()); fx.aperture = 0.3; }
+    if (s.lift) fx.lift = s.lift;
+    return { fx };
+  }
+  function render(t) {
+    const s = shots.at(t);
+    if (!fadeCv.el) { const st = document.getElementById('stage'); if (st) { const c = document.createElement('canvas'); c.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:0;'; st.insertBefore(c, renderer.domElement.nextSibling); fadeCv.el = c; fadeCv.ctx = c.getContext('2d'); const ec = document.createElement('div'); ec.id = 'endcard'; ec.textContent = 'Batay sa tunay na kasaysayan at mga lokal na kuwento ng Baguio.'; st.appendChild(ec); fadeCv.card = ec; } }
+    const DIS = s.tr === 'fade' ? 0.5 : 0.35;
+    let fo = 0;
+    if (fadeCv.el && s.i > 0 && s.tr !== 'cut' && t < s.t0 + DIS) {
+      const prev = shots.shots[s.i - 1]; post.clearPrev(); const r0 = stageAt(t, prev); post.render(scene, camera, r0.fx);
+      const cv = renderer.domElement; if (fadeCv.el.width !== cv.width) { fadeCv.el.width = cv.width; fadeCv.el.height = cv.height; }
+      fadeCv.ctx.clearRect(0, 0, cv.width, cv.height); fadeCv.ctx.drawImage(cv, 0, 0); fo = 1 - ease(clamp((t - s.t0) / DIS, 0, 1));
+    }
+    if (fadeCv.el) fadeCv.el.style.opacity = fo.toFixed(3);
+    post.clearPrev(); const r = stageAt(t, s); post.render(scene, camera, r.fx);
+    if (fadeCv.card) fadeCv.card.style.opacity = (s.endCard ? sm(END_T + 0.25, END_T + 0.7, t) * (1 - sm(END_T + CARD - 0.45, END_T + CARD, t)) : 0).toFixed(3);
+  }
+  function frame(t) { stageAt(t, shots.at(t)); }
+  // black: the cut to black after scene 10, the end card, then the fade back into the opening shot (clean loop)
+  function black(t) {
+    if (t >= END_T - 0.08 && t < END_T + CARD) return 1;
+    if (t >= END_T + CARD) return 1 - ease(clamp((t - END_T - CARD) / LOOP, 0, 1));
+    return 0;
+  }
+  window.EP_VIEW = (t, pos, look, fov = 60) => { render(t); if (!pos) return; camera.position.set(...pos); camera.lookAt(...look); camera.fov = fov; camera.updateProjectionMatrix(); post.clearPrev(); post.render(scene, camera, { grade: 0, vignette: 0, grain: 0 }); };
+  RT.player.start({
+    name: 'diplomat', duration: DURATION, renderer, scene, camera, frame, render, black, white: () => 0,
+    narration: NAR, speakers: {},
+    noCaptions: [[END_T - 0.1, 9999]],
+    hooks: [{ t0: 0.0, t1: 2.0, html: 'BAKANTE…<br>DAW?' }],
+    audio: '../audio/mix/diplomat_mix.mp3',
+    menu: { title: 'Ang Hotel sa Tuktok ng Dominican Hill', sub: 'Batay sa tunay na kasaysayan' },
+    stills: shots.shots.map((x) => +((x.t0 + x.t1) / 2).toFixed(2)),
+  });
+})();
+</script>
+</body>
+</html>

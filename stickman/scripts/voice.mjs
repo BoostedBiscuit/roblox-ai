@@ -1,113 +1,95 @@
-// Free narration with Kokoro (runs on your computer, no account, commercial use allowed: Apache-2.0 model).
-// Usage: node scripts/voice.mjs ep1 [voice] [speed]
-// Reads episodes/<ep>/shots.json (each shot has "text"), writes:
-//   public/<ep>/voice.wav       the whole narration, no dead air (gap between lines = GAP)
-//   episodes/<ep>/timing.json   per shot: start, end (s) + per word: start, end (for one-word captions)
-import { KokoroTTS } from "kokoro-js";
+// Narration with ElevenLabs (the channel's voice; the free Kokoro version is kept as scripts/voice-kokoro.mjs).
+// Usage: node scripts/voice.mjs ep2 [voice_id] [speed]        add --dry to only count the characters (nothing is sent)
+// Voice + settings: voice.json. Key: ELEVENLABS_API_KEY (never written to any file).
+// Reads episodes/<ep>/shots.json (each shot: "text", optional "say" = how it is spoken, "_" joins words, e.g. "eighteen_seventy-five" for "1875"),
+// writes (same files as the Kokoro version, so the rest of the skill is unchanged):
+//   public/<ep>/voice.wav       the whole narration, no dead air (gap between lines from voice.json)
+//   episodes/<ep>/timing.json   per shot: start, end (s) + per word: start, end (for one-word captions), from ElevenLabs' own timestamps
+// Every clip is cached in episodes/<ep>/voice/ (keyed by text + voice + settings): re-running never spends credits on unchanged lines.
+// Credit guard: characters sent are logged in ../credits.json (repo root, shared with the other series); stops before MAX_CHARS (default 5000).
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
+import { spawnSync } from "node:child_process";
 
-const ep = process.argv[2] || "ep1";
-const voice = process.argv[3] || "am_michael";
-const speed = Number(process.argv[4] || 1.12);
-const GAP = 0.06; // seconds between lines: these Shorts never pause
-const SR = 24000;
-
+const args = process.argv.slice(2), DRY = args.includes("--dry"), pos = args.filter((a) => !a.startsWith("--"));
+const ep = pos[0] || "ep1";
+const cfg = JSON.parse(fs.readFileSync("voice.json", "utf8"));
+const voiceId = pos[1] || cfg.narrator.voice_id, speed = Number(pos[2] || cfg.speed), tempo = Number(cfg.tempo || 1), GAP = Number(cfg.gap ?? 0.06);
+const SR = 44100, CREDITS = path.join("..", "credits.json"), MAX = parseInt(process.env.MAX_CHARS || "5000", 10);
 const shots = JSON.parse(fs.readFileSync(path.join("episodes", ep, "shots.json"), "utf8"));
-const tts = await KokoroTTS.from_pretrained("onnx-community/Kokoro-82M-v1.0-ONNX", { dtype: "q8", device: "cpu" });
+const clipDir = path.join("episodes", ep, "voice");
+const ffmpeg = (a, opts = {}) => { const bin = spawnSync("ffmpeg", ["-version"]).status === 0 ? ["ffmpeg"] : ["npx", "remotion", "ffmpeg"];
+  const r = spawnSync(bin[0], [...bin.slice(1), "-hide_banner", "-loglevel", "error", ...a], { maxBuffer: 1 << 30, ...opts }); if (r.status !== 0) throw new Error("ffmpeg failed: " + r.stderr); return r.stdout; };
 
-// energy envelope in 10 ms frames
-const env = (x) => { const F = SR / 100, n = Math.floor(x.length / F), e = new Float32Array(n); for (let i = 0; i < n; i++) { let s = 0; for (let j = 0; j < F; j++) s += x[i * F + j] ** 2; e[i] = Math.sqrt(s / F); } return e; };
-const trim = (x) => {
-  const e = env(x), peak = Math.max(...e), th = peak * 0.04;
-  let a = 0, b = e.length - 1;
-  while (a < b && e[a] < th) a++;
-  while (b > a && e[b] < th) b--;
-  const s = Math.max(0, (a - 2) * SR / 100), t = Math.min(x.length, (b + 4) * SR / 100);
-  return x.slice(s, t);
-};
-const syll = (w) => { const m = w.toLowerCase().replace(/[^a-z]/g, "").match(/[aeiouy]+/g); return Math.max(1, (m ? m.length : 1) - (/[^aeiou]e$/.test(w.toLowerCase()) ? 1 : 0)) + (/\d/.test(w) ? 3 : 0); };
+// what is sent to ElevenLabs, and the cache key of each line
+const settings = { model_id: cfg.model_id, stability: cfg.stability, similarity_boost: cfg.similarity_boost, style: cfg.style, use_speaker_boost: cfg.use_speaker_boost, speed };
+const jobs = shots.map((s) => {
+  const tokens = (s.say ?? s.text).trim().split(/\s+/), spoken = tokens.map((t) => t.replace(/_/g, " ")).join(" ");
+  const key = crypto.createHash("sha1").update(JSON.stringify({ spoken, voiceId, settings })).digest("hex").slice(0, 10);
+  const base = path.join(clipDir, `s${String(s.id).padStart(2, "0")}_${key}`);
+  return { s, tokens, spoken, mp3: base + ".mp3", al: base + ".json" };
+});
+const todo = jobs.filter((j) => !fs.existsSync(j.mp3) || !fs.existsSync(j.al));
+const need = todo.reduce((n, j) => n + j.spoken.length, 0);
+const credits = (() => { try { return JSON.parse(fs.readFileSync(CREDITS, "utf8")); } catch { return { used: 0, log: [] }; } })();
+console.log(`${ep}: ${jobs.length} lines, ${todo.length} to generate = ${need} characters (credits.json: ${credits.used} used, MAX_CHARS ${MAX}), voice ${voiceId}, speed ${speed}`);
+if (DRY) process.exit(0);
+if (need && credits.used + need > MAX) throw new Error(`CREDIT GUARD: needs ${need} characters, ${credits.used} already used, MAX_CHARS is ${MAX}. Nothing was sent.`);
 
-// ---- word times, free and exact enough for one-word captions ----
-// Each word is also spoken alone with the same voice; dynamic time warping matches those sounds to the full line.
-function fft(re, im) {
-  const n = re.length;
-  for (let i = 1, j = 0; i < n; i++) { let bit = n >> 1; for (; j & bit; bit >>= 1) j ^= bit; j ^= bit; if (i < j) { [re[i], re[j]] = [re[j], re[i]]; [im[i], im[j]] = [im[j], im[i]]; } }
-  for (let len = 2; len <= n; len <<= 1) {
-    const a = (-2 * Math.PI) / len, wr = Math.cos(a), wi = Math.sin(a);
-    for (let i = 0; i < n; i += len) { let cr = 1, ci = 0;
-      for (let j = 0; j < len / 2; j++) { const ur = re[i + j], ui = im[i + j], vr = re[i + j + len / 2] * cr - im[i + j + len / 2] * ci, vi = re[i + j + len / 2] * ci + im[i + j + len / 2] * cr;
-        re[i + j] = ur + vr; im[i + j] = ui + vi; re[i + j + len / 2] = ur - vr; im[i + j + len / 2] = ui - vi; const t = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = t; } } }
-}
-const NF = 512, HOP = 240, NM = 40;
-const mel = (() => { const m2f = (m) => 700 * (10 ** (m / 2595) - 1), f2m = (f) => 2595 * Math.log10(1 + f / 700);
-  const lo = f2m(80), hi = f2m(8000), pts = Array.from({ length: NM + 2 }, (_, i) => Math.floor((m2f(lo + ((hi - lo) * i) / (NM + 1)) / SR) * NF));
-  return Array.from({ length: NM }, (_, b) => { const w = new Float32Array(NF / 2); for (let k = pts[b]; k < pts[b + 2]; k++) w[k] = k < pts[b + 1] ? (k - pts[b]) / Math.max(1, pts[b + 1] - pts[b]) : (pts[b + 2] - k) / Math.max(1, pts[b + 2] - pts[b + 1]); return w; }); })();
-function feats(x) {
-  const n = Math.max(1, Math.floor((x.length - NF) / HOP) + 1), out = [];
-  for (let f = 0; f < n; f++) {
-    const re = new Float64Array(NF), im = new Float64Array(NF);
-    for (let i = 0; i < NF; i++) re[i] = (x[f * HOP + i] || 0) * (0.5 - 0.5 * Math.cos((2 * Math.PI * i) / NF));
-    fft(re, im);
-    const v = new Float32Array(NM);
-    for (let b = 0; b < NM; b++) { let s = 0; const w = mel[b]; for (let k = 0; k < NF / 2; k++) if (w[k]) s += w[k] * (re[k] * re[k] + im[k] * im[k]); v[b] = Math.log(s + 1e-8); }
-    out.push(v);
-  }
-  const mean = new Float32Array(NM); for (const v of out) for (let b = 0; b < NM; b++) mean[b] += v[b] / out.length;
-  for (const v of out) for (let b = 0; b < NM; b++) v[b] -= mean[b];
-  return out;
-}
-function dtw(A, B) { // returns for each B frame the matched A frame (first match)
-  const n = A.length, m = B.length, D = new Float32Array((n + 1) * (m + 1)).fill(Infinity), P = new Uint8Array((n + 1) * (m + 1));
-  D[0] = 0;
-  const dist = (a, b) => { let s = 0; for (let k = 0; k < NM; k++) { const d = a[k] - b[k]; s += d * d; } return Math.sqrt(s); };
-  for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++) {
-    const c = dist(A[i - 1], B[j - 1]), d0 = D[(i - 1) * (m + 1) + j - 1], d1 = D[(i - 1) * (m + 1) + j] + 0.3, d2 = D[i * (m + 1) + j - 1] + 0.3;
-    let best = d0, p = 0; if (d1 < best) { best = d1; p = 1; } if (d2 < best) { best = d2; p = 2; }
-    D[i * (m + 1) + j] = c + best; P[i * (m + 1) + j] = p;
-  }
-  const map = new Int32Array(m).fill(-1); let i = n, j = m;
-  while (i > 0 && j > 0) { map[j - 1] = i - 1; const p = P[i * (m + 1) + j]; if (p === 0) { i--; j--; } else if (p === 1) i--; else j--; }
-  for (let k = 1; k < m; k++) if (map[k] < 0) map[k] = map[k - 1];
-  return map;
-}
-async function words(text, sayText, x) {
-  const ws = text.split(/\s+/).filter(Boolean);
-  let units = sayText.split(/\s+/).filter(Boolean);
-  if (units.length !== ws.length) units = ws.map((w, i) => (i < units.length ? units[i] : w));
-  const solo = [];
-  for (const u of units) solo.push(trim((await tts.generate(u.replace(/_/g, " ").replace(/[,.?!:;]+$/, ""), { voice, speed })).audio));
-  const ref = new Float32Array(solo.reduce((a, s) => a + s.length, 0)); const starts = []; let o = 0;
-  for (const s of solo) { starts.push(Math.floor(o / HOP)); ref.set(s, o); o += s.length; }
-  const map = dtw(feats(x), feats(ref));
-  const dur = x.length / SR, b = starts.map((f) => Math.min(dur, (map[Math.min(f, map.length - 1)] * HOP + NF / 2) / SR));
-  b[0] = 0;
-  for (let i = 1; i < b.length; i++) b[i] = Math.max(b[i], b[i - 1] + 0.06);
-  return ws.map((w, i) => ({ w, start: +b[i].toFixed(3), end: +(i + 1 < b.length ? b[i + 1] : dur).toFixed(3) }));
+fs.mkdirSync(clipDir, { recursive: true });
+for (const j of todo) {
+  const key = process.env.ELEVENLABS_API_KEY;
+  if (!key) throw new Error("No ELEVENLABS_API_KEY. Nothing was generated.");
+  const { model_id, ...vs } = settings;
+  const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}/with-timestamps`, {
+    method: "POST", headers: { "xi-api-key": key, "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ text: j.spoken, model_id, voice_settings: vs }),
+  });
+  if (!res.ok) throw new Error(`ElevenLabs HTTP ${res.status} on shot ${j.s.id}: ${(await res.text()).slice(0, 300)}`);
+  const r = await res.json();
+  fs.writeFileSync(j.mp3, Buffer.from(r.audio_base64, "base64"));
+  fs.writeFileSync(j.al, JSON.stringify({ text: j.spoken, alignment: r.alignment }));
+  credits.used += j.spoken.length; credits.log.push({ date: new Date().toISOString(), video: "stickman " + ep, line: j.s.id, chars: j.spoken.length });
+  fs.writeFileSync(CREDITS, JSON.stringify(credits, null, 2));
+  console.log(`  shot ${j.s.id}: ${j.spoken.length} chars generated (credits used: ${credits.used}/${MAX})`);
 }
 
-const parts = [];
-const timing = [];
-let t = 0;
-for (const s of shots) {
-  const a = await tts.generate((s.say ?? s.text).replace(/_/g, " "), { voice, speed });
-  const x = trim(a.audio);
-  const ws = (await words(s.text, (s.say ?? s.text), x)).map((o) => ({ ...o, start: +(o.start + t).toFixed(3), end: +(o.end + t).toFixed(3) }));
-  timing.push({ id: s.id, start: +t.toFixed(3), end: +(t + x.length / SR).toFixed(3), words: ws });
+// clip → mono float samples (tempo applied), trimmed of silence; word times from ElevenLabs' character timestamps
+const decode = (f) => { const b = ffmpeg(["-i", f, ...(tempo !== 1 ? ["-af", `atempo=${tempo}`] : []), "-ac", "1", "-ar", String(SR), "-f", "f32le", "-"]); return new Float32Array(b.buffer, b.byteOffset, b.length / 4); };
+const trimRange = (x) => { const F = SR / 100, n = Math.floor(x.length / F), e = new Float32Array(n);
+  for (let i = 0; i < n; i++) { let s = 0; for (let k = 0; k < F; k++) s += x[i * F + k] ** 2; e[i] = Math.sqrt(s / F); }
+  const th = Math.max(...e) * 0.04; let a = 0, b = n - 1; while (a < b && e[a] < th) a++; while (b > a && e[b] < th) b--;
+  return [Math.max(0, (a - 2) * F), Math.min(x.length, (b + 4) * F)]; };
+function tokenTimes(j, al) {
+  const ch = al.characters || [], st = al.character_start_times_seconds, en = al.character_end_times_seconds, joined = ch.join("");
+  let p = joined === j.spoken ? 0 : Math.max(0, joined.indexOf(j.spoken));
+  return j.tokens.map((t) => { const sp = t.replace(/_/g, " "), i0 = p; p += sp.length + 1;
+    const core = [...sp].map((c, k) => (/[\p{L}\p{N}]/u.test(c) ? i0 + k : -1)).filter((k) => k >= 0);
+    return { start: st[core[0] ?? i0] ?? 0, end: en[core[core.length - 1] ?? i0] ?? 0 }; });
+}
+const parts = [], timing = []; let t = 0;
+for (const j of jobs) {
+  const raw = decode(j.mp3), [a, b] = trimRange(raw), x = raw.slice(a, b), dur = x.length / SR, off = a / SR;
+  const tt = tokenTimes(j, JSON.parse(fs.readFileSync(j.al, "utf8")).alignment).map((o) => ({ start: o.start / tempo - off, end: o.end / tempo - off }));
+  const words = j.s.text.trim().split(/\s+/);
+  if (words.length !== tt.length) console.log(`  ⚠ shot ${j.s.id}: "text" has ${words.length} words, "say" has ${tt.length}: caption times spread evenly. Join words in "say" with _ so the counts match.`);
+  const starts = words.map((_, i) => tt[words.length === tt.length ? i : Math.floor((i * tt.length) / words.length)].start);
+  for (let i = 0; i < starts.length; i++) starts[i] = Math.min(Math.max(0, starts[i], i ? starts[i - 1] + 0.06 : 0), dur);
+  const ws = words.map((w, i) => ({ w, start: +(t + starts[i]).toFixed(3), end: +(t + (i + 1 < starts.length ? starts[i + 1] : dur)).toFixed(3) }));
+  timing.push({ id: j.s.id, start: +t.toFixed(3), end: +(t + dur).toFixed(3), words: ws });
   parts.push(x, new Float32Array(Math.round(GAP * SR)));
-  t += x.length / SR + GAP;
-  console.log(s.id, (x.length / SR).toFixed(2) + "s", s.text);
+  t += dur + GAP;
+  console.log(j.s.id, dur.toFixed(2) + "s", j.s.text);
 }
-const all = new Float32Array(parts.reduce((a, p) => a + p.length, 0));
-let o = 0; for (const p of parts) { all.set(p, o); o += p.length; }
-// gentle level: peak -1 dB
-const pk = all.reduce((m, v) => Math.max(m, Math.abs(v)), 0) || 1;
-const k = 0.89 / pk;
+const all = new Float32Array(parts.reduce((n, p) => n + p.length, 0)); let o = 0; for (const p of parts) { all.set(p, o); o += p.length; }
+const k = 0.89 / (all.reduce((m, v) => Math.max(m, Math.abs(v)), 0) || 1);   // peak -1 dB
 const buf = Buffer.alloc(44 + all.length * 2);
 buf.write("RIFF", 0); buf.writeUInt32LE(36 + all.length * 2, 4); buf.write("WAVEfmt ", 8); buf.writeUInt32LE(16, 16); buf.writeUInt16LE(1, 20); buf.writeUInt16LE(1, 22);
 buf.writeUInt32LE(SR, 24); buf.writeUInt32LE(SR * 2, 28); buf.writeUInt16LE(2, 32); buf.writeUInt16LE(16, 34); buf.write("data", 36); buf.writeUInt32LE(all.length * 2, 40);
 for (let i = 0; i < all.length; i++) buf.writeInt16LE(Math.max(-32768, Math.min(32767, Math.round(all[i] * k * 32767))), 44 + i * 2);
 fs.mkdirSync(path.join("public", ep), { recursive: true });
 fs.writeFileSync(path.join("public", ep, "voice.wav"), buf);
-fs.writeFileSync(path.join("episodes", ep, "timing.json"), JSON.stringify({ voice, speed, total: +t.toFixed(3), shots: timing }, null, 1));
-console.log("total", t.toFixed(1), "s,", (timing.reduce((a, s) => a + s.words.length, 0) / t).toFixed(2), "words/s, voice", voice);
+const words = timing.reduce((n, s) => n + s.words.length, 0);
+fs.writeFileSync(path.join("episodes", ep, "timing.json"), JSON.stringify({ voice: cfg.narrator.name + " (ElevenLabs " + voiceId + ")", speed, tempo, total: +t.toFixed(3), shots: timing }, null, 1));
+console.log(`voice.wav ${t.toFixed(1)} s · ${words} words = ${(words / t).toFixed(2)} words/s (Ricks Clips pace ≈ 3.7)`);

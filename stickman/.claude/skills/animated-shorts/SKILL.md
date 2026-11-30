@@ -7,9 +7,9 @@ description: Make viral animated Shorts (2D cartoon characters in a 3D world) en
 
 Everything is made on this computer: no AI video generator, no paid voice, no stock music.
 - **Pictures:** three.js worlds + drawn 2D characters, rendered by Remotion (`src/engine/`).
-- **Voice:** Kokoro (`scripts/voice.mjs`), free, runs locally, Apache-2.0 licence (fine on a monetized channel).
+- **Voice:** ElevenLabs (`scripts/voice.mjs`, settings in `voice.json`): the channel owner's choice. Generate only after their explicit go-ahead. (The free Kokoro version is kept as `scripts/voice-kokoro.mjs`, not used.)
 - **Music + sound:** made in code (`scripts/sound.mjs`).
-- **Captions:** one or two words at a time, timed to the voice by `voice.mjs` (each word is also spoken alone and matched to the line, so no paid transcription is needed).
+- **Captions:** one or two words at a time, timed to the voice by `voice.mjs` (from ElevenLabs' own word timestamps).
 - **Measuring:** `scripts/measure.py` uses ffmpeg if you have it, otherwise the copy that comes with Remotion.
 
 Always work inside this project folder. One episode = `episodes/epN/` + `src/epN/`. Start a **new chat for every new video** (one video fills a lot of memory).
@@ -48,7 +48,7 @@ Write `episodes/epN/story.md` in the measured style:
 Split it into `episodes/epN/shots.json`: one line of voice per shot (`{"id", "text", "say"?}`; `say` = how numbers are spoken, e.g. "eighteen_seventy-five" for "1875").
 
 ### 6. "Make the voice"
-`node scripts/voice.mjs epN <voice> <speed>`. Default `am_michael` at speed 1.05. Writes `public/epN/voice.wav` and `episodes/epN/timing.json` (every shot and every word). Listen to it. If a word is wrong, change its `say` and run it again.
+First `node scripts/voice.mjs epN --dry`: it counts the characters and sends nothing. Tell the user the count and wait for their go-ahead, then `MAX_CHARS=<limit> node scripts/voice.mjs epN [voice_id] [speed]` (ElevenLabs, voice + settings in `voice.json`, key from ELEVENLABS_API_KEY, never written to a file; characters are logged in the repo's `credits.json`). Writes `public/epN/voice.wav` and `episodes/epN/timing.json` (every shot and every word). Clips are cached in `episodes/epN/voice/`, so re-running only pays for changed lines. If a word is wrong, change its `say` (join words with `_` so `say` has as many words as `text`) and run it again. If no key or no voice is available, stop and tell the user: never skip or fake the voice.
 
 ### 7. "Build the video"
 1. Write `src/epN/sets.tsx` (the places), `src/epN/cast.ts` (the characters) and `src/epN/shots.tsx` (one entry per shot: look, camera from/to, focus distance, who stands where). Copy `src/ep1/` as the example. Use the kit in `src/engine/kit.tsx` (Box, Cyl, Roof, House, Window, Lamp, Cab, Cart, Fire, Sign, Snow…) and add new pieces there when a story needs them.

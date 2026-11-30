@@ -1,6 +1,6 @@
 # Animated Shorts (made with code)
 
-This folder makes animated Shorts entirely on this computer: three.js worlds + drawn characters (Remotion), a free Kokoro voice, music made in code.
+This folder makes animated Shorts entirely on this computer: three.js worlds + drawn characters (Remotion), an ElevenLabs voice, music made in code.
 The workflow is the skill in `.claude/skills/animated-shorts/SKILL.md`. Read it before doing anything.
 
 - Example episode: `episodes/ep1` + `src/ep1` (London's green taxi huts). Copy it for new episodes.
@@ -8,3 +8,12 @@ The workflow is the skill in `.claude/skills/animated-shorts/SKILL.md`. Read it 
 - Long version (16:9): composition `Long`.
 - Always check stills before rendering: `node scripts/stills.mjs <shot ids>`.
 - New video, new chat.
+
+## House rules (the channel owner's decisions, 2026-11-30)
+- **Every video** is made with this setup (Remotion + this skill), and the story follows `MASTER_PROMPT.md`.
+- **One character per video.**
+- **Voice: ElevenLabs only** (`scripts/voice.mjs`). Dry-run first, generate only after an explicit go-ahead. No key or no voice: stop and say so, never skip or fake it.
+- **Music and sound effects made in code** (`scripts/sound.mjs`) are fine. Never download audio from the internet; any other audio comes only from files the owner uploads.
+- **Facts:** check every claim, sources table at the end of `story.md`. "Said to have happened" stays labelled as that, or goes.
+- Keep each MP4 under 100 MB. Commit and push when done.
+- Cloud container: `remotion.config.ts` points Remotion at the installed headless Chrome (its own download is blocked); captions use the Montserrat files in `public/fonts/` (Google Fonts is blocked). YouTube is blocked unless the owner approves access.

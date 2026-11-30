@@ -1,0 +1,13 @@
+{
+  "_note": "Narrator for every stickman video: ElevenLabs (the user's choice, 2026-11-30). The API key is NEVER stored here: it comes from ELEVENLABS_API_KEY.",
+  "narrator": { "name": "Adam", "voice_id": "pNInz6obpgDQGcFmaJgB" },
+  "model_id": "eleven_multilingual_v2",
+  "stability": 0.4,
+  "similarity_boost": 0.8,
+  "style": 0.35,
+  "use_speaker_boost": true,
+  "speed": 1.1,
+  "_post": "applied after generation, no extra credits: tempo = faster with the same pitch (ffmpeg atempo); gap = seconds between lines (these Shorts never pause)",
+  "tempo": 1.0,
+  "gap": 0.06
+}

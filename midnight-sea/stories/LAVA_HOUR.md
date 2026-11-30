@@ -5,7 +5,7 @@ Format: Type B (survival / challenge) played for comedy, with two Type E twists 
 ## Stage 1 · Idea (CHOSEN: #4 of the different-genre list)
 "In this town, for one hour every year, the floor is lava. For real."
 
-## Stage 2 · Story bible (DRAFT v2: adds the "what happens if you fall in" twist)
+## Stage 2 · Story bible (APPROVED)
 
 | | |
 |---|---|
@@ -24,7 +24,7 @@ Format: Type B (survival / challenge) played for comedy, with two Type E twists 
 Fair clues for twist 1: (1) all week Juno says "Hey, Nara… do you want to…" and never finishes; (2) Tilly asks Nara "Do you like my cousin?"; (3) Tilly carries a rolled-up piece of cardboard and a marker in the opening shots; (4) "It's getting lower!" never says what is getting lower; (5) through the binoculars she is going up and down, which is bouncing, not sinking; (6) she keeps sending them the long way round.
 Fair clues for twist 2: (1) the mayor vanished in the lava thirty years ago, mid-speech; (2) Juno's shoe goes "fsss" on screen; (3) Juno invites Nara to the *volcano* fireworks; (4) in the opening, a faded poster of the mayor with a microphone hangs in the square.
 
-## Stage 2 · Script (DRAFT v2)
+## Stage 2 · Script (APPROVED)
 1. In this town, for one hour every year, the floor is lava. For real.
 2. At noon, the siren on the old water tower goes off. Ten seconds later, every street, every lawn, every kitchen floor… turns to lava.
 3. Nobody knows what happens if you touch it. The only person who ever fell in was Mayor Pemberton, thirty years ago… right in the middle of his safety speech. Nobody's seen him since.
@@ -59,3 +59,85 @@ Fair clues for twist 2: (1) the mayor vanished in the lava thirty years ago, mid
 32. A man climbed out. Old suit. Thirty-year-old haircut. Still holding a microphone.
 33. "As I was saying," said Mayor Pemberton, "safety comes first."
 34. In this town, nobody knew what happens if you fall in the lava. Now we do. You come back… eventually.
+
+## Stage 3 · Character and world bible (DRAFT; same narrator for every line, including Tilly, Juno and the mayor)
+
+### Characters (locked: same model, outfit, hair and proportions in every shot)
+All humans use the classic blocky R6 build and the pretty face style, like every story so far.
+
+**NARA VALE** · 15 · narrator (first person) · recurring, look unchanged
+- Amber eyes, winged lashes, thin arched black brows, rose lips, light blush.
+- Black hair with side-swept bangs, long face-framing locks, low ponytail with a red tie.
+- Charcoal hoodie, black jeans, black sneakers with white soles, thin red bracelet on her LEFT wrist.
+- Story prop: small black binoculars on a strap around her neck.
+- Personality here: the brave one, takes charge, teases Juno. Range: smug → alarmed → determined → laughing → stunned → shy smile → wide-eyed (mayor).
+
+**JUNO** · 15 · recurring, look unchanged plus two story pieces
+- Hazel-green eyes, straight dark brows, half-smile; messy dark-brown hair with bangs.
+- Yellow raincoat over a dark slate T-shirt, jeans.
+- Story pieces: white high-top sneakers as separate 3D pieces, so his LEFT sneaker can fall off in scene 19. From then on his left foot is in a bright teal-and-white striped sock (easy to spot against the orange lava). A chunky green walkie-talkie clipped to his raincoat.
+- Personality here: scared of heights (and lava, mostly lava), clumsy, sweet; blushes bright red when he finally asks.
+
+**TILLY** · 7 · Juno's little cousin (new character)
+- Kid scale (shorter body, bigger head, like the young Nara and Juno in Stuck With You).
+- Different face from Nara's: big round brown eyes, a gap-tooth grin, freckles across her nose.
+- Dark-brown hair in two puffy high bunches with yellow bobbles.
+- Lime-green dungarees over a white T-shirt, purple sneakers, a small purple backpack with a rolled-up piece of cardboard and a fat marker sticking out (clue).
+- Props: a yellow toy walkie-talkie and a juice box with a straw. The sign (scene 25), hand-written on cardboard: "JUNO. JUST ASK HER ALREADY."
+- Palette: lime, purple, yellow; no orange or red, so she stands out against the lava.
+- Personality: fearless, cheeky, a mastermind. Never really in danger.
+
+**MAYOR PEMBERTON** · looks exactly like his 30-year-old poster (he hasn't aged a day) (new character)
+- Round face, a big bushy moustache, a tall swept-back helmet of grey-brown hair.
+- An old-fashioned mustard double-breasted suit with huge shoulders, a wide teal tie, a red "MAYOR" sash.
+- Holds an old corded microphone; the cord trails behind him.
+- When he climbs out of the fountain: dripping wet, soot smudges, a little smoke curling off his hair.
+- Personality: pompous, totally calm, carries on his speech as if nothing happened.
+
+**THE ICE CREAM LADY** · one shot (new character, never named)
+- Sun hat, pink-and-white striped apron, sitting on a folding chair on her truck roof under a little umbrella; she waves as Nara and Juno thump down.
+
+**Townsfolk**: new simple classic avatars in summer clothes (bright T-shirts, shorts, sun hats), on roofs, fences and car tops with picnics; at night, crowded in the square. Never featured.
+
+### The lava (the rule made visible)
+- Before: ordinary grey roads, green lawns, brick paths.
+- Siren: a big horn siren on the red-and-white water tower; when it sounds, everyone scrambles up and points.
+- Turning: thin glowing orange cracks spread across the ground, then the whole ground melts into bright, bubbling orange lava with dark crust patches, heat shimmer, popping bubbles and rising ember sparks. It lights everything from below with a warm orange glow.
+- Anything that falls in sinks with a puff of steam ("fsss").
+- One o'clock: the glow fades, the crust cools, and grass and road come back, perfectly normal.
+
+### Locations (locked)
+
+**Cinderbrook (overview)**
+- A sunny hill town under Mount Ember, a big green-and-brown volcano with a lazy thread of smoke at the top.
+- Colourful houses (terracotta, teal, butter yellow, coral) with flat roofs and low roof walls, packed close together, with sheds, shop awnings and washing lines between them.
+- The water tower on the hill, the main road through the middle, the square, the park.
+
+**Nara's roof** (start)
+- A flat rooftop with a low wall, two deck chairs, a cooler and a sun umbrella; it looks across town to the park.
+
+**The rooftop route** (the chase, in order; the long way curves left)
+- Nara's roof → the neighbour's shed → the bakery's striped awning → a yellow school bus stopped on the main road → a washing line strung between two houses (shirts and socks still pegged on it) → the clock tower in the square (flag on top, rope down to a roof) → the ice cream truck parked by the park → the last roof → a running jump across the glowing main road → the trampoline.
+- An overhead map shot shows the short way (straight) and the long way (curving left) that Tilly makes them take.
+
+**The square**
+- Clock tower with a flag, a big round stone fountain, a notice board with the faded poster of Mayor Pemberton holding a microphone (clue, seen in the opening).
+- At night (ending): string lights, the whole town gathered.
+
+**The park**
+- Trees, benches and a giant round blue trampoline with a safety net, where Tilly bounces with her juice box.
+
+**Mount Ember fireworks** (night)
+- Gold, pink and green bursts shooting out of the crater over the town. Juno's shoe drops out of the sky, smoking; then a big splash in the fountain.
+
+### Visual identity
+- Same classic blocky look and pretty faces, natural colours, no heavy colour grade.
+- Day: bright, sunny, clear sky (the brightest story so far). The lava adds a strong orange glow from below during the hour.
+- Night (ending): deep blue sky, warm string lights, colourful fireworks.
+- Camera: wide shots that show the town and the gaps between roofs, side-on tracking shots for the jumps, the overhead route map, medium two-shots; close-ups only for the walkie-talkie, the binoculars view (round black mask), the shoe, the sign and the mayor (no face above about 20 % of the frame height). Smooth glides and dissolves, with a few quicker cuts in the chase.
+- Captions: one word, ALL CAPS, yellow. End card: "LAVA HOUR" + "Follow for more." (no subtitle).
+
+### Audio
+- Narrator: ElevenLabs Adam, 1.3x, for every line (only after your go-ahead).
+- Music: dreamcore at 50 % (series default) unless you choose otherwise.
+- Sound effects: none, like every story so far, unless you choose otherwise (see the chat).

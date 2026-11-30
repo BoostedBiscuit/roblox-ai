@@ -41,7 +41,7 @@ Ten true, strange, visual stories that fit the channel. For each one, **search Y
 
 ### 5. "Write the script"
 Write `episodes/epN/story.md` in the measured style:
-- First line: a paradox or surprising fact, no intro, no "today we'll…".
+- First line: a paradox or surprising fact, no intro, no "today we'll…". (This channel: the video opens with "Alam mo ba?" as its own first shot, then this line. See CLAUDE.md.)
 - Escalate, then pivot with "You see…" to the real reason, then the payoff, then a twist on the last line that loops back to the first.
 - Match the channel's measured pace (Ricks Clips: about 3.7 words per second, roughly 200–250 words for a 60-second Short). Set the voice speed so `timing.json` lands on it.
 - **Fact check every claim** and put the sources in a table at the bottom of story.md. If a fact is "allegedly", say so or leave it out.

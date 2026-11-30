@@ -1,5 +1,6 @@
 // Music + ambience + sound effects, all made in code (free, no licence worries).
 // Usage: node scripts/sound.mjs ep1   -> public/ep1/bed.wav (everything except the voice)
+// Music styles ("mood" in sound.json): none = light pizzicato · "eerie" · "musicbox" · "heartbeat" · "piano" · "dark"
 // Reads episodes/<ep>/timing.json (shot start times) and episodes/<ep>/sound.json:
 //   { "bpm": 108, "key": "D", "music": 0.16, "amb": { "<shot id>": "wind" | "pub" | "room" | "desk" },
 //     "sfx": [ { "shot": 12, "at": 0.9, "type": "coin" }, ... ] }
@@ -42,7 +43,35 @@ const beat = 60 / (S.bpm || 108);
 const mus = { L: new Float32Array(N), R: new Float32Array(N) };
 const addM = (buf, t0, g, pan = 0) => { const o = Math.round(t0 * SR); for (let i = 0; i < buf.length && o + i < N; i++) { mus.L[o + i] += buf[i] * g * (1 - Math.max(0, pan)); mus.R[o + i] += buf[i] * g * (1 + Math.min(0, pan)); } };
 let mel = 4;
-if (S.mood === "eerie") {   // slow minor drone (i-VI-iv-V), detuned sines breathing in and out, a few far-away bell notes
+if (S.mood === "musicbox") {   // a broken music box: a minor lullaby (harmonic minor), a little out of tune and wobbling, over a low drone
+  const box = (f, dur = 1.4) => { const n = Math.round(dur * SR), o = new Float32Array(n); for (let i = 0; i < n; i++) { const t = i / SR, w = 1 + 0.006 * Math.sin(2 * Math.PI * 0.6 * t);
+    o[i] = (Math.sin(2 * Math.PI * f * w * t) + 0.45 * Math.sin(2 * Math.PI * f * 3.01 * t) * Math.exp(-t * 9) + 0.25 * Math.sin(2 * Math.PI * f * 5.4 * t) * Math.exp(-t * 14)) * Math.exp(-t * 3.5) * Math.min(1, t * 900); } return o; };
+  const bars = [[0, 3, 7, 12, 10, 7, 3, 7], [-4, 0, 3, 8, 7, 3, 0, 3], [-7, -4, 0, 5, 3, 0, -4, 0], [-5, -1, 2, 7, 5, 2, -1, 2]];
+  let k = 0;
+  for (let t = 0.2; t < total - 1; t += beat / 2, k++) {
+    if (rnd() < 0.08) continue;   // a tooth missing now and then
+    addM(box(semi(bars[Math.floor(k / 8) % 4][k % 8] + 12) * (1 + (rnd() - 0.5) * 0.006)), t, 0.16, k % 2 ? 0.25 : -0.25);
+  }
+  for (let i = 0; i < N; i++) { const t = i / SR, v = (Math.sin(2 * Math.PI * semi(-12) * t) + 0.5 * Math.sin(2 * Math.PI * semi(-5) * t)) * 0.035 * (0.7 + 0.3 * Math.sin(t * 0.4)); mus.L[i] += v; mus.R[i] += v; }
+} else if (S.mood === "heartbeat") {   // slow heartbeat + a low drone that keeps rising + a high, out-of-tune shiver every few bars
+  const period = 60 / (S.bpm || 64);
+  for (let t = 0.3; t < total - 0.5; t += period) { addM(tone(62, 38, 0.28, 14), t, 0.55); addM(tone(62, 38, 0.28, 14), t + 0.22, 0.38); }
+  for (let i = 0; i < N; i++) { const t = i / SR, rise = Math.min(1, t / total), f = semi(-24) * (1 + rise * 0.06);
+    const v = (Math.sin(2 * Math.PI * f * t) + 0.6 * Math.sin(2 * Math.PI * f * 1.06 * t) + 0.3 * Math.sin(2 * Math.PI * f * 2.01 * t)) * (0.025 + 0.045 * rise); mus.L[i] += v; mus.R[i] += v * 0.95; }
+  for (let t = 6; t < total - 2; t += 8 + rnd() * 4) { const n = Math.round(2.5 * SR), o = new Float32Array(n);
+    for (let i = 0; i < n; i++) { const tt = i / SR; o[i] = (Math.sin(2 * Math.PI * semi(27) * tt) + Math.sin(2 * Math.PI * semi(28) * tt) + Math.sin(2 * Math.PI * semi(28.3) * tt)) * Math.sin((Math.PI * tt) / 2.5) ** 2 * (1 + 0.3 * Math.sin(tt * 37)); }
+    addM(o, t, 0.03, rnd() - 0.5); }
+} else if (S.mood === "piano") {   // a lonely low piano: minor notes and small clashing clusters, lots of space between them
+  const pno = (f, dur = 3.5) => { const n = Math.round(dur * SR), o = new Float32Array(n); for (let i = 0; i < n; i++) { const t = i / SR; let v = 0;
+    for (let h = 1; h <= 6; h++) v += (Math.sin(2 * Math.PI * f * h * (1 + 0.0004 * h * h) * t) * Math.exp(-t * (1.1 + h * 0.7))) / h; o[i] = v * Math.min(1, t * 300); } return o; };
+  const pool = [[-12], [-12, -11], [-9], [-5], [-7, -6], [0], [-2], [-24, -12], [3], [-4]];
+  for (let t = 0.3; t < total - 1; t += beat * (2 + Math.floor(rnd() * 3))) for (const n of pool[Math.floor(rnd() * pool.length)]) addM(pno(semi(n)), t, 0.22, (rnd() - 0.5) * 0.6);
+} else if (S.mood === "dark") {   // dark ambience: a deep sub drone, wind that swells, metal scraping far away, a distant boom now and then
+  for (let i = 0; i < N; i++) { const t = i / SR, v = (Math.sin(2 * Math.PI * 44 * t) + 0.5 * Math.sin(2 * Math.PI * 66.3 * t)) * 0.05 * (0.6 + 0.4 * Math.sin(t * 0.23)); mus.L[i] += v; mus.R[i] += v; }
+  const wind = lowpass(noise(total, (t) => 0.5 + 0.5 * Math.sin(t * 0.35) ** 2), 380); for (let i = 0; i < wind.length && i < N; i++) { mus.L[i] += wind[i] * 0.22; mus.R[i] += wind[i] * 0.2; }
+  for (let t = 3; t < total - 2; t += 5 + rnd() * 5) { const d = 1.8; addM(bandpass(noise(d, (tt) => Math.sin((Math.PI * tt) / d) ** 3), 1800 + rnd() * 1500, 3800 + rnd() * 1500), t, 0.18, rnd() - 0.5); }
+  for (let t = 9; t < total - 2; t += 11 + rnd() * 6) addM(tone(55, 30, 2.5, 1.6), t, 0.3);
+} else if (S.mood === "eerie") {   // slow minor drone (i-VI-iv-V), detuned sines breathing in and out, a few far-away bell notes
   const roots = [0, -4, 5, -5], penta = [0, 3, 5, 7, 10, 12, 15];
   const barLen = 4 * beat * 2, pad = (f, t) => Math.sin(2 * Math.PI * f * t) + 0.55 * Math.sin(2 * Math.PI * f * 1.498 * t + 1) + 0.35 * Math.sin(2 * Math.PI * f * 2.004 * t + 2) + 0.25 * Math.sin(2 * Math.PI * f * 0.5 * t);
   for (let i = 0; i < N; i++) {

@@ -1,7 +1,9 @@
 # Sino ang Nasa Backseat? Ang White Lady ng Balete Drive
 
 Tagalog, narrated by a grumpy old lolo (ElevenLabs Eleven v3, voice grK1yPBFfxnBMCVO5jbS, audio tags performed, never captioned).
-The narration is the owner's text, sent to the voice exactly as written (checked by code: the shot splits rejoin to the same text).
+
+**The narration was made by the owner** in their own ElevenLabs account and uploaded (`voice/full_narration.mp3`, 100.9 s, 2026-11-30); nothing was generated from this repo.
+`python3 scripts/align.py balete episodes/balete/voice/full_narration.mp3` cuts it into one file per scene (`voice/scene01.mp3` … `scene10.mp3`), finds every word's time offline (PocketSphinx forced alignment: all 202 words placed) and writes `timing.json` + `public/balete/voice.wav`. `align.json` keeps the raw alignment and the tag check.
 
 ## Narration (per scene, as sent to the voice)
 1. [angry] Hoy, mga apo! [coughs] Alam n'yo ba kung bakit ayaw dumaan ng ibang taxi driver sa Balete Drive pag hatinggabi?! [sighs] Makinig kayo!
@@ -32,3 +34,16 @@ The pages themselves could not be opened from this environment; the facts come f
 | She died on Balete Drive, hit-and-run, the driver never caught ("raw") | A common version of the legend (a girl run over at night, in some versions by a taxi driver); folklore, not a documented case | https://en.wikipedia.org/wiki/Balete_Drive |
 | Some say a reporter made it up ("daw") | Supported as a rumour: "fabricated by a reporter in 1953 in order to come up with an interesting story" | https://en.wikipedia.org/wiki/Balete_Drive · https://philstarlife.com/news-and-views/128777-white-lady-balete-drive-story-slow-news-day |
 | Taxi drivers avoid it after midnight; things seen in the mirror ("raw") | Anecdote / folklore; versions where she rides a taxi and disappears | https://en.wikipedia.org/wiki/Balete_Drive |
+
+
+## Approximations and open points (final video)
+
+- **Length:** the uploaded narration is 100.9 s, so the video runs about 105 s with the end card and loop. That is over the 70–80 s target (still within the 3-minute YouTube Shorts limit, as far as I know; please verify the current limit). The pacing was not changed.
+- **Tag check (measured, not heard; this setup cannot listen):** coughs and sighs each have a non-word sound at their spot. Wheezing in scene 2 has no sound at its spot and scene 6 has very little: it may be ignored or blended into the voice. [quietly] lines measure clearly quieter (scene 4: −27 dB vs −14.5 dB before it), and [shouting] lines louder. No check could tell whether a tag was *spoken* as a word.
+- **Pronunciation** of New Manila, Quezon City, dekada singkwenta and Balete Drive: not checked by ear.
+- **Caption timing** comes from offline alignment with an English acoustic model and spelling-based Tagalog pronunciations. It can be off by a fraction of a second on some words.
+- **Police captain story:** shown in a 1950s look as requested; the source places it in the 1980s.
+- **"Halos lahat ng diyaryo":** a dramatization; not found in any source. The young reporter and the friend: not confirmed. Hit-and-run: a legend version, not a documented case.
+- **Visuals:** stylized approximations, not portraits of the real street: balete trees, mansions, cars, car interior, newsroom and 1950s street. The White Lady's face is always hidden by her hair. The flashback shows no violence: a car driving off and one shoe on the road.
+- **Sound:** the bed and all effects are made in code; they are approximations of real sounds (crickets and wind, engine, car door, typewriter, tyre screech, drone). The "silence before the final line" is placed before "sino 'yung nakaupo ngayon sa likod mo?!": a drone swells, then only the lolo's cough is heard.
+- **Loudness:** −14.0 LUFS integrated, true peak about −2.9 dBFS.

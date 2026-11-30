@@ -42,7 +42,7 @@ export const SHOTS: Record<number, Shot> = {
   // 2 · New Manila by day: mansions behind gates, the road of giant baletes; in the old days one stood in the middle of the road
   5: { look: L.day, focus: 12, tr: "dissolve", cam: { from: [3.2, 2.0, 3], to: [2.2, 2.8, -1.5], lookFrom: [-10, 2.4, -8], lookTo: [-14, 4, -8], fov: 54 },
     Body: B(() => <BaleteDrive day><P who="driver2" pos={[-9.4, 0, -10.6]} pose={{ eyes: "dot", mouth: "flat" }} /></BaleteDrive>) },
-  6: { look: L.day, focus: 30, cam: { from: [0.5, 5, 22], to: [0, 17, 36], lookFrom: [0, 3, -20], lookTo: [0, 2, -30], fov: 54, ease: "inout" },
+  6: { look: L.day, focus: 30, cam: { from: [0.6, 4.6, 22], to: [-0.4, 3.2, 9], lookFrom: [0, 3.4, -20], lookTo: [0, 2.6, -30], fov: 54, ease: "inout", sway: 0.3 },
     Body: B(() => <BaleteDrive day />) },
   7: { look: L.fifties, focus: 16, tr: "dissolve", cam: { from: [4.6, 2.2, 9], to: [3.6, 3.6, 2.5], lookFrom: [0, 4.5, -18], lookTo: [0, 7, -18], fov: 54 },
     Body: B((t) => <BaleteDrive fifties middleTree lamps={false}><Car kind="vintage" color="#7a2a2a" pos={[2.0, 0, 4 - t * 6]} speed={6} lights={false} /></BaleteDrive>) },

@@ -19,6 +19,10 @@ const ep = pos[0] || "ep1";
 // voice.json for the channel; episodes/<ep>/voice.json (if any) overrides it for one video (e.g. a different narrator)
 const epCfg = path.join("episodes", ep, "voice.json");
 const cfg = { ...JSON.parse(fs.readFileSync("voice.json", "utf8")), ...(fs.existsSync(epCfg) ? JSON.parse(fs.readFileSync(epCfg, "utf8")) : {}) };
+if (cfg.uploaded) {   // the owner uploaded this video's narration: never generate, never fake; align it instead
+  console.log(`${ep}: narration uploaded by the owner (${cfg.uploaded}). Nothing is sent to ElevenLabs. Rebuild timing + voice.wav with: python3 scripts/align.py ${ep} ${cfg.uploaded}`);
+  process.exit(0);
+}
 const voiceId = pos[1] || cfg.narrator.voice_id, speed = Number(pos[2] || cfg.speed), tempo = Number(cfg.tempo || 1), GAP = Number(cfg.gap ?? 0.06);
 const SR = 44100, CREDITS = path.join("..", "credits.json"), MAX = parseInt(process.env.MAX_CHARS || "5000", 10);
 const shots = JSON.parse(fs.readFileSync(path.join("episodes", ep, "shots.json"), "utf8"));

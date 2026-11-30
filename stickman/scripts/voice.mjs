@@ -1,5 +1,5 @@
 // Narration with ElevenLabs (the channel's voice; the free Kokoro version is kept as scripts/voice-kokoro.mjs).
-// Usage: node scripts/voice.mjs ep2 [voice_id] [speed]        add --dry to only count the characters (nothing is sent)
+// Usage: node scripts/voice.mjs ep2 [voice_id] [speed]        add --dry to only count the characters (nothing is sent), --only=1,5 for just those scenes
 // Voice + settings: voice.json. Key: ELEVENLABS_API_KEY (never written to any file).
 // Reads episodes/<ep>/shots.json (each shot: "text", optional "say" = how it is spoken, "_" joins words, e.g. "eighteen_seventy-five" for "1875",
 //   optional "pause" = extra seconds of silence after the shot, no credits),
@@ -14,8 +14,11 @@ import crypto from "node:crypto";
 import { spawnSync } from "node:child_process";
 
 const args = process.argv.slice(2), DRY = args.includes("--dry"), pos = args.filter((a) => !a.startsWith("--"));
+const ONLY = (args.find((a) => a.startsWith("--only=")) || "").slice(7).split(",").filter(Boolean);   // --only=1,5: generate just these scenes
 const ep = pos[0] || "ep1";
-const cfg = JSON.parse(fs.readFileSync("voice.json", "utf8"));
+// voice.json for the channel; episodes/<ep>/voice.json (if any) overrides it for one video (e.g. a different narrator)
+const epCfg = path.join("episodes", ep, "voice.json");
+const cfg = { ...JSON.parse(fs.readFileSync("voice.json", "utf8")), ...(fs.existsSync(epCfg) ? JSON.parse(fs.readFileSync(epCfg, "utf8")) : {}) };
 const voiceId = pos[1] || cfg.narrator.voice_id, speed = Number(pos[2] || cfg.speed), tempo = Number(cfg.tempo || 1), GAP = Number(cfg.gap ?? 0.06);
 const SR = 44100, CREDITS = path.join("..", "credits.json"), MAX = parseInt(process.env.MAX_CHARS || "5000", 10);
 const shots = JSON.parse(fs.readFileSync(path.join("episodes", ep, "shots.json"), "utf8"));
@@ -25,18 +28,23 @@ const ffmpeg = (a, opts = {}) => { const bin = spawnSync("ffmpeg", ["-version"])
 
 // what is sent to ElevenLabs: one request per SENTENCE (shots are joined until one ends with . ? or !), so a sentence split
 // over two shots is still read in one breath; the shots are cut apart again with the word timestamps.
-const settings = { model_id: cfg.model_id, stability: cfg.stability, similarity_boost: cfg.similarity_boost, style: cfg.style, use_speaker_boost: cfg.use_speaker_boost, speed };
+const settings = cfg.voice_settings ? { model_id: cfg.model_id, ...cfg.voice_settings } : { model_id: cfg.model_id, stability: cfg.stability, similarity_boost: cfg.similarity_boost, style: cfg.style, use_speaker_boost: cfg.use_speaker_boost, speed };
+const TAG = /^\[[^\]]*\]$/;   // eleven_v3 audio tags ([coughs], [angry]…): sent to the voice, never captioned
 const groups = []; let cur = [];
-for (const s of shots) { cur.push(s); if (/[.?!]["”']?$/.test(s.text.trim())) { groups.push(cur); cur = []; } }
+const byScene = shots.some((s) => s.scene !== undefined);   // "scene" in shots.json: one request (one audio file) per scene
+for (let i = 0; i < shots.length; i++) { const s = shots[i]; cur.push(s);
+  const end = byScene ? shots[i + 1]?.scene !== s.scene : /[.?!]["”']?$/.test(s.text.trim());
+  if (end) { groups.push(cur); cur = []; } }
 if (cur.length) groups.push(cur);
 const jobs = groups.map((g) => {
   const parts = g.map((s) => ({ s, tokens: (s.say ?? s.text).trim().split(/\s+/) }));
   const tokens = parts.flatMap((p) => p.tokens), spoken = tokens.map((t) => t.replace(/_/g, " ")).join(" ");
   const key = crypto.createHash("sha1").update(JSON.stringify({ spoken, voiceId, settings })).digest("hex").slice(0, 10);
-  const id = (n) => String(n).padStart(2, "0"), base = path.join(clipDir, `s${id(g[0].id)}${g.length > 1 ? "-" + id(g[g.length - 1].id) : ""}_${key}`);
-  return { parts, tokens, spoken, mp3: base + ".mp3", al: base + ".json", label: g.map((s) => s.id).join("+") };
+  const id = (n) => String(n).padStart(2, "0"), base = path.join(clipDir, byScene ? `scene${id(g[0].scene)}_${key}` : `s${id(g[0].id)}${g.length > 1 ? "-" + id(g[g.length - 1].id) : ""}_${key}`);
+  return { parts, tokens, spoken, mp3: base + ".mp3", al: base + ".json", label: byScene ? "scene " + g[0].scene : g.map((s) => s.id).join("+"), scene: g[0].scene };
 });
-const todo = jobs.filter((j) => !fs.existsSync(j.mp3) || !fs.existsSync(j.al));
+const missing = jobs.filter((j) => !fs.existsSync(j.mp3) || !fs.existsSync(j.al));
+const todo = ONLY.length ? missing.filter((j) => ONLY.includes(String(j.scene))) : missing;
 const need = todo.reduce((n, j) => n + j.spoken.length, 0);
 const credits = (() => { try { return JSON.parse(fs.readFileSync(CREDITS, "utf8")); } catch { return { used: 0, log: [] }; } })();
 console.log(`${ep}: ${shots.length} shots in ${jobs.length} sentences, ${todo.length} to generate = ${need} characters (credits.json: ${credits.used} used, MAX_CHARS ${MAX}), voice ${voiceId}, speed ${speed}`);
@@ -52,8 +60,9 @@ for (const j of todo) {
     method: "POST", headers: { "xi-api-key": key, "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({ text: j.spoken, model_id, voice_settings: vs }),
   });
-  if (!res.ok) throw new Error(`ElevenLabs HTTP ${res.status} on shots ${j.label}: ${(await res.text()).slice(0, 300)}`);
+  if (!res.ok) throw new Error(`ElevenLabs HTTP ${res.status} on ${j.label}: ${(await res.text()).slice(0, 300)}`);
   const r = await res.json();
+  if (!r.alignment) throw new Error(`no timestamps came back for ${j.label} (model ${settings.model_id}); captions need them`);
   fs.writeFileSync(j.mp3, Buffer.from(r.audio_base64, "base64"));
   fs.writeFileSync(j.al, JSON.stringify({ text: j.spoken, alignment: r.alignment }));
   credits.used += j.spoken.length; credits.log.push({ date: new Date().toISOString(), video: "stickman " + ep, shots: j.label, chars: j.spoken.length });
@@ -67,21 +76,35 @@ const trimRange = (x) => { const F = SR / 100, n = Math.floor(x.length / F), e =
   for (let i = 0; i < n; i++) { let s = 0; for (let k = 0; k < F; k++) s += x[i * F + k] ** 2; e[i] = Math.sqrt(s / F); }
   const th = Math.max(...e) * 0.04; let a = 0, b = n - 1; while (a < b && e[a] < th) a++; while (b > a && e[b] < th) b--;
   return [Math.max(0, (a - 2) * F), Math.min(x.length, (b + 4) * F)]; };
-function tokenTimes(j, al) {
-  const ch = al.characters || [], st = al.character_start_times_seconds, en = al.character_end_times_seconds, joined = ch.join("");
-  let p = joined === j.spoken ? 0 : Math.max(0, joined.indexOf(j.spoken));
-  return j.tokens.map((t) => { const sp = t.replace(/_/g, " "), i0 = p; p += sp.length + 1;
-    const core = [...sp].map((c, k) => (/[\p{L}\p{N}]/u.test(c) ? i0 + k : -1)).filter((k) => k >= 0);
-    return { start: st[core[0] ?? i0] ?? 0, end: en[core[core.length - 1] ?? i0] ?? 0 }; });
+function tokenTimes(j, al) {   // one entry per token; tags get null. Words are found in order in the alignment's letters, so it works
+  const ch = al.characters || [], st = al.character_start_times_seconds, en = al.character_end_times_seconds;   // whether or not the alignment includes the tags
+  const idx = []; let inTag = false;
+  ch.forEach((c, i) => { if (c === "[") inTag = true; if (!inTag && /[\p{L}\p{N}]/u.test(c)) idx.push(i); if (c === "]") inTag = false; });
+  const clean = idx.map((i) => ch[i].toLowerCase()).join("");
+  let cur = 0;
+  return j.tokens.map((t) => {
+    if (TAG.test(t)) return null;
+    const core = t.replace(/_/g, " ").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+    const k = core ? clean.indexOf(core, cur) : -1;
+    if (k < 0) return { start: st[idx[Math.min(cur, idx.length - 1)]] ?? 0, end: st[idx[Math.min(cur, idx.length - 1)]] ?? 0 };
+    cur = k + core.length;
+    return { start: st[idx[k]], end: en[idx[k + core.length - 1]] };
+  });
+}
+if (missing.some((j) => !fs.existsSync(j.mp3) || !fs.existsSync(j.al))) {
+  console.log(`generated what was asked; ${missing.filter((j) => !fs.existsSync(j.mp3)).length} scene(s) not generated yet, so voice.wav and timing.json are not built. Per-scene files: ${clipDir}/`);
+  process.exit(0);
 }
 const parts = [], timing = []; let t = 0;
 for (const j of jobs) {
   const raw = decode(j.mp3), [a, b] = trimRange(raw), x = raw.slice(a, b), dur = x.length / SR, off = a / SR;
-  const tt = tokenTimes(j, JSON.parse(fs.readFileSync(j.al, "utf8")).alignment).map((o) => ({ start: Math.max(0, o.start / tempo - off), end: o.end / tempo - off }));
+  const tt = tokenTimes(j, JSON.parse(fs.readFileSync(j.al, "utf8")).alignment).map((o) => (o ? { start: Math.max(0, o.start / tempo - off), end: o.end / tempo - off } : null));
   let k = 0;   // first token of each shot
-  const cuts = j.parts.map((p, i) => { const c = { p, k, at: i === 0 ? 0 : Math.max(0, tt[k].start - 0.04) }; k += p.tokens.length; return c; });
+  const firstWord = (k0, n) => tt.slice(k0, k0 + n).find((o) => o);
+  const cuts = j.parts.map((p, i) => { const w = firstWord(k, p.tokens.length); const c = { p, k, at: i === 0 || !w ? (i === 0 ? 0 : null) : Math.max(0, w.start - 0.04) }; k += p.tokens.length; return c; });
+  cuts.forEach((c, i) => { if (c.at === null) c.at = cuts[i - 1].at + 0.5; });
   cuts.forEach((c, i) => {
-    const end = i + 1 < cuts.length ? cuts[i + 1].at : dur, my = tt.slice(c.k, c.k + c.p.tokens.length), words = c.p.s.text.trim().split(/\s+/);
+    const end = i + 1 < cuts.length ? cuts[i + 1].at : dur, my = tt.slice(c.k, c.k + c.p.tokens.length).filter((o) => o), words = c.p.s.text.trim().split(/\s+/);
     if (words.length !== my.length) console.log(`  ⚠ shot ${c.p.s.id}: "text" has ${words.length} words, "say" has ${my.length}: caption times spread evenly. Join words in "say" with _ so the counts match.`);
     const starts = words.map((_, w) => (my[words.length === my.length ? w : Math.floor((w * my.length) / words.length)] || { start: c.at }).start);
     for (let w = 0; w < starts.length; w++) starts[w] = Math.min(Math.max(c.at, starts[w], w ? starts[w - 1] + 0.06 : 0), end);

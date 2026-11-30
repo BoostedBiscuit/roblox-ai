@@ -7,6 +7,7 @@ import { ProfilePic } from "./mascot/ProfilePic";
 import { DiplomatEpisode, DiplomatShot, totalFrames as diplomatFrames } from "./diplomat/Episode";
 import { DiplomatCover } from "./diplomat/Cover";
 import { DiplomatCast } from "./diplomat/CastSheet";
+import { BaleteCast } from "./balete/CastSheet";
 
 export const Root: React.FC = () => (
   <>
@@ -18,6 +19,7 @@ export const Root: React.FC = () => (
     <Composition id="DiplomatCover" component={DiplomatCover} width={1080} height={1920} fps={30} durationInFrames={300} />
     <Composition id="ProfilePic" component={ProfilePic} width={1080} height={1080} fps={30} durationInFrames={1} />
     <Composition id="DiplomatCast" component={DiplomatCast} width={1920} height={1080} fps={30} durationInFrames={1} />
+    <Composition id="BaleteCast" component={BaleteCast} width={1920} height={1080} fps={30} durationInFrames={1} />
     <Composition id="MascotSheet" component={MascotSheet} width={1080} height={1920} fps={30} durationInFrames={30} />
     <Composition id="Shot" component={ShotStill} width={1080} height={1920} fps={30} durationInFrames={300} defaultProps={{ id: 1 }} />
   </>

@@ -167,7 +167,7 @@
       const m = wallM.clone(); m.map = wallM.map.clone(); m.map.needsUpdate = true; m.map.repeat.set(w / 3.2, h / 3.2); m.map.offset.set(x0 / 3.2, y0 / 3.2);
       if (axis === 'z') box(w, h, 0.16, m, (x0 + x1) / 2, (y0 + y1) / 2, z); else box(0.16, h, w, m, z, (y0 + y1) / 2, (x0 + x1) / 2);
     };
-    const DOOR = { x: -2.0, w: 1.25, h: 2.4 }, FWIN = { x: 1.7, w: 1.2, y0: 1.0, y1: 2.1 }, BWIN = { x: 1.2, w: 1.35, y0: 0.85, y1: 2.05 };
+    const DOOR = { x: -2.0, w: 1.25, h: 2.4 }, FWIN = { x: 1.7, w: 1.2, y0: 1.0, y1: 2.1 }, BWIN = { x: 1.2, w: 1.5, y0: 0.7, y1: 2.3 };
     // front wall
     wallPiece(-W / 2, DOOR.x - DOOR.w / 2, 0, H, D / 2); wallPiece(DOOR.x + DOOR.w / 2, FWIN.x - FWIN.w / 2, 0, H, D / 2); wallPiece(FWIN.x + FWIN.w / 2, W / 2, 0, H, D / 2);
     wallPiece(DOOR.x - DOOR.w / 2, DOOR.x + DOOR.w / 2, DOOR.h, H, D / 2);
@@ -255,20 +255,29 @@
     const nightM = new THREE.MeshBasicMaterial({ map: X.night, fog: false });
     const card = (w, h, x, y, z, ry) => { const c = new THREE.Mesh(new THREE.PlaneGeometry(w, h), nightM); c.position.set(x, y, z); c.rotation.y = ry; G.add(c); return c; };
     card(26, 13, 0, 2.6, D / 2 + 7, Math.PI); card(26, 13, 0, 2.6, -D / 2 - 7, 0);
+    // outside: grass all round (seen from the porch and from the back yard), a picket fence, the Capital's hidden camera
+    const grass = new THREE.Mesh(new THREE.PlaneGeometry(70, 70), RT.plastic('#26361f', { roughness: 0.95 })); grass.rotation.x = -Math.PI / 2; grass.position.y = -0.015; grass.receiveShadow = true; G.add(grass);
+    const picket = RT.plastic('#b9b2a0', { roughness: 0.85 });
+    for (let i = 0; i < 28; i++) { const x = -7 + i * 0.5; box(0.14, 0.95, 0.06, picket, x, 0.47, D / 2 + 4.6); box(0.14, 0.95, 0.06, picket, x, 0.47, -D / 2 - 5.2); }
+    for (const z of [D / 2 + 4.55, -D / 2 - 5.15]) for (const y of [0.3, 0.75]) box(14, 0.08, 0.05, picket, -0.25, y, z);
+    const cam = new THREE.Group(); cam.position.set(W / 2 - 0.2, 2.33, 0.12); cam.rotation.y = -Math.PI / 2 - 0.35; G.add(cam);
+    cam.add(RT.mesh(new THREE.SphereGeometry(0.075, 14, 10), RT.plastic('#15171a', { roughness: 0.3 })).translateY(0.075));
+    const lens = RT.mesh(new THREE.CylinderGeometry(0.035, 0.04, 0.06, 12), RT.metal('#2a2e33')); lens.rotation.x = Math.PI / 2; lens.position.set(0, 0.075, 0.07); cam.add(lens);
+    const eye = RT.mesh(new THREE.SphereGeometry(0.02, 8, 6), new THREE.MeshStandardMaterial({ color: '#400', emissive: '#ff2a1a', emissiveIntensity: 2.2 }), false); eye.position.set(0, 0.075, 0.1); cam.add(eye);
     // update: door swing, curtains move in the breeze from the open back window, stove glow
     G.update = (t, u = {}) => {
-      doorPivot.rotation.y = -(u.door ?? 1) * 1.45;
+      doorPivot.rotation.y = (u.door ?? 1) * 1.45;   // opens inward
       const amt = u.curtains ?? 1;
       for (const k of curtains) {
         const pa = k.c.geometry.attributes.position, b = k.base;
         for (let i = 0; i < pa.count; i++) { const y = b[i * 3 + 1], w = (0.575 - y) / 1.15; pa.setZ(i, b[i * 3 + 2] + Math.sin(t * 2.3 + y * 3 + k.s) * 0.05 * w * amt); pa.setX(i, b[i * 3] + Math.sin(t * 1.7 + k.s * 2) * 0.03 * w * amt); }
         pa.needsUpdate = true;
       }
-      fire.material.opacity = u.stove ?? 0;
+      fire.material.opacity = u.stove ?? 0; eye.material.emissiveIntensity = 1.4 + Math.sin(t * 5) * 0.8;
     };
     G.update(0);
     G.spots = {
-      W, D, H, BEAM_Y, TABLE, HOOK, CHAIRS, STOVE: ST,
+      W, D, H, BEAM_Y, TABLE, HOOK, CHAIRS, STOVE: ST, CAM: cam.position.clone(),
       DOOR: new THREE.Vector3(DOOR.x, 0, D / 2), DOOR_W: DOOR.w, PORCH: new THREE.Vector3(DOOR.x, 0, D / 2 + 1.3),
       BACK_WIN: new THREE.Vector3(BWIN.x, BWIN.y0, -D / 2), BWIN, FWIN,
     };
@@ -279,8 +288,12 @@
   const MOODS = {
     // inside at night: almost no ambient light, a thin blue moonbeam through the back window; the lamp does the rest
     kitchenNight: { top: '#050b24', horizon: '#1b2c58', sunCol: '#9fb8ff', sunDir: [0.3, 0.55, -0.78], sunDisc: 0, moon: 1,
-      fog: '#0c1630', fogNear: 40, fogFar: 400, hemiSky: '#3c4f86', hemiGround: '#1d1812', hemi: 0.16,
-      sun: '#9fb4ff', sunI: 0.55, fill: '#6f85c8', fillI: 0.06, exposure: 1.3 },
+      fog: '#0c1630', fogNear: 40, fogFar: 400, hemiSky: '#3c4f86', hemiGround: '#1d1812', hemi: 0.3,
+      sun: '#9fb4ff', sunI: 0.55, fill: '#6f85c8', fillI: 0.14, exposure: 1.3 },
+    // outside Rhea's house at night (porch, back yard): moonlight on the walls
+    porchNight: { top: '#050b24', horizon: '#1b2c58', sunCol: '#9fb8ff', sunDir: [0.35, 0.6, 0.72], sunDisc: 0, moon: 1,
+      fog: '#0c1630', fogNear: 30, fogFar: 300, hemiSky: '#4a5f9c', hemiGround: '#1a2016', hemi: 0.55,
+      sun: '#a9bcff', sunI: 0.75, fill: '#7f95d8', fillI: 0.3, exposure: 1.3 },
     // sunrise in the Arena: low warm sun from the east (+x, behind Rhea's house), pink-gold sky, long shadows
     dawn: { top: '#5a72ad', horizon: '#ffc79a', sunCol: '#ffb070', sunDir: [0.82, 0.16, 0.3], sunDisc: 1,
       fog: '#f0c0a0', fogNear: 90, fogFar: 1000, hemiSky: '#c4d2ff', hemiGround: '#6b5a3a', hemi: 0.72,

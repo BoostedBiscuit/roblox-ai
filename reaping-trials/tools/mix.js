@@ -65,7 +65,7 @@ export function mix(name, duration) {
 
   // 1) narration track, normalized to −16 LUFS
   const vin = [], vf = [];
-  narr.lines.forEach((l, i) => { vin.push('-i', path.join(ROOT, l.clip)); vf.push(`[${i}:a]${fmt},adelay=${Math.round(l.at * 1000)}:all=1[v${i}]`); });
+  narr.lines.forEach((l, i) => { vin.push('-i', path.join(ROOT, l.clip)); const radio = /~radio$/.test(l.who || '') ? ',highpass=f=420,lowpass=f=2900,acompressor=threshold=0.08:ratio=6:attack=2:release=60,volume=1.6' : ''; vf.push(`[${i}:a]${fmt}${radio},adelay=${Math.round(l.at * 1000)}:all=1[v${i}]`); });
   const voiceRaw = path.join(dir, 'voice_raw.wav');
   // voice.json "pitch": semitones up/down; asetrate changes pitch AND speed, atempo puts the speed back (timing stays exact)
   const semis = parseFloat(JSON.parse(fs.readFileSync(path.join(RT, 'voice.json'), 'utf8')).pitch || 0), k = 2 ** (semis / 12);

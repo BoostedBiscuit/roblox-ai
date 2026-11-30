@@ -185,10 +185,10 @@
     const B = new Batch(), roads = [];
     const roadM = new THREE.MeshStandardMaterial({ map: X.dirt, roughness: 0.95, emissive: '#ff1408', emissiveIntensity: 0 });
     // the red glow spreads out along the roads from the bell (radius uSweep), so people can see it coming
-    const sweepU = { value: 0 }, bellU = { value: new THREE.Vector2(11, -12.5) };
-    roadM.onBeforeCompile = (sh) => { sh.uniforms.uSweep = sweepU; sh.uniforms.uBell = bellU;
+    const sweepU = { value: 0 }, bellU = { value: new THREE.Vector2(11, -12.5) }, floorU = { value: 0 };
+    roadM.onBeforeCompile = (sh) => { sh.uniforms.uSweep = sweepU; sh.uniforms.uBell = bellU; sh.uniforms.uFloor = floorU;
       sh.vertexShader = 'varying vec3 vWPos;\n' + sh.vertexShader.replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\n vWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-      sh.fragmentShader = 'uniform float uSweep; uniform vec2 uBell; varying vec3 vWPos;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n float dB = distance(vWPos.xz, uBell); float gk = (1.0 - smoothstep(uSweep - 10.0, uSweep, dB)) * (0.8 + 0.2 * sin(dB * 0.6 - uSweep * 0.6)); totalEmissiveRadiance *= gk; float gg = clamp(emissive.r * gk * 0.6, 0.0, 1.0); diffuseColor.rgb *= vec3(1.0 - 0.25 * gg, 1.0 - 0.8 * gg, 1.0 - 0.8 * gg);'); };
+      sh.fragmentShader = 'uniform float uSweep; uniform vec2 uBell; uniform float uFloor; varying vec3 vWPos;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n float dB = distance(vWPos.xz, uBell); float gk = max(uFloor, (1.0 - smoothstep(uSweep - 10.0, uSweep, dB)) * (0.8 + 0.2 * sin(dB * 0.6 - uSweep * 0.6))); totalEmissiveRadiance *= gk; float gg = clamp(emissive.r * gk * 0.6, 0.0, 1.0); diffuseColor.rgb *= vec3(1.0 - 0.25 * gg, 1.0 - 0.8 * gg, 1.0 - 0.8 * gg);'); };
     const road = (x0, z0, x1, z1, wdt = 4.2) => {
       const L = Math.hypot(x1 - x0, z1 - z0), ang = Math.atan2(x1 - x0, z1 - z0), t = X.dirt.clone(); t.needsUpdate = true; t.repeat.set(1, L / 6);
       const m = new THREE.Mesh(new THREE.PlaneGeometry(wdt, L), roadM); m.rotation.set(-Math.PI / 2, 0, -ang); m.position.set((x0 + x1) / 2, 0.035, (z0 + z1) / 2); m.receiveShadow = true; G.add(m);
@@ -468,7 +468,7 @@
     // ---- update ----
     G.update = (t, u = {}) => {
       sway.value = t; domeM.uniforms.time.value = t; domeM.uniforms.strength.value = u.domeStrength ?? (0.75 + 0.5 * (u.night || 0));
-      roadM.emissiveIntensity = (u.roads || 0) * 1.6 * (0.85 + 0.15 * Math.sin(t * 14)); sweepU.value = u.sweep ?? 9999;
+      roadM.emissiveIntensity = (u.roads || 0) * 1.6 * (0.85 + 0.15 * Math.sin(t * 14)); sweepU.value = u.sweep ?? 9999; floorU.value = u.roadFloor || 0;
       const bt = u.bell ?? -1; bell.rotation.x = bt >= 0 ? Math.sin(bt * 6) * 0.6 * Math.exp(-bt * 0.5) : 0;
       const rise = u.rise ?? 1; plats.forEach((p, i) => { p.position.y = -3.2 * (1 - rise); });
       fan.rotation.z = t * (u.night ? 0.4 : 1.2);

@@ -173,6 +173,13 @@ The lamp is on screen in 20 of the 47 shots, with one 3-second hero moment (12) 
 1. Rhea on the glowing red road at dawn, Juno behind her holding the walkie: **"SHE BETRAYED ME?!"**
 2. The lamp blazing at full in Dax's face: **"ONE CLICK."**
 
+## Build
+- Scene file: `episodes/ep4.html` (47 shots on the voice timing; dissolves drawn as a fading copy of the outgoing shot; dips only at night→house and night→dawn).
+- New pieces: `house4.js` (lamp, walkies, kitchen, moods), `arena7.js` options `strawRoad`, `houseLightColor`, `roadFloor` (all off by default, so episode 3 is unchanged).
+- Walkie lines (`pip~radio`, `vire~radio`) get a radio filter in `tools/mix.js` (same recording, no new sound).
+- Checks: stills (`npm run render -- reaping-ep4 --stills`), clip check (`node reaping-trials/tools/qa.js ep4 --step 0.25`: only the camera passing through wheat stalks in field shots).
+- Render: `WORKERS=3 node reaping-trials/tools/render.js reaping-ep4` → `out/reaping-trials/ep4.mp4`; `--thumbs`; `--cover N`.
+
 ## Product notes
 - The look is copied from the listing photo: a white tube, blue end caps, a blue loop handle on top. No brand name is shown on the listing, so none appears on screen.
 - Only features the listing shows are used: LED, rechargeable, 3-speed dimming. No claims about battery life, waterproofing or brightness numbers.

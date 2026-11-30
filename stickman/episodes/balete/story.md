@@ -2,6 +2,7 @@
 
 Tagalog, narrated by a grumpy old lolo (ElevenLabs Eleven v3, voice grK1yPBFfxnBMCVO5jbS, audio tags performed, never captioned).
 The narration is the owner's text, sent to the voice exactly as written (checked by code: the shot splits rejoin to the same text).
+No "Alam mo ba?" opener and no mascot in this one: Lolo Berting (the narrator) hosts it himself (owner's OK, 2026-11-30, an exception to the house rule).
 
 ## Narration (per scene, as sent to the voice)
 1. [angry] Hoy, mga apo! [coughs] Alam n'yo ba kung bakit ayaw dumaan ng ibang taxi driver sa Balete Drive pag hatinggabi?! [sighs] Makinig kayo!

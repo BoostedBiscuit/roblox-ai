@@ -44,7 +44,7 @@ The final mix measures −14.0 LUFS, with a true peak of −1.3 dBFS. The music 
 
 | Sound | File | Source in the repo |
 |---|---|---|
-| Music bed | `forest_night.mp3` ("dark eerie ambience") + `low_drone.mp3` | reaping-trials music, echo-breakers sfx |
+| Music bed | `horror_music.mp3` | uploaded by the user for this Short |
 | Wind through pines (scenes 1, 3–4, 8, end of loop) | `wind_night.mp3` | reaping-trials sfx |
 | Church bell (scene 2) | `bell_noon.mp3` | reaping-trials sfx |
 | Footsteps (scenes 6–7) | `footsteps_stone.mp3` | reaping-trials sfx |
@@ -52,7 +52,7 @@ The final mix measures −14.0 LUFS, with a true peak of −1.3 dBFS. The music 
 | Lights clicking off (scene 8) | `light_switch.mp3` | `sfx/cc0-audio/button-press/light-switch-…mp3` |
 | Low drone swell, then silence before the final line | `low_drone.mp3` | echo-breakers sfx |
 
-No baby-cry recording and no separate horror music file were uploaded. The user chose to use the sounds already in the repo instead.
+The user uploaded the background music (`horror_music.mp3`). No baby-cry recording was uploaded, so by the user's choice scene 7 uses the eerie note from the repo instead.
 
 ## Approximations
 

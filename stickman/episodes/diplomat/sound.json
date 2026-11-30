@@ -1,0 +1,112 @@
+{
+ "mood": "eerie",
+ "key": "A",
+ "bpm": 72,
+ "music": 0.15,
+ "amb": {
+  "1": "wind",
+  "2": "wind",
+  "3": "wind",
+  "4": "wind",
+  "5": "wind",
+  "6": "room",
+  "7": "wind",
+  "8": "room",
+  "9": "wind",
+  "10": "room",
+  "11": "room",
+  "12": "wind",
+  "13": "wind",
+  "14": "room",
+  "15": "wind",
+  "16": "room",
+  "17": "room",
+  "18": "wind",
+  "19": "wind",
+  "20": "room",
+  "21": "wind",
+  "22": "room",
+  "23": "room",
+  "24": "wind",
+  "25": "wind",
+  "26": "wind",
+  "27": "wind",
+  "28": "wind",
+  "29": "wind",
+  "30": "wind",
+  "31": "room",
+  "32": "room"
+ },
+ "sfx": [
+  {
+   "shot": 7,
+   "at": 0.0,
+   "type": "whoosh"
+  },
+  {
+   "shot": 12,
+   "at": 0.15,
+   "type": "boom"
+  },
+  {
+   "shot": 13,
+   "at": 0.3,
+   "type": "knock",
+   "repeat": 3,
+   "every": 0.28
+  },
+  {
+   "shot": 15,
+   "at": 0.1,
+   "type": "shimmer"
+  },
+  {
+   "shot": 18,
+   "at": 0.3,
+   "type": "tick",
+   "repeat": 6,
+   "every": 0.22
+  },
+  {
+   "shot": 19,
+   "at": 0.15,
+   "type": "chain"
+  },
+  {
+   "shot": 20,
+   "at": 0.1,
+   "type": "creak"
+  },
+  {
+   "shot": 22,
+   "at": 0.4,
+   "type": "creak",
+   "gain": 0.7
+  },
+  {
+   "shot": 23,
+   "at": 0.0,
+   "type": "step",
+   "repeat": 4,
+   "every": 0.33
+  },
+  {
+   "shot": 24,
+   "at": 0.0,
+   "type": "whoosh"
+  },
+  {
+   "shot": 31,
+   "at": 0.0,
+   "type": "step",
+   "repeat": 4,
+   "every": 0.38
+  },
+  {
+   "shot": 32,
+   "at": 0.25,
+   "type": "ding"
+  }
+ ],
+ "lufs": -14
+}

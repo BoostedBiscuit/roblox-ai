@@ -42,6 +42,17 @@ const beat = 60 / (S.bpm || 108);
 const mus = { L: new Float32Array(N), R: new Float32Array(N) };
 const addM = (buf, t0, g, pan = 0) => { const o = Math.round(t0 * SR); for (let i = 0; i < buf.length && o + i < N; i++) { mus.L[o + i] += buf[i] * g * (1 - Math.max(0, pan)); mus.R[o + i] += buf[i] * g * (1 + Math.min(0, pan)); } };
 let mel = 4;
+if (S.mood === "eerie") {   // slow minor drone (i-VI-iv-V), detuned sines breathing in and out, a few far-away bell notes
+  const roots = [0, -4, 5, -5], penta = [0, 3, 5, 7, 10, 12, 15];
+  const barLen = 4 * beat * 2, pad = (f, t) => Math.sin(2 * Math.PI * f * t) + 0.55 * Math.sin(2 * Math.PI * f * 1.498 * t + 1) + 0.35 * Math.sin(2 * Math.PI * f * 2.004 * t + 2) + 0.25 * Math.sin(2 * Math.PI * f * 0.5 * t);
+  for (let i = 0; i < N; i++) {
+    const t = i / SR, k = t / barLen, b0 = Math.floor(k) % 4, b1 = (b0 + 1) % 4, x = Math.min(1, Math.max(0, (k % 1 - 0.85) / 0.15));
+    const breath = 0.6 + 0.4 * Math.sin(2 * Math.PI * 0.07 * t);
+    const v = (pad(semi(roots[b0] - 12), t) * (1 - x) + pad(semi(roots[b1] - 12), t) * x) * breath * 0.09;
+    mus.L[i] += v * (0.9 + 0.1 * Math.sin(t * 0.31)); mus.R[i] += v * (0.9 + 0.1 * Math.cos(t * 0.29));
+  }
+  for (let t = beat * 2; t < total - 1; t += beat * 2) if (rnd() < 0.35) addM(bell(semi(penta[Math.floor(rnd() * penta.length)] + 12), 2.2), t, 0.1, rnd() - 0.5);
+} else
 for (let bar = 0, t = 0; t < total; bar++, t = bar * 4 * beat) {
   const ch = prog[bar % 4];
   addM(pluck(semi(ch[0] - 12), 0.9, 0.35), t, 0.9); addM(pluck(semi(ch[0] - 12), 0.9, 0.35), t + 2 * beat, 0.7);
@@ -71,6 +82,11 @@ for (const [id, kind] of Object.entries(S.amb || {})) {
 
 // ---- sound effects ----
 const FX = {
+  boom: () => { const o = tone(70, 28, 1.6, 2.2); const n = lowpass(noise(1.4, (t, d) => Math.exp(-t * 3) * Math.min(1, t / 0.005)), 600); return o.map((v, i) => v * 1.2 + (n[i] || 0) * 1.4); },
+  chain: () => { const o = new Float32Array(Math.round(0.8 * SR)); for (let k = 0; k < 9; k++) { const c = bell(1800 + rnd() * 1400, 0.12); const at = Math.round((k * 0.07 + rnd() * 0.03) * SR); for (let i = 0; i < c.length && at + i < o.length; i++) o[at + i] += c[i] * (0.5 + rnd() * 0.5); } return o; },
+  creak: () => { const n = Math.round(1.1 * SR), o = new Float32Array(n); let ph = 0; for (let i = 0; i < n; i++) { const t = i / SR, f = 180 + 120 * Math.sin(t * 5) + 60 * Math.sin(t * 13); ph += (2 * Math.PI * f) / SR; o[i] = (Math.sign(Math.sin(ph)) * 0.4 + Math.sin(ph * 3) * 0.3) * Math.sin((Math.PI * t) / 1.1) ** 2 * (rnd() < 0.25 ? 0.4 : 1); } return lowpass(o, 1800); },
+  step: () => { const o = tone(140, 70, 0.14, 26); const n = lowpass(noise(0.08, (t, d) => 1 - t / d), 1200); return o.map((v, i) => v + (n[i] || 0) * 0.5); },
+  ding: () => { const a = bell(2093, 1.6), b2 = bell(2093 * 2.7, 0.8); return a.map((v, i) => v + (b2[i] || 0) * 0.25); },
   whoosh: () => lowpass(noise(0.45, (t, d) => Math.sin((Math.PI * t) / d) ** 2), 1400),
   coin: () => { const o = bell(2637, 0.6); const b = bell(3520, 0.5); return o.map((v, i) => v + (b[i] || 0) * 0.6); },
   pop: () => tone(900 + rnd() * 500, 300, 0.09, 30),
@@ -84,7 +100,7 @@ const FX = {
 };
 // 2026-11-05 user: effects were too loud -> all about 5 dB lower
 const SFXK = 0.4;   // 2026-11-05 user (2nd time): effects still too loud → 0.56 → 0.4
-const GAIN = { whoosh: 0.35 * SFXK, coin: 0.25 * SFXK, pop: 0.12 * SFXK, thump: 0.6 * SFXK, knock: 0.35 * SFXK, tick: 0.18 * SFXK, hoof: 0.22 * SFXK, chatter: 0.12 * SFXK, bite: 0.25 * SFXK, shimmer: 0.12 * SFXK };
+const GAIN = { boom: 0.9 * SFXK, chain: 0.3 * SFXK, creak: 0.3 * SFXK, step: 0.45 * SFXK, ding: 0.35 * SFXK, whoosh: 0.35 * SFXK, coin: 0.25 * SFXK, pop: 0.12 * SFXK, thump: 0.6 * SFXK, knock: 0.35 * SFXK, tick: 0.18 * SFXK, hoof: 0.22 * SFXK, chatter: 0.12 * SFXK, bite: 0.25 * SFXK, shimmer: 0.12 * SFXK };
 for (const c of S.sfx || []) {
   const t0 = shotStart(c.shot) + (c.at || 0);
   const n = c.repeat || 1;
@@ -119,3 +135,14 @@ for (let i = 0; i < N; i++) { buf.writeInt16LE(Math.round(Math.max(-1, Math.min(
 fs.mkdirSync(path.join("public", ep), { recursive: true });
 fs.writeFileSync(path.join("public", ep, "bed.wav"), buf);
 console.log("bed.wav", total.toFixed(1) + "s", "peak scale", k.toFixed(2));
+
+// ---- optional loudness target: "lufs": -14 in sound.json → mix.wav normalized (true peak -1.5 dB) with ffmpeg ----
+if (S.lufs) {
+  const { spawnSync } = await import("node:child_process");
+  const f = path.join("public", ep, "mix.wav"), tmp = f.replace(/\.wav$/, ".norm.wav");
+  const bin = spawnSync("ffmpeg", ["-version"]).status === 0 ? ["ffmpeg"] : ["npx", "remotion", "ffmpeg"];
+  const r = spawnSync(bin[0], [...bin.slice(1), "-hide_banner", "-loglevel", "error", "-y", "-i", f, "-af", `loudnorm=I=${S.lufs}:TP=-1.5:LRA=11`, "-ar", "44100", tmp]);
+  if (r.status !== 0) throw new Error("loudness step failed: " + r.stderr);
+  fs.renameSync(tmp, f);
+  console.log(`mix.wav normalized to ${S.lufs} LUFS (true peak -1.5 dB)`);
+}

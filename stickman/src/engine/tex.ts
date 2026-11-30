@@ -214,7 +214,9 @@ export const signTex = (lines: string[], bg = "#163b2c", fg = "#f3e7c4", w = 102
     g.fillStyle = bg; g.fillRect(0, 0, w, h);
     g.strokeStyle = fg; g.lineWidth = 10; g.strokeRect(18, 18, w - 36, h - 36);
     g.fillStyle = fg; g.textAlign = "center"; g.textBaseline = "middle";
-    const fs = Math.min(110, (h - 80) / lines.length * 0.75);
+    let fs = Math.min(110, (h - 80) / lines.length * 0.75);
     g.font = `800 ${fs}px Georgia, serif`;
+    const widest = Math.max(...lines.map((l) => g.measureText(l).width));   // long lines shrink to fit the board
+    if (widest > w - 90) { fs *= (w - 90) / widest; g.font = `800 ${fs}px Georgia, serif`; }
     lines.forEach((l, i) => g.fillText(l, w / 2, h / 2 + (i - (lines.length - 1) / 2) * fs * 1.2));
   });

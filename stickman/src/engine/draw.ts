@@ -22,6 +22,7 @@ export type ToonPose = {
   armL?: Arm; armR?: Arm; prop?: Prop; propHand?: "L" | "R";
   look?: number; // -1 .. 1 pupils left/right
   shiver?: boolean; sit?: boolean;
+  paper?: string; // newspaper title (default THE GLOBE)
 };
 
 const INK = "#161212";
@@ -46,13 +47,13 @@ function limb(g: CanvasRenderingContext2D, pts: number[][], w = LW) {
   g.stroke();
 }
 
-function drawProp(g: CanvasRenderingContext2D, p: Prop, x: number, y: number, t: number, side = 1) {
+function drawProp(g: CanvasRenderingContext2D, p: Prop, x: number, y: number, t: number, side = 1, paper = "THE GLOBE") {
   if (p === "newspaper") x += side < 0 ? 0 : -124;
   g.lineWidth = 6; g.strokeStyle = INK;
   if (p === "newspaper") {
     g.save(); g.translate(x + 62, y - 10); g.rotate(-0.08);
     g.fillStyle = "#efe8d6"; g.fillRect(-70, -95, 140, 170); g.strokeRect(-70, -95, 140, 170);
-    g.fillStyle = INK; g.font = "900 22px Georgia"; g.textAlign = "center"; g.fillText("THE GLOBE", 0, -62);
+    g.fillStyle = INK; g.font = "900 22px Georgia"; g.textAlign = "center"; g.fillText(paper, 0, -62);
     g.fillRect(-55, -50, 110, 4);
     for (let i = 0; i < 7; i++) { g.fillStyle = "rgba(20,20,20,0.55)"; g.fillRect(-55, -36 + i * 14, i % 3 === 2 ? 70 : 110, 6); }
     g.restore();
@@ -330,7 +331,7 @@ export function drawToon(g: CanvasRenderingContext2D, s: ToonSpec, p: ToonPose) 
   const prop = p.prop ?? "none";
   if (prop !== "none") {
     const H2 = (p.propHand ?? "R") === "R" ? aR : aL;
-    drawProp(g, prop, H2.hx, H2.hy, p.t, (p.propHand ?? "R") === "R" ? 1 : -1);
+    drawProp(g, prop, H2.hx, H2.hy, p.t, (p.propHand ?? "R") === "R" ? 1 : -1, p.paper);
   }
   if (front(p.armL ?? "down")) hand(g, aL.hx, aL.hy);
   if (front(p.armR ?? "down")) hand(g, aR.hx, aR.hy);

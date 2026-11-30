@@ -1,5 +1,5 @@
 // tools/render.js: renders a Reaping Trials scene to a vertical 1080 × 1920, 30 fps MP4 (adapted from roblox-short/render.js).
-//   node diplomat-hotel/tools/render.js midnight-ep1          → out/diplomat-hotel/ep1.mp4   (also: ep1-no-voice.mp4, ep1-sfx-only.mp4, ep1-no-music.mp4, ep1-voice.mp3)
+//   node diplomat-hotel/tools/render.js midnight-ep1          → out/diplomat-hotel/ep1.mp4   (one MP4 only; --frames-only renders the frames without encoding)
 //   (forked from reaping-trials/tools/render.js for The Midnight Sea)
 // Flags: --stills        one JPG per shot in diplomat-hotel/build/<video>/stills/ (fast framing check)
 //        --preview       half size, 15 fps → diplomat-hotel/build/<video>/preview.mp4
@@ -150,28 +150,21 @@ async function main() {
     const outs = { mp4: path.join(OUTD, `${name}.mp4`), nv: path.join(OUTD, `${name}-no-voice.mp4`), sfx: path.join(OUTD, `${name}-sfx-only.mp4`), nm: path.join(OUTD, `${name}-no-music.mp4`), voice: path.join(OUTD, `${name}-voice.mp3`) };
     const framesDir = path.join(BUILD, PREVIEW ? 'preview-frames' : 'frames');
     if (has('--audio-only')) {
-      for (const [src, dst] of [[a.mix, outs.mp4], [a.noVoice, outs.nv]]) { const tmp = dst + '.tmp.mp4'; ff(['-i', dst, '-i', src, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', tmp]); fs.renameSync(tmp, dst); }   // (no -shortest: it cut a few frames each time)
+      for (const [src, dst] of [[a.mix, outs.mp4]]) { const tmp = dst + '.tmp.mp4'; ff(['-i', dst, '-i', src, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', tmp]); fs.renameSync(tmp, dst); }   // (no -shortest: it cut a few frames each time)
     } else {
       const sigFile = path.join(framesDir, '.signature'), sig = signature();
       if (has('--redo')) { for (const [x, y] of process.argv[process.argv.indexOf('--redo') + 1].split(',').map((r) => r.split('-').map(Number))) for (let f = x; f <= (y ?? x); f++) fs.rmSync(path.join(framesDir, `${String(f).padStart(5, '0')}.jpg`), { force: true }); fs.writeFileSync(sigFile, sig); }
       else if (!fs.existsSync(sigFile) || fs.readFileSync(sigFile, 'utf8') !== sig) { fs.rmSync(framesDir, { recursive: true, force: true }); fs.mkdirSync(framesDir, { recursive: true }); fs.writeFileSync(sigFile, sig); }
       await renderFrames(server, total, framesDir);
+      if (has('--frames-only')) { console.log(`✔ ${total} frames in ${rel(framesDir)}`); return; }
       if (PREVIEW) { const p = path.join(BUILD, 'preview.mp4'); encode(framesDir, total, a.mix, p); console.log(`✔ ${rel(p)}`); return; }
       encode(framesDir, total, a.mix, outs.mp4);
       if (musicOnly) { console.log(`\n✔ ${rel(outs.mp4)}  (${probe(outs.mp4).toFixed(2)} s, ${(fs.statSync(outs.mp4).size / 1048576).toFixed(1)} MB)`); return; }
-      encode(framesDir, total, a.noVoice, outs.nv);
     }
-    ff(['-i', outs.nv, '-i', a.sfx, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', outs.sfx]);   // same picture, effects only
-    ff(['-i', outs.mp4, '-i', a.noMusic, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', outs.nm]);   // narration + effects, no music
-    ff(['-i', a.voice, '-c:a', 'libmp3lame', '-b:a', '192k', outs.voice]);
     // the mixed soundtrack for the ▶ Play preview on your phone
     fs.mkdirSync(path.join(RTD, 'audio', 'mix'), { recursive: true });
     ff(['-i', a.mix, '-c:a', 'libmp3lame', '-b:a', '128k', path.join(RTD, 'audio', 'mix', `${name}_mix.mp3`)]);
     console.log(`\n✔ ${rel(outs.mp4)}  (${probe(outs.mp4).toFixed(2)} s, ${(fs.statSync(outs.mp4).size / 1048576).toFixed(1)} MB)`);
-    console.log(`  ${rel(outs.nv)}  (music + sound effects, no narration)`);
-    console.log(`  ${rel(outs.sfx)}  (sound effects only: no narration, no music)`);
-    console.log(`  ${rel(outs.nm)}  (narration + sound effects, no music)`);
-    console.log(`  ${rel(outs.voice)}  (narration only, same timing)`);
     if (a.missing.length) console.log(`  missing sounds were skipped: ${a.missing.join(', ')}`);
   } finally { server.close(); }
 }

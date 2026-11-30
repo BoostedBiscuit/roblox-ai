@@ -1,0 +1,67 @@
+# THE REAPING TRIALS · EPISODE 4 · BETRAYAL
+
+Format: survival (B) with a betrayal twist · about 2:00 (episode 3: 325 words ran 1:56) · first person (Rhea) · Facebook Reels + YouTube Shorts.
+Narrator and every character line: Adam, `rant=1.3` (as in episodes 1–3).
+
+## Stage 1 · Idea (CHOSEN: Option 1, "The Recording")
+"In this town? Every light in the dark is bait."
+Product (Shopee affiliate, the only one): the rechargeable LED emergency lamp from the user's listing screenshot.
+
+## Stage 2 · Story bible (DRAFT, waiting for approval)
+
+| | |
+|---|---|
+| Picks up | The same night episode 3 ended: a light turned on in the copy of Rhea's house, and Pip's voice called her name. |
+| Where | The Arena: a perfect copy of Sector 7 under a dome. The wheat field at night, Rhea's house (front door, kitchen, back window), the windmill, and at sunrise the farm road through the wheat. |
+| Rule (from ep3) | When the town bell rings, anyone standing on a road is teleported out. Six players left. |
+| Rhea's goal | Find Pip. Then just survive the night. |
+| Opposing force | Dax (hunting her with a sword), Vire (pulling the strings), and, secretly, Juno. |
+| The product | The white LED tube lamp with blue end caps and a blue carry handle, hanging on the kitchen hook "where Mom always hangs hers". It is the light from the end of episode 3. Rhea uses its brightness settings twice: lowest light to hide, full brightness to dazzle Dax. |
+| Twist | Juno has been working for Vire since the barn. She planted the walkie-talkie with Pip's recorded voice, and at sunrise she leads Rhea onto the farm road, which she has hidden under cut straw. Vire is holding Juno's little sister, Ivy. |
+| Cliffhanger | The bell starts to ring while Rhea stands on the hidden road. |
+
+Fair clues for the twist:
+1. The recording is word for word from the morning of the Choosing; only the Capital could have it.
+2. Juno isn't surprised when the walkie plays.
+3. Juno knows the back window is "already open" (she has been in the house before).
+4. Juno's little sister is scared of the dark ("Ivy would love that lamp").
+5. Something crackles in Juno's bag at night; she says it's static from the dome.
+
+## Stage 2 · Script (DRAFT, waiting for approval)
+1. **narrator:** In this town? Every light in the dark is *bait.*
+2. **narrator:** My name is Rhea Vance. Last night, a light turned on in my house… and my little brother called my name.
+3. **pip:** Rhea? Is that you?
+4. **juno:** Rhea, wait. Nobody lives in these houses. It's a *trap.*
+5. **narrator:** I didn't care. I ran.
+6. **narrator:** Juno followed me through the wheat. In the dark, every row looked the same.
+7. **narrator:** The front door was open. The light was coming from the kitchen.
+8. **narrator:** A little white lamp, hanging on the hook where Mom always hangs hers.
+9. **narrator:** But Pip wasn't there. Just a walkie-talkie on the table.
+10. **pip (through the walkie):** Rhea… what if they pick me?
+11. **narrator:** That was the morning of the Choosing. Word for word. The Capital records *everything.*
+12. **narrator:** And Juno didn't even look surprised.
+13. **dax:** Knock, knock, farm girl.
+14. **narrator:** Dax. Right outside the door.
+15. **narrator:** I clicked the lamp down to its lowest light. Just enough to see Juno's face.
+16. **juno:** Back window. It's already open.
+17. **narrator:** The door creaked open. Dax stepped in, sword first.
+18. **narrator:** I clicked the lamp twice. Full brightness. Right in his eyes.
+19. **dax:** Argh! I can't see!
+20. **narrator:** We dove out the window and didn't stop running until we reached the windmill.
+21. **narrator:** That night, Juno told me about her little sister, Ivy. Eight years old. Scared of the dark.
+22. **juno:** Ivy would love that lamp.
+23. **narrator:** Later, something crackled inside her bag. She said it was just static from the dome.
+24. **narrator:** At sunrise, Juno found us a shortcut back to the barn. Straight through the wheat.
+25. **narrator:** Then I saw it, sticking out of her bag. A walkie-talkie. The twin of the one in my kitchen.
+26. **vire (through Juno's walkie):** Well done, Juno. The bell rings in ten seconds.
+27. **narrator:** I looked down. Under the straw… was the *road.* She'd hidden it. That's what Juno does. Traps.
+28. **rhea:** Juno… what did you do?
+29. **juno:** I'm sorry, Rhea. He has my *sister.*
+30. **narrator:** And the bell began to ring.
+
+End card: THE REAPING TRIALS · EPISODE 5 · TEN SECONDS · COMING SOON · Follow so you don't miss it.
+
+## Product notes
+- The look is copied from the listing photo: a white tube, blue end caps, a blue loop handle on top. No brand name is shown on the listing, so none appears on screen.
+- Only features the listing shows are used: LED, rechargeable, 3-speed dimming. No claims about battery life, waterproofing or brightness numbers.
+- Listing as seen in the screenshot: PHP 145.00, "up to 5% commission". Both can change.

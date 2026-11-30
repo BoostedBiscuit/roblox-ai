@@ -549,12 +549,16 @@ time    sound                     volume  options
     if (T === 1) {   // "SHE BETRAYED ME?!": Rhea on the glowing road, Juno behind her with the walkie
       const t = S(28) + 0.6; stageAt(t, shots.at(t));
       AR.update(t, { roads: 1, roadFloor: 0.9, sweep: 9999, domeStrength: 0.55 });
-      camera.fov = 46; camera.position.set(R_SPOT[0] + 3.2, 1.9, R_SPOT[1] + 2.6); camera.lookAt(R_SPOT[0] - 1.6, 1.45, R_SPOT[1] - 0.3); camera.updateProjectionMatrix();
-      rhea.rotation.y = 0.75; A.set(rhea, 'idle', 1); rhea.rig.setFace('shocked'); rhea.rig.setEyes('open'); rhea.rig.setMouth(true);
+      camera.fov = 46; camera.position.set(R_SPOT[0] + 5.8, 2.0, ST.zc + 0.3); camera.lookAt(R_SPOT[0] - 1.2, 1.75, ST.zc); camera.updateProjectionMatrix();
+      rhea.rotation.y = Math.PI / 2 - 0.35; A.set(rhea, 'idle', 1); rhea.rig.setFace('shocked'); rhea.rig.setEyes('open'); rhea.rig.setMouth(true);
       juno.rig.setFace('sad'); cover.visible = false;
     } else {         // "ONE CLICK.": the lamp at full in Dax's face
       const t = S(18) + 0.4; stageAt(t, shots.at(t));
       camera.fov = 46; camera.position.set(0.75, 1.95, 0.55); camera.lookAt(DX + 0.1, 1.85, D2 - 0.4); camera.updateProjectionMatrix();
+      // the lamp at full brightness in the foreground (bottom left), pointed at Dax
+      scene.add(lamp); lamp.scale.setScalar(1); lamp.rotation.set(0, 0, 0); lamp.updateMatrixWorld(true);
+      camera.updateMatrixWorld(); const v = V3(-0.42, -0.5, 0.5).unproject(camera).sub(camera.position).normalize(); lamp.position.copy(camera.position).addScaledVector(v, 2.3).add(V3(0, 0.55, 0));
+      lamp.rotation.z = -0.3; lamp.visible = true; lamp.setLevel(3, { glowSize: 0.75, glow: 0.8, power: 1.6 }); lamp.light.castShadow = false;
     }
     for (const p of PEOPLE) if (p.visible) { p.rig.update(0); p.updateMatrixWorld(true); }
     if (lamp.parent && lamp.parent !== scene) upright(lamp);

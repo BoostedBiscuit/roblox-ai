@@ -10,6 +10,8 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { useCurrentFrame, useVideoConfig, interpolate, Easing } from "remotion";
 
 export type V3 = [number, number, number];
+// Transitions (the reference style): a whip pan with motion blur into / out of the shot. dir = [x, y]: [1, 0] whips right, [0, 1] up.
+export type Whip = { inDir?: [number, number] | null; outDir?: [number, number] | null; lead?: number; H?: number };
 export type CamKeys = { from: V3; to: V3; lookFrom: V3; lookTo?: V3; fov?: number; fovTo?: number; ease?: "inout" | "out" | "linear"; sway?: number };
 export type Look = {
   sky?: THREE.Texture | string; fog?: string; fogNear?: number; fogFar?: number;
@@ -57,7 +59,7 @@ const finalFrag = /* glsl */ `
 precision highp float;
 varying vec2 vUv;
 uniform sampler2D tInk, tDepth;
-uniform vec2 texel; uniform float near, far, focus, aperture, exposure, vignette, sat, time;
+uniform vec2 texel, mblur; uniform float near, far, focus, aperture, exposure, vignette, sat, time;
 uniform vec3 warm, cool;
 float lin(float d){ float z = d * 2.0 - 1.0; return (2.0 * near * far) / (far + near - z * (far - near)); }
 vec3 aces(vec3 x){ return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }
@@ -67,6 +69,10 @@ void main(){
   float c0 = coc(vUv);
   vec3 acc = texture2D(tInk, vUv).rgb; float wsum = 1.0;
   float maxR = 14.0;
+  if (length(mblur) > 0.002) {   // whip transition: smear along the camera's motion instead of depth of field
+    acc = vec3(0.0); wsum = 0.0;
+    for (int i = 0; i < 24; i++) { vec2 uv2 = clamp(vUv + mblur * (float(i) / 23.0 - 0.5), 0.0, 1.0); acc += texture2D(tInk, uv2).rgb; wsum += 1.0; }
+  } else
   for (int i = 1; i < 32; i++) {
     float fi = float(i);
     float r = sqrt(fi / 32.0) * maxR;
@@ -87,7 +93,7 @@ void main(){
   gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
 }`;
 
-function Pipeline({ look, focusOverride }: { look: Look; focusOverride?: number }) {
+function Pipeline({ look, focusOverride, mb }: { look: Look; focusOverride?: number; mb: React.MutableRefObject<[number, number]> }) {
   const { gl, scene, camera, size } = useThree();
   const frame = useCurrentFrame();
   const P = useMemo(() => {
@@ -109,7 +115,7 @@ function Pipeline({ look, focusOverride }: { look: Look; focusOverride?: number 
         texel: { value: new THREE.Vector2(1 / W, 1 / H) }, near: { value: 0.1 }, far: { value: 400 }, inkW: { value: 3.0 * SS * (Math.min(size.width, size.height) / 1080) }, inkK: { value: 1 } } });
     const finM = new THREE.ShaderMaterial({ vertexShader: fsVert, fragmentShader: finalFrag, depthTest: false, depthWrite: false,
       uniforms: { tInk: { value: inkRT.texture }, tDepth: { value: main.depthTexture }, texel: { value: new THREE.Vector2(1 / W, 1 / H) },
-        near: { value: 0.1 }, far: { value: 400 }, focus: { value: 6 }, aperture: { value: 0.35 }, exposure: { value: 1 }, vignette: { value: 0.5 }, sat: { value: 1.12 }, time: { value: 0 },
+        near: { value: 0.1 }, far: { value: 400 }, mblur: { value: new THREE.Vector2(0, 0) }, focus: { value: 6 }, aperture: { value: 0.35 }, exposure: { value: 1 }, vignette: { value: 0.5 }, sat: { value: 1.12 }, time: { value: 0 },
         warm: { value: new THREE.Color("#ffb070") }, cool: { value: new THREE.Color("#5a4fd0") } } });
     return { main, world, inkRT, normalMat, quad, qScene, qCam, inkM, finM };
   }, [size.width, size.height]);
@@ -125,6 +131,7 @@ function Pipeline({ look, focusOverride }: { look: Look; focusOverride?: number 
     f.vignette.value = look.vignette ?? 0.5;
     f.sat.value = look.saturation ?? 1.12;
     f.time.value = frame * 0.37;
+    (f.mblur.value as THREE.Vector2).set(mb.current[0], mb.current[1]);
     (f.warm.value as THREE.Color).set(look.warm ?? "#ffb070");
     (f.cool.value as THREE.Color).set(look.cool ?? "#5a4fd0");
     // 1. full scene
@@ -145,9 +152,9 @@ function Pipeline({ look, focusOverride }: { look: Look; focusOverride?: number 
 
 const ease = (k: CamKeys["ease"]) => (k === "linear" ? (x: number) => x : k === "out" ? Easing.out(Easing.cubic) : Easing.inOut(Easing.sin));
 
-function Rig({ cam, dur }: { cam: CamKeys; dur: number }) {
+function Rig({ cam, dur, whip, mb }: { cam: CamKeys; dur: number; whip?: Whip; mb: React.MutableRefObject<[number, number]> }) {
   const { camera } = useThree();
-  const frame = useCurrentFrame();
+  const frame = useCurrentFrame() - (whip?.lead ?? 0);
   const { fps } = useVideoConfig();
   useFrame(() => {
     const t = interpolate(frame, [0, Math.max(1, dur - 1)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease(cam.ease) });
@@ -159,6 +166,19 @@ function Rig({ cam, dur }: { cam: CamKeys; dur: number }) {
     const pc = camera as THREE.PerspectiveCamera;
     pc.fov = (cam.fov ?? 55) + ((cam.fovTo ?? cam.fov ?? 55) - (cam.fov ?? 55)) * t;
     pc.near = 0.1; pc.far = 400; pc.updateProjectionMatrix();
+    // whip: the camera arrives already turning (in) / leaves turning faster and faster (out); blur = how far the picture moves this frame
+    const H = whip?.H ?? 5, A = 0.75;
+    const off = (ff: number): [number, number] => {
+      let yaw = 0, pitch = 0;
+      if (whip?.inDir && ff < H) { const e = (1 - Math.max(0, ff) / H) ** 2; yaw += whip.inDir[0] * A * e; pitch -= whip.inDir[1] * A * 0.7 * e; }
+      if (whip?.outDir && ff > dur - 1) { const e = Math.min(1, (ff - (dur - 1)) / H) ** 2; yaw -= whip.outDir[0] * A * e; pitch += whip.outDir[1] * A * 0.7 * e; }
+      return [yaw, pitch];
+    };
+    const [yw, pt] = off(frame), [yw0, pt0] = off(frame - 1);
+    camera.rotateY(yw); camera.rotateX(pt);
+    const vf = (pc.fov * Math.PI) / 180, hf = 2 * Math.atan(Math.tan(vf / 2) * pc.aspect);
+    const bx = Math.min(0.3, Math.abs(yw - yw0) / hf) * Math.sign(yw - yw0 || 1), by = Math.min(0.3, Math.abs(pt - pt0) / vf) * Math.sign(pt - pt0 || 1);
+    mb.current = [Math.abs(bx) > 0.004 ? bx : 0, Math.abs(by) > 0.004 ? by : 0];
   }, -1);
   return null;
 }
@@ -188,8 +208,9 @@ function Sky({ tex }: { tex: THREE.Texture }) {
   );
 }
 
-export const Stage: React.FC<{ look: Look; cam: CamKeys; dur: number; focus?: number; children: React.ReactNode }> = ({ look, cam, dur, focus, children }) => {
+export const Stage: React.FC<{ look: Look; cam: CamKeys; dur: number; focus?: number; whip?: Whip; children: React.ReactNode }> = ({ look, cam, dur, focus, whip, children }) => {
   const { width, height } = useVideoConfig();
+  const mb = useRef<[number, number]>([0, 0]);
   return (
     <ThreeCanvas width={width} height={height} flat
       gl={{ antialias: false, preserveDrawingBuffer: true, powerPreference: "high-performance" }}
@@ -200,9 +221,9 @@ export const Stage: React.FC<{ look: Look; cam: CamKeys; dur: number; focus?: nu
       <color attach="background" args={[look.fog ?? "#88a"]} />
       {look.sky && typeof look.sky !== "string" ? <Sky tex={look.sky} /> : null}
       <Lights look={look} />
-      <Rig cam={cam} dur={dur} />
+      <Rig cam={cam} dur={dur} whip={whip} mb={mb} />
       {children}
-      <Pipeline look={look} focusOverride={focus} />
+      <Pipeline look={look} focusOverride={focus} mb={mb} />
     </ThreeCanvas>
   );
 };

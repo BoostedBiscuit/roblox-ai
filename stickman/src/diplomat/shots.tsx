@@ -6,11 +6,14 @@ import { Toon } from "../engine/Toon";
 import type { ToonPose } from "../engine/draw";
 import { Box, Sign, Cyl } from "../engine/kit";
 import { MASCOT } from "../channel/mascot";
+import { C } from "./cast";
 import { Hill, Corridor, Lobby, Marker, Opener, LOOKS, inside } from "./sets";
 
-export type Shot = { look: Look; cam: CamKeys; focus: number; Body: React.FC<{ dur: number }> };
+// tr = how this shot comes in: "whip" (default: whip pan with motion blur), "dissolve" (5-frame blend) or "cut"; dir = whip direction [x, y]
+export type Shot = { look: Look; cam: CamKeys; focus: number; Body: React.FC<{ dur: number }>; tr?: "whip" | "dissolve" | "cut"; dir?: [number, number] };
 const useT = () => { const f = useCurrentFrame(); const { fps } = useVideoConfig(); return f / fps; };
 const B = (fn: (t: number, dur: number) => React.ReactNode): React.FC<{ dur: number }> => ({ dur }) => { const t = useT(); return <>{fn(t, dur)}</>; };
+const P: React.FC<{ who: keyof typeof C; pos: V3; pose?: Omit<ToonPose, "t">; path?: { from: V3; to: V3; start?: number; end?: number }; seed?: number }> = ({ who, pos, pose, path, seed }) => <Toon spec={C[who]} pose={pose} pos={pos} path={path} seed={seed} />;
 const Me: React.FC<{ pos: V3; pose?: Omit<ToonPose, "t">; path?: { from: V3; to: V3; start?: number; end?: number } }> = ({ pos, pose, path }) => <Toon spec={MASCOT} pose={pose} pos={pos} path={path} />;
 
 const L = LOOKS;
@@ -28,28 +31,57 @@ const Chained: React.FC = () => (
 export const SHOTS: Record<number, Shot> = {
   // 0 · the channel opener: "Alam mo ba?" (the mascot close-up on his yellow, curious face)
   0: { look: L.opener, focus: 2.3, cam: { from: [0, 1.3, 3.0], to: [0, 1.36, 2.2], lookFrom: [0, 1.05, 0], lookTo: [0, 1.12, 0], fov: 45, ease: "out" },
-    Body: B(() => <Opener><Me pos={[0, 0, 0]} pose={{ eyes: "curious", talk: true, armR: "point" }} /></Opener>) },
-  // 1–2 · today: the dark hotel on the hill, the mascot at the gate
-  1: { look: L.ruin, focus: 30, cam: { from: [24, 14, 62], to: [9, 5.5, 33], lookFrom: [0, 4, 2], lookTo: [0, 4.2, 8], fov: 55, ease: "out" },
-    Body: B(() => <Hill era="ruin"><Me pos={[1.2, 0, 18.4]} pose={{ eyes: "curious", mouth: "o" }} /></Hill>) },
-  2: { look: L.ruin, focus: 4.6, cam: { from: [2.9, 1.5, 20.6], to: [2.3, 1.55, 19.4], lookFrom: [0.9, 2.0, 12], fov: 50 },
-    Body: B(() => <Hill era="ruin"><Me pos={[1.2, 0, 15.6]} pose={{ eyes: "curious", mouth: "o", look: -1 }} /></Hill>) },
-  // 3–6 · 1913–1915: built by the Dominicans, a rest house
-  3: { look: L.sepia, focus: 19, cam: { from: [-21, 5, 31], to: [-13, 3.6, 24.5], lookFrom: [0, 3, 6], fov: 52 },
-    Body: B(() => <Hill era="build"><Me pos={[-5.5, 0, 13.2]} pose={{ armL: "hips", armR: "hips", eyes: "happy", mouth: "smile" }} /></Hill>) },
-  4: { look: L.sepia, focus: 50, cam: { from: [0, 31, 72], to: [0, 22, 53], lookFrom: [0, 2, 0], fov: 50 },
-    Body: B(() => <Hill era="retreat" />) },
-  5: { look: L.sepia, focus: 8, cam: { from: [7.2, 2.0, 25], to: [5.6, 2.2, 21.5], lookFrom: [0, 3.6, 8], fov: 52 },
-    Body: B(() => <Hill era="retreat"><Me pos={[0, 0, 0]} path={{ from: [3.2, 0, 18.5], to: [1.2, 0, 13.5], start: 0, end: 2.4 }} pose={{ eyes: "dot", mouth: "smile" }} /></Hill>) },
-  6: { look: inRetreat, focus: 5, cam: { from: [0.7, 1.4, 2.2], to: [0.4, 1.5, -0.6], lookFrom: [0, 1.4, -12], fov: 55 },
-    Body: B(() => <Corridor mode="retreat"><Me pos={[0.9, 0, -4.4]} pose={{ eyes: "happy", mouth: "smile", look: 1 }} /></Corridor>) },
-  // 7–13 · World War II
-  7: { look: L.war, focus: 28, cam: { from: [17, 8.5, 45], to: [10, 5.5, 32], lookFrom: [0, 4, 4], fov: 52, ease: "out" },
-    Body: B(() => <Hill era="war" />) },
-  8: { look: inWar, focus: 5, cam: { from: [0.9, 1.0, 2.6], to: [0.6, 1.1, 0.2], lookFrom: [-0.3, 0.6, -10], fov: 55 },
-    Body: B(() => <Corridor mode="refugees"><Me pos={[0.7, 0, -3.4]} pose={{ eyes: "sad", mouth: "frown" }} /></Corridor>) },
-  9: { look: L.warDusk, focus: 5, cam: { from: [-6.6, 1.7, 26.2], to: [-5.7, 1.6, 25], lookFrom: [-2.6, 2.1, 15], fov: 52 },
-    Body: B(() => <Hill era="war" gateWire searchlight><Me pos={[-3.5, 0, 20.9]} pose={{ eyes: "wide", mouth: "o", shiver: true }} /></Hill>) },
+    Body: B(() => <Opener><Me pos={[0, 0, 0]} pose={{ eyes: "curious", talk: true, armR: "point", fx: "?" }} /></Opener>) },
+  // 1–2 · today: one continuous flight up the hill at night, two ghost hunters at the gate (shot 2 carries straight on: no transition)
+  1: { look: L.ruin, focus: 6, dir: [1, 0], cam: { from: [3, 3.6, 46], to: [1.2, 2.6, 27.5], lookFrom: [0, 3.4, 6], lookTo: [0, 3.0, 12], fov: 50, ease: "inout" },
+    Body: B(() => <Hill era="ruin">
+      <P who="tourist" pos={[-0.9, 0, 23.4]} pose={{ armR: "point", prop: "flashlight", eyes: "curious", mouth: "o" }} />
+      <P who="tourist2" pos={[0.7, 0, 24.1]} pose={{ eyes: "wide", mouth: "wavy", fx: "sweat", shiver: true }} seed={2} />
+    </Hill>) },
+  2: { look: L.ruin, focus: 4.5, tr: "cut", cam: { from: [1.2, 2.6, 27.5], to: [0.8, 1.9, 25.4], lookFrom: [0, 3.0, 12], lookTo: [0.2, 2.5, 12], fov: 50, fovTo: 46, ease: "out" },
+    Body: B(() => <Hill era="ruin">
+      <P who="tourist" pos={[0, 0, 0]} path={{ from: [-0.9, 0, 23.4], to: [-0.8, 0, 21.4], start: 0, end: 1.6 }} pose={{ armR: "point", prop: "flashlight", eyes: "curious", mouth: "o", fx: "?" }} />
+      <P who="tourist2" pos={[0, 0, 0]} path={{ from: [0.7, 0, 24.1], to: [0.9, 0, 22.2], start: 0.3, end: 2.0 }} pose={{ eyes: "wide", mouth: "wavy", fx: "sweat" }} seed={2} />
+      <Me pos={[1.7, 0, 20.8]} pose={{ armL: "point", eyes: "curious", mouth: "o", look: -1 }} />
+    </Hill>) },
+  // 3–6 · 1913–1915: workers build it, friars move in
+  3: { look: L.sepia, focus: 12, cam: { from: [-15, 3.4, 27], to: [-9.5, 2.6, 21.5], lookFrom: [0, 2.4, 8], fov: 52 },
+    Body: B(() => <Hill era="build">
+      <P who="worker" pos={[0, 0, 0]} path={{ from: [-5.5, 0, 13.2], to: [-0.5, 0, 12.4], start: 0, end: 2.4 }} pose={{ armR: "hold", prop: "plank", eyes: "dot", mouth: "flat" }} />
+      <P who="worker2" pos={[3.2, 0, 12.4]} pose={{ armR: "up", eyes: "angry", mouth: "grin", fx: "sweat" }} seed={3} />
+      <P who="friar" pos={[-7.4, 0, 15.6]} pose={{ armL: "point", eyes: "dot", mouth: "smile", talk: true }} seed={5} />
+    </Hill>) },
+  4: { look: L.sepia, focus: 45, dir: [0, 1], cam: { from: [2, 6, 32], to: [0, 27, 64], lookFrom: [0, 3, 2], lookTo: [0, 2, 0], fov: 52, ease: "inout" },
+    Body: B(() => <Hill era="build">
+      <P who="worker" pos={[0, 0, 0]} path={{ from: [-3, 0, 13], to: [1, 0, 12.5], start: 0, end: 1.4 }} pose={{ armR: "hold", prop: "plank" }} />
+      <P who="friar" pos={[-6.5, 0, 15]} pose={{ armL: "point" }} seed={5} />
+    </Hill>) },
+  5: { look: L.sepia, focus: 7, cam: { from: [7.2, 1.8, 22.5], to: [4.6, 1.9, 19.6], lookFrom: [0, 2.6, 9], fov: 52 },
+    Body: B(() => <Hill era="retreat">
+      <P who="friar" pos={[0, 0, 0]} path={{ from: [0.1, 0, 9.0], to: [0.9, 0, 13.6], start: 0, end: 2.5 }} pose={{ eyes: "happy", mouth: "smile" }} />
+      <P who="friar2" pos={[0, 0, 0]} path={{ from: [-1.1, 0, 8.8], to: [-1.5, 0, 12.9], start: 0.3, end: 2.6 }} pose={{ eyes: "dot", mouth: "smile", talk: true }} seed={4} />
+      <P who="nun" pos={[2.7, 0, 12.2]} pose={{ armL: "wave", eyes: "happy", mouth: "grin" }} seed={6} />
+    </Hill>) },
+  6: { look: inRetreat, focus: 4.5, cam: { from: [0.6, 1.5, 2.4], to: [0.35, 1.5, 0.4], lookFrom: [0, 1.4, -10], fov: 55 },
+    Body: B(() => <Corridor mode="retreat">
+      <P who="nun" pos={[0, 0, 0]} path={{ from: [-0.5, 0, -9], to: [-0.4, 0, -4.2], start: 0, end: 1.4 }} pose={{ eyes: "happy", mouth: "smile" }} seed={6} />
+      <P who="friar2" pos={[0.95, 0, -3.8]} pose={{ armR: "hold", prop: "book", eyes: "half", mouth: "smile" }} seed={4} />
+    </Corridor>) },
+  // 7–9 · World War II
+  7: { look: L.war, focus: 4, dir: [0, -1], cam: { from: [6.5, 2.2, 25], to: [3.2, 1.9, 19.2], lookFrom: [0, 3.2, 6], lookTo: [1.4, 2.0, 15], fov: 52, ease: "out" },
+    Body: B(() => <Hill era="war"><P who="friar" pos={[1.5, 0, 15.6]} pose={{ eyes: "wide", mouth: "o", fx: "!", look: -1 }} /></Hill>) },
+  8: { look: L.war, focus: 6, cam: { from: [2.1, 1.7, 17.6], to: [1.7, 1.6, 16.6], lookFrom: [0, 1.2, 30], lookTo: [-0.2, 1.1, 28], fov: 52 },
+    Body: B(() => <Hill era="war">
+      <P who="dad" pos={[0, 0, 0]} path={{ from: [0.6, 0, 30], to: [0.3, 0, 21.6], start: 0, end: 2.2 }} pose={{ walk: 1.6, armR: "hold", prop: "bundle", eyes: "wide", mouth: "o" }} />
+      <P who="mom" pos={[0, 0, 0]} path={{ from: [-0.7, 0, 30.2], to: [-0.6, 0, 22.4], start: 0, end: 2.2 }} pose={{ walk: 1.6, armL: "hold", prop: "bundle", propHand: "L", eyes: "sad", mouth: "o" }} seed={2} />
+      <P who="kid" pos={[0, 0, 0]} path={{ from: [0.05, 0, 29.6], to: [-0.1, 0, 21.0], start: 0, end: 2.2 }} pose={{ walk: 2, eyes: "wide", mouth: "o", fx: "sweat" }} seed={3} />
+      <P who="friar" pos={[-1.5, 0, 19.6]} pose={{ armL: "wave", eyes: "wide", mouth: "open" }} seed={5} />
+    </Hill>) },
+  9: { look: L.warDusk, focus: 3.4, cam: { from: [-1.1, 1.15, 15.9], to: [-0.9, 1.15, 16.7], lookFrom: [0.3, 1.3, 30], fov: 52 },
+    Body: B(() => <Hill era="war" gateWire searchlight>
+      <P who="kid" pos={[-1.75, 0, 19.4]} pose={{ eyes: "wide", mouth: "o", fx: "sweat", shiver: true, look: 1 }} seed={3} />
+      {[-1.1, 0, 1.1].map((x, i) => <P key={i} who="soldier" pos={[0, 0, 0]} path={{ from: [x, 0, 30.5 + i * 0.4], to: [x, 0, 27.0 + i * 0.4], start: 0, end: 1.6 }} pose={{ walk: 0.8 }} seed={i} />)}
+    </Hill>) },
   10: { look: inDark, focus: 4.6, cam: { from: [0.3, 1.5, 2.5], to: [0.2, 1.5, 1.2], lookFrom: [0, 1.4, -12], fov: 55 },
     Body: B(() => <Corridor mode="dark"><Me pos={[0.8, 0, -2.6]} pose={{ eyes: "sad", mouth: "frown" }} /></Corridor>) },
   11: { look: inDark, focus: 5, cam: { from: [0, 0.6, 1.6], to: [0, 0.7, -0.8], lookFrom: [0, 0.4, -10], fov: 55 },

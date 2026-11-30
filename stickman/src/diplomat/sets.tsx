@@ -14,27 +14,27 @@ const useT = () => { const f = useCurrentFrame(); const { fps } = useVideoConfig
 export const LOOKS: Record<string, Look> = {
   sepia: { sky: sky("#e9c88a", "#f3dcae", "#fbefd6", "#fff6e6"), fog: "#efdcb8", fogNear: 30, fogFar: 150,
     sun: { pos: [14, 16, 12], color: "#ffd9a0", intensity: 3.0, shadow: 34 }, hemi: { sky: "#ffe2b0", ground: "#7a5a4a", intensity: 1.0 },
-    ambient: 0.12, exposure: 1.05, aperture: 0.4, warm: "#ffb070", cool: "#8a5a6a", vignette: 0.55, saturation: 0.72 },
+    ambient: 0.12, exposure: 1.05, aperture: 0.4, warm: "#ffb070", cool: "#8a5a6a", ink: 0.25, vignette: 0.55, saturation: 0.72 },
   war: { sky: sky("#5a6274", "#7d8596", "#a7adb8", "#c3c7cf"), fog: "#8f97a6", fogNear: 18, fogFar: 95,
     sun: { pos: [-10, 14, 10], color: "#d8dcef", intensity: 1.7, shadow: 34 }, hemi: { sky: "#a9b4cc", ground: "#3a3448", intensity: 0.8 },
-    ambient: 0.12, exposure: 1.1, aperture: 0.4, warm: "#e0c0a0", cool: "#3a4a8a", vignette: 0.7, saturation: 0.45 },
+    ambient: 0.12, exposure: 1.1, aperture: 0.4, warm: "#e0c0a0", cool: "#3a4a8a", ink: 0.25, vignette: 0.7, saturation: 0.45 },
   hotel: { sky: sky("#0b1230", "#26306a", "#5a5a9a", "#2e3570", true), fog: "#2a2f5e", fogNear: 25, fogFar: 120,
     sun: { pos: [-14, 22, 18], color: "#a9bcff", intensity: 1.3, shadow: 34 }, hemi: { sky: "#7f97ff", ground: "#4a2f6a", intensity: 0.7 },
-    ambient: 0.12, exposure: 1.3, aperture: 0.45, warm: "#ffae5a", cool: "#4b46d8", vignette: 0.6, saturation: 1.2 },
+    ambient: 0.12, exposure: 1.3, aperture: 0.45, warm: "#ffae5a", cool: "#4b46d8", ink: 0.25, vignette: 0.6, saturation: 1.2 },
   ruin: { sky: sky("#070b1c", "#18224a", "#3a4a7a", "#1e2a55", true), fog: "#2b3866", fogNear: 10, fogFar: 70,
     sun: { pos: [-14, 22, 18], color: "#9fb4ff", intensity: 1.2, shadow: 34 }, hemi: { sky: "#6f87e8", ground: "#2a2050", intensity: 0.65 },
-    ambient: 0.1, exposure: 1.3, aperture: 0.45, warm: "#c8b0ff", cool: "#3a40c8", vignette: 0.72, saturation: 0.95 },
+    ambient: 0.1, exposure: 1.3, aperture: 0.45, warm: "#c8b0ff", cool: "#3a40c8", ink: 0.25, vignette: 0.72, saturation: 0.95 },
   warDusk: { sky: sky("#1a1f33", "#3a4058", "#6a6f80", "#4a5068", true), fog: "#444a60", fogNear: 14, fogFar: 80,
     sun: { pos: [-10, 14, 10], color: "#aab4d8", intensity: 1.0, shadow: 34 }, hemi: { sky: "#7a86a8", ground: "#2a2438", intensity: 0.6 },
-    ambient: 0.1, exposure: 1.2, aperture: 0.45, warm: "#e0c0a0", cool: "#3a4a8a", vignette: 0.75, saturation: 0.5 },
+    ambient: 0.1, exposure: 1.2, aperture: 0.45, warm: "#e0c0a0", cool: "#3a4a8a", ink: 0.25, vignette: 0.75, saturation: 0.5 },
   opener: { fog: "#FFC93C", fogNear: 30, fogFar: 90, sun: { pos: [3, 8, 6], color: "#fff4e0", intensity: 2.2, shadow: 6 }, hemi: { sky: "#fff2d0", ground: "#c88a2a", intensity: 1.0 },
-    ambient: 0.15, exposure: 1.0, aperture: 0.2, warm: "#ffb070", cool: "#a86a2a", vignette: 0.3, saturation: 1.1 },
+    ambient: 0.15, exposure: 1.0, aperture: 0.2, warm: "#ffb070", cool: "#a86a2a", ink: 0.25, vignette: 0.3, saturation: 1.1 },
   park: { sky: sky("#2f6fd6", "#6fa6f0", "#cfe2ff", "#ffffff"), fog: "#c6d8f0", fogNear: 40, fogFar: 170,
     sun: { pos: [16, 18, 12], color: "#ffe2b8", intensity: 3.3, shadow: 34 }, hemi: { sky: "#a8c8ff", ground: "#5a7a4a", intensity: 1.05 },
-    ambient: 0.1, exposure: 1.05, aperture: 0.4, warm: "#ffb070", cool: "#5a3fc8", vignette: 0.45, saturation: 1.22 },
+    ambient: 0.1, exposure: 1.05, aperture: 0.4, warm: "#ffb070", cool: "#5a3fc8", ink: 0.25, vignette: 0.45, saturation: 1.22 },
   dawn: { sky: sky("#3a3f7a", "#c97a8a", "#ffc89a", "#ffd8c0"), fog: "#c89aa0", fogNear: 25, fogFar: 120,
     sun: { pos: [20, 6, -10], color: "#ffb48a", intensity: 2.2, shadow: 34 }, hemi: { sky: "#ffb8a8", ground: "#4a3a6a", intensity: 0.9 },
-    ambient: 0.12, exposure: 1.15, aperture: 0.4, warm: "#ff9a6a", cool: "#5a4ab8", vignette: 0.55, saturation: 1.05 },
+    ambient: 0.12, exposure: 1.15, aperture: 0.4, warm: "#ff9a6a", cool: "#5a4ab8", ink: 0.25, vignette: 0.55, saturation: 1.05 },
 };
 // interiors: same grades, tighter fog
 export const inside = (k: keyof typeof LOOKS, extra: Partial<Look> = {}): Look => ({ ...LOOKS[k], fogNear: 6, fogFar: 40, sun: { pos: [6, 10, 4], color: LOOKS[k].sun!.color, intensity: (LOOKS[k].sun!.intensity) * 0.5, shadow: 10 }, ...extra });
@@ -188,7 +188,7 @@ export const Hill: React.FC<{ era: Era; lightsOff?: number; gateWire?: boolean; 
       <Cyl r={75} r2={30} h={16} pos={[0, -8.02, 0]} map={grass} seg={40} />
       <Ground map={painted("#55704a", [40, 40])} size={400} y={-16} />
       {/* road down the hill toward the camera side, low wall + gate posts */}
-      <Box size={[4.2, 0.06, 16]} pos={[0, 0.03, BD / 2 + 10]} map={cobbles("#8f8a82", [3, 10])} shadow={false} />
+      <Box size={[4.2, 0.06, 22.4]} pos={[0, 0.03, BD / 2 + 13.2]} map={cobbles("#8f8a82", [3, 14])} shadow={false} />
       {[-2.6, 2.6].map((x) => <Box key={"gp" + x} size={[0.8, 2.6, 0.8]} pos={[x, 1.3, BD / 2 + 14]} map={painted("#cfc8ba")} />)}
       {[-1, 1].map((sd) => <Box key={"wall" + sd} size={[16, 1.0, 0.5]} pos={[sd * 11, 0.5, BD / 2 + 14]} map={painted("#cfc8ba", [4, 1])} />)}
       {gateWire ? <group>{[0.7, 1.3, 1.9].map((y) => <Box key={"w" + y} size={[5.2, 0.04, 0.04]} pos={[0, y, BD / 2 + 14]} color="#2a2a30" shadow={false} />)}

@@ -2,17 +2,22 @@
 // dot eyes + thick brows, bean-shaped coat, thin black stick limbs, round white hands, ink outline everywhere).
 // Drawn fresh every frame, so walking, blinking, talking and props are just numbers.
 
-export type Hat = "none" | "top" | "bowler" | "flatcap" | "stripecap" | "cabbie" | "boater" | "helmet" | "salakot" | "bucket" | "cap";
+export type Hat = "none" | "top" | "bowler" | "flatcap" | "stripecap" | "cabbie" | "boater" | "helmet" | "salakot" | "bucket" | "cap" | "hood" | "veil" | "pillbox";
 export type Eyes = "dot" | "wide" | "closed" | "half" | "angry" | "happy" | "sad" | "curious";
 export type Mouth = "smile" | "flat" | "open" | "frown" | "o" | "grin" | "wavy";
 export type Arm = "down" | "hips" | "wave" | "point" | "hold" | "up" | "cross" | "shrug" | "drink" | "warm";
-export type Prop = "none" | "newspaper" | "mug" | "teacup" | "sandwich" | "coin" | "cane" | "whip" | "plate" | "flashlight" | "magnifier";
+export type Prop = "none" | "newspaper" | "mug" | "teacup" | "sandwich" | "coin" | "cane" | "whip" | "plate" | "flashlight" | "magnifier" | "bundle" | "plank" | "book" | "suitcase";
 
 export type ToonSpec = {
   hat: Hat; hatColor?: string; band?: string;
   coat: string; vest?: string; scarf?: string; buttons?: string;
   hair?: string; moustache?: boolean; whiskers?: boolean; beard?: boolean; glasses?: boolean;
   height?: number; // 0.6 (child) .. 1.0
+  robe?: boolean; // long robe to the feet (friars), rope belt
+  dress?: string; // skirt colour below the coat
+  longHair?: string; // hair falling behind the head to the shoulders
+  silhouette?: boolean | string; // the whole figure one dark colour, faceless (soldiers, looters)
+  ghost?: boolean; // pale, see-through-looking blue
   wide?: number; // body width factor
 };
 export type ToonPose = {
@@ -23,6 +28,8 @@ export type ToonPose = {
   look?: number; // -1 .. 1 pupils left/right
   shiver?: boolean; sit?: boolean;
   paper?: string; // newspaper title (default THE GLOBE)
+  back?: boolean; // seen from behind: no face, hair over the back of the head
+  fx?: "sweat" | "!" | "?" | "steam"; // acting marks around the head
 };
 
 const INK = "#161212";
@@ -96,6 +103,20 @@ function drawProp(g: CanvasRenderingContext2D, p: Prop, x: number, y: number, t:
     g.beginPath(); g.arc(side * -24, -120, 48, 0, Math.PI * 2); g.fill(); g.stroke();
     g.strokeStyle = "rgba(255,255,255,0.8)"; g.lineWidth = 6; g.beginPath(); g.arc(side * -24, -120, 34, Math.PI * 1.1, Math.PI * 1.45); g.stroke();
     g.restore();
+  } else if (p === "bundle") {   // cloth bundle with a knot on top
+    g.fillStyle = "#c8a86a"; g.beginPath(); g.ellipse(x, y + 8, 62, 50, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.fillStyle = "#a8885a"; g.beginPath(); g.ellipse(x - 6, y - 40, 22, 14, -0.4, 0, Math.PI * 2); g.ellipse(x + 16, y - 42, 18, 12, 0.5, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.strokeStyle = "rgba(0,0,0,0.25)"; g.lineWidth = 4; g.beginPath(); g.moveTo(x - 40, y - 10); g.quadraticCurveTo(x, y + 20, x + 44, y - 6); g.stroke();
+  } else if (p === "plank") {   // a long plank carried across the body
+    g.save(); g.translate(x, y); g.rotate(-0.35 * side); g.fillStyle = "#c89a5a"; g.fillRect(-190, -16, 380, 32); g.strokeRect(-190, -16, 380, 32);
+    g.strokeStyle = "rgba(90,50,20,0.5)"; g.lineWidth = 3; for (let i = -150; i < 190; i += 70) { g.beginPath(); g.moveTo(i, -8); g.lineTo(i + 40, 6); g.stroke(); } g.restore();
+  } else if (p === "book") {
+    g.fillStyle = "#7a2a24"; g.beginPath(); g.roundRect(x - 44, y - 58, 88, 62, 6); g.fill(); g.stroke();
+    g.fillStyle = "#f4efe2"; g.fillRect(x - 38, y - 52, 36, 50); g.fillRect(x + 2, y - 52, 36, 50); g.strokeRect(x - 38, y - 52, 76, 50);
+  } else if (p === "suitcase") {
+    g.fillStyle = "#8a5a3a"; g.beginPath(); g.roundRect(x - 50, y + 4, 100, 74, 8); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(x - 16, y + 4); g.lineTo(x - 16, y - 10); g.lineTo(x + 16, y - 10); g.lineTo(x + 16, y + 4); g.stroke();
+    g.fillStyle = "#d9b25e"; g.fillRect(x - 46, y + 30, 92, 8);
   } else if (p === "plate") {
     g.fillStyle = "#f4f1ea"; g.beginPath(); g.ellipse(x, y - 4, 48, 14, 0, 0, Math.PI * 2); g.fill(); g.stroke();
     g.fillStyle = "#c98b4a"; g.beginPath(); g.ellipse(x - 8, y - 14, 22, 10, 0, 0, Math.PI * 2); g.fill(); g.stroke();
@@ -123,7 +144,8 @@ export function drawToon(g: CanvasRenderingContext2D, s: ToonSpec, p: ToonPose) 
 
   // ---- legs ----
   const legSpread = torsoW * 0.22;
-  for (const side of [-1, 1]) {
+  if (s.robe) { for (const side of [-1, 1]) { const sw = walk ? Math.sin(ph + (side > 0 ? Math.PI : 0)) * 18 : 0; g.fillStyle = INK; g.beginPath(); g.ellipse(cx + side * legSpread + sw + 12, ground - 6, 25, 11, 0, 0, Math.PI * 2); g.fill(); } }
+  else for (const side of [-1, 1]) {
     const sw = walk ? Math.sin(ph + (side > 0 ? Math.PI : 0)) : 0;
     const fx = cx + side * legSpread + sw * 46, fy = ground - (walk ? Math.max(0, Math.cos(ph + (side > 0 ? Math.PI : 0))) * 18 : 0);
     if (sit) {
@@ -169,7 +191,15 @@ export function drawToon(g: CanvasRenderingContext2D, s: ToonSpec, p: ToonPose) 
   const grd = g.createLinearGradient(bx, 0, bx + torsoW, 0);
   grd.addColorStop(0, s.coat); grd.addColorStop(0.7, s.coat); grd.addColorStop(1, darker(s.coat, 0.72));
   g.fillStyle = grd;
-  g.beginPath(); g.roundRect(bx, torsoTop, torsoW, torsoH + 18, [torsoW * 0.42, torsoW * 0.42, torsoW * 0.3, torsoW * 0.3]); g.fill(); g.stroke();
+  if (s.robe) {
+    g.beginPath(); g.moveTo(bx + torsoW * 0.12, torsoTop + torsoW * 0.1); g.quadraticCurveTo(hx, torsoTop - 14, bx + torsoW * 0.88, torsoTop + torsoW * 0.1);
+    g.lineTo(hx + torsoW * 0.72, ground - 8); g.quadraticCurveTo(hx, ground + 4, hx - torsoW * 0.72, ground - 8); g.closePath(); g.fill(); g.stroke();
+    g.strokeStyle = "#c9b27a"; g.lineWidth = 7; g.beginPath(); g.moveTo(hx - torsoW * 0.5, hipY - 10); g.lineTo(hx + torsoW * 0.5, hipY - 10); g.moveTo(hx + 10, hipY - 10); g.lineTo(hx + 18, hipY + 80); g.stroke();
+    g.strokeStyle = INK; g.lineWidth = LW;
+  } else { g.beginPath(); g.roundRect(bx, torsoTop, torsoW, torsoH + 18, [torsoW * 0.42, torsoW * 0.42, torsoW * 0.3, torsoW * 0.3]); g.fill(); g.stroke(); }
+  if (s.dress) {
+    g.fillStyle = s.dress; g.beginPath(); g.moveTo(bx + 6, hipY - 24); g.lineTo(bx + torsoW - 6, hipY - 24); g.lineTo(hx + torsoW * 0.78, hipY + legLen * 0.55); g.quadraticCurveTo(hx, hipY + legLen * 0.62, hx - torsoW * 0.78, hipY + legLen * 0.55); g.closePath(); g.fill(); g.stroke();
+  }
   if (s.vest) {
     g.fillStyle = s.vest;
     g.beginPath(); g.moveTo(hx - torsoW * 0.2, torsoTop + 8); g.lineTo(hx, torsoTop + torsoH * 0.55); g.lineTo(hx + torsoW * 0.2, torsoTop + 8);
@@ -177,10 +207,12 @@ export function drawToon(g: CanvasRenderingContext2D, s: ToonSpec, p: ToonPose) 
   }
   // lapels
   g.lineWidth = 5; g.strokeStyle = INK;
+  if (!s.robe && !p.back) {
   g.beginPath(); g.moveTo(hx - torsoW * 0.22, torsoTop + 10); g.lineTo(hx - 4, torsoTop + torsoH * 0.5); g.moveTo(hx + torsoW * 0.22, torsoTop + 10); g.lineTo(hx + 4, torsoTop + torsoH * 0.5); g.stroke();
   // buttons
   g.fillStyle = s.buttons ?? "#e9c35a";
   for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(hx + 2, torsoTop + torsoH * (0.58 + i * 0.13), 7, 0, Math.PI * 2); g.fill(); g.lineWidth = 3; g.stroke(); }
+  }
   if (s.scarf) {
     g.fillStyle = s.scarf; g.lineWidth = 5;
     g.beginPath(); g.ellipse(hx, neckY + 6, torsoW * 0.3, 18, 0, 0, Math.PI * 2); g.fill(); g.stroke();
@@ -191,6 +223,13 @@ export function drawToon(g: CanvasRenderingContext2D, s: ToonSpec, p: ToonPose) 
   if (front(p.armR ?? "down")) { drawArm(aR); }
 
   // ---- head ----
+  if (s.longHair) {   // hair behind the head + a lock on each side down to the shoulders (never under the chin)
+    g.fillStyle = s.longHair; g.strokeStyle = INK; g.lineWidth = 6;
+    g.save(); g.beginPath(); g.rect(hx - headR * 1.4, headY - headR * 1.4, headR * 2.8, headR * 2.25); g.clip();
+    g.beginPath(); g.ellipse(hx, headY + headR * 0.08, headR * 1.15, headR * 1.12, 0, 0, Math.PI * 2); g.fill(); g.stroke(); g.restore();
+    for (const side of [-1, 1]) { g.beginPath(); g.roundRect(side > 0 ? hx + headR * 0.72 : hx - headR * 1.14, headY - headR * 0.1, headR * 0.42, headR * 1.45, headR * 0.2); g.fill(); g.stroke(); }
+  }
+  if (s.hat === "hood" || s.hat === "veil") { g.fillStyle = s.hat === "veil" ? "#1d1b24" : (s.hatColor ?? s.coat); g.strokeStyle = INK; g.lineWidth = 7; g.beginPath(); g.ellipse(hx, headY + headR * 0.05, headR * 1.24, headR * 1.22, 0, 0, Math.PI * 2); g.fill(); g.stroke(); }
   g.fillStyle = "#fbfaf6"; g.strokeStyle = INK; g.lineWidth = 10;
   g.beginPath(); g.ellipse(hx, headY, headR * 1.04, headR, 0, 0, Math.PI * 2); g.fill(); g.stroke();
   // soft cheek shade
@@ -216,12 +255,14 @@ export function drawToon(g: CanvasRenderingContext2D, s: ToonSpec, p: ToonPose) 
     }
   }
 
-  // ---- face ----
+  // ---- face (or the back of the head) ----
+  if (p.back) { g.save(); g.beginPath(); g.ellipse(hx, headY, headR * 1.04, headR, 0, 0, Math.PI * 2); g.clip(); g.fillStyle = s.hair ?? "#2a1e16"; g.fillRect(hx - headR * 1.2, headY - headR * 1.2, headR * 2.4, headR * 1.95); g.restore();
+    g.strokeStyle = INK; g.lineWidth = 10; g.beginPath(); g.ellipse(hx, headY, headR * 1.04, headR, 0, 0, Math.PI * 2); g.stroke(); }
   const blink = (p.t % 3.7) < 0.12;
   const eyes: Eyes = blink ? "closed" : p.eyes ?? "dot";
   const ex = headR * 0.36, ey = headY - headR * 0.05, look = (p.look ?? 0) * 6;
   g.fillStyle = INK; g.strokeStyle = INK;
-  for (const side of [-1, 1]) {
+  if (!p.back) for (const side of [-1, 1]) {
     const x = hx + side * ex + look;
     if (eyes === "curious" && side > 0) { g.fillStyle = "#fff"; g.lineWidth = 5; g.beginPath(); g.arc(x, ey, 21, 0, Math.PI * 2); g.fill(); g.stroke(); g.fillStyle = INK; g.beginPath(); g.arc(x + look * 0.5 - 3, ey + 2, 9, 0, Math.PI * 2); g.fill(); }
     else if (eyes === "curious") { g.beginPath(); g.ellipse(x, ey + 2, 8.5, 8, 0, 0, Math.PI * 2); g.fill(); }
@@ -242,7 +283,7 @@ export function drawToon(g: CanvasRenderingContext2D, s: ToonSpec, p: ToonPose) 
     g.stroke();
   }
   // moustache
-  if (s.moustache) {
+  if (s.moustache && !p.back) {
     g.fillStyle = s.hair ?? "#4a2f22"; g.lineWidth = 4;
     for (const side of [-1, 1]) {
       g.beginPath(); g.moveTo(hx, headY + headR * 0.28);
@@ -252,6 +293,7 @@ export function drawToon(g: CanvasRenderingContext2D, s: ToonSpec, p: ToonPose) 
   }
   // mouth
   let mouth: Mouth = p.mouth ?? "smile";
+  if (p.back) mouth = "none" as Mouth;
   if (p.talk) mouth = Math.sin(p.t * 22) > 0.1 ? "open" : "flat";
   const my = headY + headR * (s.moustache ? 0.52 : 0.42);
   g.lineWidth = 6; g.strokeStyle = INK; g.fillStyle = "#6b1e1e";
@@ -262,7 +304,7 @@ export function drawToon(g: CanvasRenderingContext2D, s: ToonSpec, p: ToonPose) 
   else if (mouth === "o") { g.ellipse(hx, my, 9, 12, 0, 0, Math.PI * 2); g.fill(); g.stroke(); }
   else if (mouth === "frown") { g.arc(hx, my + 14, 16, Math.PI * 1.2, Math.PI * 1.8); g.stroke(); }
   else if (mouth === "wavy") { g.moveTo(hx - 18, my); g.quadraticCurveTo(hx - 9, my - 8, hx, my); g.quadraticCurveTo(hx + 9, my + 8, hx + 18, my); g.stroke(); }
-  else { g.moveTo(hx - 14, my); g.lineTo(hx + 14, my); g.stroke(); }
+  else if ((mouth as string) !== "none") { g.moveTo(hx - 14, my); g.lineTo(hx + 14, my); g.stroke(); }
   if (s.beard) {
     g.fillStyle = s.hair ?? "#5a3a26"; g.lineWidth = 5;
     g.beginPath(); g.moveTo(hx - headR * 0.6, headY + headR * 0.5); g.quadraticCurveTo(hx, headY + headR * 1.5, hx + headR * 0.6, headY + headR * 0.5);
@@ -300,6 +342,15 @@ export function drawToon(g: CanvasRenderingContext2D, s: ToonSpec, p: ToonPose) 
     g.beginPath(); g.moveTo(hx - headR * 0.72, top + 4); g.bezierCurveTo(hx - headR * 0.8, top - headR * 1.25, hx + headR * 0.8, top - headR * 1.25, hx + headR * 0.72, top + 4); g.closePath(); g.fill(); g.stroke();
     g.fillStyle = hc; g.beginPath(); g.arc(hx, top - headR * 0.98, headR * 0.12, 0, Math.PI * 2); g.fill(); g.stroke();
     g.fillStyle = s.band ?? "#d9d9e0"; g.beginPath(); g.moveTo(hx, top - headR * 0.6); g.lineTo(hx + headR * 0.18, top - headR * 0.3); g.lineTo(hx, top - headR * 0.05); g.lineTo(hx - headR * 0.18, top - headR * 0.3); g.closePath(); g.fill(); g.lineWidth = 4; g.stroke();
+  } else if (s.hat === "hood" || s.hat === "veil") {   // cloth framing the face: the top of the hood over the forehead
+    const hcol = s.hat === "veil" ? "#1d1b24" : (s.hatColor ?? s.coat);
+    g.save(); g.beginPath(); g.rect(hx - headR * 1.4, headY - headR * 1.4, headR * 2.8, headR * 1.12); g.clip();
+    g.fillStyle = hcol; g.beginPath(); g.ellipse(hx, headY + headR * 0.05, headR * 1.24, headR * 1.22, 0, 0, Math.PI * 2); g.ellipse(hx, headY + headR * 0.3, headR * 0.92, headR * 0.98, 0, 0, Math.PI * 2); g.fill("evenodd");
+    g.restore(); g.strokeStyle = s.hat === "veil" ? "#f4f1ea" : INK; g.lineWidth = s.hat === "veil" ? 16 : 7;
+    g.beginPath(); g.ellipse(hx, headY + headR * 0.3, headR * 0.92, headR * 0.98, 0, Math.PI * 1.08, Math.PI * 1.92); g.stroke(); g.strokeStyle = INK; g.lineWidth = 7;
+  } else if (s.hat === "pillbox") {   // bellhop's cap
+    g.save(); g.translate(hx + headR * 0.25, top - headR * 0.05); g.rotate(0.18); g.fillStyle = hc; g.beginPath(); g.roundRect(-headR * 0.42, -headR * 0.42, headR * 0.84, headR * 0.46, 6); g.fill(); g.stroke();
+    g.fillStyle = s.band ?? "#e9c35a"; g.fillRect(-headR * 0.42 + 4, -headR * 0.12, headR * 0.84 - 8, headR * 0.1); g.restore();
   } else if (s.hat === "salakot") {   // Filipino salakot: wide woven cone with a knob on top
     const bw = headR * 1.6, by2 = top + headR * 0.3, pk = top - headR * 0.78;
     g.fillStyle = hc; g.beginPath(); g.moveTo(hx - bw, by2);
@@ -336,6 +387,13 @@ export function drawToon(g: CanvasRenderingContext2D, s: ToonSpec, p: ToonPose) 
   if (front(p.armL ?? "down")) hand(g, aL.hx, aL.hy);
   if (front(p.armR ?? "down")) hand(g, aR.hx, aR.hy);
   for (const [A, a] of [[aL, p.armL], [aR, p.armR]] as const) if (["up", "wave"].includes(a ?? "")) { drawArm(A); hand(g, A.hx, A.hy); }
+  // acting marks around the head
+  if (p.fx === "sweat") { g.fillStyle = "#8fd0ff"; g.strokeStyle = INK; g.lineWidth = 5; const x = hx + headR * 0.98, y = headY - headR * 0.45 + ((p.t * 40) % 30); g.beginPath(); g.moveTo(x, y - 26); g.quadraticCurveTo(x + 18, y, x, y + 10); g.quadraticCurveTo(x - 18, y, x, y - 26); g.fill(); g.stroke(); }
+  if (p.fx === "!" || p.fx === "?") { g.font = `900 ${Math.round(headR * 0.95)}px Montserrat, Arial Black, sans-serif`; g.textAlign = "center"; g.textBaseline = "alphabetic"; g.lineWidth = 12; g.strokeStyle = INK; g.fillStyle = p.fx === "!" ? "#e8412c" : "#ffd23f";
+    const x = hx + headR * 0.95, y = top - headR * 0.35 + Math.sin(p.t * 9) * 4; g.strokeText(p.fx, x, y); g.fillText(p.fx, x, y); }
+  if (p.fx === "steam") for (let i = 0; i < 3; i++) { const k = (p.t * 1.6 + i / 3) % 1, x = hx + (i - 1) * headR * 0.7 + Math.sin(k * 6 + i) * 10, y = top - headR * 0.2 - k * headR * 1.1, r = headR * (0.22 + k * 0.25);
+    g.globalAlpha = 1 - k; g.fillStyle = "#ffffff"; g.strokeStyle = INK; g.lineWidth = 5; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); g.stroke(); g.globalAlpha = 1; }
+  if (s.silhouette || s.ghost) { g.save(); g.globalCompositeOperation = "source-atop"; g.fillStyle = s.ghost ? "rgba(200,215,255,0.62)" : typeof s.silhouette === "string" ? s.silhouette : "#1b1a26"; g.fillRect(0, 0, 768, 1024); g.restore(); }
   return { headTopY: top - headR, headY, hipY };
 }
 

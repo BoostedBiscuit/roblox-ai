@@ -18,3 +18,4 @@ diplomat-hotel/build/
 stickman/out/
 stickman/episodes/*/out/
 stickman/public/*/*.wav
+stickman/ref/

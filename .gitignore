@@ -10,3 +10,6 @@ out/echo-breakers/*-no-music.mp4
 midnight-sea/build/
 # The Midnight Sea has no sound effects yet: the sfx-only render is silent, not kept
 out/midnight-sea/*-sfx-only.mp4
+
+# Diplomat Hotel Short: working files
+diplomat-hotel/build/

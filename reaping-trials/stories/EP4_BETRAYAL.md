@@ -87,7 +87,7 @@ Look sheet: `out/reaping-trials/ep4-look.jpg` (page: `previews/ep4-look.html`, s
 
 **Light**: Arena night (episode 3), the kitchen at night (almost dark; the lamp does the lighting, a thin moonbeam through the back window), and dawn (low warm sun, pink-gold sky).
 
-## Stage 4 · Scene plan (DRAFT, waiting for approval)
+## Stage 4 · Scene plan (APPROVED)
 About 1:55–2:05 with the end card (times are set from the real voice later). Narrator captions as in episodes 1–3 (`*word*` = yellow).
 Transitions: glides and dissolves; dips only at the place changes. Faces stay medium-size (no giant face close-ups).
 **P** = the lamp on screen (product).

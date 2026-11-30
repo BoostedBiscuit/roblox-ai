@@ -17,4 +17,5 @@ The workflow is the skill in `.claude/skills/animated-shorts/SKILL.md`. Read it 
 - **Music and sound effects made in code** (`scripts/sound.mjs`) are fine. Never download audio from the internet; any other audio comes only from files the owner uploads.
 - **Facts:** check every claim, sources table at the end of `story.md`. "Said to have happened" stays labelled as that, or goes.
 - Keep each MP4 under 100 MB. Commit and push when done.
-- Cloud container: `remotion.config.ts` points Remotion at the installed headless Chrome (its own download is blocked); captions use the Montserrat files in `public/fonts/` (Google Fonts is blocked). YouTube is blocked unless the owner approves access.
+- Cloud container: `remotion.config.ts` points Remotion at the installed headless Chrome (its own download is blocked); captions use the Montserrat files in `public/fonts/` (Google Fonts is blocked). YouTube is blocked unless the owner approves access. Node's fetch needs `NODE_USE_ENV_PROXY=1` here to reach ElevenLabs (e.g. `NODE_USE_ENV_PROXY=1 ELEVENLABS_API_KEY=proxy-injected node scripts/voice.mjs <ep>`).
+- `public/<ep>/*.wav` is not committed: `node scripts/voice.mjs <ep>` rebuilds voice.wav from the committed clips in `episodes/<ep>/voice/` for free, then `node scripts/sound.mjs <ep>` rebuilds bed.wav + mix.wav.

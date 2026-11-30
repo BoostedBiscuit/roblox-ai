@@ -17,3 +17,4 @@ diplomat-hotel/build/
 # stickman (Remotion): renders, bundles and stills are rebuilt on demand
 stickman/out/
 stickman/episodes/*/out/
+stickman/public/*/*.wav

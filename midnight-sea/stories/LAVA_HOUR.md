@@ -150,7 +150,7 @@ All humans use the classic blocky R6 build and the pretty face style, like every
 - Music: dreamcore at 50 % (your choice A), under the whole video, ducking under the voice.
 - Sound effects: none (your choice A). The siren, the "fsss", the ice cream truck music and the splash are shown, not heard (steam puffs, wobbling speaker, music notes, a big splash).
 
-## Stage 4 · Scene plan (DRAFT)
+## Stage 4 · Scene plan (APPROVED; built in midnight-sea/episodes/lava.html on the voice timing)
 83 scenes (about 1–3 s each) + end card. The per-scene guesses add up to about 160 s, but by word count (483 words; Stuck With You: 467 words, 145.6 s) the real video should be about 150 s. Times lock to the voice file.
 Wide shots show the town and the gaps between roofs; side-on tracking shots for the jumps; medium two-shots for people; close-ups only for the walkie-talkie, the binocular view, the shoe, the sign and the mayor.
 Energy arc: wonder and comedy (the rule) → warm teasing (Juno, Tilly) → alarm (the siren, Tilly missing) → action (the rooftop chase) → laugh (the trampoline and the sign) → sweet (he finally asks) → wonder (the volcano fireworks) → comic shock (the shoe, the mayor) → last gag.

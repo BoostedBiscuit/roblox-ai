@@ -603,7 +603,7 @@
         rig.headTop.add(merged([H(1.4, 0.95, 1.36, 0, 0.78, -0.08, -0.12, 0, 0, 0.36), H(1.42, 0.8, 0.36, 0, 0.3, -0.54, 0, 0, 0, 0.14), H(1.3, 0.35, 0.5, 0, 0.98, 0.42, -0.35, 0, 0, 0.16),
           H(0.14, 0.62, 0.5, 0.69, 0.02, 0.1), H(0.14, 0.62, 0.5, -0.69, 0.02, 0.1)], hm));
         for (const sx of [-1, 1]) { const pad = RT.mesh(RT.roundedBoxGeometry(1.05, 0.34, 1.12, 0.12, 2), RT.plastic(COL.suit, { roughness: 0.7 })); pad.position.set(sx * (d.uw / 2 + 0.36), d.uh - 0.04, 0); rig.waist.add(pad); }   // huge shoulder pads
-        if (RT.cinderProps) { const mic = RT.cinderProps.microphone(); mic.scale.setScalar(1 / RT.STUD); rig.hold('R', mic); mic.position.set(0, -0.1, 0.2); rig.props.mic = mic; }
+        if (RT.cinderProps) { const mic = RT.cinderProps.microphone(); mic.scale.setScalar(1 / RT.STUD); rig.hold('R', mic); mic.position.set(0, -0.15, 0.15); mic.rotation.x = Math.PI; rig.props.mic = mic; }   // the mic head sticks out of his fist
       },
     });
   }

@@ -7,7 +7,7 @@ import { AbsoluteFill, useCurrentFrame, useVideoConfig, interpolate, staticFile,
 const fontFamily = "Montserrat";
 if (typeof document !== "undefined") {
   const wait = delayRender("Loading Montserrat");
-  Promise.all(["800", "900"].map((w) => new FontFace(fontFamily, `url('${staticFile(`fonts/montserrat-latin-${w}-normal.woff2`)}') format('woff2')`, { weight: w }).load().then((f) => document.fonts.add(f))))
+  Promise.all(["800", "900"].map((w) => new FontFace(fontFamily, `url('${staticFile(`fonts/montserrat-latin-${w}-normal.woff2`)}') format('woff2')`, { weight: w }).load().then((f) => (document.fonts as unknown as { add: (f: FontFace) => void }).add(f))))
     .then(() => continueRender(wait))
     .catch((err) => cancelRender(err));
 }

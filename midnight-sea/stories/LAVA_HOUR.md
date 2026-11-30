@@ -125,7 +125,15 @@ All humans use the classic blocky R6 build and the pretty face style, like every
 - At night (ending): string lights, the whole town gathered.
 
 **The park**
-- Trees, benches and a giant round blue trampoline with a safety net, where Tilly bounces with her juice box.
+- Trees and benches around a big lawn, with THE TRAMPOLINE in the middle, where Tilly bounces with her juice box.
+
+**THE TRAMPOLINE** (product placement: matches the round, netted trampoline you sell as a Shopee affiliate; your reference photo: 5–12 ft options)
+- The 12 ft size, so Nara, Juno and Tilly all fit on it together.
+- Round, with a navy-blue padded rim around a black jumping mat.
+- A black safety net all around, held up by 8 straight black padded poles. The net has an open top (where Nara and Juno drop in) and a yellow zip on the side facing the camera.
+- Curved silver steel legs (U-shaped, standing on the grass) and a small silver ladder up to the net opening.
+- No brand name or logo on it unless you ask for one.
+- Featured in: the binocular view (Tilly bouncing behind the net, "going up and down"), the landing (Nara and Juno drop in through the open top), Tilly with the sign, and a clean wide hero shot of it in the park once the lava fades. Kept new-looking and well lit, the same in every shot.
 
 **Mount Ember fireworks** (night)
 - Gold, pink and green bursts shooting out of the crater over the town. Juno's shoe drops out of the sky, smoking; then a big splash in the fountain.

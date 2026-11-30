@@ -482,14 +482,15 @@ void main(){
     const lavaLight = new THREE.HemisphereLight('#000000', '#ff5a1a', 0); G.add(lavaLight);
 
     const glassMats = Object.values(facadeCache);
-    // everything on wheels or legs rides up onto the molten surface (so wheels and the trampoline's legs are never swallowed), and settles back down as it cools
-    const LIFT = 0.17, riders = [bus, truck, tr.group, ...cars.map((c) => c.group)];
+    // everything on wheels or legs SINKS into the molten lava: the wheels and the trampoline's legs go completely under, only the top of each vehicle
+    // shows; as the lava cools back into grass they come back up. SINK = how deep (world units) each kind goes at full lava.
+    const SINK = { car: -0.85, bus: -1.15, truck: -1.0, tramp: -0.85 }, riders = [[bus, 'bus'], [truck, 'truck'], [tr.group, 'tramp'], ...cars.map((c) => [c.group, 'car'])];
     return {
-      group: G, houses, spots, bus, truck, awning, flag, tr, posterMat, lava, lavaM, lavaLight, setClock, clockFaces, setAwning, bulbM, sqLight, smoke, craterGlow, LIFT, lift: 0,
+      group: G, houses, spots, bus, truck, awning, flag, tr, posterMat, lava, lavaM, lavaLight, setClock, clockFaces, setAwning, bulbM, sqLight, smoke, craterGlow, SINK, off: { car: 0, bus: 0, truck: 0, tramp: 0 },
       // k: 0 = no lava, 0..0.5 cracks, 0.5..1 molten; cool: 0..1 it cools and fades back into the cracks
       setLava(k, cool = 0, t = 0) { lavaM.uniforms.uK.value = k; lavaM.uniforms.uCool.value = cool; lavaM.uniforms.uTime.value = t; lava.visible = k > 0.001 && cool < 0.999;
         lavaLight.intensity = 1.25 * RT.smooth(0.2, 0.8, k) * (1 - RT.smooth(0, 0.8, cool));
-        this.lift = LIFT * RT.smooth(0.5, 0.9, k) * (1 - RT.smooth(0.15, 0.85, cool)); for (const v of riders) v.position.y = this.lift; },
+        const f = RT.smooth(0.5, 0.9, k) * (1 - RT.smooth(0.15, 0.85, cool)); for (const key in SINK) this.off[key] = SINK[key] * f; for (const [v, key] of riders) v.position.y = this.off[key]; },
       setNight(k) { for (const m of glassMats) m.emissiveIntensity = 0.85 * k; lampHeadM.emissiveIntensity = 0.1 + 1.9 * k; bulbM.emissiveIntensity = 0.3 + 2.2 * k; sqLight.intensity = 1.6 * k;
         for (const f of clockFaces) f.material.emissiveIntensity = 0.6 * k; craterGlow.material.opacity = 0.15 + 0.75 * k; },
       update(t, u = {}) {

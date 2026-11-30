@@ -93,7 +93,7 @@ time    sound                     volume  options
   const cb = RT.cinder.town(scene), kit = RT.cinder.kitchen(scene, { at: [600, 0, 0] }), fx = RT.cinder.fx(scene);
   const post = RT.post.create(renderer);
   const SP = cb.spots, HS = cb.houses, TR = cb.tr, TC = SP.TRAMP.c, MATY = SP.TRAMP.matY, PR = RT.cinderProps;
-  const NR = HS.nara, ROOF = NR.h + 0.12, CH = SP.NARA.chairs, CAFE = HS.cafe, CAFEY = CAFE.h + 0.12, BUSY = SP.BUS.y, TRUCKY = 3.0;
+  const NR = HS.nara, ROOF = NR.h + 0.12, CH = SP.NARA.chairs, CAFE = HS.cafe, CAFEY = CAFE.h + 0.12, BUSY = SP.BUS.y + cb.LIFT, TRUCKY = 3.0 + cb.LIFT;   // the bus and the truck ride on the lava
   const FT = SP.FOUNTAIN.c, MAYOR_AT = SP.BOARD.mayor.clone().setY(0), DIR_OUT = MAYOR_AT.clone().sub(V3(SP.FOUNTAIN.c.x, 0, SP.FOUNTAIN.c.z)).normalize();
 
   // ---------- cast ----------
@@ -185,21 +185,21 @@ time    sound                     volume  options
   // ---------- the chase: Nara's and Juno's routes (key = [t, x, y, z, segment to the next key, jump apex]) ----------
   const NAV = [
     [64.4, -49.6, ROOF, -10.55, 'stand'], [66.25, -49.6, ROOF, -10.55, 'walk'], [66.8, -48.3, ROOF, -10.4, 'step'], [67.05, -47.62, 6.7, -10.4, 'stand'],
-    [67.6, -47.62, 6.7, -10.4, 'jump', 0.9], [68.12, -45.7, 2.74, -8.4, 'run'], [68.4, -44.3, 2.74, -7.4, 'jump', 2.8], [69.17, -38.4, 2.98, -5.05, 'run'],
-    [69.7, -36.4, 2.9, -5.05, 'jump', 1.1], [70.4, -31.6, BUSY, -1.85, 'run'], [70.95, -28.0, BUSY, -1.85, 'stand'],
+    [67.6, -47.62, 6.7, -10.4, 'jump', 0.9], [68.12, -45.7, 2.74, -8.4, 'run'], [68.4, -44.3, 2.74, -7.4, 'jump', 2.8], [69.17, -38.4, 3.05, -5.05, 'run'],
+    [69.7, -36.4, 3.05, -5.05, 'jump', 1.1], [70.4, -31.6, BUSY, -1.85, 'run'], [70.95, -28.0, BUSY, -1.85, 'stand'],
     [77.9, -28.0, BUSY, -1.85, 'run'], [78.7, -27.6, BUSY, -2.95, 'stand'],
     [84.9, 33.0, HS.h8.h + 0.12, -8.6, 'jump', 1.4], [85.45, 40.9, TRUCKY, -2.35, 'stand'],
     [88.5, 46.1, CAFEY, -8.6, 'run'], [88.95, 46.1, CAFEY, -6.85, 'stand'],
-    [94.95, 46.1, CAFEY, -6.85, 'run'], [95.4, 46.2, CAFEY + 0.38, -6.15, 'jumpSlow', 6.2], [96.9, TC.x - 0.75, MATY, TC.z - 0.35, 'stand'], [999, TC.x - 0.75, MATY, TC.z - 0.35, 'stand'],
+    [94.95, 46.1, CAFEY, -6.85, 'run'], [95.4, 46.2, CAFEY + 0.38, -6.15, 'jumpSlow', 6.2], [96.9, TC.x - 0.75, MATY + cb.LIFT, TC.z - 0.35, 'stand'], [999, TC.x - 0.75, MATY + cb.LIFT, TC.z - 0.35, 'stand'],
   ];
   const JUV = [
-    [64.4, -51.4, ROOF, -10.55, 'stand'], [66.45, -51.4, ROOF, -10.55, 'walk'], [66.9, -49.5, ROOF, -8.7, 'step'], [67.15, -47.62, 6.7, -8.6, 'stand'],
-    [68.1, -47.62, 6.7, -8.6, 'jump', 0.9], [68.62, -45.6, 2.74, -7.2, 'run'], [68.9, -44.4, 2.74, -6.8, 'jump', 2.8], [69.67, -40.6, 3.0, -5.05, 'run'],
-    [70.1, -36.6, 2.88, -5.05, 'jump', 1.1], [70.8, -32.6, BUSY, -1.85, 'run'], [71.3, -29.8, BUSY, -1.85, 'stand'],
-    [77.9, -29.8, BUSY, -1.85, 'run'], [78.7, -29.4, BUSY, -2.95, 'stand'],
+    [64.4, -51.4, ROOF, -10.55, 'stand'], [66.45, -51.4, ROOF, -10.55, 'walk'], [66.9, -49.5, ROOF, -8.4, 'step'], [67.15, -47.62, 6.7, -8.2, 'stand'],
+    [68.1, -47.62, 6.7, -8.2, 'jump', 0.9], [68.62, -45.6, 2.74, -7.2, 'run'], [68.9, -44.4, 2.74, -6.8, 'jump', 2.8], [69.67, -40.6, 3.05, -5.05, 'run'],
+    [70.1, -36.6, 3.05, -5.05, 'jump', 1.1], [70.8, -32.6, BUSY, -1.85, 'run'], [71.3, -30.1, BUSY, -1.85, 'stand'],
+    [77.9, -30.1, BUSY, -1.85, 'run'], [78.7, -29.7, BUSY, -2.95, 'stand'],
     [85.07, 31.3, HS.h8.h + 0.12, -8.6, 'jump', 1.4], [85.57, 39.2, TRUCKY, -2.35, 'stand'],
     [88.5, 47.9, CAFEY, -8.6, 'run'], [88.95, 47.9, CAFEY, -6.85, 'stand'],
-    [94.95, 47.9, CAFEY, -6.85, 'run'], [95.4, 47.8, CAFEY + 0.38, -6.15, 'jumpSlow', 6.2], [96.9, TC.x + 1.05, MATY, TC.z - 0.25, 'stand'], [999, TC.x + 1.05, MATY, TC.z - 0.25, 'stand'],
+    [94.95, 47.9, CAFEY, -6.85, 'run'], [95.4, 47.8, CAFEY + 0.38, -6.15, 'jumpSlow', 6.2], [96.9, TC.x + 1.05, MATY + cb.LIFT, TC.z - 0.25, 'stand'], [999, TC.x + 1.05, MATY + cb.LIFT, TC.z - 0.25, 'stand'],
   ];
   function routeAt(keys, t) {
     let i = 0; for (let k = 0; k < keys.length - 1; k++) if (t >= keys[k][0]) i = k;
@@ -220,7 +220,7 @@ time    sound                     volume  options
     let Pp;
     if (r.mode === 'run' && r.q < 1) Pp = P('run', t, { phase: r.phase });
     else if (r.mode === 'walk' && r.q < 1) Pp = P('walk', t, { phase: r.phase * 0.6 });
-    else if ((r.mode === 'jump' || r.mode === 'jumpSlow') && r.air) { const w = r.q; Pp = { y: 0, aLf: 2.6 - w * 0.8, aRf: 2.6 - w * 0.8, aLo: 0.25, aRo: 0.25, lLf: 0.5 - w * 0.6, lRf: -0.2 + w * 0.5, kL: 0.6, kR: 0.4, hx: -0.15 + w * 0.3 }; }
+    else if ((r.mode === 'jump' || r.mode === 'jumpSlow') && r.air) { const w = r.q; Pp = { y: 0, aLf: 2.6 - w * 0.8, aRf: 2.6 - w * 0.8, aLo: 0.05, aRo: 0.05, lLf: 0.5 - w * 0.6, lRf: -0.2 + w * 0.5, kL: 0.6, kR: 0.4, hx: -0.15 + w * 0.3 }; }
     else { const since = t - keys[r.i][0]; Pp = since < 0.3 && keys[Math.max(0, r.i - 1)][4].startsWith('jump') ? { y: -0.3 * Math.sin(since / 0.3 * Math.PI), kL: 0.6, kR: 0.6, lLf: 0.3, lRf: 0.3, aLf: 0.6, aRf: 0.6 } : P('idle', t); }
     if (o.P) Object.assign(Pp, o.P); A.apply(ch, Pp); return r;
   }
@@ -229,7 +229,7 @@ time    sound                     volume  options
   function bounceY(t, period = 0.92, H = 1.15, t0 = 0) { const ph = (((t - t0) / period) % 1 + 1) % 1; return { h: 4 * H * ph * (1 - ph), contact: ph < 0.08 || ph > 0.92, ph }; }
   function tillyBounce(t, at, o = {}) {
     const b = bounceY(t, o.period || 0.92, o.H ?? 1.15), sag = b.contact ? 0.22 * (o.H ?? 1.15) / 1.15 : 0;
-    put(tilly, at.clone().setY(MATY + b.h - sag * 0.8), o.yaw ?? 0);
+    put(tilly, at.clone().setY(MATY + cb.lift + b.h - sag * 0.8), o.yaw ?? 0);
     A.apply(tilly, Object.assign(b.contact ? { y: -0.15, kL: 0.5, kR: 0.5, lLf: 0.25, lRf: 0.25, aLf: 0.4, aRf: 0.4 } : { aLf: 0.9 + b.h * 0.6, aRf: 0.9 + b.h * 0.6, aLo: 0.5, aRo: 0.5, lLf: 0.15, lRf: -0.1, kL: 0.3, kR: 0.2, hx: -0.1 }, o.P || {}));
     return sag;
   }
@@ -382,7 +382,7 @@ time    sound                     volume  options
     for (const c of CAST) { c.visible = false; c.rig.setEyes(null); c.rig.setMouth(false); c.rotation.set(0, 0, 0); }
     for (const o of [binoEyes, binoHand, walkieHand, tillyWalkie, juice, shoeHand, coolerHug]) o.visible = false;
     binoNeck.visible = true; juno.rig.props.walkieClip.visible = true; juno.rig.props.shoeL.visible = !(t > SHOE_DROP && !(s.replay && s.replay < SHOE_DROP)); juno.rig.props.shoeR.visible = true;
-    cb.truck.position.y = 0;
+    cb.truck.position.y = cb.lift; carChair.position.y = SP.CARS[0].y + cb.lift;
     tilly.rig.props.roll.visible = tilly.rig.props.rollCore.visible = t < W(24, 'cardboard');
     sign.visible = false; rollHand.visible = false; shoe.visible = false; shoeGlow.visible = false; ball.visible = false; ladder.visible = C === 'climb'; blanket.visible = C === 'roofs' || C === 'hook'; carChair.visible = C === 'roofs';
     wrapper.visible = sc >= 22 && sc <= 23; mask.visible = !!s.mask;
@@ -393,11 +393,11 @@ time    sound                     volume  options
 
     // ---- the cast, scene by scene ----
     if (C === 'hook') {
-      const spotsH = [[HS.next, -1, 0], [HS.next, 1, 0.5], [HS.h6, 0, 1], [HS.h7, -2, 0], [HS.h7, 2, 1], [HS.h8, 0, 0], [HS.bakery, 1, 1], [HS.nara, 1.6, 0], [HS.cafe, 0, 0]];
+      const spotsH = [[HS.next, -1, 0], [HS.next, 1, 0.5], [HS.h6, 0, 1], [HS.h7, 0.5, 0], [HS.h7, 2.6, 1], [HS.h8, 0, 0], [HS.bakery, 1, 1], [HS.nara, 1.6, 0], [HS.cafe, 0, 0]];
       spotsH.forEach(([h, dx, w], i) => { const f = folk[i + 1]; put(f, V3(h.x + dx * 1.6, h.h + 0.12, h.zc + 2.0), 0.2); A.apply(f, P(w ? 'cheer' : 'wave', t + i)); });
     }
-    if (C === 'carFamily') { const c0 = SP.CARS[0]; put(folk[1], c0.clone().add(V3(-0.9, 0, -0.1)), 0.15); put(folk[10], c0.clone().add(V3(1.05, 0, 0.1)), -0.2);
-      A.apply(folk[1], P('idle', t, null, { lLf: 0.55 + Math.sin(t * 6) * 0.12, kL: 0.8, aLo: 0.7, aRo: 0.7, hx: 0.25 })); A.apply(folk[10], P('tremble', t, null, { aLo: 0.5 })); folk[1].rig.setFace('scared'); folk[10].rig.setFace('scared'); }
+    if (C === 'carFamily') { const c0 = SP.CARS[0].clone().setY(SP.CARS[0].y + cb.lift + 0.04); put(folk[1], c0.clone().add(V3(-1.05, 0, -0.05)), 0.15); put(folk[10], c0.clone().add(V3(0.6, 0, 0.05)), -0.2);
+      A.apply(folk[1], P('idle', t, null, { lRf: 0.4 + Math.sin(t * 6) * 0.1, kR: 0.25, aLo: 0.12, aRo: 0.9, hx: 0.25 })); A.apply(folk[10], P('tremble', t, null, { aLo: 0.5, aRo: 0.0 })); folk[1].rig.setFace('scared'); folk[10].rig.setFace('scared'); }
     if (C === 'ball') { const tb = t - s.t0, a = V3(-36.4, 3.62, -5.75), e = V3(-36.2, 3.17, -4.4), ROLL = 0.32;
       ball.visible = true; ball.rotation.x = tb * 9;
       if (tb < ROLL) ball.position.copy(a).lerp(e, tb / ROLL);
@@ -409,7 +409,7 @@ time    sound                     volume  options
       folk[4].rig.setFace(yank > 0.5 ? 'shocked' : 'determined'); folk[5].rig.setFace('scared');
       puffs.push({ p: V3(-10.85, 0.35, 5.15), t0: W(2, 'touch') + 0.05, size: 0.5, rise: 1.0, n: 5 }); }
     if (C === 'flashMayor') { const st = SP.STAGE, lt = t - s.t0, back = clamp((lt - 0.75) / 0.45, 0, 1), fall = clamp((lt - 1.2) / 0.5, 0, 1);
-      put(mayor, V3(st.c.x, st.top, st.c.z + 0.4 - back * 1.5), 0); mayor.rig.props.mic.visible = true;
+      put(mayor, V3(st.c.x, st.top, st.c.z + 0.4 - back * 2.2 - fall * 0.4), 0); mayor.rig.props.mic.visible = true;
       if (fall <= 0) { A.apply(mayor, P('present', lt, null, { aRf: 1.4, eR: 1.3 })); talk(mayor, t, s.t0, s.t0 + 0.8); mayor.rig.setFace('smiling'); }
       else { A.apply(mayor, P('fallOver', fall * 0.7)); mayor.position.y = st.top - fall * fall * 3.2; mayor.rig.setFace('shocked'); }
       puffs.push({ p: V3(st.c.x, 0.6, st.c.z - 2.0), t0: s.t0 + 1.62, size: 1.6, rise: 2.4, n: 8, spread: 1.4 }); }
@@ -422,7 +422,7 @@ time    sound                     volume  options
       const ft = SP.fenceTop; put(folk[4], V3(-11.9, ft, 6.6), Math.PI / 2 + Math.sin(t * 2) * 0.1); A.apply(folk[4], P('idle', t, null, { aLo: 1.45 + Math.sin(t * 5) * 0.15, aRo: 1.45 - Math.sin(t * 5) * 0.15, wz: Math.sin(t * 5) * 0.06 }));
       put(folk[5], V3(-9.2, ft, 6.6), Math.PI / 2); A.apply(folk[5], P('idle', t + 2, null, { aLo: 1.4, aRo: 1.4 })); folk[4].rig.setFace('grin'); folk[5].rig.setFace('smiling');
       const cs = carChair.position; put(folk[9], cs.clone(), Math.PI / 2); A.apply(folk[9], P('sit', t, { slump: 0.4 }, { lRf: 1.57, lLf: 1.57, aRf: 0.3 })); settle(folk[9], cs.y + 0.43); folk[9].rig.setFace('smiling'); }
-    if (C === 'lady') { put(lady, SP.truckLady.clone(), Math.PI / 2 + 0.3); A.apply(lady, P('sit', t, { slump: 0.15 }, { lRf: 1.57, lLf: 1.57, aRo: 2.3, aRf: 0.3, eR: 0.3 })); settle(lady, SP.truckLady.y - 0.05); lady.rig.setFace('smiling'); }
+    if (C === 'lady') { put(lady, SP.truckLady.clone().setY(SP.truckLady.y + cb.lift), Math.PI / 2 + 0.3); A.apply(lady, P('sit', t, { slump: 0.15 }, { lRf: 1.57, lLf: 1.57, aRo: 2.3, aRf: 0.3, eR: 0.3 })); settle(lady, SP.truckLady.y - 0.05 + cb.lift); lady.rig.setFace('smiling'); }
     if (C === 'babysit') { const lt = t - s.t0, x = 17.5 + lt * 1.25;
       put(juno, V3(x, 0.01, 3.6), Math.PI / 2); A.apply(juno, P('walk', t, { phase: lt * 5.6 }, { aRf: 0.25, aRo: -0.25 })); juno.rig.setFace('smiling');
       put(tilly, V3(x + 0.15, 0.12, 5.0), Math.PI / 2); A.apply(tilly, P('walk', t, { phase: lt * 7.5 + 1 }, { aLf: 0.25, aLo: -0.2 })); tilly.rig.setFace('grin'); }
@@ -453,7 +453,7 @@ time    sound                     volume  options
       else { juno.rig.props.walkieClip.visible = false; walkieHand.visible = true; A.apply(juno, P('idle', t, null, { aRf: 2.05, eR: 1.7, aRo: -0.15, hx: -0.05 })); A.apply(nara, P('leanIn', t - s.t0, { silent: true })); juno.rig.setFace('shocked'); nara.rig.setFace('scared'); } }
     if (C === 'bino') { put(nara, V3(-49.3, ROOF, -9.1), 1.38); const up = clamp((t - shotOf(29).t0 - 0.35) / 0.45, 0, 1);
       A.apply(nara, P('idle', t, null, { aLf: 2.0 * up, aRf: 2.0 * up, eL: 1.95 * up, eR: 1.95 * up, aLo: -0.35 * up, aRo: -0.35 * up, hx: -0.05 })); binoEyes.visible = up > 0.85; binoNeck.visible = up <= 0.85; nara.rig.setFace('determined');
-      put(juno, V3(-50.9, ROOF, -10.3), 1.2); A.apply(juno, P('idle', t + 2)); juno.rig.setFace('worried'); }
+      put(juno, V3(-50.6, ROOF, -7.6), 1.2); A.apply(juno, P('idle', t + 2)); juno.rig.setFace('worried'); }
     if (C === 'binoPOV') { tillyBounce(t, TC.clone().add(V3(0.1, 0, 0.6)), { yaw: -1.35 }); tillyWalkie.visible = true; tilly.rig.setFace('grin'); TR.setSag(0.25 * (bounceY(t).contact ? 1 : 0), 0.1, 0.6); }
     if (C === 'scared') { const lt = t - s.t0, back = clamp((lt - 0.7) / 0.5, 0, 1); put(juno, V3(-48.25 - back * 1.2, ROOF, -9.5), Math.PI / 2);
       A.apply(juno, P('idle', t, null, { hx: 0.55 * (1 - back), lean: 0.18 * (1 - back), aLf: 0.4, aRf: 0.4, aLt: 0.6 })); juno.rig.setFace('scared'); put(nara, V3(-50.4, ROOF, -7.6), 1.9); A.apply(nara, P('crossArms', lt)); nara.rig.setFace('smirk'); }
@@ -465,7 +465,7 @@ time    sound                     volume  options
     if (C === 'chase' || C === 'busTalk' || C === 'busRun' || C === 'truck' || C === 'cafe' || C === 'grab' || C === 'leap') {
       const hold = (C === 'grab' && t > W(21, 'grabbed') + 0.1) || C === 'leap';
       const rn = playRoute(nara, NAV, t, { P: hold ? { aLf: 0.25, aLo: -0.32 } : null }), rj = playRoute(juno, JUV, t, { P: hold ? { aRf: 0.25, aRo: -0.32 } : null });
-      if (C === 'chase' && sc === 36) { const up = clamp((t - W(14, 'and')) / 0.6, 0, 1); A.apply(nara, P('idle', t, null, { aRo: -0.3, aRf: 0.2 })); A.apply(juno, P('idle', t + 1, null, { aLo: -0.3, aLf: 0.2, hx: 0.4 * up })); }
+      if (C === 'chase' && sc === 36 && t < 67.45) { const up = clamp((t - W(14, 'and')) / 0.6, 0, 1); A.apply(nara, P('idle', t, null, { aRo: -0.55, aRf: 0.2 })); A.apply(juno, P('idle', t + 1, null, { aLo: -0.55, aLf: 0.2, hx: 0.4 * up })); }
       if (C === 'busTalk') { nara.rotation.y = juno.rotation.y = Math.PI; juno.rig.props.walkieClip.visible = false; walkieHand.visible = true; const look = RT.smooth(W(16, 'go'), W(16, 'over') + 0.3, t);
         A.apply(juno, P('idle', t, null, { aRf: 2.05, eR: 1.7, hy: 0.5 * look })); A.apply(nara, P('idle', t + 1, null, { hy: -0.4 * look, aLo: 0.1 })); juno.rig.setFace('shocked'); nara.rig.setFace('worried'); }
       if (C === 'busRun') { const lk = t < W(17, 'scared'); if (lk) { nara.rotation.y = juno.rotation.y = Math.PI; A.apply(nara, P('idle', t, null, { hy: -0.7, hx: t > W(17, 'so') ? 0.25 : 0 })); A.apply(juno, P('idle', t + 1, null, { hy: 0.7, hx: t > W(17, 'so') ? 0.25 : 0 })); }
@@ -474,10 +474,10 @@ time    sound                     volume  options
       if (C === 'truck' || C === 'cafe' || C === 'grab' || C === 'leap') { nara.rig.setFace('determined'); juno.rig.setFace(C === 'leap' ? 'scream' : C === 'grab' ? 'determined' : 'scared'); }
       if (C === 'grab' && hold) { juno.rig.setFace('determined'); nara.rig.setFace('smiling'); talk(juno, t, W(21, 'together') - 0.05, W(21, 'together') + 0.55); }
       if (C === 'chase' && sc === 39) { const d = t - NAV[7][0]; cb.setAwning(d > 0 && d < 0.6 ? Math.sin(d / 0.6 * Math.PI) * 0.35 : 0, (rn.p.x - HS.bakery.x)); }
-      if (s.busKids) { put(folk[10], SP.BUS.clone().add(V3(4.0, 0, 0.1)), -Math.PI / 2); put(folk[11], SP.BUS.clone().add(V3(2.6, 0, -0.1)), -Math.PI / 2 + 0.3); A.apply(folk[10], P('cheer', t)); A.apply(folk[11], P('cheer', t + 0.4)); folk[10].rig.setFace('grin'); folk[11].rig.setFace('smiling'); }
-      if (C === 'truck') { const d = t - NAV[13][0] - 0.55; put(lady, SP.truckLady.clone(), Math.PI / 2 + 0.3); const wv = s.music;
-        A.apply(lady, P('sit', t, { slump: 0.1 }, { lRf: 1.57, lLf: 1.57, aRo: wv ? 2.3 + Math.sin(t * 9) * 0.3 : 0.1, aRf: wv ? 0.3 : 0.7, aLf: wv ? 1.1 : 0.7, eL: 0.6 })); settle(lady, SP.truckLady.y - 0.05); lady.rig.setFace(wv ? 'smiling' : 'shocked');
-        const bump = d > 0 && d < 0.5 ? Math.sin(d / 0.5 * Math.PI) * 0.12 : 0; cb.truck.position.y = -bump; cb.truck.userData.umbrella.rotation.z = Math.sin(t * 14) * 0.15 * Math.exp(-Math.max(0, d) * 2);
+      if (s.busKids) { put(folk[10], SP.BUS.clone().add(V3(4.0, cb.lift, 0.1)), -Math.PI / 2); put(folk[11], SP.BUS.clone().add(V3(2.6, cb.lift, -0.1)), -Math.PI / 2 + 0.3); A.apply(folk[10], P('cheer', t)); A.apply(folk[11], P('cheer', t + 0.4)); folk[10].rig.setFace('grin'); folk[11].rig.setFace('smiling'); }
+      if (C === 'truck') { const d = t - NAV[13][0] - 0.55; put(lady, SP.truckLady.clone().setY(SP.truckLady.y + cb.lift), Math.PI / 2 + 0.3); const wv = s.music;
+        A.apply(lady, P('sit', t, { slump: 0.1 }, { lRf: 1.57, lLf: 1.57, aRo: wv ? 2.3 + Math.sin(t * 9) * 0.3 : 0.1, aRf: wv ? 0.3 : 0.7, aLf: wv ? 1.1 : 0.7, eL: 0.6 })); settle(lady, SP.truckLady.y - 0.05 + cb.lift - (cb.lift - cb.truck.position.y)); lady.rig.setFace(wv ? 'smiling' : 'shocked');
+        const bump = d > 0 && d < 0.5 ? Math.sin(d / 0.5 * Math.PI) * 0.12 : 0; cb.truck.position.y = cb.lift - bump; cb.truck.userData.umbrella.rotation.z = Math.sin(t * 14) * 0.15 * Math.exp(-Math.max(0, d) * 2);
         const sp2 = cb.truck.userData.speaker; sp2.scale.setScalar(wv ? 1 + Math.abs(Math.sin(t * 18)) * 0.15 : 1); if (wv) notes.push({ p: SP.TRUCK.clone().add(V3(3.4, 0.4, 0)), t0: s.t0 + 0.1 }, { p: SP.TRUCK.clone().add(V3(3.4, 0.4, 0)), t0: s.t0 + 0.9 }); }
     }
     if (C === 'wash') { const lt = t - s.t0, y = 4.95; hangAt(nara, -20.9 + lt * 0.8, y, -12.5, Math.PI / 2, t); hangAt(juno, -22.65 + lt * 0.6, y, -12.5, Math.PI / 2, t + 0.4);
@@ -496,7 +496,7 @@ time    sound                     volume  options
       const lb = landBounce(t), nP = TC.clone().add(V3(-0.75, 0, -0.35)), jP = TC.clone().add(V3(1.05, 0, -0.25));
       if (t < TL) { const rn = playRoute(nara, NAV, t, { P: { aLf: 0.25, aLo: -0.32 } }), rj = playRoute(juno, JUV, t, { P: { aRf: 0.25, aRo: -0.32 } }); nara.rig.setFace('determined'); juno.rig.setFace('scream'); }
       else {
-        const faceS = sc >= 64 ? 0 : 0; put(nara, nP.clone().setY(MATY + lb.h - lb.sag * 0.6), faceS); put(juno, jP.clone().setY(MATY + lb.h * 0.92 - lb.sag * 0.6), faceS);
+        const faceS = sc >= 64 ? 0 : 0; put(nara, nP.clone().setY(MATY + cb.lift + lb.h - lb.sag * 0.6), faceS); put(juno, jP.clone().setY(MATY + cb.lift + lb.h * 0.92 - lb.sag * 0.6), faceS);
         const flail = sc === 56; const jl = flail ? clamp((t - shotOf(56).t0) / 0.5, 0, 1) * (1 - clamp((t - shotOf(56).t0 - 0.8) / 0.4, 0, 1)) : 0; juno.position.x += jl * 0.35; juno.rotation.z = -jl * 0.2;
         A.apply(nara, lb.h > 0.05 ? { aLf: 0.25, aLo: -0.32, aRo: 0.6, lLf: 0.15, kL: 0.3, kR: 0.3 } : P('idle', t, null, { aLf: 0.25, aLo: -0.32 }));
         A.apply(juno, flail ? { aLf: 2.2 + Math.sin(t * 17) * 0.6, aRf: 0.25, aRo: -0.32, aLo: 0.9, lLf: 0.4 + Math.sin(t * 13) * 0.3, lRf: -0.2, hx: -0.2 } : lb.h > 0.05 ? { aRf: 0.25, aRo: -0.32, aLo: 0.6, lRf: 0.15, kL: 0.3, kR: 0.3 } : P('idle', t + 1, null, { aRf: 0.25, aRo: -0.32 }));
@@ -546,8 +546,10 @@ time    sound                     volume  options
         if (t < MAYOR_T1) { const q = clamp((t - MAYOR_T0) / (MAYOR_T1 - MAYOR_T0), 0, 1); put(mayor, V3(FT.x - 1.5, lerp(46, 0.3, q * q), FT.z + 1.0), 0); A.apply(mayor, { aLf: 2.6 + Math.sin(t * 20) * 0.4, aRf: 2.4 - Math.sin(t * 20) * 0.4, aLo: 0.6, aRo: 0.6, lLf: 0.4, lRf: -0.3 }); mayor.rig.setFace('scream'); }
         else if (t < S(31)) { put(mayor, V3(FT.x, -3, FT.z), 0); mayor.visible = false; }
         else { const rim = V3(FT.x, 0, FT.z).lerp(MAYOR_AT, 3.35 / MAYOR_AT.distanceTo(V3(FT.x, 0, FT.z))), q = clamp((t - S(31) + 0.1) / 0.9, 0, 1), yawOut = yawTo(V3(FT.x, 0, FT.z), MAYOR_AT);
-          if (q < 0.55) { const w = q / 0.55; put(mayor, V3(FT.x, 0, FT.z).lerp(rim, 0.8 + 0.2 * w).setY(lerp(-0.6, 0.85, w)), yawOut); A.apply(mayor, P('climb', t)); }
-          else if (q < 1) { const w = (q - 0.55) / 0.45; put(mayor, rim.clone().lerp(MAYOR_AT, w).setY(0.85 * (1 - w) + 0.01), yawOut); A.apply(mayor, P('walk', t, { phase: w * 4 })); }
+          const C0 = V3(FT.x, 0, FT.z), dirO = MAYOR_AT.clone().sub(C0).normalize(), at = (r) => C0.clone().addScaledVector(dirO, r);
+          if (q < 0.4) { const w = q / 0.4; put(mayor, at(2.55).setY(lerp(-0.6, 1.12, w)), yawOut); A.apply(mayor, P('climb', t)); }
+          else if (q < 0.6) { const w = (q - 0.4) / 0.2; put(mayor, at(lerp(2.55, 3.75, w)).setY(1.12), yawOut); A.apply(mayor, P('walk', t, { phase: w * 3 })); }
+          else if (q < 1) { const w = (q - 0.6) / 0.4; put(mayor, at(3.75).lerp(MAYOR_AT, w).setY(1.12 * (1 - w) * (1 - w) + 0.01), yawOut); A.apply(mayor, P('walk', t, { phase: w * 4 })); }
           else { put(mayor, MAYOR_AT.clone().setY(0.01), sc >= 80 ? SP.BOARD.yaw : yawOut); A.apply(mayor, sc >= 80 ? P('present', t - shotOf(80).t0, null, { aRf: 1.45, eR: 1.35 }) : sc === 79 ? P('idle', t, null, { aRf: 1.35, eR: 1.3, aRo: -0.1 }) : P('idle', t, null, { aRf: 0.9, eR: 1.0 })); }
           mayor.rig.setFace('sooty'); if (sc === 80) { const on = (t > S(32) - 0.05 && t < W(32, 'saying') + 0.45) || (t > W(32, 'safety') - 0.05 && t < W(32, 'first') + 0.45); mayor.rig.setMouth(on && Math.sin(t * 13) > -0.1); }
           for (let k2 = 0; k2 < 8; k2++) puffs.push({ p: head(mayor, 0.6), t0: S(31) + k2 * 0.6, size: 0.45, rise: 1.0, n: 2, col: '#9a9a9a', alpha: 0.5 }); }

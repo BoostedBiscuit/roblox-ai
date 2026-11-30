@@ -180,7 +180,7 @@ void main(){
     netTex.wrapS = netTex.wrapT = THREE.RepeatWrapping; netTex.repeat.set(26, 4);
     const NH = 2.35, netR = RM + 0.06;
     const net = new THREE.Mesh(new THREE.CylinderGeometry(netR, netR, NH, 64, 1, true), new THREE.MeshStandardMaterial({ map: netTex, transparent: true, alphaTest: 0.25, side: THREE.DoubleSide, roughness: 0.9, color: '#ffffff', depthWrite: true }));
-    net.position.y = Y + 0.14 + NH / 2; net.userData.noClip = true; G.add(net);
+    net.position.y = Y + 0.14 + NH / 2; G.add(net);   // the net counts in the clipping check (arms must never go through it)
     const topBand = RT.mesh(new THREE.TorusGeometry(netR, 0.035, 6, 64), black, false); topBand.rotation.x = Math.PI / 2; topBand.position.y = Y + 0.14 + NH; G.add(topBand);
     const poleR = R - 0.06;
     for (let k = 0; k < 8; k++) { const a = (k + 0.5) * Math.PI / 4; const x = Math.sin(a) * poleR, z = Math.cos(a) * poleR;
@@ -482,11 +482,14 @@ void main(){
     const lavaLight = new THREE.HemisphereLight('#000000', '#ff5a1a', 0); G.add(lavaLight);
 
     const glassMats = Object.values(facadeCache);
+    // everything on wheels or legs rides up onto the molten surface (so wheels and the trampoline's legs are never swallowed), and settles back down as it cools
+    const LIFT = 0.17, riders = [bus, truck, tr.group, ...cars.map((c) => c.group)];
     return {
-      group: G, houses, spots, bus, truck, awning, flag, tr, posterMat, lava, lavaM, lavaLight, setClock, clockFaces, setAwning, bulbM, sqLight, smoke, craterGlow,
+      group: G, houses, spots, bus, truck, awning, flag, tr, posterMat, lava, lavaM, lavaLight, setClock, clockFaces, setAwning, bulbM, sqLight, smoke, craterGlow, LIFT, lift: 0,
       // k: 0 = no lava, 0..0.5 cracks, 0.5..1 molten; cool: 0..1 it cools and fades back into the cracks
       setLava(k, cool = 0, t = 0) { lavaM.uniforms.uK.value = k; lavaM.uniforms.uCool.value = cool; lavaM.uniforms.uTime.value = t; lava.visible = k > 0.001 && cool < 0.999;
-        lavaLight.intensity = 1.25 * RT.smooth(0.2, 0.8, k) * (1 - RT.smooth(0, 0.8, cool)); },
+        lavaLight.intensity = 1.25 * RT.smooth(0.2, 0.8, k) * (1 - RT.smooth(0, 0.8, cool));
+        this.lift = LIFT * RT.smooth(0.5, 0.9, k) * (1 - RT.smooth(0.15, 0.85, cool)); for (const v of riders) v.position.y = this.lift; },
       setNight(k) { for (const m of glassMats) m.emissiveIntensity = 0.85 * k; lampHeadM.emissiveIntensity = 0.1 + 1.9 * k; bulbM.emissiveIntensity = 0.3 + 2.2 * k; sqLight.intensity = 1.6 * k;
         for (const f of clockFaces) f.material.emissiveIntensity = 0.6 * k; craterGlow.material.opacity = 0.15 + 0.75 * k; },
       update(t, u = {}) {

@@ -1,6 +1,6 @@
 {
   "_note": "Narrator for Ang Hotel sa Tuktok ng Dominican Hill (Tagalog). The API key is NEVER stored here: it comes from ELEVENLABS_API_KEY (or your local .env). Voice ID given by the user (the first pick, a Voice Library voice, needs a paid plan for API use).",
-  "narrator": { "name": "Filipino narrator", "voice_id": "uB4mdw2feSGsIhOhlVRR" },
+  "narrator": { "name": "Filipino narrator", "voice_id": "3SeCkyQIKvUqLldUjHsx" },
   "voices": {},
   "model_id": "eleven_multilingual_v2",
   "stability": 0.55,

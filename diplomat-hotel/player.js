@@ -115,7 +115,7 @@
     stage.appendChild(o.renderer.domElement);
     const el = (html) => { const d = document.createElement('div'); d.innerHTML = html.trim(); const n = d.firstChild; stage.appendChild(n); return n; };
     const black = el('<div id="black" class="ov"></div>'), white = el('<div id="white" class="ov"></div>');
-    const hooks = (o.hooks || []).map((h) => Object.assign({ el: el(`<div class="hook">${h.html}</div>`) }, h));   // above the black layer
+    const hooks = (o.hooks || []).map((h) => Object.assign({ el: el(`<div class="hook"><span style="display:inline-block">${h.html}</span></div>`) }, h));   // above the black layer
     const cap = el('<div id="cap"></div>');
     const sub = el('<div id="sub"><div class="spk"></div><div class="txt"></div></div>');
     const title = el(`<div id="title">${(o.title && o.title.html) || ''}</div>`);
@@ -145,7 +145,9 @@
       for (const h of hooks) {
         const on = t >= h.t0 && t < h.t1, fo = h.t1 - t < 0.15 ? clamp((h.t1 - t) / 0.15, 0, 1) : 1;
         h.el.style.opacity = on ? (clamp((t - h.t0) / 0.12, 0, 1) * fo).toFixed(3) : '0';
-        h.el.style.transform = `translateY(-50%) scale(${on ? impact(t, h.t0).toFixed(4) : 1})`;
+        // shrink a long hook so it stays inside its 70 % column even at the 1.1 pop
+        if (on && !h.fit) { const sp = h.el.firstChild; h.fit = Math.min(1, (h.el.clientWidth || 1) / (1.1 * Math.max(1, sp.offsetWidth))); }
+        h.el.style.transform = `translateY(-50%) scale(${on ? (impact(t, h.t0) * (h.fit || 1)).toFixed(4) : 1})`;
       }
       // narrator word captions
       const c = noCap.some(([a, b]) => t >= a && t < b) ? null : chunks.find((k) => t >= k.t0 && t < k.t1);

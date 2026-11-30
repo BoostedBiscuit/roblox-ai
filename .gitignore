@@ -13,3 +13,7 @@ out/midnight-sea/*-sfx-only.mp4
 
 # Diplomat Hotel Short: working files
 diplomat-hotel/build/
+
+# stickman (Remotion): renders, bundles and stills are rebuilt on demand
+stickman/out/
+stickman/episodes/*/out/

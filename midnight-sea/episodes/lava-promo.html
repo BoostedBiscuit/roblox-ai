@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lava Hour · promo image</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<!--
+=====================================================================================
+LAVA HOUR · PROMO IMAGE for the affiliate post: the GLAMPTURE trampoline from the video in Cinderbrook, the lava cooling into
+glowing cracks on the lawn, Nara, Juno and Tilly bouncing; headline + "Safety net and all." + the product card.
+Option 1 = laid out for a 4:5 crop (1080 × 1350), option 2 = for a square crop (1080 × 1080).
+Render:  node midnight-sea/tools/render.js midnight-lava-promo --thumbs   (then crop: tools in the chat log)
+=====================================================================================
+-->
+<style>
+  .pr-head{position:absolute;left:0;right:0;text-align:center;font:900 calc(var(--u)*13.2) Montserrat,'Arial Black',sans-serif;letter-spacing:.02em;line-height:1;
+    color:#ffb02e;-webkit-text-stroke:calc(var(--u)*1.5) #2a0c02;paint-order:stroke fill;text-shadow:0 0 calc(var(--u)*4) rgba(255,120,30,.75),0 calc(var(--u)*1) 0 #2a0c02;}
+  .pr-sub{position:absolute;left:0;right:0;text-align:center;font:900 calc(var(--u)*5.2) Montserrat,'Arial Black',sans-serif;color:#fff;-webkit-text-stroke:calc(var(--u)*.8) #000;paint-order:stroke fill;text-shadow:0 calc(var(--u)*.6) 0 #000;}
+  .pr-quote{position:absolute;padding:calc(var(--u)*1.6) calc(var(--u)*3);background:#fff;border-radius:calc(var(--u)*4);font:800 calc(var(--u)*4.2) Montserrat,sans-serif;color:#1d1d24;
+    box-shadow:0 calc(var(--u)*.8) 0 rgba(0,0,0,.35);white-space:nowrap;}
+  .pr-quote:after{content:'';position:absolute;left:calc(var(--u)*7);bottom:calc(var(--u)*-2.4);border:calc(var(--u)*1.4) solid transparent;border-top:calc(var(--u)*1.6) solid #fff;}
+  .pr-card{position:absolute;left:4%;right:4%;background:rgba(255,255,255,.96);border-radius:calc(var(--u)*4);padding:calc(var(--u)*2.6) calc(var(--u)*3.2);box-shadow:0 calc(var(--u)*1) calc(var(--u)*3) rgba(0,0,0,.35);
+    font-family:Montserrat,sans-serif;color:#1d1d24;text-align:center;}
+  .pr-card .t{font:900 calc(var(--u)*4.6) Montserrat,sans-serif;letter-spacing:.01em;white-space:nowrap;}
+  .pr-card .t b{color:#1f2f6e;}
+  .pr-chips{display:flex;flex-wrap:nowrap;justify-content:center;gap:calc(var(--u)*1.1);margin:calc(var(--u)*1.6) 0;}
+  .pr-chips span{font:800 calc(var(--u)*2.85) Montserrat,sans-serif;white-space:nowrap;background:#eef1fb;color:#1f2f6e;border:calc(var(--u)*.35) solid #1f2f6e;border-radius:calc(var(--u)*3);padding:calc(var(--u)*.6) calc(var(--u)*1.6);}
+  .pr-cta{display:inline-block;font:900 calc(var(--u)*4.2) Montserrat,sans-serif;color:#fff;background:#ee4d2d;border-radius:calc(var(--u)*5);padding:calc(var(--u)*1.4) calc(var(--u)*4.4);}
+  .pr-ad{margin-top:calc(var(--u)*1.2);font:700 calc(var(--u)*2.4) Inter,sans-serif;color:#6a6a74;}
+</style>
+</head>
+<body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../common.js"></script>
+<script src="../mood.js"></script>
+<script src="../characters.js"></script>
+<script src="../animations.js"></script>
+<script src="../camera.js"></script>
+<script src="../player.js"></script>
+<script src="../post.js"></script>
+<script src="../cinderbrook.js"></script>
+<script src="../cast.js"></script>
+<script>
+(function () {
+  'use strict';
+  const RT = window.RT, A = RT.anim;
+  const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+  const DURATION = 2;
+  const renderer = RT.mood.renderer(null, { pixelRatio: 1 });
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, 9 / 16, 0.05, 2400);
+  const env = RT.mood.create(scene, renderer, { mood: 'sunnyDay', shadowSize: 2048 });
+  const cb = RT.cinder.town(scene), post = RT.post.create(renderer);
+  const SP = cb.spots, TC = SP.TRAMP.c, MATY = SP.TRAMP.matY;
+  const nara = RT.cast.nara({ style: 'ref' }), juno = RT.cast.juno({ summer: true }), tilly = RT.cast.tilly();
+  for (const c of [nara, juno, tilly]) scene.add(c);
+  const juice = RT.cinderProps.juiceBox(); juice.scale.setScalar(1 / tilly.rig.unit); tilly.rig.hold('L', juice); juice.position.set(0, 0.1, 0.3);
+  const put = (ch, p, yaw) => { ch.position.copy(p); ch.rotation.set(0, yaw, 0); ch.visible = true; };
+  const head = (ch) => { ch.rig.head.updateWorldMatrix(true, false); return new THREE.Vector3().setFromMatrixPosition(ch.rig.head.matrixWorld); };
+  const shots = RT.camera.list([
+    { t0: 0, pos: () => TC.clone().add(V3(5.0, 5.8, 19.8)), look: () => TC.clone().add(V3(0, 1.7, 0)), fov: [40, 40] },
+    { t0: 1, pos: () => TC.clone().add(V3(6.4, 7.0, 26.0)), look: () => TC.clone().add(V3(0, 0.25, 0)), fov: [40, 40] },
+  ]);
+  for (const s of shots.shots) s.t1 = shots.shots[s.i + 1] ? shots.shots[s.i + 1].t0 : DURATION;
+  function frame(t) {
+    const s = shots.at(t);
+    env.set('sunnyDay'); cb.setNight(0); cb.setLava(0.47, 0, 3.0); cb.update(3.0, {}); cb.setClock(1, 0); cb.tr.setSag(0); cb.tr.group.position.y = 0; cb.off.tramp = 0;   // the lava cooling into glowing cracks; the trampoline fully on its legs
+    // Nara (left) and Juno (right) on the mat, Tilly mid-bounce in the middle with her juice box
+    put(nara, TC.clone().add(V3(-1.0, MATY + cb.off.tramp, 0.2)), 0.25); A.apply(nara, Object.assign(A.pose('idle', 1.2), { aRo: 2.3, aRf: 0.3, eR: 0.3 })); nara.rig.setFace('smiling');
+    put(juno, TC.clone().add(V3(1.05, MATY + cb.off.tramp, 0.05)), -0.3); A.apply(juno, A.pose('cheer', 0.25)); juno.rig.setFace('grin');
+    put(tilly, TC.clone().add(V3(0.05, MATY + cb.off.tramp + 1.05, 0.95)), 0.05); A.apply(tilly, { aLf: 2.2, aRf: 2.7, aLo: 0.4, aRo: 0.5, lLf: 0.25, lRf: -0.15, kL: 0.4, kR: 0.2, hx: -0.1 }); tilly.rig.setFace('grin');
+    for (const c of [nara, juno, tilly]) { c.rig.setEyes('open'); c.rig.update(0.3); }
+    RT.camera.apply(camera, s, t);
+    const L = new THREE.Vector3(); camera.getWorldDirection(L);
+    env.follow(camera); env.shadowFocus(TC.x, 1, TC.z, 14);
+  }
+  function render(t) { post.clearPrev(); frame(t); post.render(scene, camera, { grade: 0, bloom: 0.5, bloomThreshold: 0.78, vignette: 0.22, grain: 0.02, aperture: 0.35, focus: camera.position.distanceTo(TC.clone().add(V3(0, 2, 0))), t }); }
+  const U = 177.78;   // the stage is 100 u wide and 177.78 u tall (u = 1 % of the width)
+  RT.player.start({
+    name: 'lava-promo', duration: DURATION, renderer, scene, camera, frame, render, narration: { lines: [] }, speakers: {},
+    black: () => 0, white: () => 0, stills: [0.5, 1.5], menu: { title: 'Lava Hour', sub: 'Promo image.' },
+    thumbnail(n) {
+      const sq = n === '2'; render(sq ? 1.5 : 0.5);
+      const top = sq ? 38.9 : 26.4, bot = sq ? 138.9 : 151.4, st = document.getElementById('stage');
+      const el = (cls, css, html) => { const d = document.createElement('div'); d.className = cls; d.style.cssText = css; d.innerHTML = html; st.appendChild(d); return d; };
+      const u = (x) => `calc(var(--u)*${x})`;
+      el('pr-head', `top:${u(top + (sq ? 3 : 5))};${sq ? 'font-size:' + u(11.8) : ''}`, 'LAVA HOUR');
+      el('pr-sub', `top:${u(top + (sq ? 16.5 : 21.5))};${sq ? 'font-size:' + u(4.6) : ''}`, 'The floor is lava. For real.');
+      el('pr-quote', `left:${u(sq ? 4 : 6)};top:${u(top + (sq ? 24 : 31))};${sq ? 'font-size:' + u(3.8) : ''}`, '&ldquo;Safety net and all.&rdquo;');
+      el('pr-card', `bottom:${u(U - bot + (sq ? 1.6 : 2.6))}`, `<div class="t">The trampoline from <b>the video</b></div>
+        <div class="pr-chips"><span>Safety net</span><span>Padded rim</span><span>Ladder</span><span>5&ndash;12 ft sizes</span></div>
+        <div class="pr-cta">Shop link in the comments &darr;</div><div class="pr-ad">#ad &middot; affiliate link</div>`);
+    },
+  });
+})();
+</script>
+</body>
+</html>

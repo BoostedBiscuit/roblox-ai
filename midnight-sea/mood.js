@@ -40,6 +40,11 @@
       fog: '#15203e', fogNear: 30, fogFar: 300, hemiSky: '#5a6ea8', hemiGround: '#2a3148', hemi: 0.75, sun: '#a8bcff', sunI: 0.5, fill: '#ffb070', fillI: 0.12, exposure: 1.0 },
     snowDusk: { top: '#5a6ea6', horizon: '#f1b48e', sunCol: '#ffb07a', sunDir: [0.75, 0.16, 0.62], discDir: [0.75, 0.1, 0.65], sunDisc: 1, discCol: '#ffe6c8', discScale: 0.8, glowScale: 380,
       fog: '#e6c0aa', fogNear: 50, fogFar: 420, hemiSky: '#ead2da', hemiGround: '#8a8aa2', hemi: 0.9, sun: '#ffbf92', sunI: 1.25, fill: '#c8d2f2', fillI: 0.3, exposure: 1.0 },
+    // LAVA HOUR (Cinderbrook): bright natural summer noon, and the night of the volcano fireworks
+    sunnyDay: { top: '#4f93e0', horizon: '#d6ecfa', sunCol: '#fff4d8', sunDir: [0.42, 0.78, 0.46], sunDisc: 0.0,
+      fog: '#d2e6f4', fogNear: 120, fogFar: 1100, hemiSky: '#d8eaff', hemiGround: '#8a9a5a', hemi: 0.72, sun: '#fff3e0', sunI: 1.22, fill: '#eef4ff', fillI: 0.28, exposure: 0.98 },
+    emberNight: { top: '#050a1e', horizon: '#1a2650', sunCol: '#6a80c0', sunDir: [-0.3, 0.7, 0.5], sunDisc: 0,
+      fog: '#121a36', fogNear: 80, fogFar: 900, hemiSky: '#4a5a90', hemiGround: '#2a2230', hemi: 0.7, sun: '#9fb0e8', sunI: 0.42, fill: '#ffb070', fillI: 0.18, exposure: 1.05 },
     // the Capital: bright, clean, slightly cool, glossy
     capitalDay: { top: '#2f6fd6', horizon: '#bfe0ff', sunCol: '#fff3d6', sunDir: [0.45, 0.55, -0.45], sunDisc: 1,
       fog: '#cfe6ff', fogNear: 150, fogFar: 1600, hemiSky: '#cfe3ff', hemiGround: '#9a8f80', hemi: 0.8,

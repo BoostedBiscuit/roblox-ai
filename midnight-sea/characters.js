@@ -187,6 +187,10 @@
     sideEye:    { eh: 1.02, iris: 0.86, lid: 0.1, brow: -10, browTilt: -0.3, mouth: 'wavy', mw: 24, look: [-16, 2] },
     unimpressed:{ eh: 0.86, iris: 0.95, lid: 0.45, brow: 6, mouth: 'line', curve: -1, mw: 22, look: [6, 4] },
     smug:       { eh: 0.9, iris: 1, lid: 0.36, lidTilt: -0.06, low: 0.14, brow: 4, browAsym: -14, mouth: 'smirk', curve: 14, mw: 44 },
+    // LAVA HOUR: a big open grin (gap tooth if the style has gapTooth), bright red flustered blush, the mayor's soot-smudged calm face
+    grin:       { eh: 0.9, iris: 1, lid: 0.04, low: 0.16, brow: -6, mouth: 'grin', mw: 50 },
+    flustered:  { eh: 1.06, iris: 0.9, lid: 0, brow: -10, browTilt: -0.3, mouth: 'wavy', mw: 26, blushHard: 1, look: [0, 6] },
+    sooty:      { eh: 0.96, iris: 1, lid: 0.12, brow: 2, mouth: 'soft', curve: 2, mw: 30, soot: 1 },
   };
   function drawPrettyFace(g, st, E, blink, open) {
     const F = st.pretty === 'f', cx = FW / 2, ink = st.ink || '#1b1210', sz = st.eyeSize || 1;
@@ -201,6 +205,9 @@
       gr.addColorStop(0, 'rgba(255,120,130,0.34)'); gr.addColorStop(1, 'rgba(255,120,130,0)'); g.fillStyle = gr; g.fillRect(bx - 44, by - 30, 88, 60);
       if (F) { g.strokeStyle = 'rgba(225,95,105,0.45)'; g.lineWidth = 2.5; for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(bx - 14 + k * 10, by + 6); g.lineTo(bx - 8 + k * 10, by - 6); g.stroke(); } }
     }
+    if (E.blushHard) { g.fillStyle = 'rgba(235,40,40,0.5)'; g.beginPath(); g.ellipse(cx, ey + ry + 34, sp + 70, 34, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = 'rgba(255,60,60,0.35)'; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(cx + s * (sp + 4), ey + ry + 38, 46, 30, 0, 0, Math.PI * 2); g.fill(); }
+      g.strokeStyle = 'rgba(200,30,40,0.7)'; g.lineWidth = 3; for (const s of [-1, 1]) for (let k = 0; k < 4; k++) { const bx = cx + s * (sp - 16 + k * 12); g.beginPath(); g.moveTo(bx - 4, ey + ry + 48); g.lineTo(bx + 4, ey + ry + 30); g.stroke(); } }
     if (st.freckles) { g.fillStyle = RT.shade(st.skin, -0.18); for (const s of [-1, 1]) for (let k = 0; k < 3; k++) { g.beginPath(); g.arc(cx + s * (sp - 12 + k * 12), ey + ry + 30 + (k % 2) * 7, 2.6, 0, Math.PI * 2); g.fill(); } }
     const lidPath = (x, s, up, dn, tilt) => {         // almond: inner corner → over the top → outer corner → under the bottom
       const xi = x - s * rx, xo = x + s * rx, yi = ey + 5, yo = ey - (F ? 4 : 1) + tilt;
@@ -268,7 +275,9 @@
     const line = (fn, w = 4.5) => { g.strokeStyle = ink; g.lineWidth = w; g.beginPath(); fn(); g.stroke(); };
     const fill = (fn, tongue) => { g.fillStyle = '#3a1416'; g.beginPath(); fn(); g.fill(); g.save(); g.beginPath(); fn(); g.clip(); g.fillStyle = '#fbf7f0'; g.fillRect(cx - mw, my - 30, mw * 2, 9); if (tongue) { g.fillStyle = '#d86a76'; g.beginPath(); g.ellipse(cx, tongue, mw * 0.32, 11, 0, 0, Math.PI * 2); g.fill(); } g.restore(); g.strokeStyle = ink; g.lineWidth = 4; g.beginPath(); fn(); g.stroke(); };
     const m = open && ['soft', 'line', 'wavy', 'frown', 'smirk'].includes(E.mouth) ? 'talk' : E.mouth;
-    if (st.mustache) { g.fillStyle = st.mustache; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(cx + s * 30, my - 22, 34, 14, s * -0.25, 0, Math.PI * 2); g.fill(); } }
+    if (st.mustache) { const ms = st.mustacheScale || 1; g.fillStyle = st.mustache; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(cx + s * 30 * ms, my - 22, 34 * ms, 14 * ms, s * -0.25, 0, Math.PI * 2); g.fill(); }
+      if (ms > 1.1) { g.strokeStyle = RT.shade(st.mustache, -0.25); g.lineWidth = 3; for (let k = -5; k <= 5; k++) { g.beginPath(); g.moveTo(cx + k * 9 * ms, my - 30 * ms + 4); g.lineTo(cx + k * 10 * ms, my - 12); g.stroke(); } } }
+    if (E.soot) { g.fillStyle = 'rgba(40,30,28,0.55)'; for (const [x, y, rx2, ry2] of [[-70, 150, 40, 18], [60, 120, 30, 14], [90, 300, 36, 20], [-40, 380, 50, 16], [10, 60, 26, 12]]) { g.beginPath(); g.ellipse(cx + x, y, rx2, ry2, 0.3, 0, Math.PI * 2); g.fill(); } }
     switch (m) {
       case 'soft':
         if (F) { g.fillStyle = lip; g.globalAlpha = 0.75; g.beginPath(); g.ellipse(cx, my + 9, mw * 0.32, 6, 0, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1; }
@@ -282,6 +291,12 @@
       case 'frown': line(() => { g.moveTo(x0, my + 4); g.quadraticCurveTo(cx, my + 2 * c, x1, my + 4); }); break;
       case 'cry': fill(() => { g.moveTo(x0, my + 10); g.quadraticCurveTo(cx, my - 16, x1, my + 10); g.quadraticCurveTo(cx, my + 22, x0, my + 10); }); break;
       case 'talk': fill(() => g.ellipse(cx, my + 5, mw * 0.36, 11, 0, 0, Math.PI * 2), my + 12); break;
+      case 'grin': {   // a wide open grin: dark mouth, a row of upper teeth (with a gap in the middle if st.gapTooth)
+        const sh = () => { g.moveTo(x0 - 4, my - 8); g.quadraticCurveTo(cx, my - 2, x1 + 4, my - 8); g.quadraticCurveTo(cx, my + 34, x0 - 4, my - 8); };
+        g.fillStyle = '#3a1416'; g.beginPath(); sh(); g.fill(); g.save(); g.beginPath(); sh(); g.clip();
+        g.fillStyle = '#fbf7f0'; g.fillRect(x0 - 6, my - 12, mw + 12, 14); if (st.gapTooth) { g.fillStyle = '#3a1416'; g.fillRect(cx - 4, my - 12, 8, 15); }
+        g.fillStyle = '#d46a6a'; g.beginPath(); g.ellipse(cx, my + 20, mw * 0.25, 7, 0, 0, Math.PI * 2); g.fill(); g.restore();
+        g.strokeStyle = ink; g.lineWidth = 4.5; g.beginPath(); sh(); g.stroke(); break; }
       default: line(() => { g.moveTo(x0, my); g.quadraticCurveTo(cx, my + 2 * c, x1, my); });
     }
   }

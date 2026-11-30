@@ -80,7 +80,7 @@
   const FINAL_FS = `
   uniform sampler2D tColor; uniform sampler2D tBloom1; uniform sampler2D tBloom2; uniform vec2 res;
   uniform float bloom; uniform float grade; uniform float ca; uniform float zoom; uniform vec2 zoomC; uniform float whip;
-  uniform float glitch; uniform float vignette; uniform float grain; uniform float t; uniform float lift; uniform float mono; uniform float gamma; uniform float redLum;
+  uniform float glitch; uniform float vignette; uniform float grain; uniform float t; uniform float lift; uniform float mono; uniform float sepia; uniform float gamma; uniform float redLum;
   varying vec2 vUv;
   float h1(float n){ return fract(sin(n) * 43758.5453); }
   float h2(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
@@ -131,6 +131,10 @@
       vec3 gm = mix(vec3(0.0), vec3(0.26, 0.28, 0.31), smoothstep(0.0, 0.55, lm)); gm = mix(gm, vec3(0.72, 0.74, 0.78), smoothstep(0.55, 1.25, lm));
       cr = mix(cr, gm, mono);
     }
+    if (sepia > 0.0) {   // LAVA HOUR flashback: a faded old photo (warm brown, lifted blacks, soft contrast)
+      float ls = dot(c, vec3(0.299, 0.587, 0.114)); vec3 sp = vec3(ls * 1.05 + 0.08, ls * 0.9 + 0.05, ls * 0.66 + 0.03); sp = mix(vec3(0.5, 0.42, 0.32), sp, 0.72);
+      cr = mix(cr, sp, sepia);
+    }
     c = cr;
     if (glitch > 0.0) {
       float tick = floor(t * 24.0);
@@ -157,7 +161,7 @@
     const gaussM = mat(GAUSS_FS, { tColor: { value: null }, dir: { value: new THREE.Vector2() } });
     const finalM = mat(FINAL_FS, { tColor: { value: null }, tBloom1: { value: null }, tBloom2: { value: null }, res: { value: new THREE.Vector2() },
       bloom: { value: 0 }, grade: { value: 1 }, ca: { value: 0 }, zoom: { value: 0 }, zoomC: { value: new THREE.Vector2(0.5, 0.5) }, whip: { value: 0 },
-      glitch: { value: 0 }, vignette: { value: 0.55 }, grain: { value: 0.12 }, t: { value: 0 }, lift: { value: 0 }, mono: { value: 0 }, gamma: { value: 1.55 }, redLum: { value: 0 } });
+      glitch: { value: 0 }, vignette: { value: 0.55 }, grain: { value: 0.12 }, t: { value: 0 }, lift: { value: 0 }, mono: { value: 0 }, sepia: { value: 0 }, gamma: { value: 1.55 }, redLum: { value: 0 } });
     const depthOverride = new THREE.MeshBasicMaterial({ colorWrite: false });
 
     let W = 0, H = 0, colorTex, depthRT, blurRT, b1a, b1b, b2a, b2b;
@@ -232,7 +236,7 @@
         f.tColor.value = base; f.tBloom1.value = b1a.texture; f.tBloom2.value = b2a.texture; f.res.value.set(W, H);
         f.bloom.value = bloom; f.grade.value = fx.grade ?? 1; f.ca.value = fx.ca || 0; f.zoom.value = fx.zoom || 0;
         f.zoomC.value.set(...(fx.zoomCenter || [0.5, 0.5])); f.whip.value = fx.whip || 0; f.glitch.value = fx.glitch || 0;
-        f.vignette.value = fx.vignette ?? 0.55; f.grain.value = fx.grain ?? 0.12; f.t.value = fx.t || 0; f.lift.value = fx.lift || 0; f.mono.value = fx.mono || 0; f.gamma.value = fx.gamma || 1.55; f.redLum.value = fx.redLum || 0;
+        f.vignette.value = fx.vignette ?? 0.55; f.grain.value = fx.grain ?? 0.12; f.t.value = fx.t || 0; f.lift.value = fx.lift || 0; f.mono.value = fx.mono || 0; f.sepia.value = fx.sepia || 0; f.gamma.value = fx.gamma || 1.55; f.redLum.value = fx.redLum || 0;
         pass(finalM, null);
         renderer.autoClear = auto;
       },

@@ -1,0 +1,2796 @@
+{
+ "video": "lava",
+ "voice": "Adam (sped up 1.3x)",
+ "tempo": 1.3,
+ "lines": [
+  {
+   "at": 0.5,
+   "who": "narrator",
+   "text": "In this town, for one hour every year, the floor is lava. For real.",
+   "raw": "audio/voice/lava/l01_7493b890e8.mp3",
+   "clip": "midnight-sea/build/lava/voice/l01_7493b890e8_r1.3_p0.5.wav",
+   "start": 0.5,
+   "end": 3.662,
+   "words": [
+    {
+     "w": "In",
+     "start": 0.5,
+     "end": 0.607
+    },
+    {
+     "w": "this",
+     "start": 0.652,
+     "end": 0.768
+    },
+    {
+     "w": "town,",
+     "start": 0.822,
+     "end": 1.054
+    },
+    {
+     "w": "for",
+     "start": 1.098,
+     "end": 1.197
+    },
+    {
+     "w": "one",
+     "start": 1.25,
+     "end": 1.384
+    },
+    {
+     "w": "hour",
+     "start": 1.42,
+     "end": 1.652
+    },
+    {
+     "w": "every",
+     "start": 1.705,
+     "end": 1.893
+    },
+    {
+     "w": "year,",
+     "start": 1.929,
+     "end": 2.098
+    },
+    {
+     "w": "the",
+     "start": 2.152,
+     "end": 2.215
+    },
+    {
+     "w": "floor",
+     "start": 2.242,
+     "end": 2.465
+    },
+    {
+     "w": "is",
+     "start": 2.509,
+     "end": 2.563
+    },
+    {
+     "w": "lava.",
+     "start": 2.625,
+     "end": 2.92
+    },
+    {
+     "w": "For",
+     "start": 3.108,
+     "end": 3.233
+    },
+    {
+     "w": "real.",
+     "start": 3.286,
+     "end": 3.555
+    }
+   ]
+  },
+  {
+   "at": 4.162,
+   "who": "narrator",
+   "text": "At noon, the siren on the old water tower goes off. Ten seconds later, every street, every lawn, every kitchen floor… turns to lava.",
+   "raw": "audio/voice/lava/l02_793f39730d.mp3",
+   "clip": "midnight-sea/build/lava/voice/l02_793f39730d_r1.3_p0.5.wav",
+   "start": 4.162,
+   "end": 10.967,
+   "words": [
+    {
+     "w": "At",
+     "start": 4.162,
+     "end": 4.287
+    },
+    {
+     "w": "noon,",
+     "start": 4.332,
+     "end": 4.582
+    },
+    {
+     "w": "the",
+     "start": 4.716,
+     "end": 4.796
+    },
+    {
+     "w": "siren",
+     "start": 4.84,
+     "end": 5.18
+    },
+    {
+     "w": "on",
+     "start": 5.225,
+     "end": 5.305
+    },
+    {
+     "w": "the",
+     "start": 5.341,
+     "end": 5.394
+    },
+    {
+     "w": "old",
+     "start": 5.448,
+     "end": 5.617
+    },
+    {
+     "w": "water",
+     "start": 5.671,
+     "end": 5.859
+    },
+    {
+     "w": "tower",
+     "start": 5.894,
+     "end": 6.1
+    },
+    {
+     "w": "goes",
+     "start": 6.144,
+     "end": 6.314
+    },
+    {
+     "w": "off.",
+     "start": 6.368,
+     "end": 6.609
+    },
+    {
+     "w": "Ten",
+     "start": 6.85,
+     "end": 7.02
+    },
+    {
+     "w": "seconds",
+     "start": 7.082,
+     "end": 7.333
+    },
+    {
+     "w": "later,",
+     "start": 7.377,
+     "end": 7.574
+    },
+    {
+     "w": "every",
+     "start": 7.645,
+     "end": 7.913
+    },
+    {
+     "w": "street,",
+     "start": 7.975,
+     "end": 8.252
+    },
+    {
+     "w": "every",
+     "start": 8.306,
+     "end": 8.547
+    },
+    {
+     "w": "lawn,",
+     "start": 8.6,
+     "end": 8.86
+    },
+    {
+     "w": "every",
+     "start": 8.914,
+     "end": 9.127
+    },
+    {
+     "w": "kitchen",
+     "start": 9.181,
+     "end": 9.422
+    },
+    {
+     "w": "floor…",
+     "start": 9.467,
+     "end": 9.753
+    },
+    {
+     "w": "turns",
+     "start": 10.074,
+     "end": 10.315
+    },
+    {
+     "w": "to",
+     "start": 10.36,
+     "end": 10.423
+    },
+    {
+     "w": "lava.",
+     "start": 10.503,
+     "end": 10.86
+    }
+   ]
+  },
+  {
+   "at": 11.467,
+   "who": "narrator",
+   "text": "Nobody knows what happens if you touch it. The only person who ever fell in was Mayor Pemberton, thirty years ago… right in the middle of his safety speech. Nobody's seen him since.",
+   "raw": "audio/voice/lava/l03_1736abb19e.mp3",
+   "clip": "midnight-sea/build/lava/voice/l03_1736abb19e_r1.3_p0.5.wav",
+   "start": 11.467,
+   "end": 19.659,
+   "words": [
+    {
+     "w": "Nobody",
+     "start": 11.467,
+     "end": 11.833
+    },
+    {
+     "w": "knows",
+     "start": 11.869,
+     "end": 12.065
+    },
+    {
+     "w": "what",
+     "start": 12.101,
+     "end": 12.244
+    },
+    {
+     "w": "happens",
+     "start": 12.289,
+     "end": 12.556
+    },
+    {
+     "w": "if",
+     "start": 12.592,
+     "end": 12.646
+    },
+    {
+     "w": "you",
+     "start": 12.691,
+     "end": 12.762
+    },
+    {
+     "w": "touch",
+     "start": 12.815,
+     "end": 12.994
+    },
+    {
+     "w": "it.",
+     "start": 13.039,
+     "end": 13.119
+    },
+    {
+     "w": "The",
+     "start": 13.369,
+     "end": 13.459
+    },
+    {
+     "w": "only",
+     "start": 13.512,
+     "end": 13.664
+    },
+    {
+     "w": "person",
+     "start": 13.709,
+     "end": 13.932
+    },
+    {
+     "w": "who",
+     "start": 13.95,
+     "end": 14.021
+    },
+    {
+     "w": "ever",
+     "start": 14.075,
+     "end": 14.2
+    },
+    {
+     "w": "fell",
+     "start": 14.253,
+     "end": 14.432
+    },
+    {
+     "w": "in",
+     "start": 14.485,
+     "end": 14.557
+    },
+    {
+     "w": "was",
+     "start": 14.602,
+     "end": 14.691
+    },
+    {
+     "w": "Mayor",
+     "start": 14.735,
+     "end": 14.923
+    },
+    {
+     "w": "Pemberton,",
+     "start": 14.977,
+     "end": 15.459
+    },
+    {
+     "w": "thirty",
+     "start": 15.531,
+     "end": 15.781
+    },
+    {
+     "w": "years",
+     "start": 15.834,
+     "end": 16.031
+    },
+    {
+     "w": "ago…",
+     "start": 16.058,
+     "end": 16.263
+    },
+    {
+     "w": "right",
+     "start": 16.648,
+     "end": 16.818
+    },
+    {
+     "w": "in",
+     "start": 16.845,
+     "end": 16.889
+    },
+    {
+     "w": "the",
+     "start": 16.925,
+     "end": 16.979
+    },
+    {
+     "w": "middle",
+     "start": 17.032,
+     "end": 17.237
+    },
+    {
+     "w": "of",
+     "start": 17.264,
+     "end": 17.318
+    },
+    {
+     "w": "his",
+     "start": 17.362,
+     "end": 17.442
+    },
+    {
+     "w": "safety",
+     "start": 17.479,
+     "end": 17.746
+    },
+    {
+     "w": "speech.",
+     "start": 17.791,
+     "end": 18.068
+    },
+    {
+     "w": "Nobody's",
+     "start": 18.452,
+     "end": 18.792
+    },
+    {
+     "w": "seen",
+     "start": 18.809,
+     "end": 18.979
+    },
+    {
+     "w": "him",
+     "start": 19.015,
+     "end": 19.113
+    },
+    {
+     "w": "since.",
+     "start": 19.167,
+     "end": 19.551
+    }
+   ]
+  },
+  {
+   "at": 20.159,
+   "who": "narrator",
+   "text": "So at noon, the whole town climbs. Roofs. Fences. Car tops. Anything off the ground.",
+   "raw": "audio/voice/lava/l04_3f171d2701.mp3",
+   "clip": "midnight-sea/build/lava/voice/l04_3f171d2701_r1.3_p0.5.wav",
+   "start": 20.159,
+   "end": 25.447,
+   "words": [
+    {
+     "w": "So",
+     "start": 20.159,
+     "end": 20.284
+    },
+    {
+     "w": "at",
+     "start": 20.337,
+     "end": 20.418
+    },
+    {
+     "w": "noon,",
+     "start": 20.471,
+     "end": 20.775
+    },
+    {
+     "w": "the",
+     "start": 20.981,
+     "end": 21.07
+    },
+    {
+     "w": "whole",
+     "start": 21.097,
+     "end": 21.293
+    },
+    {
+     "w": "town",
+     "start": 21.329,
+     "end": 21.597
+    },
+    {
+     "w": "climbs.",
+     "start": 21.651,
+     "end": 22.088
+    },
+    {
+     "w": "Roofs.",
+     "start": 22.374,
+     "end": 22.74
+    },
+    {
+     "w": "Fences.",
+     "start": 22.945,
+     "end": 23.365
+    },
+    {
+     "w": "Car",
+     "start": 23.58,
+     "end": 23.785
+    },
+    {
+     "w": "tops.",
+     "start": 23.838,
+     "end": 24.133
+    },
+    {
+     "w": "Anything",
+     "start": 24.294,
+     "end": 24.66
+    },
+    {
+     "w": "off",
+     "start": 24.714,
+     "end": 24.839
+    },
+    {
+     "w": "the",
+     "start": 24.874,
+     "end": 24.928
+    },
+    {
+     "w": "ground.",
+     "start": 24.964,
+     "end": 25.339
+    }
+   ]
+  },
+  {
+   "at": 26.047,
+   "who": "narrator",
+   "text": "This year, Juno was babysitting his little cousin, Tilly. Seven years old. Zero fear.",
+   "raw": "audio/voice/lava/l05_cd3c52e364.mp3",
+   "clip": "midnight-sea/build/lava/voice/l05_cd3c52e364_r1.3_p0.5.wav",
+   "start": 26.047,
+   "end": 30.522,
+   "words": [
+    {
+     "w": "This",
+     "start": 26.047,
+     "end": 26.208
+    },
+    {
+     "w": "year,",
+     "start": 26.262,
+     "end": 26.449
+    },
+    {
+     "w": "Juno",
+     "start": 26.636,
+     "end": 26.86
+    },
+    {
+     "w": "was",
+     "start": 26.895,
+     "end": 26.967
+    },
+    {
+     "w": "babysitting",
+     "start": 27.02,
+     "end": 27.449
+    },
+    {
+     "w": "his",
+     "start": 27.494,
+     "end": 27.565
+    },
+    {
+     "w": "little",
+     "start": 27.601,
+     "end": 27.753
+    },
+    {
+     "w": "cousin,",
+     "start": 27.779,
+     "end": 28.029
+    },
+    {
+     "w": "Tilly.",
+     "start": 28.092,
+     "end": 28.405
+    },
+    {
+     "w": "Seven",
+     "start": 28.726,
+     "end": 28.922
+    },
+    {
+     "w": "years",
+     "start": 28.959,
+     "end": 29.128
+    },
+    {
+     "w": "old.",
+     "start": 29.182,
+     "end": 29.468
+    },
+    {
+     "w": "Zero",
+     "start": 29.807,
+     "end": 30.102
+    },
+    {
+     "w": "fear.",
+     "start": 30.155,
+     "end": 30.414
+    }
+   ]
+  },
+  {
+   "at": 30.922,
+   "who": "narrator",
+   "text": "All week, Juno kept saying, \"Hey, Nara… do you want to…\" and then never finishing.",
+   "raw": "audio/voice/lava/l06_fb7aa8bd3c.mp3",
+   "clip": "midnight-sea/build/lava/voice/l06_fb7aa8bd3c_r1.3_p0.5.wav",
+   "start": 30.922,
+   "end": 34.87,
+   "words": [
+    {
+     "w": "All",
+     "start": 30.922,
+     "end": 31.083
+    },
+    {
+     "w": "week,",
+     "start": 31.137,
+     "end": 31.288
+    },
+    {
+     "w": "Juno",
+     "start": 31.333,
+     "end": 31.538
+    },
+    {
+     "w": "kept",
+     "start": 31.592,
+     "end": 31.761
+    },
+    {
+     "w": "saying,",
+     "start": 31.806,
+     "end": 32.092
+    },
+    {
+     "w": "\"Hey,",
+     "start": 32.28,
+     "end": 32.404
+    },
+    {
+     "w": "Nara…",
+     "start": 32.458,
+     "end": 32.726
+    },
+    {
+     "w": "do",
+     "start": 33.074,
+     "end": 33.137
+    },
+    {
+     "w": "you",
+     "start": 33.164,
+     "end": 33.226
+    },
+    {
+     "w": "want",
+     "start": 33.253,
+     "end": 33.36
+    },
+    {
+     "w": "to…\"",
+     "start": 33.387,
+     "end": 33.485
+    },
+    {
+     "w": "and",
+     "start": 33.87,
+     "end": 33.968
+    },
+    {
+     "w": "then",
+     "start": 34.004,
+     "end": 34.12
+    },
+    {
+     "w": "never",
+     "start": 34.174,
+     "end": 34.334
+    },
+    {
+     "w": "finishing.",
+     "start": 34.387,
+     "end": 34.763
+    }
+   ]
+  },
+  {
+   "at": 35.37,
+   "who": "narrator",
+   "text": "That morning, Tilly asked me, \"Do you like my cousin?\" I pretended I didn't hear her.",
+   "raw": "audio/voice/lava/l07_885788ce0d.mp3",
+   "clip": "midnight-sea/build/lava/voice/l07_885788ce0d_r1.3_p0.5.wav",
+   "start": 35.37,
+   "end": 38.988,
+   "words": [
+    {
+     "w": "That",
+     "start": 35.37,
+     "end": 35.54
+    },
+    {
+     "w": "morning,",
+     "start": 35.585,
+     "end": 35.825
+    },
+    {
+     "w": "Tilly",
+     "start": 35.888,
+     "end": 36.12
+    },
+    {
+     "w": "asked",
+     "start": 36.174,
+     "end": 36.362
+    },
+    {
+     "w": "me,",
+     "start": 36.397,
+     "end": 36.558
+    },
+    {
+     "w": "\"Do",
+     "start": 36.808,
+     "end": 36.888
+    },
+    {
+     "w": "you",
+     "start": 36.906,
+     "end": 36.96
+    },
+    {
+     "w": "like",
+     "start": 37.005,
+     "end": 37.138
+    },
+    {
+     "w": "my",
+     "start": 37.165,
+     "end": 37.255
+    },
+    {
+     "w": "cousin?\"",
+     "start": 37.299,
+     "end": 37.567
+    },
+    {
+     "w": "I",
+     "start": 37.888,
+     "end": 37.915
+    },
+    {
+     "w": "pretended",
+     "start": 37.969,
+     "end": 38.272
+    },
+    {
+     "w": "I",
+     "start": 38.317,
+     "end": 38.335
+    },
+    {
+     "w": "didn't",
+     "start": 38.388,
+     "end": 38.558
+    },
+    {
+     "w": "hear",
+     "start": 38.594,
+     "end": 38.737
+    },
+    {
+     "w": "her.",
+     "start": 38.782,
+     "end": 38.88
+    }
+   ]
+  },
+  {
+   "at": 39.588,
+   "who": "narrator",
+   "text": "At eleven fifty-nine, we were up on my roof. Then Juno turned around. \"Where's Tilly?\"",
+   "raw": "audio/voice/lava/l08_df489dd49a.mp3",
+   "clip": "midnight-sea/build/lava/voice/l08_df489dd49a_r1.3_p0.5.wav",
+   "start": 39.588,
+   "end": 43.983,
+   "words": [
+    {
+     "w": "At",
+     "start": 39.588,
+     "end": 39.695
+    },
+    {
+     "w": "eleven",
+     "start": 39.731,
+     "end": 39.954
+    },
+    {
+     "w": "fifty-nine,",
+     "start": 39.999,
+     "end": 40.526
+    },
+    {
+     "w": "we",
+     "start": 40.57,
+     "end": 40.66
+    },
+    {
+     "w": "were",
+     "start": 40.704,
+     "end": 40.83
+    },
+    {
+     "w": "up",
+     "start": 40.874,
+     "end": 40.981
+    },
+    {
+     "w": "on",
+     "start": 41.035,
+     "end": 41.106
+    },
+    {
+     "w": "my",
+     "start": 41.16,
+     "end": 41.258
+    },
+    {
+     "w": "roof.",
+     "start": 41.312,
+     "end": 41.535
+    },
+    {
+     "w": "Then",
+     "start": 41.812,
+     "end": 41.981
+    },
+    {
+     "w": "Juno",
+     "start": 42.035,
+     "end": 42.276
+    },
+    {
+     "w": "turned",
+     "start": 42.33,
+     "end": 42.544
+    },
+    {
+     "w": "around.",
+     "start": 42.571,
+     "end": 42.99
+    },
+    {
+     "w": "\"Where's",
+     "start": 43.375,
+     "end": 43.59
+    },
+    {
+     "w": "Tilly?\"",
+     "start": 43.625,
+     "end": 43.875
+    }
+   ]
+  },
+  {
+   "at": 44.483,
+   "who": "narrator",
+   "text": "The siren went off.",
+   "raw": "audio/voice/lava/l09_4e257194ea.mp3",
+   "clip": "midnight-sea/build/lava/voice/l09_4e257194ea_r1.3_p0.5.wav",
+   "start": 44.483,
+   "end": 45.484,
+   "words": [
+    {
+     "w": "The",
+     "start": 44.483,
+     "end": 44.599
+    },
+    {
+     "w": "siren",
+     "start": 44.644,
+     "end": 44.983
+    },
+    {
+     "w": "went",
+     "start": 45.028,
+     "end": 45.161
+    },
+    {
+     "w": "off.",
+     "start": 45.206,
+     "end": 45.376
+    }
+   ]
+  },
+  {
+   "at": 45.884,
+   "who": "narrator",
+   "text": "The street below us cracked… and turned bright orange.",
+   "raw": "audio/voice/lava/l10_199efe610e.mp3",
+   "clip": "midnight-sea/build/lava/voice/l10_199efe610e_r1.3_p0.5.wav",
+   "start": 45.884,
+   "end": 48.599,
+   "words": [
+    {
+     "w": "The",
+     "start": 45.884,
+     "end": 45.991
+    },
+    {
+     "w": "street",
+     "start": 46.027,
+     "end": 46.232
+    },
+    {
+     "w": "below",
+     "start": 46.268,
+     "end": 46.491
+    },
+    {
+     "w": "us",
+     "start": 46.554,
+     "end": 46.661
+    },
+    {
+     "w": "cracked…",
+     "start": 46.715,
+     "end": 47.116
+    },
+    {
+     "w": "and",
+     "start": 47.456,
+     "end": 47.563
+    },
+    {
+     "w": "turned",
+     "start": 47.608,
+     "end": 47.849
+    },
+    {
+     "w": "bright",
+     "start": 47.885,
+     "end": 48.099
+    },
+    {
+     "w": "orange.",
+     "start": 48.135,
+     "end": 48.492
+    }
+   ]
+  },
+  {
+   "at": 49.099,
+   "who": "narrator",
+   "text": "Juno's walkie-talkie crackled. \"Cousin Juno? I'm at the park. It's getting lower!\"",
+   "raw": "audio/voice/lava/l11_e78a4f5098.mp3",
+   "clip": "midnight-sea/build/lava/voice/l11_e78a4f5098_r1.3_p0.5.wav",
+   "start": 49.099,
+   "end": 52.314,
+   "words": [
+    {
+     "w": "Juno's",
+     "start": 49.099,
+     "end": 49.421
+    },
+    {
+     "w": "walkie-talkie",
+     "start": 49.465,
+     "end": 49.938
+    },
+    {
+     "w": "crackled.",
+     "start": 49.983,
+     "end": 50.376
+    },
+    {
+     "w": "\"Cousin",
+     "start": 50.581,
+     "end": 50.805
+    },
+    {
+     "w": "Juno?",
+     "start": 50.841,
+     "end": 51.028
+    },
+    {
+     "w": "I'm",
+     "start": 51.073,
+     "end": 51.18
+    },
+    {
+     "w": "at",
+     "start": 51.216,
+     "end": 51.278
+    },
+    {
+     "w": "the",
+     "start": 51.305,
+     "end": 51.358
+    },
+    {
+     "w": "park.",
+     "start": 51.385,
+     "end": 51.564
+    },
+    {
+     "w": "It's",
+     "start": 51.6,
+     "end": 51.707
+    },
+    {
+     "w": "getting",
+     "start": 51.734,
+     "end": 51.912
+    },
+    {
+     "w": "lower!\"",
+     "start": 51.957,
+     "end": 52.207
+    }
+   ]
+  },
+  {
+   "at": 52.714,
+   "who": "narrator",
+   "text": "Through my binoculars, I found her. Across town. Going up and down… like whatever she was on was sinking.",
+   "raw": "audio/voice/lava/l12_7c7145dc93.mp3",
+   "clip": "midnight-sea/build/lava/voice/l12_7c7145dc93_r1.3_p0.5.wav",
+   "start": 52.714,
+   "end": 58.36,
+   "words": [
+    {
+     "w": "Through",
+     "start": 52.714,
+     "end": 52.946
+    },
+    {
+     "w": "my",
+     "start": 52.982,
+     "end": 53.053
+    },
+    {
+     "w": "binoculars,",
+     "start": 53.098,
+     "end": 53.553
+    },
+    {
+     "w": "I",
+     "start": 53.598,
+     "end": 53.616
+    },
+    {
+     "w": "found",
+     "start": 53.696,
+     "end": 53.938
+    },
+    {
+     "w": "her.",
+     "start": 53.982,
+     "end": 54.099
+    },
+    {
+     "w": "Across",
+     "start": 54.482,
+     "end": 54.849
+    },
+    {
+     "w": "town.",
+     "start": 54.893,
+     "end": 55.268
+    },
+    {
+     "w": "Going",
+     "start": 55.652,
+     "end": 55.858
+    },
+    {
+     "w": "up",
+     "start": 55.902,
+     "end": 55.983
+    },
+    {
+     "w": "and",
+     "start": 56.019,
+     "end": 56.082
+    },
+    {
+     "w": "down…",
+     "start": 56.135,
+     "end": 56.412
+    },
+    {
+     "w": "like",
+     "start": 56.796,
+     "end": 56.939
+    },
+    {
+     "w": "whatever",
+     "start": 56.966,
+     "end": 57.234
+    },
+    {
+     "w": "she",
+     "start": 57.27,
+     "end": 57.359
+    },
+    {
+     "w": "was",
+     "start": 57.412,
+     "end": 57.502
+    },
+    {
+     "w": "on",
+     "start": 57.556,
+     "end": 57.707
+    },
+    {
+     "w": "was",
+     "start": 57.761,
+     "end": 57.868
+    },
+    {
+     "w": "sinking.",
+     "start": 57.912,
+     "end": 58.252
+    }
+   ]
+  },
+  {
+   "at": 58.76,
+   "who": "narrator",
+   "text": "Nine blocks. Fifty-eight minutes.",
+   "raw": "audio/voice/lava/l13_68da1047a9.mp3",
+   "clip": "midnight-sea/build/lava/voice/l13_68da1047a9_r1.3_p0.5.wav",
+   "start": 58.76,
+   "end": 60.779,
+   "words": [
+    {
+     "w": "Nine",
+     "start": 58.76,
+     "end": 59.108
+    },
+    {
+     "w": "blocks.",
+     "start": 59.153,
+     "end": 59.528
+    },
+    {
+     "w": "Fifty-eight",
+     "start": 59.912,
+     "end": 60.341
+    },
+    {
+     "w": "minutes.",
+     "start": 60.377,
+     "end": 60.672
+    }
+   ]
+  },
+  {
+   "at": 61.279,
+   "who": "narrator",
+   "text": "Juno is scared of heights. And lava. Mostly lava.",
+   "raw": "audio/voice/lava/l14_38659f7167.mp3",
+   "clip": "midnight-sea/build/lava/voice/l14_38659f7167_r1.3_p0.5.wav",
+   "start": 61.279,
+   "end": 64.193,
+   "words": [
+    {
+     "w": "Juno",
+     "start": 61.279,
+     "end": 61.511
+    },
+    {
+     "w": "is",
+     "start": 61.565,
+     "end": 61.61
+    },
+    {
+     "w": "scared",
+     "start": 61.627,
+     "end": 61.851
+    },
+    {
+     "w": "of",
+     "start": 61.868,
+     "end": 61.904
+    },
+    {
+     "w": "heights.",
+     "start": 61.949,
+     "end": 62.226
+    },
+    {
+     "w": "And",
+     "start": 62.611,
+     "end": 62.744
+    },
+    {
+     "w": "lava.",
+     "start": 62.798,
+     "end": 63.048
+    },
+    {
+     "w": "Mostly",
+     "start": 63.433,
+     "end": 63.719
+    },
+    {
+     "w": "lava.",
+     "start": 63.772,
+     "end": 64.085
+    }
+   ]
+  },
+  {
+   "at": 64.593,
+   "who": "narrator",
+   "text": "\"Hold my hand,\" I said. \"And don't look down.\"",
+   "raw": "audio/voice/lava/l15_86c65d2ecc.mp3",
+   "clip": "midnight-sea/build/lava/voice/l15_86c65d2ecc_r1.3_p0.5.wav",
+   "start": 64.593,
+   "end": 67.251,
+   "words": [
+    {
+     "w": "\"Hold",
+     "start": 64.624,
+     "end": 64.811
+    },
+    {
+     "w": "my",
+     "start": 64.856,
+     "end": 64.954
+    },
+    {
+     "w": "hand,\"",
+     "start": 65.008,
+     "end": 65.302
+    },
+    {
+     "w": "I",
+     "start": 65.508,
+     "end": 65.544
+    },
+    {
+     "w": "said.",
+     "start": 65.624,
+     "end": 65.91
+    },
+    {
+     "w": "\"And",
+     "start": 66.295,
+     "end": 66.42
+    },
+    {
+     "w": "don't",
+     "start": 66.473,
+     "end": 66.625
+    },
+    {
+     "w": "look",
+     "start": 66.661,
+     "end": 66.795
+    },
+    {
+     "w": "down.\"",
+     "start": 66.848,
+     "end": 67.143
+    }
+   ]
+  },
+  {
+   "at": 67.651,
+   "who": "narrator",
+   "text": "My roof. The neighbour's shed. The bakery awning. The roof of a stopped school bus.",
+   "raw": "audio/voice/lava/l16_a500cbd0da.mp3",
+   "clip": "midnight-sea/build/lava/voice/l16_a500cbd0da_r1.3_p0.5.wav",
+   "start": 67.651,
+   "end": 71.643,
+   "words": [
+    {
+     "w": "My",
+     "start": 67.651,
+     "end": 67.803
+    },
+    {
+     "w": "roof.",
+     "start": 67.866,
+     "end": 68.106
+    },
+    {
+     "w": "The",
+     "start": 68.321,
+     "end": 68.41
+    },
+    {
+     "w": "neighbour's",
+     "start": 68.464,
+     "end": 68.749
+    },
+    {
+     "w": "shed.",
+     "start": 68.776,
+     "end": 69.071
+    },
+    {
+     "w": "The",
+     "start": 69.276,
+     "end": 69.366
+    },
+    {
+     "w": "bakery",
+     "start": 69.41,
+     "end": 69.705
+    },
+    {
+     "w": "awning.",
+     "start": 69.759,
+     "end": 70.009
+    },
+    {
+     "w": "The",
+     "start": 70.169,
+     "end": 70.259
+    },
+    {
+     "w": "roof",
+     "start": 70.313,
+     "end": 70.491
+    },
+    {
+     "w": "of",
+     "start": 70.545,
+     "end": 70.589
+    },
+    {
+     "w": "a",
+     "start": 70.634,
+     "end": 70.652
+    },
+    {
+     "w": "stopped",
+     "start": 70.696,
+     "end": 70.964
+    },
+    {
+     "w": "school",
+     "start": 71,
+     "end": 71.241
+    },
+    {
+     "w": "bus.",
+     "start": 71.286,
+     "end": 71.536
+    }
+   ]
+  },
+  {
+   "at": 72.043,
+   "who": "narrator",
+   "text": "The walkie crackled again. \"Go left! Over the clock tower! Hurry!\"",
+   "raw": "audio/voice/lava/l17_82e3b96abd.mp3",
+   "clip": "midnight-sea/build/lava/voice/l17_82e3b96abd_r1.3_p0.5.wav",
+   "start": 72.043,
+   "end": 75.036,
+   "words": [
+    {
+     "w": "The",
+     "start": 72.043,
+     "end": 72.159
+    },
+    {
+     "w": "walkie",
+     "start": 72.195,
+     "end": 72.445
+    },
+    {
+     "w": "crackled",
+     "start": 72.481,
+     "end": 72.766
+    },
+    {
+     "w": "again.",
+     "start": 72.793,
+     "end": 73.07
+    },
+    {
+     "w": "\"Go",
+     "start": 73.455,
+     "end": 73.561
+    },
+    {
+     "w": "left!",
+     "start": 73.625,
+     "end": 73.803
+    },
+    {
+     "w": "Over",
+     "start": 73.901,
+     "end": 74.044
+    },
+    {
+     "w": "the",
+     "start": 74.071,
+     "end": 74.125
+    },
+    {
+     "w": "clock",
+     "start": 74.151,
+     "end": 74.321
+    },
+    {
+     "w": "tower!",
+     "start": 74.357,
+     "end": 74.58
+    },
+    {
+     "w": "Hurry!\"",
+     "start": 74.642,
+     "end": 74.928
+    }
+   ]
+  },
+  {
+   "at": 75.336,
+   "who": "narrator",
+   "text": "Left was the long way. But she sounded so scared.",
+   "raw": "audio/voice/lava/l18_2394f07570.mp3",
+   "clip": "midnight-sea/build/lava/voice/l18_2394f07570_r1.3_p0.5.wav",
+   "start": 75.336,
+   "end": 78.364,
+   "words": [
+    {
+     "w": "Left",
+     "start": 75.336,
+     "end": 75.702
+    },
+    {
+     "w": "was",
+     "start": 75.934,
+     "end": 76.059
+    },
+    {
+     "w": "the",
+     "start": 76.095,
+     "end": 76.149
+    },
+    {
+     "w": "long",
+     "start": 76.194,
+     "end": 76.417
+    },
+    {
+     "w": "way.",
+     "start": 76.47,
+     "end": 76.684
+    },
+    {
+     "w": "But",
+     "start": 76.997,
+     "end": 77.122
+    },
+    {
+     "w": "she",
+     "start": 77.149,
+     "end": 77.238
+    },
+    {
+     "w": "sounded",
+     "start": 77.301,
+     "end": 77.622
+    },
+    {
+     "w": "so",
+     "start": 77.667,
+     "end": 77.792
+    },
+    {
+     "w": "scared.",
+     "start": 77.845,
+     "end": 78.256
+    }
+   ]
+  },
+  {
+   "at": 78.764,
+   "who": "narrator",
+   "text": "We crawled across a washing line. Swung down from the clock tower on the flag rope. Juno lost a shoe. It went… fsss.",
+   "raw": "audio/voice/lava/l19_a3e8301738.mp3",
+   "clip": "midnight-sea/build/lava/voice/l19_a3e8301738_r1.3_p0.5.wav",
+   "start": 78.764,
+   "end": 84.615,
+   "words": [
+    {
+     "w": "We",
+     "start": 78.764,
+     "end": 78.88
+    },
+    {
+     "w": "crawled",
+     "start": 78.916,
+     "end": 79.139
+    },
+    {
+     "w": "across",
+     "start": 79.157,
+     "end": 79.407
+    },
+    {
+     "w": "a",
+     "start": 79.434,
+     "end": 79.452
+    },
+    {
+     "w": "washing",
+     "start": 79.506,
+     "end": 79.773
+    },
+    {
+     "w": "line.",
+     "start": 79.827,
+     "end": 80.103
+    },
+    {
+     "w": "Swung",
+     "start": 80.345,
+     "end": 80.586
+    },
+    {
+     "w": "down",
+     "start": 80.639,
+     "end": 80.872
+    },
+    {
+     "w": "from",
+     "start": 80.916,
+     "end": 81.023
+    },
+    {
+     "w": "the",
+     "start": 81.059,
+     "end": 81.112
+    },
+    {
+     "w": "clock",
+     "start": 81.131,
+     "end": 81.309
+    },
+    {
+     "w": "tower",
+     "start": 81.354,
+     "end": 81.532
+    },
+    {
+     "w": "on",
+     "start": 81.577,
+     "end": 81.631
+    },
+    {
+     "w": "the",
+     "start": 81.658,
+     "end": 81.711
+    },
+    {
+     "w": "flag",
+     "start": 81.738,
+     "end": 81.943
+    },
+    {
+     "w": "rope.",
+     "start": 81.988,
+     "end": 82.202
+    },
+    {
+     "w": "Juno",
+     "start": 82.346,
+     "end": 82.604
+    },
+    {
+     "w": "lost",
+     "start": 82.658,
+     "end": 82.854
+    },
+    {
+     "w": "a",
+     "start": 82.899,
+     "end": 82.917
+    },
+    {
+     "w": "shoe.",
+     "start": 82.952,
+     "end": 83.202
+    },
+    {
+     "w": "It",
+     "start": 83.292,
+     "end": 83.39
+    },
+    {
+     "w": "went…",
+     "start": 83.426,
+     "end": 83.622
+    },
+    {
+     "w": "fsss.",
+     "start": 84.007,
+     "end": 84.507
+    }
+   ]
+  },
+  {
+   "at": 85.015,
+   "who": "narrator",
+   "text": "We landed on the ice cream truck so hard, its music started playing.",
+   "raw": "audio/voice/lava/l20_888bbba23d.mp3",
+   "clip": "midnight-sea/build/lava/voice/l20_888bbba23d_r1.3_p0.5.wav",
+   "start": 85.015,
+   "end": 88.257,
+   "words": [
+    {
+     "w": "We",
+     "start": 85.015,
+     "end": 85.122
+    },
+    {
+     "w": "landed",
+     "start": 85.176,
+     "end": 85.408
+    },
+    {
+     "w": "on",
+     "start": 85.453,
+     "end": 85.524
+    },
+    {
+     "w": "the",
+     "start": 85.551,
+     "end": 85.613
+    },
+    {
+     "w": "ice",
+     "start": 85.667,
+     "end": 85.792
+    },
+    {
+     "w": "cream",
+     "start": 85.819,
+     "end": 86.007
+    },
+    {
+     "w": "truck",
+     "start": 86.051,
+     "end": 86.239
+    },
+    {
+     "w": "so",
+     "start": 86.292,
+     "end": 86.417
+    },
+    {
+     "w": "hard,",
+     "start": 86.48,
+     "end": 86.819
+    },
+    {
+     "w": "its",
+     "start": 86.971,
+     "end": 87.096
+    },
+    {
+     "w": "music",
+     "start": 87.15,
+     "end": 87.427
+    },
+    {
+     "w": "started",
+     "start": 87.48,
+     "end": 87.757
+    },
+    {
+     "w": "playing.",
+     "start": 87.793,
+     "end": 88.15
+    }
+   ]
+  },
+  {
+   "at": 88.757,
+   "who": "narrator",
+   "text": "One gap left. The whole main road, glowing, between the last roof and the park.",
+   "raw": "audio/voice/lava/l21_7d99c5a85f.mp3",
+   "clip": "midnight-sea/build/lava/voice/l21_7d99c5a85f_r1.3_p0.5.wav",
+   "start": 88.757,
+   "end": 92.553,
+   "words": [
+    {
+     "w": "One",
+     "start": 88.757,
+     "end": 88.9
+    },
+    {
+     "w": "gap",
+     "start": 88.935,
+     "end": 89.114
+    },
+    {
+     "w": "left.",
+     "start": 89.177,
+     "end": 89.427
+    },
+    {
+     "w": "The",
+     "start": 89.632,
+     "end": 89.73
+    },
+    {
+     "w": "whole",
+     "start": 89.766,
+     "end": 89.972
+    },
+    {
+     "w": "main",
+     "start": 90.007,
+     "end": 90.231
+    },
+    {
+     "w": "road,",
+     "start": 90.311,
+     "end": 90.605
+    },
+    {
+     "w": "glowing,",
+     "start": 90.669,
+     "end": 91.061
+    },
+    {
+     "w": "between",
+     "start": 91.115,
+     "end": 91.382
+    },
+    {
+     "w": "the",
+     "start": 91.419,
+     "end": 91.472
+    },
+    {
+     "w": "last",
+     "start": 91.516,
+     "end": 91.758
+    },
+    {
+     "w": "roof",
+     "start": 91.812,
+     "end": 91.981
+    },
+    {
+     "w": "and",
+     "start": 92.017,
+     "end": 92.089
+    },
+    {
+     "w": "the",
+     "start": 92.124,
+     "end": 92.178
+    },
+    {
+     "w": "park.",
+     "start": 92.204,
+     "end": 92.445
+    }
+   ]
+  },
+  {
+   "at": 92.953,
+   "who": "narrator",
+   "text": "This time, Juno grabbed my hand first. \"Together?\" We jumped.",
+   "raw": "audio/voice/lava/l22_f3dd81ade4.mp3",
+   "clip": "midnight-sea/build/lava/voice/l22_f3dd81ade4_r1.3_p0.5.wav",
+   "start": 92.953,
+   "end": 95.981,
+   "words": [
+    {
+     "w": "This",
+     "start": 92.953,
+     "end": 93.123
+    },
+    {
+     "w": "time,",
+     "start": 93.158,
+     "end": 93.319
+    },
+    {
+     "w": "Juno",
+     "start": 93.355,
+     "end": 93.542
+    },
+    {
+     "w": "grabbed",
+     "start": 93.587,
+     "end": 93.801
+    },
+    {
+     "w": "my",
+     "start": 93.828,
+     "end": 93.918
+    },
+    {
+     "w": "hand",
+     "start": 93.962,
+     "end": 94.123
+    },
+    {
+     "w": "first.",
+     "start": 94.177,
+     "end": 94.435
+    },
+    {
+     "w": "\"Together?\"",
+     "start": 94.677,
+     "end": 95.061
+    },
+    {
+     "w": "We",
+     "start": 95.445,
+     "end": 95.544
+    },
+    {
+     "w": "jumped.",
+     "start": 95.597,
+     "end": 95.874
+    }
+   ]
+  },
+  {
+   "at": 96.481,
+   "who": "narrator",
+   "text": "We landed on a giant trampoline. Safety net and all. Right next to Tilly.",
+   "raw": "audio/voice/lava/l23_e67c2f2dba.mp3",
+   "clip": "midnight-sea/build/lava/voice/l23_e67c2f2dba_r1.3_p0.5.wav",
+   "start": 96.481,
+   "end": 100.403,
+   "words": [
+    {
+     "w": "We",
+     "start": 96.481,
+     "end": 96.597
+    },
+    {
+     "w": "landed",
+     "start": 96.651,
+     "end": 96.892
+    },
+    {
+     "w": "on",
+     "start": 96.936,
+     "end": 96.999
+    },
+    {
+     "w": "a",
+     "start": 97.035,
+     "end": 97.062
+    },
+    {
+     "w": "giant",
+     "start": 97.115,
+     "end": 97.401
+    },
+    {
+     "w": "trampoline.",
+     "start": 97.428,
+     "end": 98.026
+    },
+    {
+     "w": "Safety",
+     "start": 98.303,
+     "end": 98.562
+    },
+    {
+     "w": "net",
+     "start": 98.606,
+     "end": 98.732
+    },
+    {
+     "w": "and",
+     "start": 98.759,
+     "end": 98.829
+    },
+    {
+     "w": "all.",
+     "start": 98.883,
+     "end": 99.071
+    },
+    {
+     "w": "Right",
+     "start": 99.456,
+     "end": 99.625
+    },
+    {
+     "w": "next",
+     "start": 99.679,
+     "end": 99.875
+    },
+    {
+     "w": "to",
+     "start": 99.919,
+     "end": 99.973
+    },
+    {
+     "w": "Tilly.",
+     "start": 100.027,
+     "end": 100.295
+    }
+   ]
+  },
+  {
+   "at": 100.803,
+   "who": "narrator",
+   "text": "She wasn't sinking. She was bouncing. With a juice box.",
+   "raw": "audio/voice/lava/l24_c6ecb25288.mp3",
+   "clip": "midnight-sea/build/lava/voice/l24_c6ecb25288_r1.3_p0.5.wav",
+   "start": 100.803,
+   "end": 103.644,
+   "words": [
+    {
+     "w": "She",
+     "start": 100.803,
+     "end": 100.928
+    },
+    {
+     "w": "wasn't",
+     "start": 100.973,
+     "end": 101.169
+    },
+    {
+     "w": "sinking.",
+     "start": 101.196,
+     "end": 101.481
+    },
+    {
+     "w": "She",
+     "start": 101.839,
+     "end": 101.928
+    },
+    {
+     "w": "was",
+     "start": 101.964,
+     "end": 102.035
+    },
+    {
+     "w": "bouncing.",
+     "start": 102.089,
+     "end": 102.473
+    },
+    {
+     "w": "With",
+     "start": 102.795,
+     "end": 102.928
+    },
+    {
+     "w": "a",
+     "start": 102.955,
+     "end": 102.973
+    },
+    {
+     "w": "juice",
+     "start": 103.018,
+     "end": 103.215
+    },
+    {
+     "w": "box.",
+     "start": 103.241,
+     "end": 103.536
+    }
+   ]
+  },
+  {
+   "at": 104.044,
+   "who": "narrator",
+   "text": "And she was holding up a cardboard sign: \"JUNO. JUST ASK HER ALREADY.\"",
+   "raw": "audio/voice/lava/l25_63bd48dc7b.mp3",
+   "clip": "midnight-sea/build/lava/voice/l25_63bd48dc7b_r1.3_p0.5.wav",
+   "start": 104.044,
+   "end": 107.421,
+   "words": [
+    {
+     "w": "And",
+     "start": 104.044,
+     "end": 104.16
+    },
+    {
+     "w": "she",
+     "start": 104.196,
+     "end": 104.276
+    },
+    {
+     "w": "was",
+     "start": 104.312,
+     "end": 104.392
+    },
+    {
+     "w": "holding",
+     "start": 104.428,
+     "end": 104.633
+    },
+    {
+     "w": "up",
+     "start": 104.669,
+     "end": 104.732
+    },
+    {
+     "w": "a",
+     "start": 104.767,
+     "end": 104.786
+    },
+    {
+     "w": "cardboard",
+     "start": 104.83,
+     "end": 105.268
+    },
+    {
+     "w": "sign:",
+     "start": 105.321,
+     "end": 105.66
+    },
+    {
+     "w": "\"JUNO.",
+     "start": 106.045,
+     "end": 106.331
+    },
+    {
+     "w": "JUST",
+     "start": 106.402,
+     "end": 106.572
+    },
+    {
+     "w": "ASK",
+     "start": 106.608,
+     "end": 106.795
+    },
+    {
+     "w": "HER",
+     "start": 106.813,
+     "end": 106.876
+    },
+    {
+     "w": "ALREADY.\"",
+     "start": 106.929,
+     "end": 107.313
+    }
+   ]
+  },
+  {
+   "at": 108.021,
+   "who": "narrator",
+   "text": "She'd planned all of it. The long way. The clock tower. All so he'd have to hold my hand.",
+   "raw": "audio/voice/lava/l26_92bcc2082a.mp3",
+   "clip": "midnight-sea/build/lava/voice/l26_92bcc2082a_r1.3_p0.5.wav",
+   "start": 108.021,
+   "end": 112.344,
+   "words": [
+    {
+     "w": "She'd",
+     "start": 108.021,
+     "end": 108.217
+    },
+    {
+     "w": "planned",
+     "start": 108.244,
+     "end": 108.503
+    },
+    {
+     "w": "all",
+     "start": 108.539,
+     "end": 108.682
+    },
+    {
+     "w": "of",
+     "start": 108.736,
+     "end": 108.771
+    },
+    {
+     "w": "it.",
+     "start": 108.807,
+     "end": 108.887
+    },
+    {
+     "w": "The",
+     "start": 109.173,
+     "end": 109.271
+    },
+    {
+     "w": "long",
+     "start": 109.325,
+     "end": 109.593
+    },
+    {
+     "w": "way.",
+     "start": 109.656,
+     "end": 109.869
+    },
+    {
+     "w": "The",
+     "start": 110.013,
+     "end": 110.093
+    },
+    {
+     "w": "clock",
+     "start": 110.138,
+     "end": 110.352
+    },
+    {
+     "w": "tower.",
+     "start": 110.406,
+     "end": 110.7
+    },
+    {
+     "w": "All",
+     "start": 110.861,
+     "end": 111.022
+    },
+    {
+     "w": "so",
+     "start": 111.066,
+     "end": 111.146
+    },
+    {
+     "w": "he'd",
+     "start": 111.192,
+     "end": 111.299
+    },
+    {
+     "w": "have",
+     "start": 111.326,
+     "end": 111.433
+    },
+    {
+     "w": "to",
+     "start": 111.45,
+     "end": 111.486
+    },
+    {
+     "w": "hold",
+     "start": 111.531,
+     "end": 111.683
+    },
+    {
+     "w": "my",
+     "start": 111.727,
+     "end": 111.826
+    },
+    {
+     "w": "hand.",
+     "start": 111.888,
+     "end": 112.236
+    }
+   ]
+  },
+  {
+   "at": 112.944,
+   "who": "narrator",
+   "text": "Juno went redder than the lava. \"Do you want to… go to the volcano fireworks with me tonight?\"",
+   "raw": "audio/voice/lava/l27_1f3ad6c616.mp3",
+   "clip": "midnight-sea/build/lava/voice/l27_1f3ad6c616_r1.3_p0.5.wav",
+   "start": 112.944,
+   "end": 117.456,
+   "words": [
+    {
+     "w": "Juno",
+     "start": 112.944,
+     "end": 113.221
+    },
+    {
+     "w": "went",
+     "start": 113.275,
+     "end": 113.426
+    },
+    {
+     "w": "redder",
+     "start": 113.506,
+     "end": 113.73
+    },
+    {
+     "w": "than",
+     "start": 113.775,
+     "end": 113.882
+    },
+    {
+     "w": "the",
+     "start": 113.917,
+     "end": 113.971
+    },
+    {
+     "w": "lava.",
+     "start": 114.016,
+     "end": 114.346
+    },
+    {
+     "w": "\"Do",
+     "start": 114.731,
+     "end": 114.82
+    },
+    {
+     "w": "you",
+     "start": 114.874,
+     "end": 114.927
+    },
+    {
+     "w": "want",
+     "start": 114.972,
+     "end": 115.106
+    },
+    {
+     "w": "to…",
+     "start": 115.142,
+     "end": 115.249
+    },
+    {
+     "w": "go",
+     "start": 115.633,
+     "end": 115.732
+    },
+    {
+     "w": "to",
+     "start": 115.767,
+     "end": 115.803
+    },
+    {
+     "w": "the",
+     "start": 115.839,
+     "end": 115.892
+    },
+    {
+     "w": "volcano",
+     "start": 115.928,
+     "end": 116.286
+    },
+    {
+     "w": "fireworks",
+     "start": 116.348,
+     "end": 116.741
+    },
+    {
+     "w": "with",
+     "start": 116.768,
+     "end": 116.866
+    },
+    {
+     "w": "me",
+     "start": 116.902,
+     "end": 116.991
+    },
+    {
+     "w": "tonight?\"",
+     "start": 117.026,
+     "end": 117.348
+    }
+   ]
+  },
+  {
+   "at": 118.056,
+   "who": "narrator",
+   "text": "The siren rang again. The lava faded back into grass. And I said yes. Obviously.",
+   "raw": "audio/voice/lava/l28_e4e615ee66.mp3",
+   "clip": "midnight-sea/build/lava/voice/l28_e4e615ee66_r1.3_p0.5.wav",
+   "start": 118.056,
+   "end": 123.246,
+   "words": [
+    {
+     "w": "The",
+     "start": 118.056,
+     "end": 118.172
+    },
+    {
+     "w": "siren",
+     "start": 118.208,
+     "end": 118.511
+    },
+    {
+     "w": "rang",
+     "start": 118.565,
+     "end": 118.824
+    },
+    {
+     "w": "again.",
+     "start": 118.878,
+     "end": 119.199
+    },
+    {
+     "w": "The",
+     "start": 119.584,
+     "end": 119.681
+    },
+    {
+     "w": "lava",
+     "start": 119.735,
+     "end": 119.958
+    },
+    {
+     "w": "faded",
+     "start": 120.021,
+     "end": 120.262
+    },
+    {
+     "w": "back",
+     "start": 120.307,
+     "end": 120.468
+    },
+    {
+     "w": "into",
+     "start": 120.512,
+     "end": 120.646
+    },
+    {
+     "w": "grass.",
+     "start": 120.7,
+     "end": 121.074
+    },
+    {
+     "w": "And",
+     "start": 121.459,
+     "end": 121.575
+    },
+    {
+     "w": "I",
+     "start": 121.629,
+     "end": 121.656
+    },
+    {
+     "w": "said",
+     "start": 121.736,
+     "end": 121.906
+    },
+    {
+     "w": "yes.",
+     "start": 121.951,
+     "end": 122.218
+    },
+    {
+     "w": "Obviously.",
+     "start": 122.603,
+     "end": 123.138
+    }
+   ]
+  },
+  {
+   "at": 124.146,
+   "who": "narrator",
+   "text": "That night, the whole town watched Mount Ember light up the sky. Like it does every year.",
+   "raw": "audio/voice/lava/l29_09f9884ad3.mp3",
+   "clip": "midnight-sea/build/lava/voice/l29_09f9884ad3_r1.3_p0.5.wav",
+   "start": 124.146,
+   "end": 128.228,
+   "words": [
+    {
+     "w": "That",
+     "start": 124.146,
+     "end": 124.334
+    },
+    {
+     "w": "night,",
+     "start": 124.387,
+     "end": 124.584
+    },
+    {
+     "w": "the",
+     "start": 124.619,
+     "end": 124.691
+    },
+    {
+     "w": "whole",
+     "start": 124.727,
+     "end": 124.932
+    },
+    {
+     "w": "town",
+     "start": 124.968,
+     "end": 125.271
+    },
+    {
+     "w": "watched",
+     "start": 125.325,
+     "end": 125.593
+    },
+    {
+     "w": "Mount",
+     "start": 125.646,
+     "end": 125.816
+    },
+    {
+     "w": "Ember",
+     "start": 125.87,
+     "end": 126.075
+    },
+    {
+     "w": "light",
+     "start": 126.128,
+     "end": 126.281
+    },
+    {
+     "w": "up",
+     "start": 126.308,
+     "end": 126.378
+    },
+    {
+     "w": "the",
+     "start": 126.414,
+     "end": 126.468
+    },
+    {
+     "w": "sky.",
+     "start": 126.504,
+     "end": 126.825
+    },
+    {
+     "w": "Like",
+     "start": 127.129,
+     "end": 127.29
+    },
+    {
+     "w": "it",
+     "start": 127.317,
+     "end": 127.37
+    },
+    {
+     "w": "does",
+     "start": 127.406,
+     "end": 127.584
+    },
+    {
+     "w": "every",
+     "start": 127.638,
+     "end": 127.825
+    },
+    {
+     "w": "year.",
+     "start": 127.87,
+     "end": 128.12
+    }
+   ]
+  },
+  {
+   "at": 128.728,
+   "who": "narrator",
+   "text": "Then something fell out of the sky and landed at our feet. Still smoking. A shoe. Juno's shoe.",
+   "raw": "audio/voice/lava/l30_28f86e260a.mp3",
+   "clip": "midnight-sea/build/lava/voice/l30_28f86e260a_r1.3_p0.5.wav",
+   "start": 128.728,
+   "end": 133.632,
+   "words": [
+    {
+     "w": "Then",
+     "start": 128.728,
+     "end": 128.906
+    },
+    {
+     "w": "something",
+     "start": 128.96,
+     "end": 129.183
+    },
+    {
+     "w": "fell",
+     "start": 129.228,
+     "end": 129.362
+    },
+    {
+     "w": "out",
+     "start": 129.398,
+     "end": 129.487
+    },
+    {
+     "w": "of",
+     "start": 129.514,
+     "end": 129.55
+    },
+    {
+     "w": "the",
+     "start": 129.576,
+     "end": 129.63
+    },
+    {
+     "w": "sky",
+     "start": 129.656,
+     "end": 129.943
+    },
+    {
+     "w": "and",
+     "start": 130.005,
+     "end": 130.148
+    },
+    {
+     "w": "landed",
+     "start": 130.202,
+     "end": 130.505
+    },
+    {
+     "w": "at",
+     "start": 130.541,
+     "end": 130.603
+    },
+    {
+     "w": "our",
+     "start": 130.648,
+     "end": 130.773
+    },
+    {
+     "w": "feet.",
+     "start": 130.826,
+     "end": 131.076
+    },
+    {
+     "w": "Still",
+     "start": 131.39,
+     "end": 131.586
+    },
+    {
+     "w": "smoking.",
+     "start": 131.622,
+     "end": 131.97
+    },
+    {
+     "w": "A",
+     "start": 132.246,
+     "end": 132.3
+    },
+    {
+     "w": "shoe.",
+     "start": 132.354,
+     "end": 132.657
+    },
+    {
+     "w": "Juno's",
+     "start": 132.863,
+     "end": 133.203
+    },
+    {
+     "w": "shoe.",
+     "start": 133.22,
+     "end": 133.524
+    }
+   ]
+  },
+  {
+   "at": 134.132,
+   "who": "narrator",
+   "text": "Then something much bigger splashed into the fountain.",
+   "raw": "audio/voice/lava/l31_50b62f2a85.mp3",
+   "clip": "midnight-sea/build/lava/voice/l31_50b62f2a85_r1.3_p0.5.wav",
+   "start": 134.132,
+   "end": 136.187,
+   "words": [
+    {
+     "w": "Then",
+     "start": 134.132,
+     "end": 134.293
+    },
+    {
+     "w": "something",
+     "start": 134.347,
+     "end": 134.587
+    },
+    {
+     "w": "much",
+     "start": 134.624,
+     "end": 134.757
+    },
+    {
+     "w": "bigger",
+     "start": 134.81,
+     "end": 135.043
+    },
+    {
+     "w": "splashed",
+     "start": 135.097,
+     "end": 135.463
+    },
+    {
+     "w": "into",
+     "start": 135.49,
+     "end": 135.614
+    },
+    {
+     "w": "the",
+     "start": 135.659,
+     "end": 135.713
+    },
+    {
+     "w": "fountain.",
+     "start": 135.748,
+     "end": 136.079
+    }
+   ]
+  },
+  {
+   "at": 136.587,
+   "who": "narrator",
+   "text": "A man climbed out. Old suit. Thirty-year-old haircut. Still holding a microphone.",
+   "raw": "audio/voice/lava/l32_9516c67948.mp3",
+   "clip": "midnight-sea/build/lava/voice/l32_9516c67948_r1.3_p0.5.wav",
+   "start": 136.587,
+   "end": 140.606,
+   "words": [
+    {
+     "w": "A",
+     "start": 136.587,
+     "end": 136.649
+    },
+    {
+     "w": "man",
+     "start": 136.703,
+     "end": 136.899
+    },
+    {
+     "w": "climbed",
+     "start": 136.953,
+     "end": 137.284
+    },
+    {
+     "w": "out.",
+     "start": 137.329,
+     "end": 137.489
+    },
+    {
+     "w": "Old",
+     "start": 137.632,
+     "end": 137.811
+    },
+    {
+     "w": "suit.",
+     "start": 137.864,
+     "end": 138.079
+    },
+    {
+     "w": "Thirty-year-old",
+     "start": 138.284,
+     "end": 138.838
+    },
+    {
+     "w": "haircut.",
+     "start": 138.873,
+     "end": 139.212
+    },
+    {
+     "w": "Still",
+     "start": 139.373,
+     "end": 139.579
+    },
+    {
+     "w": "holding",
+     "start": 139.623,
+     "end": 139.829
+    },
+    {
+     "w": "a",
+     "start": 139.865,
+     "end": 139.882
+    },
+    {
+     "w": "microphone.",
+     "start": 139.927,
+     "end": 140.499
+    }
+   ]
+  },
+  {
+   "at": 141.006,
+   "who": "narrator",
+   "text": "\"As I was saying,\" said Mayor Pemberton, \"safety comes first.\"",
+   "raw": "audio/voice/lava/l33_330dfdfa64.mp3",
+   "clip": "midnight-sea/build/lava/voice/l33_330dfdfa64_r1.3_p0.5.wav",
+   "start": 141.006,
+   "end": 144.101,
+   "words": [
+    {
+     "w": "\"As",
+     "start": 141.037,
+     "end": 141.161
+    },
+    {
+     "w": "I",
+     "start": 141.224,
+     "end": 141.251
+    },
+    {
+     "w": "was",
+     "start": 141.304,
+     "end": 141.394
+    },
+    {
+     "w": "saying,\"",
+     "start": 141.43,
+     "end": 141.742
+    },
+    {
+     "w": "said",
+     "start": 142.001,
+     "end": 142.162
+    },
+    {
+     "w": "Mayor",
+     "start": 142.207,
+     "end": 142.368
+    },
+    {
+     "w": "Pemberton,",
+     "start": 142.412,
+     "end": 142.787
+    },
+    {
+     "w": "\"safety",
+     "start": 143.162,
+     "end": 143.439
+    },
+    {
+     "w": "comes",
+     "start": 143.484,
+     "end": 143.671
+    },
+    {
+     "w": "first.\"",
+     "start": 143.716,
+     "end": 143.993
+    }
+   ]
+  },
+  {
+   "at": 144.901,
+   "who": "narrator",
+   "text": "In this town, nobody knew what happens if you fall in the lava. Now we do. You come back… eventually.",
+   "raw": "audio/voice/lava/l34_599a2b8157.mp3",
+   "clip": "midnight-sea/build/lava/voice/l34_599a2b8157_r1.3_p0.5.wav",
+   "start": 144.901,
+   "end": 150.797,
+   "words": [
+    {
+     "w": "In",
+     "start": 144.901,
+     "end": 145.017
+    },
+    {
+     "w": "this",
+     "start": 145.062,
+     "end": 145.223
+    },
+    {
+     "w": "town,",
+     "start": 145.276,
+     "end": 145.624
+    },
+    {
+     "w": "nobody",
+     "start": 146.009,
+     "end": 146.294
+    },
+    {
+     "w": "knew",
+     "start": 146.33,
+     "end": 146.437
+    },
+    {
+     "w": "what",
+     "start": 146.464,
+     "end": 146.562
+    },
+    {
+     "w": "happens",
+     "start": 146.598,
+     "end": 146.875
+    },
+    {
+     "w": "if",
+     "start": 146.91,
+     "end": 146.955
+    },
+    {
+     "w": "you",
+     "start": 146.991,
+     "end": 147.053
+    },
+    {
+     "w": "fall",
+     "start": 147.107,
+     "end": 147.294
+    },
+    {
+     "w": "in",
+     "start": 147.348,
+     "end": 147.402
+    },
+    {
+     "w": "the",
+     "start": 147.429,
+     "end": 147.482
+    },
+    {
+     "w": "lava.",
+     "start": 147.526,
+     "end": 147.839
+    },
+    {
+     "w": "Now",
+     "start": 148.224,
+     "end": 148.376
+    },
+    {
+     "w": "we",
+     "start": 148.456,
+     "end": 148.581
+    },
+    {
+     "w": "do.",
+     "start": 148.635,
+     "end": 148.804
+    },
+    {
+     "w": "You",
+     "start": 149.188,
+     "end": 149.296
+    },
+    {
+     "w": "come",
+     "start": 149.349,
+     "end": 149.501
+    },
+    {
+     "w": "back…",
+     "start": 149.528,
+     "end": 149.759
+    },
+    {
+     "w": "eventually.",
+     "start": 150.144,
+     "end": 150.689
+    }
+   ]
+  }
+ ]
+}

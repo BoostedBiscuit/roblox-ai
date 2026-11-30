@@ -12,7 +12,7 @@ The workflow is the skill in `.claude/skills/animated-shorts/SKILL.md`. Read it 
 ## House rules (the channel owner's decisions, 2026-11-30)
 - **Every video** is made with this setup (Remotion + this skill), and the story follows `MASTER_PROMPT.md`.
 - **One character per video.**
-- **Voice: ElevenLabs only** (`scripts/voice.mjs`). Dry-run first, generate only after an explicit go-ahead. No key or no voice: stop and say so, never skip or fake it.
+- **Voice: ElevenLabs only**, the same Filipino narrator as the Diplomat Hotel Short (`voice.json`, 3SeCkyQIKvUqLldUjHsx): don't change it. Narration in **Tagalog** (`scripts/voice.mjs`). Dry-run first, generate only after an explicit go-ahead. No key or no voice: stop and say so, never skip or fake it.
 - **Music and sound effects made in code** (`scripts/sound.mjs`) are fine. Never download audio from the internet; any other audio comes only from files the owner uploads.
 - **Facts:** check every claim, sources table at the end of `story.md`. "Said to have happened" stays labelled as that, or goes.
 - Keep each MP4 under 100 MB. Commit and push when done.

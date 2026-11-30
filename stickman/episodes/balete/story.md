@@ -5,6 +5,9 @@ Tagalog, narrated by a grumpy old lolo (ElevenLabs Eleven v3, voice grK1yPBFfxnB
 **The narration was made by the owner** in their own ElevenLabs account and uploaded (`voice/full_narration.mp3`, 100.9 s, 2026-11-30); nothing was generated from this repo.
 `python3 scripts/align.py balete episodes/balete/voice/full_narration.mp3` cuts it into one file per scene (`voice/scene01.mp3` … `scene10.mp3`), finds every word's time offline (PocketSphinx forced alignment: all 202 words placed) and writes `timing.json` + `public/balete/voice.wav`. `align.json` keeps the raw alignment and the tag check.
 
+**Final files** (repo root): `out/stickman/balete/balete.mp4` (1080×1920, 30 fps, 105.03 s, 85 MB), `cover.png`, `caption.txt`, `voice/scene01.mp3` … `scene10.mp3`, `preview/`.
+Rendered in 200-frame chunks (`npx remotion render … --frames=a-b --muted --concurrency=1 --timeout=180000`, about 2.5 s per frame with software WebGL), joined with ffmpeg, `public/balete/mix.wav` muxed in, then a two-pass x264 re-encode at 6.3 Mb/s to stay under 100 MB (SSIM 0.99 against the CRF 20 master).
+
 ## Narration (per scene, as sent to the voice)
 1. [angry] Hoy, mga apo! [coughs] Alam n'yo ba kung bakit ayaw dumaan ng ibang taxi driver sa Balete Drive pag hatinggabi?! [sighs] Makinig kayo!
 2. [annoyed] Nasa New Manila, Quezon City 'yan. Daan na puno ng malalaking balete. [wheezing] Noong araw, may dambuhalang balete pa raw sa mismong gitna ng kalsada!
@@ -46,4 +49,4 @@ The pages themselves could not be opened from this environment; the facts come f
 - **"Halos lahat ng diyaryo":** a dramatization; not found in any source. The young reporter and the friend: not confirmed. Hit-and-run: a legend version, not a documented case.
 - **Visuals:** stylized approximations, not portraits of the real street: balete trees, mansions, cars, car interior, newsroom and 1950s street. The White Lady's face is always hidden by her hair. The flashback shows no violence: a car driving off and one shoe on the road.
 - **Sound:** the bed and all effects are made in code; they are approximations of real sounds (crickets and wind, engine, car door, typewriter, tyre screech, drone). The "silence before the final line" is placed before "sino 'yung nakaupo ngayon sa likod mo?!": a drone swells, then only the lolo's cough is heard.
-- **Loudness:** −14.0 LUFS integrated, true peak about −2.9 dBFS.
+- **Loudness:** −14.0 LUFS integrated; true peak −1.6 dBFS in the final MP4 (AAC; the WAV mix measured −2.9 dBFS).

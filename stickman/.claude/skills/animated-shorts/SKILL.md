@@ -1,11 +1,11 @@
 ---
 name: animated-shorts
-description: Make viral animated Shorts (2D cartoon characters in a 3D world) entirely in code with three.js + Remotion, a free Kokoro voice and code-made music. Clone the style of ANY animated channel by measuring it, write the story, voice it, build it, check stills, render a 9:16 Short and a 16:9 version, and package it. Use when the user says "download their shorts", "measure the style", "turn this into a skill", "give me ideas", "write the script", "make the voice", "build the video", "make it yours", "make the long version", "package it", or "something looks off in shot N".
+description: Make viral animated Shorts (2D cartoon characters in a 3D world) entirely in code with three.js + Remotion, an ElevenLabs voice and code-made music. Clone the style of ANY animated channel by measuring it, write the story, voice it, build it, check stills, render a 9:16 Short and a 16:9 version, and package it. Use when the user says "download their shorts", "measure the style", "turn this into a skill", "give me ideas", "write the script", "make the voice", "build the video", "make it yours", "make the long version", "package it", or "something looks off in shot N".
 ---
 
-# Animated Shorts (free skill)
+# Animated Shorts
 
-Everything is made on this computer: no AI video generator, no paid voice, no stock music.
+Everything is made in code: no AI video generator, no stock music. The voice is ElevenLabs (the channel owner's choice).
 - **Pictures:** three.js worlds + drawn 2D characters, rendered by Remotion (`src/engine/`).
 - **Voice:** ElevenLabs (`scripts/voice.mjs`, settings in `voice.json`): the channel owner's choice. Generate only after their explicit go-ahead. (The free Kokoro version is kept as `scripts/voice-kokoro.mjs`, not used.)
 - **Music + sound:** made in code (`scripts/sound.mjs`).

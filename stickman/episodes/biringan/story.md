@@ -1,4 +1,4 @@
-# Ang Lungsod na Wala sa Mapa: Biringan (draft; scene 4 revised by the owner, 2026-12-01)
+# Ang Lungsod na Wala sa Mapa: Biringan (final: voiced and rendered 2026-12-01; scene 4 revised by the owner)
 
 Tagalog, narrated by Lolo Berting (same voice as the Balete Drive Short: ElevenLabs Eleven v3, voice grK1yPBFfxnBMCVO5jbS, audio tags performed, never captioned).
 Like Balete, Lolo Berting hosts it himself: no "Alam mo ba?" opener, no mascot. The turn is "Alam n'yo kasi," (plural, he talks to his apo).

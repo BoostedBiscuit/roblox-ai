@@ -2,7 +2,7 @@
 
 Tagalog, narrated by Lolo Berting (ElevenLabs Eleven v3, voice grK1yPBFfxnBMCVO5jbS, stability Natural; audio tags performed, never captioned).
 From the owner's "Kuwento ni Lolo Berting: 10 Story Scripts" (2026-12-01), script 4. The narration is the owner's text, sent to the voice as written;
-only the numbers are spelled out for the voice in shots.json ("say"): World War II → World War Two, 1953 → nineteen fifty-three, 1964 → nineteen sixty-four.
+one change, approved by the owner (2026-12-01): scene 4 "libu-libong" → "daan-daang" (the sources say hundreds, not thousands); only the numbers are spelled out for the voice in shots.json ("say"): World War II → World War Two, 1953 → nineteen fifty-three, 1964 → nineteen sixty-four.
 Hook text (first 2 s): "GALING 'YAN SA GIYERA!" · Title: "Ang Jeep ng Giyera na Naging Hari ng Kalsada".
 
 ## Scenes (eksena) and narration
@@ -13,7 +13,7 @@ Hook text (first 2 s): "GALING 'YAN SA GIYERA!" · Title: "Ang Jeep ng Giyera na
 3. Nawasak na Maynila pagkatapos ng giyera; sirang mga sasakyan sa kalsada.
    [shouting] Tapos dumating ang giyera! Halos lahat nawasak! [coughs] Pagkatapos ng giyera, wala nang masakyan ang mga tao! Leche!
 4. Mga berdeng military jeep ng Amerikano na naiwan at nakahilera.
-   [annoyed] Pero may naiwan ang mga Amerikano: libu-libong military jeep. [sighs] Kaya ang ginawa ng mga Pinoy…
+   [annoyed] Pero may naiwan ang mga Amerikano: daan-daang military jeep. [sighs] Kaya ang ginawa ng mga Pinoy…
 5. Mga mekanikong Pinoy na nagpapahaba ng jeep, nagdadagdag ng upuan, bubong at pintura.
    [angry] Pinahaba! Nilagyan ng upuan, bubong, palamuti! [coughs] Ginawang pampasahero! 'Yan ang diskarte ng Pinoy!
 6. 1953, dating kutsero na nagbubukas ng maliit na talyer, may kabayong palamuti sa hood.
@@ -33,7 +33,7 @@ The pages themselves could not be opened from this environment (blocked by its n
 |---|---|---|
 | Before WWII there was already the "auto calesa" in Manila, small passenger vehicles | Supported: from the American colonial period to after WWII, jeepneys and similar public transport were called "auto calesa", after Manila's horse-drawn calesas | https://en.wikipedia.org/wiki/Jeepney · https://philstar.com/arts-and-culture/2024/08/01/2374475/repurposed-king-road-history-philippine-jeepney |
 | The war destroyed almost everything; afterwards people had nothing to ride | Partly: Wikipedia cites "the need for replacement transport vehicles" after the war; "halos lahat nawasak" is the narrator's general claim (Manila was heavily destroyed in 1945), not checked in detail here | https://en.wikipedia.org/wiki/Jeepney |
-| The Americans left **thousands** ("libu-libong") of military jeeps | **Not supported as written: the sources say "hundreds"** of surplus jeeps were sold or given away; no source gives an exact count | https://en.wikipedia.org/wiki/Jeepney · https://www.sunstar.com.ph/cebu/local-news/the-pinoys-great-ride-evolves |
+| The Americans left hundreds ("daan-daang") of military jeeps | Supported: "hundreds" of surplus jeeps were sold or given away; no exact count. (The owner's first draft said "libu-libong"; changed with the owner's OK) | https://en.wikipedia.org/wiki/Jeepney · https://www.sunstar.com.ph/cebu/local-news/the-pinoys-great-ride-evolves |
 | Filipinos lengthened them, added seats, roofs and decorations, and made them passenger vehicles | Supported: surplus jeeps were modified by local mechanics into the modern jeepney | https://en.wikipedia.org/wiki/Jeepney · https://globalvoices.org/2014/04/20/philippine-jeepney-world-war-ii-surplus-vehicle-that-became-a-cultural-icon/ |
 | 1953: Leonardo Sarao, a former kutsero (calesa driver), opened a workshop; the Sarao jeepney began there | Supported: Sarao Motors began in 1953 as a small shop by Leonardo Sarao, a former calesa driver turned mechanic (incorporated 1962) | https://en.wikipedia.org/wiki/Sarao_Motors · https://en.wikipedia.org/wiki/Leonardo_S._Sarao · https://laspinascity.gov.ph/lifestyle/21/sarao-jeepney |
 | "May kabayo pa sa harap": horses on the hood | Supported: Sarao hoods carried horse figurines, a nod to the calesa; the horse became the Sarao trademark (sources differ on how Sarao-specific the motif is) | https://philstar.com/arts-and-culture/2024/08/01/2374475/repurposed-king-road-history-philippine-jeepney · https://www.taipeitimes.com/News/feat/archives/2004/04/21/2003137566 |

@@ -35,7 +35,7 @@ const Faded: React.FC<{ span: Span }> = ({ span }) => {
   return <AbsoluteFill style={{ opacity: op }}><ShotView id={span.id} dur={span.nominal} whip={span.whip} /></AbsoluteFill>;
 };
 const stroke = (u: number) => ({ WebkitTextStroke: `${u}px #0c0a10`, paintOrder: "stroke fill" as const, textShadow: `0 ${u * 0.7}px ${u * 1.2}px rgba(0,0,0,0.6)` });
-// "GALING 'YAN SA GIYERA!" for 2 s when the story starts (shot 5, right after the LANS gag): pops in, inside the safe zone (left 8 %, right 15 %, upper third)
+// "GALING 'YAN SA GIYERA!" for 2 s when the story starts (shot 8, "Hoy, guys!", right after the apo's intro): pops in, inside the safe zone (left 8 %, right 15 %, upper third)
 const Hook: React.FC = () => {
   const f = useCurrentFrame(), { fps } = useVideoConfig(), t = f / fps;
   const k = interpolate(t, [0, 0.12, 0.22], [0.6, 1.1, 1], { extrapolateRight: "clamp" }), op = interpolate(t, [0, 0.06, 1.8, 2.0], [0, 1, 1, 0], { extrapolateRight: "clamp" });
@@ -75,7 +75,7 @@ export const JeepneyEpisode: React.FC<{ captions?: boolean }> = ({ captions = tr
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       {spans.map((s) => <Sequence key={s.id} from={s.from} durationInFrames={s.dur} name={"shot " + s.id}><Faded span={s} /></Sequence>)}
       {captions ? <Captions words={timing.shots.flatMap((s) => s.words)} y={0.7} /> : null}
-      <Sequence from={Math.round((timing.shots.find((x) => x.id === 5)?.start ?? 0) * fps)} durationInFrames={Math.round(2 * fps)} name="hook"><Hook /></Sequence>
+      <Sequence from={Math.round((timing.shots.find((x) => x.id === 8)?.start ?? 0) * fps)} durationInFrames={Math.round(2 * fps)} name="hook"><Hook /></Sequence>
       <Sequence from={end} durationInFrames={Math.round(CARD * fps)} name="end card"><EndCard /></Sequence>
       <Sequence from={end + Math.round(CARD * fps)} durationInFrames={Math.round(LOOP * fps)} name="loop"><LoopIn nominal={spans[0].nominal} /></Sequence>
       <Audio src={staticFile("jeepney/mix.wav")} />

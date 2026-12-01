@@ -124,6 +124,11 @@ for (const [id, kind] of Object.entries(S.amb || {})) {
     const leaves = bandpass(noise(d, (t) => (0.4 + 0.6 * Math.sin(t * 0.9 + +id) ** 2) * Math.min(1, t / 0.1, (d - t) / 0.12)), 700, 3200);
     add(leaves, a, 0.05 * (kind === "night" ? 1 : 0.4), 0.2);
   }
+  if (kind === "river" || kind === "sea") {   // water: "river" = lapping (brighter, faster), "sea" = a slow, deep swell under a ship
+    const sea = kind === "sea", w = lowpass(noise(d, (t) => (0.5 + 0.5 * Math.sin(t * (sea ? 0.55 : 1.8) + +id) ** 2) * Math.min(1, t / 0.15, (d - t) / 0.15)), sea ? 260 : 650);
+    add(w, a, sea ? 0.3 : 0.16, -0.1);
+    if (!sea) for (let tt = 0.3; tt < d - 0.3; tt += 0.7 + rnd() * 0.9) add(bandpass(noise(0.12, (x, dd) => (1 - x / dd) ** 2), 500, 1600), a + tt, 0.05, (rnd() - 0.5) * 0.8);   // little plops
+  }
   if (kind === "car") { const hum = new Float32Array(Math.round(d * SR)); for (let i = 0; i < hum.length; i++) { const tt = i / SR; hum[i] = (Math.sin(2 * Math.PI * 48 * tt) + 0.5 * Math.sin(2 * Math.PI * 96 * tt + 1)) * Math.min(1, tt / 0.1, (d - tt) / 0.1); }
     add(hum, a, 0.05); add(lowpass(noise(d, (t) => Math.min(1, t / 0.1, (d - t) / 0.1)), 300), a, 0.08); }
 }
@@ -154,11 +159,13 @@ const FX = {
   hoof: () => { const o = tone(380, 220, 0.08, 45); return o.map((v) => v * 0.9); },
   chatter: () => { const o = new Float32Array(Math.round(0.9 * SR)); for (let k = 0; k < 14; k++) { const c = tone(2000 + rnd() * 300, 1600, 0.02, 120); o.set(c.map((v, i) => v + (o[Math.round(k * 0.06 * SR) + i] || 0)), Math.round(k * 0.06 * SR)); } return o; },
   bite: () => lowpass(noise(0.12, (t, d) => (1 - t / d) * (t < 0.01 ? t / 0.01 : 1)), 2500),
+  paddle: () => bandpass(noise(0.4, (t) => Math.exp(-t * 11) * Math.min(1, t / 0.015)), 250, 1600),
+  paper: (c) => { const d = c.dur || 0.8, o = new Float32Array(Math.round(d * SR)); for (let t = 0; t < d - 0.08; t += 0.03 + rnd() * 0.07) { const k = bandpass(noise(0.05, (tt, dd) => (1 - tt / dd) ** 1.5), 2000, 7000), at = Math.round(t * SR); for (let i = 0; i < k.length && at + i < o.length; i++) o[at + i] += k[i] * (0.5 + rnd() * 0.5); } return o; },
   shimmer: () => { const o = new Float32Array(Math.round(1.6 * SR)); [0, 4, 7, 12, 16].forEach((n, k) => { const b = bell(semi(n + 24), 1.2); for (let i = 0; i < b.length && i + k * 3000 < o.length; i++) o[i + k * 3000] += b[i] * 0.6; }); return o; },
 };
 // 2026-11-05 user: effects were too loud -> all about 5 dB lower
 const SFXK = 0.4;   // 2026-11-05 user (2nd time): effects still too loud → 0.56 → 0.4
-const GAIN = { engine: 0.55 * SFXK, door: 0.7 * SFXK, typewriter: 0.4 * SFXK, screech: 0.35 * SFXK, drone: 0.8 * SFXK, boom: 0.9 * SFXK, chain: 0.3 * SFXK, creak: 0.3 * SFXK, step: 0.45 * SFXK, ding: 0.35 * SFXK, whoosh: 0.35 * SFXK, coin: 0.25 * SFXK, pop: 0.12 * SFXK, thump: 0.6 * SFXK, knock: 0.35 * SFXK, tick: 0.18 * SFXK, hoof: 0.22 * SFXK, chatter: 0.12 * SFXK, bite: 0.25 * SFXK, shimmer: 0.12 * SFXK };
+const GAIN = { engine: 0.55 * SFXK, door: 0.7 * SFXK, typewriter: 0.4 * SFXK, screech: 0.35 * SFXK, drone: 0.8 * SFXK, boom: 0.9 * SFXK, chain: 0.3 * SFXK, creak: 0.3 * SFXK, step: 0.45 * SFXK, ding: 0.35 * SFXK, whoosh: 0.35 * SFXK, coin: 0.25 * SFXK, pop: 0.12 * SFXK, thump: 0.6 * SFXK, knock: 0.35 * SFXK, tick: 0.18 * SFXK, hoof: 0.22 * SFXK, chatter: 0.12 * SFXK, bite: 0.25 * SFXK, shimmer: 0.12 * SFXK, paddle: 0.5 * SFXK, paper: 0.18 * SFXK };
 for (const c of S.sfx || []) {
   const t0 = shotStart(c.shot) + (c.at || 0);
   const n = c.repeat || 1;

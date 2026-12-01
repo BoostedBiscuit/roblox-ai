@@ -5,8 +5,8 @@
 export type Hat = "none" | "top" | "bowler" | "flatcap" | "stripecap" | "cabbie" | "boater" | "helmet" | "salakot" | "bucket" | "cap" | "hood" | "veil" | "pillbox" | "fedora";
 export type Eyes = "dot" | "wide" | "closed" | "half" | "angry" | "happy" | "sad" | "curious";
 export type Mouth = "smile" | "flat" | "open" | "frown" | "o" | "grin" | "wavy";
-export type Arm = "down" | "hips" | "wave" | "point" | "hold" | "up" | "cross" | "shrug" | "drink" | "warm";
-export type Prop = "none" | "newspaper" | "mug" | "teacup" | "sandwich" | "coin" | "cane" | "whip" | "plate" | "flashlight" | "magnifier" | "bundle" | "plank" | "book" | "suitcase" | "notebook" | "crook";
+export type Arm = "down" | "hips" | "wave" | "point" | "hold" | "up" | "cross" | "shrug" | "drink" | "warm" | "shush"; // shush = hand over the mouth
+export type Prop = "none" | "newspaper" | "mug" | "teacup" | "sandwich" | "coin" | "cane" | "whip" | "plate" | "flashlight" | "magnifier" | "bundle" | "plank" | "book" | "suitcase" | "notebook" | "crook" | "phone"; // phone = held up, screen glowing (filming)
 
 export type ToonSpec = {
   hat: Hat; hatColor?: string; band?: string;
@@ -24,6 +24,9 @@ export type ToonSpec = {
   moustacheColor?: string; // moustache colour (default: hair)
   hairFace?: string; // long hair hanging over the whole face (the White Lady)
   wide?: number; // body width factor
+  nose?: boolean; // a small nose line (for close-ups)
+  philtrum?: boolean; // the groove between nose and lip (two short lines); engkanto have none
+  glow?: string; // a soft colour wash over the whole figure (enchanted beings), e.g. "rgba(255,214,120,0.22)"
 };
 export type ToonPose = {
   t: number; // seconds (drives blink, idle, walk)
@@ -132,6 +135,10 @@ function drawProp(g: CanvasRenderingContext2D, p: Prop, x: number, y: number, t:
     g.strokeStyle = INK; g.lineWidth = 20; g.beginPath(); g.moveTo(x, y - 40); g.bezierCurveTo(x, y - 110, x + 70, y - 110, x + 70, y - 50); g.stroke();
     g.strokeStyle = "#8a5a2a"; g.lineWidth = 11; g.beginPath(); g.moveTo(x, y - 40); g.bezierCurveTo(x, y - 110, x + 70, y - 110, x + 70, y - 50); g.stroke();
     g.strokeStyle = INK; g.lineWidth = 6;
+  } else if (p === "phone") {   // a phone held up (filming): dark body, glowing screen, small lens dot
+    g.fillStyle = "#1a1a22"; g.beginPath(); g.roundRect(x - 26, y - 92, 52, 96, 9); g.fill(); g.stroke();
+    g.fillStyle = "#9fdcff"; g.beginPath(); g.roundRect(x - 19, y - 84, 38, 78, 4); g.fill();
+    g.fillStyle = "#ffd36a"; g.fillRect(x - 15, y - 56, 30, 10); g.fillRect(x - 10, y - 66, 6, 10); g.fillRect(x + 3, y - 72, 7, 16);
   } else if (p === "plate") {
     g.fillStyle = "#f4f1ea"; g.beginPath(); g.ellipse(x, y - 4, 48, 14, 0, 0, Math.PI * 2); g.fill(); g.stroke();
     g.fillStyle = "#c98b4a"; g.beginPath(); g.ellipse(x - 8, y - 14, 22, 10, 0, 0, Math.PI * 2); g.fill(); g.stroke();
@@ -190,12 +197,13 @@ export function drawToon(g: CanvasRenderingContext2D, s: ToonSpec, p: ToonPose) 
       case "shrug": ex = sx + side * 66; ey = sy + L * 0.2; hx2 = sx + side * 100; hy = sy - 10; break;
       case "drink": ex = sx + side * 60; ey = sy + L * 0.4; hx2 = hx + side * headR * 0.55; hy = headY + headR * 0.75; break;
       case "warm": ex = sx + side * 46; ey = sy + L * 0.5; hx2 = cx + side * 18; hy = sy + L * 0.25; break;
+      case "shush": ex = sx + side * 58; ey = sy + L * 0.42; hx2 = hx + side * 6; hy = headY + headR * 0.78; break;
       default: ex = sx + side * 18 + swing * 0.3; ey = sy + L * 0.5; hx2 = sx + side * 14 + swing; hy = sy + L;
     }
     return { sx, sy, ex, ey, hx: hx2, hy };
   };
   const aL = arm(-1, p.armL ?? "down"), aR = arm(1, p.armR ?? "down");
-  const front = (a: Arm) => ["hold", "cross", "drink", "warm"].includes(a);
+  const front = (a: Arm) => ["hold", "cross", "drink", "warm", "shush"].includes(a);
   const drawArm = (A: ReturnType<typeof arm>) => { limb(g, [[A.sx, A.sy], [A.ex, A.ey], [A.hx, A.hy]]); };
   if (!front(p.armL ?? "down")) { drawArm(aL); hand(g, aL.hx, aL.hy); }
   if (!front(p.armR ?? "down")) { drawArm(aR); hand(g, aR.hx, aR.hy); }
@@ -308,6 +316,9 @@ export function drawToon(g: CanvasRenderingContext2D, s: ToonSpec, p: ToonPose) 
     else { g.moveTo(x - 14, by); g.lineTo(x + 14, by - 2); }
     g.stroke();
   }
+  // nose + philtrum (close-ups)
+  if (s.nose && !p.back) { g.strokeStyle = INK; g.lineWidth = 6; g.lineCap = "round"; g.beginPath(); g.moveTo(hx - 3, headY + headR * 0.06); g.quadraticCurveTo(hx + 20, headY + headR * 0.2, hx - 2, headY + headR * 0.27); g.stroke(); }
+  if (s.philtrum && !p.back && !s.moustache) { g.strokeStyle = "#6a5a5a"; g.lineWidth = 5; g.lineCap = "round"; for (const side of [-1, 1]) { g.beginPath(); g.moveTo(hx + side * 7, headY + headR * 0.3); g.lineTo(hx + side * 9, headY + headR * 0.4); g.stroke(); } }
   // moustache
   if (s.moustache && !p.back) {
     g.fillStyle = s.moustacheColor ?? s.hair ?? "#4a2f22"; g.lineWidth = s.old ? 7 : 4; const mk = s.old ? 1.35 : 1;
@@ -416,6 +427,8 @@ export function drawToon(g: CanvasRenderingContext2D, s: ToonSpec, p: ToonPose) 
   }
   if (front(p.armL ?? "down")) hand(g, aL.hx, aL.hy);
   if (front(p.armR ?? "down")) hand(g, aR.hx, aR.hy);
+  for (const [A, a] of [[aL, p.armL], [aR, p.armR]] as const) if (a === "shush") {   // the index finger, straight up across the lips
+    g.fillStyle = "#fbfaf6"; g.strokeStyle = INK; g.lineWidth = 6; g.beginPath(); g.roundRect(A.hx - 9, headY + headR * 0.22, 18, A.hy - (headY + headR * 0.22), 9); g.fill(); g.stroke(); }
   for (const [A, a] of [[aL, p.armL], [aR, p.armR]] as const) if (["up", "wave"].includes(a ?? "")) { drawArm(A); hand(g, A.hx, A.hy); }
   // acting marks around the head
   if (p.fx === "sweat") { g.fillStyle = "#8fd0ff"; g.strokeStyle = INK; g.lineWidth = 5; const x = hx + headR * 0.98, y = headY - headR * 0.45 + ((p.t * 40) % 30); g.beginPath(); g.moveTo(x, y - 26); g.quadraticCurveTo(x + 18, y, x, y + 10); g.quadraticCurveTo(x - 18, y, x, y - 26); g.fill(); g.stroke(); }
@@ -435,6 +448,7 @@ export function drawToon(g: CanvasRenderingContext2D, s: ToonSpec, p: ToonPose) 
     for (const [a1, a2] of [[0.2, 1.35], [1.8, 2.95], [3.35, 4.5], [4.9, 6.05]]) { g.beginPath(); g.arc(vx + Math.cos((a1 + a2) / 2) * 22, vy + Math.sin((a1 + a2) / 2) * 22, 16, a1 + Math.PI, a2 + Math.PI); g.stroke(); } }
   if (p.fx === "cough") for (let i = 0; i < 3; i++) { const k = (p.t * 1.4 + i / 3) % 1, r2 = 10 + i * 7 + k * 8; g.globalAlpha = 1 - k * 0.7; g.fillStyle = "#ffffff"; g.strokeStyle = INK; g.lineWidth = 5;
     g.beginPath(); g.arc(hx - headR * (1.05 + i * 0.22 + k * 0.2), headY + headR * (0.3 - i * 0.18 - k * 0.15), r2, 0, Math.PI * 2); g.fill(); g.stroke(); g.globalAlpha = 1; }
+  if (s.glow) { g.save(); g.globalCompositeOperation = "source-atop"; g.fillStyle = s.glow; g.fillRect(0, 0, 768, 1024); g.restore(); }
   if (s.silhouette || s.ghost) { g.save(); g.globalCompositeOperation = "source-atop"; g.fillStyle = s.ghost ? "rgba(200,215,255,0.62)" : typeof s.silhouette === "string" ? s.silhouette : "#1b1a26"; g.fillRect(0, 0, 768, 1024); g.restore(); }
   return { headTopY: top - headR, headY, hipY };
 }

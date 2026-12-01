@@ -5,7 +5,15 @@ From the owner's "Kuwento ni Lolo Berting: 10 Story Scripts" (2026-12-01), scrip
 one change, approved by the owner (2026-12-01): scene 4 "libu-libong" → "daan-daang" (the sources say hundreds, not thousands); only the numbers are spelled out for the voice in shots.json ("say"): World War II → World War Two, 1953 → nineteen fifty-three, 1964 → nineteen sixty-four.
 Hook text (first 2 s): "GALING 'YAN SA GIYERA!" · Title: "Ang Jeep ng Giyera na Naging Hari ng Kalsada".
 
-## Scenes (eksena) and narration
+## The owner's change (2026-12-01): the apo tells it, Lolo Berting is sick in bed
+Lolo Berting is sick (shown in bed with a towel on his forehead), so his apo (a girl, voice CWpzLXHBYenYIGc9s6Eb) narrates.
+Her intro (the owner's lines): "[excited] This is Lans!" (only "Lans!" pitched up, in post) · "Joke joke joke, apo lang ako ni Lolo Berting! [laughing]" ·
+"May sakit ang lolo ko, nasobrahan ata sa yosi 'to, kaya ako muna ang magkukwento sa inyo, hihi!"
+The story lines are the owner's script #4 in her voice, approved by the owner: "Hoy, mga apo!" → "Hoy, guys!"; Lolo's tags ([coughs], [wheezing], [sighs]…) → hers
+([excited], [giggles], [curious], [dramatic]); "Leche!" → "Grabe!"; "Putik!" → [giggles]. The exact lines sent to the voice are in shots.json ("say").
+(Lolo's own jeepney clips, generated earlier, are kept in voice/ but no longer used.)
+
+## Scenes (eksena) and narration (Lolo's version, the owner's original)
 1. Makulay na jeepney na dumadaan sa kalsada; nakasakay si Lolo Berting sa harap, nakasimangot.
    [angry] Hoy, mga apo! [coughs] Araw-araw kayong sumasakay ng jeep, pero alam n'yo ba kung saan galing 'yan?! [sighs] Hindi! Kasi puro cellphone kayo!
 2. Maynila bago ang giyera: maliliit na sasakyang "auto calesa" na may pasahero.

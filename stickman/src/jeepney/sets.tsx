@@ -336,11 +336,11 @@ export const Sparks: React.FC<{ pos: V3; on?: boolean }> = ({ pos, on = true }) 
     </group>
   );
 };
-export const Workshop: React.FC<{ sign?: string[]; open?: boolean; children?: React.ReactNode }> = ({ sign, open = false, children }) => (
+export const Workshop: React.FC<{ sign?: string[]; open?: boolean; noSide?: boolean; children?: React.ReactNode }> = ({ sign, open = false, noSide = false, children }) => (   // noSide: no +x wall (a side-on camera)
   <group>
     <Box size={[16, 0.1, 14]} pos={[0, -0.05, -1]} map={painted("#7a7a76", [4, 4], 400)} shadow={false} />
     <Box size={[16, 5, 0.2]} pos={[0, 2.5, -6]} map={painted("#9a9a92", [6, 2], 400)} />
-    {[-1, 1].map((sd) => <Box key={sd} size={[0.2, 5, 12]} pos={[sd * 7, 2.5, -0.5]} map={painted("#8a8a82", [4, 2], 400)} />)}
+    {(noSide ? [-1] : [-1, 1]).map((sd) => <Box key={sd} size={[0.2, 5, 12]} pos={[sd * 7, 2.5, -0.5]} map={painted("#8a8a82", [4, 2], 400)} />)}
     {/* tool rack, tires, a work bench */}
     <Box size={[3, 1.2, 0.3]} pos={[-4, 2.2, -5.8]} map={planks("#7a5233")} />
     {Array.from({ length: 6 }).map((_, i) => <Box key={i} size={[0.08, 0.5, 0.04]} pos={[-5.2 + i * 0.45, 2.2, -5.6]} color={["#c8322c", "#2a5aa8", "#3a3a3a"][i % 3]} />)}

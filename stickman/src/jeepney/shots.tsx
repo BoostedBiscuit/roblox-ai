@@ -102,12 +102,12 @@ export const SHOTS: Record<number, Shot> = {
       <P who="mek2" pos={[-1.6, 0, 0.9]} pose={{ eyes: "half", mouth: "wavy", armR: "point" }} seed={2} />
     </Workshop>) },
   // 5 · stretched, seats, a roof, decorations… a passenger vehicle. That's Pinoy ingenuity!
-  19: { look: L.shop, focus: 9.5, cam: { from: [10, 1.9, 0.7], to: [9.4, 1.9, 0.7], lookFrom: [0, 1.0, 0.6], fov: 46 },
-    Body: B((t) => <Workshop>
+  19: { look: L.shop, focus: 9.5, cam: { from: [10, 1.9, 0.3], to: [9.4, 1.9, 0.3], lookFrom: [0, 1.0, 0.3], fov: 54 },
+    Body: B((t) => <Workshop noSide>
       <ArmyJeep pos={[0, 0, -0.4]} stretch={k01(t / 0.9)} />
       <Sparks pos={[0.8, 0.9, 0.2]} on={t < 1.4} />
-      <P who="mek1" pos={[1.6, 0, 2.6]} pose={{ armR: "point", eyes: "happy", mouth: "grin" }} />
-      <P who="mek2" pos={[1.6, 0, -2.6]} pose={{ armL: "point", eyes: "wide", mouth: "o" }} seed={2} />
+      <P who="mek1" pos={[1.6, 0, 2.2]} pose={{ armR: "point", eyes: "happy", mouth: "grin" }} />
+      <P who="mek2" pos={[1.6, 0, -2.4]} pose={{ armL: "point", eyes: "wide", mouth: "o" }} seed={2} />
     </Workshop>) },
   20: { look: L.shop, focus: 6, cam: { from: [5.0, 2.6, 4.4], to: [4.2, 2.3, 3.6], lookFrom: [0, 1.2, 0], fov: 52 },
     Body: B((t) => <Workshop>

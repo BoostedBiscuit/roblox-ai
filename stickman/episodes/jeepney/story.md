@@ -10,7 +10,7 @@ Lolo Berting is sick (shown in bed with a towel on his forehead), so his apo (a 
 Her intro (the owner's lines): "[excited] This is Lans!" (only "Lans!" pitched up, in post) · "Biro lang, apo lang ako ni Lolo Berting! [laughing]" (was "Joke joke joke,"; owner's change) ·
 "May lagnat si Lolo e, kaka-cellphone n'ya 'yan, hihi! Kaya ako muna ang magkukwento sa inyo!" (owner's change: was "May sakit ang lolo ko, nasobrahan ata sa yosi 'to…")
 The story lines are the owner's script #4 in her voice, approved by the owner: "Hoy, mga apo!" → "Hoy, guys!"; Lolo's tags ([coughs], [wheezing], [sighs]…) → hers
-([excited], [giggles], [curious], [dramatic]); "Leche!" → "Grabe!"; "Putik!" → [giggles]. The exact lines sent to the voice are in shots.json ("say").
+([excited], [giggles], [curious], [dramatic]); "Leche!" → "Grabe!"; "Putik!" → [giggles]. The exact lines sent to the voice are in shots.json ("say"); since 2026-12-01 they carry Filipino stress marks (á mabilis, â maragsa, à malumi; owner's OK after a test), the captions ("text") don't. See say_marked.md.
 (Lolo's own jeepney clips, generated earlier, are kept in voice/ but no longer used.)
 
 ## Scenes (eksena) and narration (Lolo's version, the owner's original)

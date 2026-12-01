@@ -12,6 +12,7 @@ import { BaleteEpisode, BaleteShot, totalFrames as baleteFrames } from "./balete
 import { BaleteCover } from "./balete/Cover";
 import { BiringanEpisode, BiringanShot, totalFrames as biringanFrames } from "./biringan/Episode";
 import { BiringanCover } from "./biringan/Cover";
+import { JeepneyEpisode, JeepneyShot, totalFrames as jeepneyFrames } from "./jeepney/Episode";
 
 export const Root: React.FC = () => (
   <>
@@ -29,6 +30,8 @@ export const Root: React.FC = () => (
     <Composition id="Biringan" component={BiringanEpisode} width={1080} height={1920} fps={30} durationInFrames={biringanFrames(30)} defaultProps={{ captions: true }} />
     <Composition id="BiringanShot" component={BiringanShot} width={1080} height={1920} fps={30} durationInFrames={300} defaultProps={{ id: 1 }} />
     <Composition id="BiringanCover" component={BiringanCover} width={1080} height={1920} fps={30} durationInFrames={1} />
+    <Composition id="Jeepney" component={JeepneyEpisode} width={1080} height={1920} fps={30} durationInFrames={jeepneyFrames(30)} defaultProps={{ captions: true }} />
+    <Composition id="JeepneyShot" component={JeepneyShot} width={1080} height={1920} fps={30} durationInFrames={300} defaultProps={{ id: 1 }} />
     <Composition id="BaleteCast" component={BaleteCast} width={1920} height={1080} fps={30} durationInFrames={1} />
     <Composition id="MascotSheet" component={MascotSheet} width={1080} height={1920} fps={30} durationInFrames={30} />
     <Composition id="Shot" component={ShotStill} width={1080} height={1920} fps={30} durationInFrames={300} defaultProps={{ id: 1 }} />

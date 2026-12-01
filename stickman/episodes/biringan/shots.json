@@ -1,0 +1,230 @@
+[
+ {
+  "id": 1,
+  "scene": 1,
+  "text": "Hoy, mga apo!",
+  "say": "[annoyed] Hoy, mga apo! [coughs]"
+ },
+ {
+  "id": 2,
+  "scene": 1,
+  "text": "May lungsod daw sa Samar na puno ng ilaw at matataas na gusali…",
+  "say": "May lungsod daw sa Samar na puno ng ilaw at matataas na gusali…"
+ },
+ {
+  "id": 3,
+  "scene": 1,
+  "text": "pero wala sa kahit anong mapa!",
+  "say": "pero wala sa kahit anong mapa!"
+ },
+ {
+  "id": 4,
+  "scene": 2,
+  "text": "Biringan ang tawag d'yan.",
+  "say": "[quietly] Biringan ang tawag d'yan."
+ },
+ {
+  "id": 5,
+  "scene": 2,
+  "text": "Nasa pagitan daw ng Gandara at Pagsanghan.",
+  "say": "Nasa pagitan daw ng Gandara at Pagsanghan."
+ },
+ {
+  "id": 6,
+  "scene": 2,
+  "text": "Hindi mo makikita… maliban kung gusto ka nilang makita.",
+  "say": "Hindi mo makikita… maliban kung gusto ka nilang makita. [wheezing]"
+ },
+ {
+  "id": 7,
+  "scene": 3,
+  "text": "Ang nakatira raw doon? Mga engkanto.",
+  "say": "[sighs] Ang nakatira raw doon? Mga engkanto."
+ },
+ {
+  "id": 8,
+  "scene": 3,
+  "text": "Magaganda, matatangkad, mayayaman.",
+  "say": "Magaganda, matatangkad, mayayaman."
+ },
+ {
+  "id": 9,
+  "scene": 3,
+  "text": "Pero may palatandaan:",
+  "say": "Pero may palatandaan:"
+ },
+ {
+  "id": 10,
+  "scene": 3,
+  "text": "walang guhit sa pagitan ng ilong at labi!",
+  "say": "walang guhit sa pagitan ng ilong at labi!"
+ },
+ {
+  "id": 11,
+  "scene": 4,
+  "text": "Noong dekada sisenta, may kargamento raw",
+  "say": "[angry] Noong dekada sisenta, may kargamento raw"
+ },
+ {
+  "id": 12,
+  "scene": 4,
+  "text": "ng mamahaling materyales galing Amerika…",
+  "say": "ng mamahaling materyales galing Amerika…"
+ },
+ {
+  "id": 13,
+  "scene": 4,
+  "text": "naka-address sa Biringan!",
+  "say": "naka-address sa Biringan!"
+ },
+ {
+  "id": 14,
+  "scene": 4,
+  "text": "Lecheng yan! saan 'yon ihahatid?!",
+  "say": "Lecheng yan! saan 'yon ihahatid?!"
+ },
+ {
+  "id": 15,
+  "scene": 5,
+  "text": "May dalaga pa raw na taga-Maynila",
+  "say": "[quietly] May dalaga pa raw na taga-Maynila"
+ },
+ {
+  "id": 16,
+  "scene": 5,
+  "text": "na sumulat sa mga magulang niya:",
+  "say": "na sumulat sa mga magulang niya:"
+ },
+ {
+  "id": 17,
+  "scene": 5,
+  "text": "\"Masaya ako rito.\"",
+  "say": "\"Masaya ako rito.\" [sighs]"
+ },
+ {
+  "id": 18,
+  "scene": 5,
+  "text": "Ang return address? Biringan City.",
+  "say": "Ang return address? Biringan City."
+ },
+ {
+  "id": 19,
+  "scene": 6,
+  "text": "At sa ilog sa pagitan ng Gandara at Pagsanghan,",
+  "say": "[annoyed] At sa ilog sa pagitan ng Gandara at Pagsanghan,"
+ },
+ {
+  "id": 20,
+  "scene": 6,
+  "text": "dumaraan daw ang diwata nila, si Carolina.",
+  "say": "dumaraan daw ang diwata nila, si Carolina."
+ },
+ {
+  "id": 21,
+  "scene": 6,
+  "text": "Kaya pag tumawid kayo…",
+  "say": "Kaya pag tumawid kayo…"
+ },
+ {
+  "id": 22,
+  "scene": 6,
+  "text": "bawal magsalita!",
+  "say": "bawal magsalita! [coughs]"
+ },
+ {
+  "id": 23,
+  "scene": 7,
+  "text": "Tapos may truck helper daw na nakavideo",
+  "say": "[angry] Tapos may truck helper daw na nakavideo"
+ },
+ {
+  "id": 24,
+  "scene": 7,
+  "text": "habang tumatawid sa dagat ng Samar:",
+  "say": "habang tumatawid sa dagat ng Samar:"
+ },
+ {
+  "id": 25,
+  "scene": 7,
+  "text": "matataas na gusali, gintong ilaw!",
+  "say": "matataas na gusali, gintong ilaw!"
+ },
+ {
+  "id": 26,
+  "scene": 7,
+  "text": "Kalahating oras bago nawala!",
+  "say": "Kalahating oras bago nawala!"
+ },
+ {
+  "id": 27,
+  "scene": 8,
+  "text": "Alam n'yo kasi, may historyador sa Samar",
+  "say": "[sighs] Alam n'yo kasi, may historyador sa Samar"
+ },
+ {
+  "id": 28,
+  "scene": 8,
+  "text": "na nakahanap ng lumang kasulatan noong panahon ng Kastila.",
+  "say": "na nakahanap ng lumang kasulatan noong panahon ng Kastila."
+ },
+ {
+  "id": 29,
+  "scene": 8,
+  "text": "Nakasulat: \"Sitio de Beringan.\"",
+  "say": "Nakasulat: \"Sitio de Beringan.\""
+ },
+ {
+  "id": 30,
+  "scene": 8,
+  "text": "Sa Pagsanghan mismo!",
+  "say": "Sa Pagsanghan mismo!"
+ },
+ {
+  "id": 31,
+  "scene": 9,
+  "text": "Bentahan 'yon ng lupa:",
+  "say": "[quietly] Bentahan 'yon ng lupa:"
+ },
+ {
+  "id": 32,
+  "scene": 9,
+  "text": "tatlong ektarya, kwarenta pesos.",
+  "say": "tatlong ektarya, kwarenta pesos. [wheezing]"
+ },
+ {
+  "id": 33,
+  "scene": 9,
+  "text": "Kaya baka totoong baryo pala 'yon…",
+  "say": "Kaya baka totoong baryo pala 'yon…"
+ },
+ {
+  "id": 34,
+  "scene": 9,
+  "text": "bago naging alamat.",
+  "say": "bago naging alamat."
+ },
+ {
+  "id": 35,
+  "scene": 10,
+  "text": "Kaya 'yung lungsod na wala sa mapa?",
+  "say": "[shouting] Kaya 'yung lungsod na wala sa mapa?"
+ },
+ {
+  "id": 36,
+  "scene": 10,
+  "text": "Nasa lumang papel pala!",
+  "say": "Nasa lumang papel pala! [coughs] [quietly]"
+ },
+ {
+  "id": 37,
+  "scene": 10,
+  "text": "Eh 'yung mga ilaw tuwing gabi…",
+  "say": "Eh 'yung mga ilaw tuwing gabi…"
+ },
+ {
+  "id": 38,
+  "scene": 10,
+  "text": "sino'ng nakatira ngayon doon?!",
+  "say": "sino'ng nakatira ngayon doon?!"
+ }
+]

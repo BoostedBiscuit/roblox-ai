@@ -1,4 +1,4 @@
-# Ang Lungsod na Wala sa Mapa: Biringan (DRAFT, not approved yet)
+# Ang Lungsod na Wala sa Mapa: Biringan (draft; scene 4 revised by the owner, 2026-12-01)
 
 Tagalog, narrated by Lolo Berting (same voice as the Balete Drive Short: ElevenLabs Eleven v3, voice grK1yPBFfxnBMCVO5jbS, audio tags performed, never captioned).
 Like Balete, Lolo Berting hosts it himself: no "Alam mo ba?" opener, no mascot. The turn is "Alam n'yo kasi," (plural, he talks to his apo).
@@ -7,7 +7,7 @@ Like Balete, Lolo Berting hosts it himself: no "Alam mo ba?" opener, no mascot. 
 1. [annoyed] Hoy, mga apo! [coughs] May lungsod daw sa Samar na puno ng ilaw at matataas na gusali… pero wala sa kahit anong mapa!
 2. [quietly] Biringan ang tawag d'yan. Nasa pagitan daw ng Gandara at Pagsanghan. Hindi mo makikita… maliban kung gusto ka nilang makita. [wheezing]
 3. [sighs] Ang nakatira raw doon? Mga engkanto. Magaganda, matatangkad, mayayaman. Pero may palatandaan: walang guhit sa pagitan ng ilong at labi!
-4. [angry] Noong dekada sisenta, may kargamento raw ng mamahaling materyales galing Amerika… naka-address sa Biringan! Leche, saan 'yon ihahatid?!
+4. [angry] Noong dekada sisenta, may kargamento raw ng mamahaling materyales galing Amerika… naka-address sa Biringan! Lecheng yan! saan 'yon ihahatid?!
 5. [quietly] May dalaga pa raw na taga-Maynila na sumulat sa mga magulang niya: "Masaya ako rito." [sighs] Ang return address? Biringan City.
 6. [annoyed] At sa ilog sa pagitan ng Gandara at Pagsanghan, dumaraan daw ang diwata nila, si Carolina. Kaya pag tumawid kayo… bawal magsalita! [coughs]
 7. [angry] Tapos may truck helper daw na nakavideo habang tumatawid sa dagat ng Samar: matataas na gusali, gintong ilaw! Kalahating oras bago nawala!

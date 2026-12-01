@@ -21,25 +21,25 @@
   "id": 4,
   "scene": 0.2,
   "text": "apo lang ako ni Lolo Berting!",
-  "say": "apó lang akó ni Lolo Berting! [laughing]"
+  "say": "apo lang ako ni Lolo Berting! [laughing]"
  },
  {
   "id": 5,
   "scene": 0.3,
   "text": "May lagnat si Lolo e,",
-  "say": "May lagnát si Lolo e,"
+  "say": "May lagnat si Lolo e,"
  },
  {
   "id": 6,
   "scene": 0.3,
-  "text": "kaka-cellphone n'ya 'yan, hihi!",
-  "say": "kaka-cellphone n'ya 'yán, hihi!"
+  "text": "kaka-cellphone n'ya 'yan! hihi!",
+  "say": "kaka-cellphone n'ya 'yan! hihi!"
  },
  {
   "id": 7,
   "scene": 0.3,
   "text": "Kaya ako muna ang magkukwento sa inyo!",
-  "say": "Kayâ akó muna ang magkukwento sa inyó!"
+  "say": "Kayâ ako muna ang magkukwento sa inyo!"
  },
  {
   "id": 8,
@@ -81,25 +81,25 @@
   "id": 14,
   "scene": 2,
   "text": "Maliliit na sasakyang pampasahero.",
-  "say": "Maliliít na sasakyáng pampasahero."
+  "say": "Maliliít na sasakyang pampasahero."
  },
  {
   "id": 15,
   "scene": 3,
   "text": "Tapos dumating ang giyera!",
-  "say": "[dramatic] Tapos dumatíng ang giyera!"
+  "say": "[dramatic] Tapos dumatíng ang gyera!"
  },
  {
   "id": 16,
   "scene": 3,
   "text": "Halos lahat nawasak!",
-  "say": "Halos lahát nawasák!"
+  "say": "Halos lahát nawasak!"
  },
  {
   "id": 17,
   "scene": 3,
   "text": "Pagkatapos ng giyera, wala nang masakyan ang mga tao!",
-  "say": "Pagkatapos ng giyera, walâ nang masakyán ang mga tao!"
+  "say": "Pagkatapos ng gyera, walâ nang masakyán ang mga tao!"
  },
  {
   "id": 18,
@@ -117,37 +117,37 @@
   "id": 20,
   "scene": 4,
   "text": "daan-daang military jeep.",
-  "say": "daán-daáng military jeep."
+  "say": "daán-daâng military jeep."
  },
  {
   "id": 21,
   "scene": 4,
   "text": "Kaya ang ginawa ng mga Pinoy…",
-  "say": "Kayâ ang ginawâ ng mga Pinoy…"
+  "say": "Kayâ ang ginawa ng mga Pinoy…"
  },
  {
   "id": 22,
   "scene": 5,
   "text": "Pinahaba!",
-  "say": "[excited] Pinahabâ!"
+  "say": "[excited] Pinahaba!"
  },
  {
   "id": 23,
   "scene": 5,
   "text": "Nilagyan ng upuan, bubong, palamuti!",
-  "say": "Nilagyán ng upuán, bubóng, palamuti!"
+  "say": "Nilagyan ng upuan, bubong, palamuti!"
  },
  {
   "id": 24,
   "scene": 5,
   "text": "Ginawang pampasahero!",
-  "say": "Ginawáng pampasahero!"
+  "say": "Ginawang pampasahero!"
  },
  {
   "id": 25,
   "scene": 5,
   "text": "'Yan ang diskarte ng Pinoy!",
-  "say": "'yán ang diskarte ng Pinoy!"
+  "say": "'Yán ang diskarte ng Pinoy!"
  },
  {
   "id": 26,
@@ -177,13 +177,13 @@
   "id": 30,
   "scene": 7,
   "text": "Umabot pa 'yan sa New York World's Fair",
-  "say": "Umabot pa 'yán sa New York World's Fair"
+  "say": "Umabut pa 'yán sa New York World's Fair"
  },
  {
   "id": 31,
   "scene": 7,
   "text": "noong 1964, bilang simbolo ng Pilipino.",
-  "say": "noong nineteen_sixty-four, bilang simbolo ng Pilipino."
+  "say": "noong nineteen_sixty-four, bilang simbulo ng Pilipino."
  },
  {
   "id": 32,
@@ -201,7 +201,7 @@
   "id": 34,
   "scene": 8,
   "text": "At magbayad kayo nang tama!",
-  "say": "At magbayad kayó nang tamà!"
+  "say": "At magbayad kayo nang tama!"
  },
  {
   "id": 35,

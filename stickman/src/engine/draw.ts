@@ -4,7 +4,7 @@
 
 export type Hat = "none" | "top" | "bowler" | "flatcap" | "stripecap" | "cabbie" | "boater" | "helmet" | "salakot" | "bucket" | "cap" | "hood" | "veil" | "pillbox" | "fedora";
 export type Eyes = "dot" | "wide" | "closed" | "half" | "angry" | "happy" | "sad" | "curious";
-export type Mouth = "smile" | "flat" | "open" | "frown" | "o" | "grin" | "wavy";
+export type Mouth = "smile" | "flat" | "open" | "frown" | "o" | "grin" | "wavy" | "teeth"; // teeth = gritted / grinning teeth
 export type Arm = "down" | "hips" | "wave" | "point" | "hold" | "up" | "cross" | "shrug" | "drink" | "warm" | "shush"; // shush = hand over the mouth
 export type Prop = "none" | "newspaper" | "mug" | "teacup" | "sandwich" | "coin" | "cane" | "whip" | "plate" | "flashlight" | "magnifier" | "bundle" | "plank" | "book" | "suitcase" | "notebook" | "crook" | "phone"; // phone = held up, screen glowing (filming)
 
@@ -27,6 +27,8 @@ export type ToonSpec = {
   nose?: boolean; // a small nose line (for close-ups)
   philtrum?: boolean; // the groove between nose and lip (two short lines); engkanto have none
   glow?: string; // a soft colour wash over the whole figure (enchanted beings), e.g. "rgba(255,214,120,0.22)"
+  suspenders?: string; // two straps over the coat
+  bandana?: string; // a knotted neckerchief with white dots
 };
 export type ToonPose = {
   t: number; // seconds (drives blink, idle, walk)
@@ -38,6 +40,11 @@ export type ToonPose = {
   paper?: string; // newspaper title (default THE GLOBE)
   back?: boolean; // seen from behind: no face, hair over the back of the head
   fx?: "sweat" | "!" | "?" | "steam" | "vein" | "cough"; // acting marks around the head (vein = red anger mark, cough = puffs)
+  // 2026-12-01, learned from the owner's reference ("Why Perfect Railroads Don't Work"): techniques only, our own characters
+  turn?: number; // -1 .. 1: the face slides across the round head (3/4 view), hair shows on the far side
+  rage?: number; // 0 .. 1: the face fills with purple from the chin up; above 0.6, steam puffs pulse on both sides
+  lean?: number; // radians: the whole figure leans (around the feet); talking adds a small sway
+  crouch?: boolean; // knees bent, feet on the ground (inspecting something low)
 };
 
 const INK = "#161212";
@@ -148,6 +155,8 @@ function drawProp(g: CanvasRenderingContext2D, p: Prop, x: number, y: number, t:
 // Draws one character into a 768 x 1024 canvas (room for pointing arms); feet stand on y = 1000.
 export function drawToon(g: CanvasRenderingContext2D, s: ToonSpec, p: ToonPose) {
   g.clearRect(0, 0, 768, 1024);
+  g.save();
+  { const sway = p.talk ? Math.sin(p.t * 4.3) * 0.025 : 0, a = (p.lean ?? 0) + sway; if (a) { g.translate(384, 1000); g.rotate(a); g.translate(-384, -1000); } }
   const H = 940 * (s.height ?? 1), cx = 384, ground = 1000;
   const W = s.wide ?? 1;
   const walk = p.walk ?? 0, ph = p.t * 7.5 * (walk || 1);
@@ -156,7 +165,8 @@ export function drawToon(g: CanvasRenderingContext2D, s: ToonSpec, p: ToonPose) 
   const sit = !!p.sit;
 
   const headR = H * 0.16;
-  const legLen = sit ? H * 0.2 : H * 0.34;
+  const turn = Math.max(-1, Math.min(1, p.turn ?? 0)), fo = turn * headR * 0.42;   // 3/4 view: features slide this far
+  const legLen = sit ? H * 0.2 : p.crouch ? H * 0.2 : H * 0.34;
   const hipY = ground - legLen - bob * 0.3;
   const torsoH = H * 0.3, torsoW = H * 0.22 * W;
   const torsoTop = hipY - torsoH + 12;
@@ -170,7 +180,11 @@ export function drawToon(g: CanvasRenderingContext2D, s: ToonSpec, p: ToonPose) 
   else for (const side of [-1, 1]) {
     const sw = walk ? Math.sin(ph + (side > 0 ? Math.PI : 0)) : 0;
     const fx = cx + side * legSpread + sw * 46, fy = ground - (walk ? Math.max(0, Math.cos(ph + (side > 0 ? Math.PI : 0))) * 18 : 0);
-    if (sit) {
+    if (p.crouch && !sit) {   // knees bent outward, feet flat on the ground
+      const kx = cx + side * (legSpread + 70), ky = hipY + (ground - hipY) * 0.35;
+      limb(g, [[cx + side * legSpread, hipY - 4], [kx, ky], [cx + side * (legSpread + 26), ground - 6]]);
+      g.fillStyle = INK; g.beginPath(); g.ellipse(cx + side * (legSpread + 26) + 12, ground - 6, 25, 11, 0, 0, Math.PI * 2); g.fill();
+    } else if (sit) {
       const kx = cx + side * legSpread + 60, ky = hipY + 6;
       limb(g, [[cx + side * legSpread, hipY - 4], [kx, ky], [kx + 6, ground - 6]]);
       g.fillStyle = INK; g.beginPath(); g.ellipse(kx + 22, ground - 4, 24, 11, 0, 0, Math.PI * 2); g.fill();
@@ -236,6 +250,9 @@ export function drawToon(g: CanvasRenderingContext2D, s: ToonSpec, p: ToonPose) 
   g.fillStyle = s.buttons ?? "#e9c35a";
   for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(hx + 2, torsoTop + torsoH * (0.58 + i * 0.13), 7, 0, Math.PI * 2); g.fill(); g.lineWidth = 3; g.stroke(); }
   }
+  if (s.suspenders && !p.back) { g.strokeStyle = s.suspenders; g.lineWidth = 10; g.lineCap = "round"; for (const side of [-1, 1]) { g.beginPath(); g.moveTo(hx + side * torsoW * 0.3, torsoTop + 10); g.lineTo(hx + side * torsoW * 0.22, torsoTop + torsoH + 12); g.stroke(); } g.strokeStyle = INK; }
+  if (s.bandana && !p.back) { g.fillStyle = s.bandana; g.strokeStyle = INK; g.lineWidth = 5; g.beginPath(); g.moveTo(hx - torsoW * 0.32, neckY + 2); g.lineTo(hx + torsoW * 0.32, neckY + 2); g.lineTo(hx, neckY + torsoH * 0.32); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = "#fbfaf6"; for (const [dx, dy] of [[-20, 14], [0, 30], [18, 12], [-6, 52], [8, 72]]) { g.beginPath(); g.arc(hx + dx, neckY + dy, 4, 0, Math.PI * 2); g.fill(); } }
   if (s.scarf) {
     g.fillStyle = s.scarf; g.lineWidth = 5;
     g.beginPath(); g.ellipse(hx, neckY + 6, torsoW * 0.3, 18, 0, 0, Math.PI * 2); g.fill(); g.stroke();
@@ -260,13 +277,22 @@ export function drawToon(g: CanvasRenderingContext2D, s: ToonSpec, p: ToonPose) 
   sh.addColorStop(0, "rgba(255,255,255,0)"); sh.addColorStop(1, "rgba(120,110,150,0.22)");
   g.fillStyle = sh; g.beginPath(); g.ellipse(hx, headY, headR * 0.98, headR * 0.94, 0, 0, Math.PI * 2); g.fill();
 
+  // rage: the face fills with purple from the chin up
+  if ((p.rage ?? 0) > 0 && !p.back) { const lv = Math.min(1, p.rage!), yTop = headY + headR - 2 * headR * lv;
+    g.save(); g.beginPath(); g.ellipse(hx, headY, headR * 1.04 - 4, headR - 4, 0, 0, Math.PI * 2); g.clip();
+    g.fillStyle = "#8a3ac8"; g.fillRect(hx - headR * 1.2, yTop, headR * 2.4, headR * 2.4); g.restore();
+    g.strokeStyle = INK; g.lineWidth = 10; g.beginPath(); g.ellipse(hx, headY, headR * 1.04, headR, 0, 0, Math.PI * 2); g.stroke(); }
+  // 3/4 view: the far side of the head shows hair
+  if (turn && s.hair && !p.back) { g.save(); g.beginPath(); g.ellipse(hx, headY, headR * 1.04, headR, 0, 0, Math.PI * 2); g.clip();
+    g.fillStyle = s.hair; const sx = hx - Math.sign(turn) * headR * (1.05 - 0.25 * Math.abs(turn)); g.beginPath(); g.ellipse(sx, headY - headR * 0.15, headR * 0.32 * Math.abs(turn) + 6, headR * 0.7, 0, 0, Math.PI * 2); g.fill(); g.restore();
+    g.strokeStyle = INK; g.lineWidth = 10; g.beginPath(); g.ellipse(hx, headY, headR * 1.04, headR, 0, 0, Math.PI * 2); g.stroke(); }
   // old man: hair wisps on the bald head, forehead wrinkles, cheek lines, nose line
   if (s.wisps) { g.strokeStyle = s.wisps; g.lineWidth = 10; g.lineCap = "round"; for (const k of [-1, 0, 1]) { g.beginPath(); const bx0 = hx + k * headR * 0.28, by0 = headY - headR * 0.98; g.moveTo(bx0, by0); g.bezierCurveTo(bx0 - 18, by0 - 40, bx0 + 4, by0 - 70, bx0 + 26 + k * 4, by0 - 72); g.stroke(); } }
   if (s.old) { g.strokeStyle = "#5a5a5a"; g.lineWidth = 6; g.lineCap = "round";
     g.beginPath(); g.moveTo(hx - headR * 0.55, headY - headR * 0.62); g.quadraticCurveTo(hx, headY - headR * 0.72, hx + headR * 0.55, headY - headR * 0.62); g.stroke();
     g.beginPath(); g.moveTo(hx - headR * 0.38, headY - headR * 0.5); g.quadraticCurveTo(hx, headY - headR * 0.57, hx + headR * 0.38, headY - headR * 0.5); g.stroke();
     g.strokeStyle = "#8a8a8a"; g.lineWidth = 5; for (const side of [-1, 1]) { g.beginPath(); g.moveTo(hx + side * headR * 0.72, headY + headR * 0.15); g.quadraticCurveTo(hx + side * headR * 0.8, headY + headR * 0.3, hx + side * headR * 0.72, headY + headR * 0.45); g.stroke(); }
-    if (!p.back) { g.strokeStyle = INK; g.lineWidth = 6; g.beginPath(); g.moveTo(hx - 4, headY + headR * 0.02); g.quadraticCurveTo(hx + 22, headY + headR * 0.16, hx + 2, headY + headR * 0.3); g.stroke(); } }
+    if (!p.back) { g.strokeStyle = INK; g.lineWidth = 6; g.beginPath(); g.moveTo(hx + fo - 4, headY + headR * 0.02); g.quadraticCurveTo(hx + fo + 22, headY + headR * 0.16, hx + fo + 2, headY + headR * 0.3); g.stroke(); } }
   // hair tufts at the sides
   if (s.hair) {
     g.fillStyle = s.hair; g.lineWidth = 5;
@@ -290,7 +316,7 @@ export function drawToon(g: CanvasRenderingContext2D, s: ToonSpec, p: ToonPose) 
     g.strokeStyle = INK; g.lineWidth = 10; g.beginPath(); g.ellipse(hx, headY, headR * 1.04, headR, 0, 0, Math.PI * 2); g.stroke(); }
   const blink = (p.t % 3.7) < 0.12;
   const eyes: Eyes = blink ? "closed" : p.eyes ?? "dot";
-  const ex = headR * 0.36, ey = headY - headR * 0.05, look = (p.look ?? 0) * 6;
+  const ex = headR * 0.36 * (1 - 0.18 * Math.abs(turn)), ey = headY - headR * 0.05, look = (p.look ?? 0) * 6 + fo;
   g.fillStyle = INK; g.strokeStyle = INK;
   if (!p.back) for (const side of [-1, 1]) {
     const x = hx + side * ex + look;
@@ -317,15 +343,15 @@ export function drawToon(g: CanvasRenderingContext2D, s: ToonSpec, p: ToonPose) 
     g.stroke();
   }
   // nose + philtrum (close-ups)
-  if (s.nose && !p.back) { g.strokeStyle = INK; g.lineWidth = 6; g.lineCap = "round"; g.beginPath(); g.moveTo(hx - 3, headY + headR * 0.06); g.quadraticCurveTo(hx + 20, headY + headR * 0.2, hx - 2, headY + headR * 0.27); g.stroke(); }
-  if (s.philtrum && !p.back && !s.moustache) { g.strokeStyle = "#6a5a5a"; g.lineWidth = 5; g.lineCap = "round"; for (const side of [-1, 1]) { g.beginPath(); g.moveTo(hx + side * 7, headY + headR * 0.3); g.lineTo(hx + side * 9, headY + headR * 0.4); g.stroke(); } }
+  if (s.nose && !p.back) { g.strokeStyle = INK; g.lineWidth = 6; g.lineCap = "round"; g.beginPath(); g.moveTo((hx + fo) - 3, headY + headR * 0.06); g.quadraticCurveTo((hx + fo) + 20, headY + headR * 0.2, (hx + fo) - 2, headY + headR * 0.27); g.stroke(); }
+  if (s.philtrum && !p.back && !s.moustache) { g.strokeStyle = "#6a5a5a"; g.lineWidth = 5; g.lineCap = "round"; for (const side of [-1, 1]) { g.beginPath(); g.moveTo((hx + fo) + side * 7, headY + headR * 0.3); g.lineTo((hx + fo) + side * 9, headY + headR * 0.4); g.stroke(); } }
   // moustache
   if (s.moustache && !p.back) {
     g.fillStyle = s.moustacheColor ?? s.hair ?? "#4a2f22"; g.lineWidth = s.old ? 7 : 4; const mk = s.old ? 1.35 : 1;
     for (const side of [-1, 1]) {
-      g.beginPath(); g.moveTo(hx, headY + headR * 0.28 * mk);
-      g.quadraticCurveTo(hx + side * headR * 0.32 * mk, headY + headR * 0.15 * mk, hx + side * headR * 0.52 * mk, headY + headR * 0.36 * mk);
-      g.quadraticCurveTo(hx + side * headR * 0.28 * mk, headY + headR * 0.45 * mk, hx, headY + headR * 0.36 * mk); g.fill(); g.stroke();
+      g.beginPath(); g.moveTo((hx + fo), headY + headR * 0.28 * mk);
+      g.quadraticCurveTo((hx + fo) + side * headR * 0.32 * mk, headY + headR * 0.15 * mk, (hx + fo) + side * headR * 0.52 * mk, headY + headR * 0.36 * mk);
+      g.quadraticCurveTo((hx + fo) + side * headR * 0.28 * mk, headY + headR * 0.45 * mk, (hx + fo), headY + headR * 0.36 * mk); g.fill(); g.stroke();
     }
   }
   // mouth
@@ -335,17 +361,18 @@ export function drawToon(g: CanvasRenderingContext2D, s: ToonSpec, p: ToonPose) 
   const my = headY + headR * (s.moustache ? (s.old ? 0.66 : 0.52) : 0.42);
   g.lineWidth = 6; g.strokeStyle = INK; g.fillStyle = "#6b1e1e";
   g.beginPath();
-  if (mouth === "smile") { g.arc(hx, my - 14, 18, Math.PI * 0.2, Math.PI * 0.8); g.stroke(); }
-  else if (mouth === "grin") { g.moveTo(hx - 24, my - 6); g.quadraticCurveTo(hx, my + 22, hx + 24, my - 6); g.closePath(); g.fill(); g.stroke(); }
-  else if (mouth === "open") { g.ellipse(hx, my, 13, 11, 0, 0, Math.PI * 2); g.fill(); g.stroke(); }
-  else if (mouth === "o") { g.ellipse(hx, my, 9, 12, 0, 0, Math.PI * 2); g.fill(); g.stroke(); }
-  else if (mouth === "frown") { g.arc(hx, my + 14, 16, Math.PI * 1.2, Math.PI * 1.8); g.stroke(); }
-  else if (mouth === "wavy") { g.moveTo(hx - 18, my); g.quadraticCurveTo(hx - 9, my - 8, hx, my); g.quadraticCurveTo(hx + 9, my + 8, hx + 18, my); g.stroke(); }
-  else if ((mouth as string) !== "none") { g.moveTo(hx - 14, my); g.lineTo(hx + 14, my); g.stroke(); }
+  if (mouth === "smile") { g.arc((hx + fo), my - 14, 18, Math.PI * 0.2, Math.PI * 0.8); g.stroke(); }
+  else if (mouth === "grin") { g.moveTo((hx + fo) - 24, my - 6); g.quadraticCurveTo((hx + fo), my + 22, (hx + fo) + 24, my - 6); g.closePath(); g.fill(); g.stroke(); }
+  else if (mouth === "open") { g.ellipse((hx + fo), my, 13, 11, 0, 0, Math.PI * 2); g.fill(); g.stroke(); }
+  else if (mouth === "o") { g.ellipse((hx + fo), my, 9, 12, 0, 0, Math.PI * 2); g.fill(); g.stroke(); }
+  else if (mouth === "frown") { g.arc((hx + fo), my + 14, 16, Math.PI * 1.2, Math.PI * 1.8); g.stroke(); }
+  else if (mouth === "wavy") { g.moveTo((hx + fo) - 18, my); g.quadraticCurveTo((hx + fo) - 9, my - 8, (hx + fo), my); g.quadraticCurveTo((hx + fo) + 9, my + 8, (hx + fo) + 18, my); g.stroke(); }
+  else if (mouth === "teeth") { const tx = (hx + fo); g.fillStyle = "#fbfaf6"; g.beginPath(); g.roundRect(tx - 34, my - 17, 68, 34, 8); g.fill(); g.stroke(); g.lineWidth = 4; for (const dx of [-17, 0, 17]) { g.beginPath(); g.moveTo(tx + dx, my - 17); g.lineTo(tx + dx, my + 17); g.stroke(); } g.beginPath(); g.moveTo(tx - 34, my); g.lineTo(tx + 34, my); g.stroke(); }
+  else if ((mouth as string) !== "none") { g.moveTo((hx + fo) - 14, my); g.lineTo((hx + fo) + 14, my); g.stroke(); }
   if (s.beard) {
     g.fillStyle = s.hair ?? "#5a3a26"; g.lineWidth = 5;
-    g.beginPath(); g.moveTo(hx - headR * 0.6, headY + headR * 0.5); g.quadraticCurveTo(hx, headY + headR * 1.5, hx + headR * 0.6, headY + headR * 0.5);
-    g.quadraticCurveTo(hx, headY + headR * 0.85, hx - headR * 0.6, headY + headR * 0.5); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo((hx + fo) - headR * 0.6, headY + headR * 0.5); g.quadraticCurveTo((hx + fo), headY + headR * 1.5, (hx + fo) + headR * 0.6, headY + headR * 0.5);
+    g.quadraticCurveTo((hx + fo), headY + headR * 0.85, (hx + fo) - headR * 0.6, headY + headR * 0.5); g.fill(); g.stroke();
   }
   if (s.glasses && !p.back) { const gr = s.old ? 34 : 20; g.lineWidth = s.old ? 7 : 5; for (const side of [-1, 1]) { g.beginPath(); g.arc(hx + side * ex + look, ey, gr, 0, Math.PI * 2); g.stroke(); } if (s.old) { g.beginPath(); g.moveTo(hx - ex + gr + look, ey - 4); g.quadraticCurveTo(hx + look, ey - 14, hx + ex - gr + look, ey - 4); g.stroke(); } }
 
@@ -434,6 +461,9 @@ export function drawToon(g: CanvasRenderingContext2D, s: ToonSpec, p: ToonPose) 
   if (p.fx === "sweat") { g.fillStyle = "#8fd0ff"; g.strokeStyle = INK; g.lineWidth = 5; const x = hx + headR * 0.98, y = headY - headR * 0.45 + ((p.t * 40) % 30); g.beginPath(); g.moveTo(x, y - 26); g.quadraticCurveTo(x + 18, y, x, y + 10); g.quadraticCurveTo(x - 18, y, x, y - 26); g.fill(); g.stroke(); }
   if (p.fx === "!" || p.fx === "?") { g.font = `900 ${Math.round(headR * 0.95)}px Montserrat, Arial Black, sans-serif`; g.textAlign = "center"; g.textBaseline = "alphabetic"; g.lineWidth = 12; g.strokeStyle = INK; g.fillStyle = p.fx === "!" ? "#e8412c" : "#ffd23f";
     const x = hx + headR * 0.95, y = top - headR * 0.35 + Math.sin(p.t * 9) * 4; g.strokeText(p.fx, x, y); g.fillText(p.fx, x, y); }
+  if ((p.rage ?? 0) > 0.6 && !p.back) for (const side of [-1, 1]) for (let i = 0; i < 3; i++) {   // steam puffs pulse on both sides
+    const k = (p.t * 2.2 + i / 3 + (side > 0 ? 0.5 : 0)) % 1, x = hx + side * (headR * (1.05 + i * 0.28) + k * 14), y = headY - headR * (0.7 + i * 0.12) - k * 18, r = headR * (0.16 + 0.08 * Math.sin(k * Math.PI));
+    g.globalAlpha = 1 - k * 0.6; g.fillStyle = "#ffffff"; g.strokeStyle = INK; g.lineWidth = 5; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); g.stroke(); g.globalAlpha = 1; }
   if (p.fx === "steam") for (let i = 0; i < 3; i++) { const k = (p.t * 1.6 + i / 3) % 1, x = hx + (i - 1) * headR * 0.7 + Math.sin(k * 6 + i) * 10, y = top - headR * 0.2 - k * headR * 1.1, r = headR * (0.22 + k * 0.25);
     g.globalAlpha = 1 - k; g.fillStyle = "#ffffff"; g.strokeStyle = INK; g.lineWidth = 5; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); g.stroke(); g.globalAlpha = 1; }
   if (s.hairFace) {   // long black hair hanging over the whole face down to the chest, ragged ends
@@ -450,6 +480,7 @@ export function drawToon(g: CanvasRenderingContext2D, s: ToonSpec, p: ToonPose) 
     g.beginPath(); g.arc(hx - headR * (1.05 + i * 0.22 + k * 0.2), headY + headR * (0.3 - i * 0.18 - k * 0.15), r2, 0, Math.PI * 2); g.fill(); g.stroke(); g.globalAlpha = 1; }
   if (s.glow) { g.save(); g.globalCompositeOperation = "source-atop"; g.fillStyle = s.glow; g.fillRect(0, 0, 768, 1024); g.restore(); }
   if (s.silhouette || s.ghost) { g.save(); g.globalCompositeOperation = "source-atop"; g.fillStyle = s.ghost ? "rgba(200,215,255,0.62)" : typeof s.silhouette === "string" ? s.silhouette : "#1b1a26"; g.fillRect(0, 0, 768, 1024); g.restore(); }
+  g.restore();
   return { headTopY: top - headR, headY, hipY };
 }
 

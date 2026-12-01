@@ -1,4 +1,4 @@
-// Jeepney cast. Lolo Berting tells the story at an inuman (drinking session) with his barkada; the apo films him (the LANS gag).
+// Jeepney cast. Lolo Berting tells the story at an inuman (drinking session) with his barkada; his apo (a girl) films him (the LANS gag).
 // Leonardo Sarao (a real person) is only drawn from behind (pose.back).
 import type { ToonSpec, ToonPose } from "../engine/draw";
 import { C as BALETE } from "../balete/cast";
@@ -8,7 +8,7 @@ export const C: Record<string, ToonSpec> = {
   // the inuman: two old drinking buddies, and the apo with a phone
   barkada1: { hat: "none", coat: "#e9e2cc", hair: "#9a9a9a", old: true, scarf: "#e8e4d8", moustache: true, moustacheColor: "#d8d8d8" },   // sando + towel on the shoulder
   barkada2: { hat: "flatcap", hatColor: "#4a5a3a", coat: "#c86a3a", old: true, hair: "#bcbcbc", glasses: true },
-  apo: { hat: "bucket", hatColor: "#2a5aa8", coat: "#f2c418", hair: "#1e1612" },
+  apo: { hat: "none", coat: "#f2c418", dress: "#2a5aa8", longHair: "#1e1612" },   // Lolo's granddaughter (the owner: "she's a girl")
   // modern passengers (all on their phones) and the driver
   pass1: { hat: "none", coat: "#d86a8a", dress: "#2a3a5a", longHair: "#1e1612" },
   pass2: { hat: "none", coat: "#3a7ac8", hair: "#1e1612" },

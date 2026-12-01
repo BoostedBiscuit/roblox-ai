@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!-- Episode 4 (Betrayal) look sheet: the LED lamp, the kitchen, the night field, the windmill, Juno's straw road at dawn.
+     Used by tools/ep4-look.js:  window.view({ set: 'kitchen' | 'arena', mood, cam, look, fov, cast: {...}, lamp: {...}, walkie: {...}, u: {...} }) -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}</style></head><body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../common.js"></script><script src="../mood.js"></script><script src="../characters.js"></script><script src="../animations.js"></script>
+<script src="../scenery.js"></script><script src="../arena7.js"></script><script src="../house4.js"></script>
+<script>
+(function () {
+  try {
+    const W = innerWidth, H = innerHeight, C = RT.characters, A = RT.anim, V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+    const renderer = RT.mood.renderer(null, { preserve: true }); renderer.setSize(W, H); document.body.appendChild(renderer.domElement);
+    const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(50, W / H, 0.05, 4000);
+    const env = RT.mood.create(scene, renderer, { mood: 'studio', shadowSize: 2048 });
+    const key = new THREE.DirectionalLight('#fff1e0', 0); scene.add(key); scene.add(key.target);
+    const AR = RT.arena7.build({ strawRoad: { z0: 97, z1: 109 }, houseLightColor: '#eaf2ff' }); scene.add(AR);
+    const K = RT.ep4.kitchen(); scene.add(K);
+    const rhea = C.rhea(), juno = C.juno(), dax = C.dax(); for (const c of [rhea, juno, dax]) scene.add(c);
+    const unitOf = (ch) => ch.rig.inner.scale.x;
+    const lamp = RT.ep4.lamp({ shadows: true }), lamps3 = [0, 1, 2].map(() => RT.ep4.lamp()); scene.add(lamp); lamps3.forEach((l) => scene.add(l));
+    const wkA = RT.ep4.walkie(), wkB = RT.ep4.walkie(); scene.add(wkA); scene.add(wkB);
+    const steel = RT.metal('#d5dae2', { roughness: 0.25 }), goldM = RT.metal('#e2b54a'), wood = RT.plastic('#8a5a34', { roughness: 0.6 });
+    const sword = new THREE.Group(); sword.add(RT.mesh(new THREE.BoxGeometry(0.1, 1.35, 0.22), steel).translateY(0.85)); sword.add(RT.mesh(new THREE.BoxGeometry(0.5, 0.08, 0.12), goldM).translateY(0.16)); sword.add(RT.mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.32, 8), wood));
+    dax.rig.hold('R', sword); sword.rotation.set(Math.PI / 2, 0, 0); sword.position.set(0, -0.05, 0.05);
+    const P = { rhea, juno, dax };
+    // the lit window seen from the field: an additive glow card on the window (the episode does the same)
+    const winGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: (() => RT.canvasTexture(128, 128, (g) => { const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.3, 'rgba(225,238,255,0.55)'); gr.addColorStop(1, 'rgba(200,220,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); }))(), color: '#eaf2ff', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 }));
+    winGlow.position.copy(AR.spots.WINDOW).add(V3(-0.15, 0, 0)); winGlow.scale.set(3.2, 2.8, 1); scene.add(winGlow);
+    const upright = (o) => { o.parent.updateWorldMatrix(true, false); const q = new THREE.Quaternion(); o.parent.getWorldQuaternion(q); o.quaternion.copy(q.invert()); };
+    window.view = (v) => {
+      const inK = v.set === 'kitchen';
+      AR.visible = !inK; K.visible = inK;
+      env.set(inK ? RT.ep4.MOODS.kitchenNight : (RT.ep4.MOODS[v.mood] || RT.arena7.MOODS[v.mood || 'day']));
+      if (inK) K.update(v.t || 2, Object.assign({ door: 1 }, v.u || {})); else AR.update(v.t || 3, v.u || {});
+      winGlow.material.opacity = !inK && v.u && v.u.houseLight ? 0.9 : 0;
+      // cast
+      for (const [n, ch] of Object.entries(P)) {
+        const c = (v.cast || {})[n]; ch.visible = !!c; if (!c) continue;
+        ch.position.set(...c.p); ch.rotation.set(0, c.yaw || 0, 0);
+        A.apply(ch, Object.assign(A.pose(c.pose || 'idle', c.pt ?? 1.2, c.opts), c.over || {})); ch.rig.setFace(c.face || 'neutral'); if (c.mouth !== undefined) ch.rig.setMouth(c.mouth);
+        ch.rig.update(0.3);
+      }
+      sword.visible = !!(v.cast && v.cast.dax && v.cast.dax.sword);
+      // lamp: on the hook, in Rhea's hand, or at a world position
+      const L = v.lamp || { where: 'hook', level: 2 };
+      if (L.where === 'hand') { const who = P[L.who || 'rhea']; who.rig.hold(L.side || 'R', lamp); lamp.scale.setScalar(1 / unitOf(who)); lamp.position.set(0, -0.05, 0.02); who.updateMatrixWorld(true); upright(lamp); }
+      else { scene.add(lamp); lamp.scale.setScalar(1); lamp.rotation.set(0, L.yaw || 0, 0);
+        if (L.where === 'hook') lamp.position.copy(K.spots.HOOK).add(V3(0, -0.03, 0)); else if (L.p) lamp.position.set(...L.p); }
+      lamp.visible = L.where !== 'none'; lamp.setLevel(L.level ?? 2, L);
+      lamps3.forEach((l, i) => { const on = !!v.three; l.visible = on; if (!on) return; l.setLevel(i + 1, { power: 0.8 }); l.position.set(K.spots.TABLE.x - 0.34 + i * 0.34, K.spots.TABLE.y + l.size.total, K.spots.TABLE.z + 0.05); });
+      // walkies
+      const wv = v.walkie || {};
+      wkA.visible = !!wv.table; if (wv.table) { scene.add(wkA); wkA.scale.setScalar(1); wkA.position.set(K.spots.TABLE.x + 0.15, K.spots.TABLE.y, K.spots.TABLE.z + 0.25); wkA.rotation.set(-0.0, wv.yaw ?? 0.5, 0); wkA.setTalk(!!wv.talk, 0.3); }
+      wkB.visible = !!wv.pack; if (wv.pack) { juno.rig.waist.add(wkB); wkB.scale.setScalar(1 / unitOf(juno)); const d = juno.rig.dims; wkB.position.set(-0.38, d.uh * 0.52 + 0.3, -(d.ud / 2 + 0.3)); wkB.rotation.set(-0.25, Math.PI, 0.35); wkB.setTalk(!!wv.talk, 0.3); }
+      camera.fov = v.fov || 50; camera.position.set(...v.cam); camera.lookAt(...v.look); camera.updateProjectionMatrix();
+      env.follow(camera); env.shadowFocus(v.look[0], 0, v.look[2], v.shadow || (inK ? 8 : 30));
+      key.intensity = v.key ?? (inK ? 0.08 : 0.3); key.position.copy(camera.position).add(V3(-1, 1.5, 0)); key.target.position.set(...v.look);
+      renderer.render(scene, camera);
+    };
+    window.sceneReady = true;
+  } catch (e) { window.sceneError = String(e.stack || e); console.error(e); }
+})();
+</script></body></html>

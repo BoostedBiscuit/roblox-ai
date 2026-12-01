@@ -1,0 +1,17 @@
+{
+  "_note": "Narrator for the stickman videos: ElevenLabs, the same Filipino narrator as the Diplomat Hotel Short (the owner's choice, 2026-11-30: Tagalog, don't change the voice). The API key is NEVER stored here: it comes from ELEVENLABS_API_KEY.",
+  "narrator": {
+    "name": "Filipino narrator",
+    "voice_id": "3SeCkyQIKvUqLldUjHsx"
+  },
+  "model_id": "eleven_multilingual_v2",
+  "stability": 0.55,
+  "similarity_boost": 0.8,
+  "style": 0.2,
+  "use_speaker_boost": true,
+  "speed": 1.2,
+  "_post": "applied after generation, no extra credits: tempo = faster with the same pitch (ffmpeg atempo); gap = seconds between lines (these Shorts never pause)",
+  "tempo": 1.0,
+  "gap": 0.06,
+  "_speed": "1.2 (ElevenLabs' maximum) instead of the Diplomat Short's calm 0.95: the owner approved the 214-word Diplomat script (2026-11-30) and the length is fixed by a livelier pace, not by cutting. Fine-tune the length afterwards with tempo (no credits)."
+}

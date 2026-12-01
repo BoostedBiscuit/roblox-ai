@@ -1,0 +1,1270 @@
+{
+ "voice": "Lolo (grumpy), ElevenLabs grK1yPBFfxnBMCVO5jbS, made and uploaded by the owner",
+ "aligned": "PocketSphinx forced alignment (scripts/align.py)",
+ "total": 100.92,
+ "scenes": [
+  {
+   "scene": 1,
+   "start": 0.0,
+   "end": 8.94
+  },
+  {
+   "scene": 2,
+   "start": 8.94,
+   "end": 19.56
+  },
+  {
+   "scene": 3,
+   "start": 19.56,
+   "end": 32.25
+  },
+  {
+   "scene": 4,
+   "start": 32.25,
+   "end": 43.99
+  },
+  {
+   "scene": 5,
+   "start": 43.99,
+   "end": 56.56
+  },
+  {
+   "scene": 6,
+   "start": 56.56,
+   "end": 66.08
+  },
+  {
+   "scene": 7,
+   "start": 66.08,
+   "end": 77.4
+  },
+  {
+   "scene": 8,
+   "start": 77.4,
+   "end": 86.31
+  },
+  {
+   "scene": 9,
+   "start": 86.31,
+   "end": 94.22
+  },
+  {
+   "scene": 10,
+   "start": 94.22,
+   "end": 100.92
+  }
+ ],
+ "shots": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 1.98,
+   "words": [
+    {
+     "w": "Hoy,",
+     "start": 0.03,
+     "end": 0.28
+    },
+    {
+     "w": "mga",
+     "start": 0.28,
+     "end": 0.55
+    },
+    {
+     "w": "apo!",
+     "start": 0.55,
+     "end": 1.3
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "start": 1.98,
+   "end": 5.09,
+   "words": [
+    {
+     "w": "Alam",
+     "start": 2.02,
+     "end": 2.25
+    },
+    {
+     "w": "n'yo",
+     "start": 2.25,
+     "end": 2.41
+    },
+    {
+     "w": "ba",
+     "start": 2.41,
+     "end": 2.56
+    },
+    {
+     "w": "kung",
+     "start": 2.56,
+     "end": 2.77
+    },
+    {
+     "w": "bakit",
+     "start": 2.77,
+     "end": 3.1
+    },
+    {
+     "w": "ayaw",
+     "start": 3.1,
+     "end": 3.34
+    },
+    {
+     "w": "dumaan",
+     "start": 3.34,
+     "end": 3.73
+    },
+    {
+     "w": "ng",
+     "start": 3.73,
+     "end": 3.87
+    },
+    {
+     "w": "ibang",
+     "start": 3.87,
+     "end": 4.19
+    },
+    {
+     "w": "taxi",
+     "start": 4.19,
+     "end": 4.63
+    },
+    {
+     "w": "driver",
+     "start": 4.63,
+     "end": 5.09
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "start": 5.09,
+   "end": 7.96,
+   "words": [
+    {
+     "w": "sa",
+     "start": 5.13,
+     "end": 5.3
+    },
+    {
+     "w": "Balete",
+     "start": 5.3,
+     "end": 5.74
+    },
+    {
+     "w": "Drive",
+     "start": 5.74,
+     "end": 6.16
+    },
+    {
+     "w": "pag",
+     "start": 6.16,
+     "end": 6.35
+    },
+    {
+     "w": "hatinggabi?!",
+     "start": 6.35,
+     "end": 7.27
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "start": 7.96,
+   "end": 8.94,
+   "words": [
+    {
+     "w": "Makinig",
+     "start": 8.0,
+     "end": 8.49
+    },
+    {
+     "w": "kayo!",
+     "start": 8.49,
+     "end": 8.94
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "start": 8.94,
+   "end": 12.46,
+   "words": [
+    {
+     "w": "Nasa",
+     "start": 9.59,
+     "end": 10.1
+    },
+    {
+     "w": "New",
+     "start": 10.1,
+     "end": 10.41
+    },
+    {
+     "w": "Manila,",
+     "start": 10.41,
+     "end": 11.12
+    },
+    {
+     "w": "Quezon",
+     "start": 11.12,
+     "end": 11.59
+    },
+    {
+     "w": "City",
+     "start": 11.59,
+     "end": 11.95
+    },
+    {
+     "w": "'yan.",
+     "start": 11.95,
+     "end": 12.46
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "start": 12.46,
+   "end": 14.87,
+   "words": [
+    {
+     "w": "Daan",
+     "start": 12.5,
+     "end": 12.74
+    },
+    {
+     "w": "na",
+     "start": 12.74,
+     "end": 12.86
+    },
+    {
+     "w": "puno",
+     "start": 12.86,
+     "end": 13.2
+    },
+    {
+     "w": "ng",
+     "start": 13.2,
+     "end": 13.39
+    },
+    {
+     "w": "malalaking",
+     "start": 13.39,
+     "end": 13.98
+    },
+    {
+     "w": "balete.",
+     "start": 13.98,
+     "end": 14.68
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "start": 14.87,
+   "end": 19.56,
+   "words": [
+    {
+     "w": "Noong",
+     "start": 14.91,
+     "end": 15.21
+    },
+    {
+     "w": "araw,",
+     "start": 15.21,
+     "end": 15.96
+    },
+    {
+     "w": "may",
+     "start": 15.96,
+     "end": 16.18
+    },
+    {
+     "w": "dambuhalang",
+     "start": 16.18,
+     "end": 16.91
+    },
+    {
+     "w": "balete",
+     "start": 16.91,
+     "end": 17.34
+    },
+    {
+     "w": "pa",
+     "start": 17.34,
+     "end": 17.5
+    },
+    {
+     "w": "raw",
+     "start": 17.5,
+     "end": 17.68
+    },
+    {
+     "w": "sa",
+     "start": 17.68,
+     "end": 17.83
+    },
+    {
+     "w": "mismong",
+     "start": 17.83,
+     "end": 18.26
+    },
+    {
+     "w": "gitna",
+     "start": 18.26,
+     "end": 18.62
+    },
+    {
+     "w": "ng",
+     "start": 18.62,
+     "end": 18.79
+    },
+    {
+     "w": "kalsada!",
+     "start": 18.79,
+     "end": 19.56
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "start": 19.56,
+   "end": 24.56,
+   "words": [
+    {
+     "w": "Noong",
+     "start": 19.69,
+     "end": 20.06
+    },
+    {
+     "w": "dekada",
+     "start": 20.06,
+     "end": 20.64
+    },
+    {
+     "w": "singkwenta,",
+     "start": 20.64,
+     "end": 21.78
+    },
+    {
+     "w": "nagkagulo",
+     "start": 21.78,
+     "end": 22.61
+    },
+    {
+     "w": "ang",
+     "start": 22.61,
+     "end": 22.9
+    },
+    {
+     "w": "Maynila.",
+     "start": 22.9,
+     "end": 23.85
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "start": 24.56,
+   "end": 27.5,
+   "words": [
+    {
+     "w": "Leche\u2026",
+     "start": 24.6,
+     "end": 25.89
+    },
+    {
+     "w": "halos",
+     "start": 25.89,
+     "end": 26.24
+    },
+    {
+     "w": "lahat",
+     "start": 26.24,
+     "end": 26.55
+    },
+    {
+     "w": "ng",
+     "start": 26.55,
+     "end": 26.75
+    },
+    {
+     "w": "diyaryo,",
+     "start": 26.75,
+     "end": 27.5
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "start": 27.5,
+   "end": 32.25,
+   "words": [
+    {
+     "w": "iisa",
+     "start": 27.54,
+     "end": 27.98
+    },
+    {
+     "w": "ang",
+     "start": 27.98,
+     "end": 28.14
+    },
+    {
+     "w": "pinag-uusapan:",
+     "start": 28.14,
+     "end": 29.81
+    },
+    {
+     "w": "ang",
+     "start": 29.81,
+     "end": 30.03
+    },
+    {
+     "w": "White",
+     "start": 30.03,
+     "end": 30.36
+    },
+    {
+     "w": "Lady",
+     "start": 30.36,
+     "end": 30.78
+    },
+    {
+     "w": "ng",
+     "start": 30.78,
+     "end": 31.02
+    },
+    {
+     "w": "Balete",
+     "start": 31.02,
+     "end": 31.48
+    },
+    {
+     "w": "Drive!",
+     "start": 31.48,
+     "end": 32.25
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "start": 32.25,
+   "end": 35.1,
+   "words": [
+    {
+     "w": "Ang",
+     "start": 32.38,
+     "end": 32.5
+    },
+    {
+     "w": "pinakasikat",
+     "start": 32.5,
+     "end": 33.45
+    },
+    {
+     "w": "na",
+     "start": 33.45,
+     "end": 33.56
+    },
+    {
+     "w": "saksi?",
+     "start": 33.56,
+     "end": 34.54
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "start": 35.1,
+   "end": 38.72,
+   "words": [
+    {
+     "w": "Isang",
+     "start": 35.14,
+     "end": 35.54
+    },
+    {
+     "w": "kapitan",
+     "start": 35.54,
+     "end": 36.03
+    },
+    {
+     "w": "ng",
+     "start": 36.03,
+     "end": 36.21
+    },
+    {
+     "w": "pulis",
+     "start": 36.21,
+     "end": 36.55
+    },
+    {
+     "w": "sa",
+     "start": 36.55,
+     "end": 36.68
+    },
+    {
+     "w": "Quezon",
+     "start": 36.68,
+     "end": 37.13
+    },
+    {
+     "w": "City.",
+     "start": 37.13,
+     "end": 37.95
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "start": 38.72,
+   "end": 43.22,
+   "words": [
+    {
+     "w": "Nagpapatrolya",
+     "start": 38.76,
+     "end": 39.71
+    },
+    {
+     "w": "raw",
+     "start": 39.71,
+     "end": 39.87
+    },
+    {
+     "w": "siya",
+     "start": 39.87,
+     "end": 40.08
+    },
+    {
+     "w": "nang",
+     "start": 40.08,
+     "end": 40.28
+    },
+    {
+     "w": "may",
+     "start": 40.28,
+     "end": 40.42
+    },
+    {
+     "w": "makita",
+     "start": 40.42,
+     "end": 40.9
+    },
+    {
+     "w": "siyang",
+     "start": 40.9,
+     "end": 41.17
+    },
+    {
+     "w": "babaeng",
+     "start": 41.17,
+     "end": 41.7
+    },
+    {
+     "w": "nakaputi\u2026",
+     "start": 41.7,
+     "end": 42.65
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "start": 43.22,
+   "end": 43.99,
+   "words": [
+    {
+     "w": "pumapara.",
+     "start": 43.26,
+     "end": 43.99
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "start": 43.99,
+   "end": 46.62,
+   "words": [
+    {
+     "w": "Pinasakay",
+     "start": 44.1,
+     "end": 44.85
+    },
+    {
+     "w": "niya!",
+     "start": 44.85,
+     "end": 45.49
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "start": 46.62,
+   "end": 51.03,
+   "words": [
+    {
+     "w": "Pero",
+     "start": 46.66,
+     "end": 46.93
+    },
+    {
+     "w": "bago",
+     "start": 46.93,
+     "end": 47.41
+    },
+    {
+     "w": "pa",
+     "start": 47.41,
+     "end": 47.56
+    },
+    {
+     "w": "sila",
+     "start": 47.56,
+     "end": 47.82
+    },
+    {
+     "w": "makarating",
+     "start": 47.82,
+     "end": 48.47
+    },
+    {
+     "w": "sa",
+     "start": 48.47,
+     "end": 48.65
+    },
+    {
+     "w": "dulo",
+     "start": 48.65,
+     "end": 49.08
+    },
+    {
+     "w": "ng",
+     "start": 49.08,
+     "end": 49.27
+    },
+    {
+     "w": "kalsada\u2026",
+     "start": 49.27,
+     "end": 50.19
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "start": 51.03,
+   "end": 52.5,
+   "words": [
+    {
+     "w": "wala",
+     "start": 51.07,
+     "end": 51.41
+    },
+    {
+     "w": "na.",
+     "start": 51.41,
+     "end": 51.95
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "start": 52.5,
+   "end": 56.56,
+   "words": [
+    {
+     "w": "Naglaho",
+     "start": 52.54,
+     "end": 53.02
+    },
+    {
+     "w": "ang",
+     "start": 53.02,
+     "end": 53.2
+    },
+    {
+     "w": "babae",
+     "start": 53.2,
+     "end": 53.65
+    },
+    {
+     "w": "sa",
+     "start": 53.65,
+     "end": 53.81
+    },
+    {
+     "w": "likod",
+     "start": 53.81,
+     "end": 54.18
+    },
+    {
+     "w": "ng",
+     "start": 54.18,
+     "end": 54.32
+    },
+    {
+     "w": "sasakyan!",
+     "start": 54.32,
+     "end": 55.84
+    },
+    {
+     "w": "Lintik!",
+     "start": 55.84,
+     "end": 56.56
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "start": 56.56,
+   "end": 61.04,
+   "words": [
+    {
+     "w": "May",
+     "start": 56.69,
+     "end": 56.87
+    },
+    {
+     "w": "batang",
+     "start": 56.87,
+     "end": 57.44
+    },
+    {
+     "w": "reporter",
+     "start": 57.44,
+     "end": 58.06
+    },
+    {
+     "w": "na",
+     "start": 58.06,
+     "end": 58.25
+    },
+    {
+     "w": "inutusang",
+     "start": 58.25,
+     "end": 58.96
+    },
+    {
+     "w": "imbestigahan",
+     "start": 58.96,
+     "end": 59.71
+    },
+    {
+     "w": "'yan.",
+     "start": 59.71,
+     "end": 60.3
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "start": 61.04,
+   "end": 63.15,
+   "words": [
+    {
+     "w": "May",
+     "start": 61.08,
+     "end": 61.25
+    },
+    {
+     "w": "nakausap",
+     "start": 61.25,
+     "end": 61.89
+    },
+    {
+     "w": "daw",
+     "start": 61.89,
+     "end": 62.05
+    },
+    {
+     "w": "siyang",
+     "start": 62.05,
+     "end": 62.31
+    },
+    {
+     "w": "babae,",
+     "start": 62.31,
+     "end": 63.15
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "start": 63.15,
+   "end": 66.08,
+   "words": [
+    {
+     "w": "kaibigan",
+     "start": 63.19,
+     "end": 63.86
+    },
+    {
+     "w": "daw",
+     "start": 63.86,
+     "end": 64.02
+    },
+    {
+     "w": "ng",
+     "start": 64.02,
+     "end": 64.22
+    },
+    {
+     "w": "White",
+     "start": 64.22,
+     "end": 64.48
+    },
+    {
+     "w": "Lady",
+     "start": 64.48,
+     "end": 64.89
+    },
+    {
+     "w": "noong",
+     "start": 64.89,
+     "end": 65.14
+    },
+    {
+     "w": "buhay",
+     "start": 65.14,
+     "end": 65.49
+    },
+    {
+     "w": "pa",
+     "start": 65.49,
+     "end": 65.63
+    },
+    {
+     "w": "ito.",
+     "start": 65.63,
+     "end": 66.08
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "start": 66.08,
+   "end": 70.99,
+   "words": [
+    {
+     "w": "Ang",
+     "start": 66.63,
+     "end": 66.83
+    },
+    {
+     "w": "sabi",
+     "start": 66.83,
+     "end": 67.27
+    },
+    {
+     "w": "niya\u2026",
+     "start": 67.27,
+     "end": 68.26
+    },
+    {
+     "w": "namatay",
+     "start": 68.26,
+     "end": 68.92
+    },
+    {
+     "w": "raw",
+     "start": 68.92,
+     "end": 69.11
+    },
+    {
+     "w": "ito",
+     "start": 69.11,
+     "end": 69.46
+    },
+    {
+     "w": "sa",
+     "start": 69.46,
+     "end": 69.62
+    },
+    {
+     "w": "Balete",
+     "start": 69.62,
+     "end": 70.18
+    },
+    {
+     "w": "Drive.",
+     "start": 70.18,
+     "end": 70.96
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "start": 70.99,
+   "end": 74.51,
+   "words": [
+    {
+     "w": "Hit-and-run.",
+     "start": 71.03,
+     "end": 73.0
+    },
+    {
+     "w": "Walang",
+     "start": 73.0,
+     "end": 73.37
+    },
+    {
+     "w": "saksi.",
+     "start": 73.37,
+     "end": 74.3
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "start": 74.51,
+   "end": 77.4,
+   "words": [
+    {
+     "w": "At",
+     "start": 74.55,
+     "end": 74.7
+    },
+    {
+     "w": "ang",
+     "start": 74.7,
+     "end": 74.85
+    },
+    {
+     "w": "driver\u2026",
+     "start": 74.85,
+     "end": 75.73
+    },
+    {
+     "w": "hindi",
+     "start": 75.73,
+     "end": 76.17
+    },
+    {
+     "w": "kailanman",
+     "start": 76.17,
+     "end": 76.76
+    },
+    {
+     "w": "nahuli.",
+     "start": 76.76,
+     "end": 77.4
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "start": 77.4,
+   "end": 82.63,
+   "words": [
+    {
+     "w": "Kaya",
+     "start": 77.5,
+     "end": 77.87
+    },
+    {
+     "w": "hanggang",
+     "start": 77.87,
+     "end": 78.2
+    },
+    {
+     "w": "ngayon,",
+     "start": 78.2,
+     "end": 78.8
+    },
+    {
+     "w": "may",
+     "start": 78.8,
+     "end": 78.95
+    },
+    {
+     "w": "mga",
+     "start": 78.95,
+     "end": 79.18
+    },
+    {
+     "w": "driver",
+     "start": 79.18,
+     "end": 79.66
+    },
+    {
+     "w": "na",
+     "start": 79.66,
+     "end": 79.81
+    },
+    {
+     "w": "ayaw",
+     "start": 79.81,
+     "end": 80.17
+    },
+    {
+     "w": "dumaan",
+     "start": 80.17,
+     "end": 80.65
+    },
+    {
+     "w": "diyan",
+     "start": 80.65,
+     "end": 80.96
+    },
+    {
+     "w": "pag",
+     "start": 80.96,
+     "end": 81.16
+    },
+    {
+     "w": "alas-dose",
+     "start": 81.16,
+     "end": 81.93
+    },
+    {
+     "w": "na!",
+     "start": 81.93,
+     "end": 82.42
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "start": 82.63,
+   "end": 84.7,
+   "words": [
+    {
+     "w": "May",
+     "start": 82.67,
+     "end": 82.83
+    },
+    {
+     "w": "nakikita",
+     "start": 82.83,
+     "end": 83.49
+    },
+    {
+     "w": "raw",
+     "start": 83.49,
+     "end": 83.67
+    },
+    {
+     "w": "sa",
+     "start": 83.67,
+     "end": 83.84
+    },
+    {
+     "w": "salamin\u2026",
+     "start": 83.84,
+     "end": 84.7
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "start": 84.7,
+   "end": 86.31,
+   "words": [
+    {
+     "w": "may",
+     "start": 84.74,
+     "end": 84.89
+    },
+    {
+     "w": "biglang",
+     "start": 84.89,
+     "end": 85.45
+    },
+    {
+     "w": "tumatawid!",
+     "start": 85.45,
+     "end": 86.31
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "start": 86.31,
+   "end": 90.0,
+   "words": [
+    {
+     "w": "Eh",
+     "start": 86.44,
+     "end": 86.57
+    },
+    {
+     "w": "may",
+     "start": 86.57,
+     "end": 86.74
+    },
+    {
+     "w": "mga",
+     "start": 86.74,
+     "end": 87.04
+    },
+    {
+     "w": "nagsasabi",
+     "start": 87.04,
+     "end": 87.91
+    },
+    {
+     "w": "naman\u2026",
+     "start": 87.91,
+     "end": 88.82
+    },
+    {
+     "w": "gawa-gawa",
+     "start": 88.82,
+     "end": 89.45
+    },
+    {
+     "w": "lang",
+     "start": 89.45,
+     "end": 89.67
+    },
+    {
+     "w": "daw",
+     "start": 89.67,
+     "end": 89.86
+    },
+    {
+     "w": "'yan",
+     "start": 89.86,
+     "end": 90.0
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "start": 90.0,
+   "end": 93.07,
+   "words": [
+    {
+     "w": "ng",
+     "start": 90.04,
+     "end": 90.2
+    },
+    {
+     "w": "isang",
+     "start": 90.2,
+     "end": 90.52
+    },
+    {
+     "w": "reporter",
+     "start": 90.52,
+     "end": 91.18
+    },
+    {
+     "w": "na",
+     "start": 91.18,
+     "end": 91.38
+    },
+    {
+     "w": "walang",
+     "start": 91.38,
+     "end": 91.68
+    },
+    {
+     "w": "maisulat.",
+     "start": 91.68,
+     "end": 92.74
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "start": 93.07,
+   "end": 94.22,
+   "words": [
+    {
+     "w": "Mga",
+     "start": 93.11,
+     "end": 93.41
+    },
+    {
+     "w": "pasaway!",
+     "start": 93.41,
+     "end": 94.22
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "start": 94.22,
+   "end": 97.17,
+   "words": [
+    {
+     "w": "Pero",
+     "start": 94.33,
+     "end": 94.69
+    },
+    {
+     "w": "kung",
+     "start": 94.69,
+     "end": 94.97
+    },
+    {
+     "w": "gawa-gawa",
+     "start": 94.97,
+     "end": 95.65
+    },
+    {
+     "w": "lang\u2026",
+     "start": 95.65,
+     "end": 96.27
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "start": 97.17,
+   "end": 100.08,
+   "words": [
+    {
+     "w": "sino",
+     "start": 97.21,
+     "end": 97.66
+    },
+    {
+     "w": "'yung",
+     "start": 97.66,
+     "end": 97.87
+    },
+    {
+     "w": "nakaupo",
+     "start": 97.87,
+     "end": 98.5
+    },
+    {
+     "w": "ngayon",
+     "start": 98.5,
+     "end": 98.86
+    },
+    {
+     "w": "sa",
+     "start": 98.86,
+     "end": 99.06
+    },
+    {
+     "w": "likod",
+     "start": 99.06,
+     "end": 99.42
+    },
+    {
+     "w": "mo?!",
+     "start": 99.42,
+     "end": 99.87
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "start": 100.08,
+   "end": 100.92,
+   "words": [
+    {
+     "w": "Putik!",
+     "start": 100.12,
+     "end": 100.92
+    }
+   ]
+  }
+ ]
+}

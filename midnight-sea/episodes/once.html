@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Only Once</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<!--
+=====================================================================================
+ONLY ONCE (standalone "In this town…" love story, Type C + twist; idea, script, bible and scene plan approved: midnight-sea/stories/ONLY_ONCE.md)
+1080 × 1920 · 30 fps · about 2:20
+Render:  node midnight-sea/tools/render.js midnight-once      → out/midnight-sea/once.mp4
+Voice:   node midnight-sea/tools/narrate.js once             (after changing NARRATION lines)
+Audio:   narrator + dreamcore at 50 % only (no sound effects)
+
+=== VOICE ===  (narrator of this episode: name + ElevenLabs voice id [+ rant=1.3: sped up 1.3x, pitch rises with it])
+Adam  pNInz6obpgDQGcFmaJgB  rant=1.3
+=== END ===
+
+=== NARRATION ===  (start: seconds, or +gap after the previous line · who: narrator = big captions)
+at     who       text
++0.5   narrator  In this town, you can only say "I love you" once in your whole life.
++0.6   narrator  Say it a second time… and your voice just stops. Your lips move, but nothing comes out.
++0.6   narrator  Every Once is written in the Book at the old library: who said it, and to whom. The ink appears by itself.
++0.7   narrator  So people save it. My grandma saved hers for sixty years… and said it on Grandpa's last day.
++0.8   narrator  I was saving mine for Juno. My best friend since we were five. He calls me Vale. He always has.
++0.7   narrator  I've loved him since I was nine. That was the year I fell off the pier. Someone pulled me out of the water… I never found out who.
++1.3   narrator  Juno never said it. Not on my birthday. Not when I cried on his shoulder. He just squeezed my hand… and wrote something in his little black notebook. He never let me read it.
++0.8   narrator  Then Mira moved to town. Her family runs the library. And Juno started going there every afternoon.
++0.7   narrator  Everyone said he'd use his Once at the Lantern Festival. I didn't have to ask who it was for.
++0.9   narrator  At the festival, I saw them together on the bridge. Then he saw me. He walked over, took a breath… and his lips moved. No sound. Just the music, I told myself.
++1.6   narrator  I couldn't look at them. I ran home.
++1.0   narrator  The next morning, I went to the library. I had to know if he'd said it to her.
++0.8   narrator  I opened the Book of Once to the letter J. And there it was. "Juno. Age nine. To Nara Vale."
++1.4   narrator  The date… was the day I fell off the pier.
++1.0   narrator  He pulled me out. I wasn't breathing. And he said it, with the only Once he'd ever have… to a girl who couldn't hear him.
++1.1   narrator  Mira found me crying over the book. "He comes here every day," she said. "Asking if there's any way to say it twice."
++1.1   narrator  There isn't.
++1.4   narrator  I found him at the end of the pier. The place he never goes.
++1.0   narrator  So I said mine. "I love you." Out loud. My one and only.
++1.5   narrator  He opened his mouth… and nothing came out. Of course it didn't.
++0.9   narrator  So he handed me his little black notebook.
++0.9   narrator  Every page said the same thing. "I love you." Six years of pages. One for every day since the water.
++1.8   narrator  In this town, you can only say it once. Juno said his before I could hear it… and he's been writing it ever since.
+=== END ===
+
+=== CUE SHEET ===  (time, sound, volume, options; music 0.50 = 50 %)
+time    sound                     volume  options
+0.00    music:dreamcore           0.50    from=0 fadein=1.0 duck=0.75
+=== END ===
+=====================================================================================
+-->
+</head>
+<body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../common.js"></script>
+<script src="../mood.js"></script>
+<script src="../characters.js"></script>
+<script src="../animations.js"></script>
+<script src="../camera.js"></script>
+<script src="../player.js"></script>
+<script src="../post.js"></script>
+<script src="../cast.js"></script>
+<script src="../skyeye.js"></script>
+<script src="../bay.js"></script>
+<script src="../town.js"></script>
+<script src="../audio/voice/once_narration.js"></script>
+<script>
+(function () {
+  'use strict';
+  const RT = window.RT, A = RT.anim, { clamp, lerp, ease, easeOut } = RT;
+  const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+  const NAR = window.RT_NARRATION.once, L = (n) => NAR.lines[n], S = (n) => L(n).start;
+  const W = (n, word, nth = 0) => { const cl = (x) => x.toLowerCase().replace(/[^a-z']/g, ''), ws = L(n).words;
+    let m = ws.filter((x) => cl(x.w) === word); if (!m.length) m = ws.filter((x) => cl(x.w).startsWith(word));
+    if (!m[nth]) throw new Error('no word ' + word + ' in line ' + n); return m[nth].start; };
+  const TITLE_T = 125.3, DURATION = 128.4;
+
+  // ---------- world: the bay (golden hour / flashback), the library inside and out, the festival creek, Grandma's room, underwater ----------
+  const renderer = RT.mood.renderer(null, { pixelRatio: 1 });
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 9 / 16, 0.05, 2400);
+  const env = RT.mood.create(scene, renderer, { mood: 'golden', shadowSize: 2048 });
+  const bay = RT.bay.build(scene, env, { naraHouse: 'v2' }); bay.eye.group.visible = false;
+  const lib = RT.town.library(scene, { at: [400, 0, 0] }), front = RT.town.libraryFront(scene, { at: [400, 0, 120] });
+  const fest = RT.town.festival(scene, { at: [600, 0, 0] }), room = RT.town.bedroom(scene, { at: [800, 0, 0] }), under = RT.town.underwater(scene, { at: [1000, 0, 0] });
+  const post = RT.post.create(renderer);
+  const SP = bay.spots, H2 = SP.H2, gy = SP.ground, DECK = SP.DECK_Y + 0.08, PX = SP.PIER_X;
+  const LS = lib.spots, FR = front.spots, FS = fest.spots, BS = room.spots, US = under.spots;
+
+  // ---------- cast ----------
+  const nara = RT.cast.nara({ style: 'ref' }), juno = RT.cast.juno(), mira = RT.cast.mira();
+  const kidN = RT.cast.nara({ style: 'ref', kid: true }), kidJ = RT.cast.juno({ kid: true }), gma = RT.cast.grandma(), gpa = RT.cast.grandpa();
+  const folk = []; for (let k = 0; k < 14; k++) folk.push(RT.cast.townsfolk(k + 1, { female: k % 2 === 0, old: k === 0 || k === 1 }));
+  const CAST = [nara, juno, mira, kidN, kidJ, gma, gpa, ...folk]; for (const c of CAST) scene.add(c);
+  const head = (ch, dy = 0) => { ch.rig.head.updateWorldMatrix(true, false); return new THREE.Vector3().setFromMatrixPosition(ch.rig.head.matrixWorld).add(V3(0, dy, 0)); };
+  const side = (ch, d) => V3(Math.cos(ch.rotation.y) * d, 0, -Math.sin(ch.rotation.y) * d);
+  const ots = (fg, bg, back, off, up) => { const a = head(fg), d = head(bg).sub(a).setY(0).normalize(); return a.add(d.clone().multiplyScalar(-back)).add(V3(-d.z, 0, d.x).multiplyScalar(off)).add(V3(0, up, 0)); };   // over-the-shoulder of fg toward bg
+  const single = (ch, along, off, up) => { const d = head(juno).sub(head(nara)).setY(0).normalize(), r = V3(-d.z, 0, d.x); return head(ch, up).add(d.multiplyScalar(ch === juno ? -along : along)).add(r.multiplyScalar(off)); };   // 3/4 single, same side of the Nara–Juno line
+  const noteCam = (d) => noteOpen.position.clone().add(V3(0, 0.989 * d, -0.149 * d));
+  const handMid = () => handW(nara, 'L').lerp(handW(juno, 'R'), 0.5);
+  const handW = (ch, side) => { const h = side === 'L' ? ch.rig.handL : ch.rig.handR; h.updateWorldMatrix(true, false); return new THREE.Vector3().setFromMatrixPosition(h.matrixWorld); };
+  const fwd = (ch, d = 1) => V3(Math.sin(ch.rotation.y) * d, 0, Math.cos(ch.rotation.y) * d);
+  const put = (ch, x, y, z, yaw) => { ch.position.set(x, y, z); ch.rotation.set(0, yaw, 0); ch.visible = true; };
+  const yawTo = (a, b) => Math.atan2(b.x - a.x, b.z - a.z);
+  function walk(ch, pts, speed, t0, t, o = {}) {
+    const p = A.path(pts, speed, t0, o.stride || 0.6)(t), y = o.y ? o.y(p.x, p.z) : (o.y0 ?? 0);
+    ch.position.set(p.x, y, p.z); ch.rotation.set(0, o.yaw ?? p.yaw, 0); ch.visible = true;
+    const P = A.pose(o.run ? 'run' : 'walk', t, { phase: p.phase, amp: o.amp || 0.6 }); if (o.P) Object.assign(P, o.P); A.apply(ch, P); return p;
+  }
+  const SIT = (t, o = {}) => Object.assign(A.pose('sit', t, { slump: 0.2 }), { lRf: 1.57 }, o);   // classic sit: legs straight out
+  // put the lowest point of the body (torso + legs; arms too if asked) exactly on height y: seats, decks, sand
+  const _bb = new THREE.Box3(), _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3();
+  function settle(ch, y, arms = false) {
+    ch.updateMatrixWorld(true); const r = ch.rig; let low = 1e9;
+    for (const m of [r.upper, r.legL.children[0], r.legR.children[0], ...(arms ? [r.armL.children[0], r.armR.children[0]] : [])]) low = Math.min(low, _bb.setFromObject(m).min.y);
+    ch.position.y += y - low; ch.updateMatrixWorld(true);
+  }
+  const talk = (ch, t, a, b) => { const on = t > a && t < b; ch.rig.setMouth(on && Math.sin(t * 13) > -0.1); if (on) { ch.rig.neck.rotation.x += Math.sin(t * 7.3) * 0.04; ch.rig.neck.rotation.y += Math.sin(t * 3.1) * 0.03; } };   // a little nod while talking
+
+  // ---------- props ----------
+  // Juno's little black notebook (closed, in his hand) and the open notebook for the close-ups
+  const noteClosed = new THREE.Group(); noteClosed.add(RT.mesh(new THREE.BoxGeometry(0.75, 1.0, 0.14), RT.plastic('#141416', { roughness: 0.5 })));
+  noteClosed.add(RT.mesh(new THREE.BoxGeometry(0.06, 1.02, 0.16), RT.plastic('#3a3a40'))).position.x = 0.25; noteClosed.rotation.set(-0.9, 0, 0); noteClosed.position.set(0, -0.1, 0.35);
+  const noteTex = (k, big) => RT.canvasTexture(256, 340, (g) => {
+    g.fillStyle = '#f4efe2'; g.fillRect(0, 0, 256, 340); g.strokeStyle = 'rgba(80,120,180,0.35)'; g.lineWidth = 1.5; for (let y = 60; y < 340; y += 26) { g.beginPath(); g.moveTo(14, y); g.lineTo(242, y); g.stroke(); }
+    g.fillStyle = '#7a7060'; g.font = '600 18px "DejaVu Sans", Arial, sans-serif'; g.fillText('Day ' + (k * 137 + 1).toLocaleString('en-US'), 18, 36);
+    g.save(); g.translate(128, 175); g.rotate(-0.05 + (k % 3) * 0.03); g.fillStyle = '#1d2a5a'; g.font = `italic 700 ${big ? 44 : 40}px "DejaVu Serif", Georgia, serif`; g.textAlign = 'center'; g.fillText('I love you.', 0, 0); g.restore();
+    g.fillStyle = 'rgba(30,40,90,0.6)'; g.font = 'italic 16px "DejaVu Serif", Georgia, serif'; g.fillText('— J', 190, 300);
+  });
+  const noteOpen = new THREE.Group(); scene.add(noteOpen);
+  const coverM = RT.plastic('#141416', { roughness: 0.5 });
+  const nbCover = RT.mesh(new THREE.BoxGeometry(0.62, 0.02, 0.42), coverM); noteOpen.add(nbCover);
+  const nbLeft = new THREE.Mesh(new THREE.PlaneGeometry(0.29, 0.4), new THREE.MeshStandardMaterial({ map: noteTex(0, true), roughness: 0.9 })); nbLeft.rotation.x = -Math.PI / 2; nbLeft.position.set(-0.152, 0.016, 0); noteOpen.add(nbLeft);
+  const nbRightM = new THREE.MeshStandardMaterial({ map: noteTex(15, true), roughness: 0.9 });
+  const nbRight = new THREE.Mesh(new THREE.PlaneGeometry(0.29, 0.4), nbRightM); nbRight.rotation.x = -Math.PI / 2; nbRight.position.set(0.152, 0.016, 0); noteOpen.add(nbRight);
+  const flipPages = []; for (let k = 0; k < 10; k++) { const piv = new THREE.Group(); piv.position.y = 0.018 + (9 - k) * 0.0004; noteOpen.add(piv); const pg = new THREE.Mesh(new THREE.PlaneGeometry(0.29, 0.4), new THREE.MeshStandardMaterial({ map: noteTex(2 * k + 1), roughness: 0.9 })); pg.rotation.x = -Math.PI / 2; pg.position.x = 0.152; piv.add(pg);
+    const bk = new THREE.Mesh(new THREE.PlaneGeometry(0.29, 0.4), new THREE.MeshStandardMaterial({ map: noteTex(2 * k + 2), roughness: 0.9 })); bk.rotation.set(-Math.PI / 2, 0, Math.PI, 'ZYX'); bk.position.set(0.152, -0.0001, 0); piv.add(bk); flipPages.push(piv); }
+  // the birthday cake and the gift (porch); the bench on the seawall; splash rings; the golden glow of a spoken Once
+  const cake = new THREE.Group(); scene.add(cake);
+  cake.add(RT.mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.12, 20), RT.plastic('#e8e2d8')).translateY(0.06));
+  cake.add(RT.mesh(new THREE.CylinderGeometry(0.44, 0.46, 0.34, 20), RT.plastic('#f6d8e0')).translateY(0.29));
+  cake.add(RT.mesh(new THREE.TorusGeometry(0.44, 0.04, 6, 20), RT.plastic('#e06a8a')).rotateX(Math.PI / 2).translateZ(-0.46));
+  const flameM = new THREE.MeshBasicMaterial({ color: '#ffd070', toneMapped: false });
+  for (let k = 0; k < 6; k++) { const a = (k / 6) * Math.PI * 2; const c = RT.mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.2, 5), RT.plastic(['#6ab0e0', '#f0d060', '#e07090'][k % 3]), false); c.position.set(Math.cos(a) * 0.26, 0.56, Math.sin(a) * 0.26); cake.add(c);
+    const f = RT.mesh(new THREE.ConeGeometry(0.035, 0.1, 6), flameM, false); f.position.set(Math.cos(a) * 0.26, 0.71, Math.sin(a) * 0.26); cake.add(f); }
+  const table = RT.mesh(RT.roundedBoxGeometry(1.3, 0.08, 0.9, 0.03, 2), RT.plastic('#7a5236')); scene.add(table);
+  const tableLegs = []; for (const [x, z] of [[-0.55, -0.35], [0.55, -0.35], [-0.55, 0.35], [0.55, 0.35]]) { const l = RT.mesh(new THREE.BoxGeometry(0.07, 0.9, 0.07), RT.plastic('#5a3a26')); scene.add(l); tableLegs.push([l, x, z]); }
+  const gift = new THREE.Group(); gift.add(RT.mesh(new THREE.BoxGeometry(0.9, 0.7, 0.9), RT.plastic('#4a7ac0'))); gift.add(RT.mesh(new THREE.BoxGeometry(0.95, 0.72, 0.16), RT.plastic('#f0d060'))); gift.add(RT.mesh(new THREE.BoxGeometry(0.16, 0.72, 0.95), RT.plastic('#f0d060')));
+  const BENCH = V3(6, 3.4, -31.7);
+  const bench = new THREE.Group(); bench.position.copy(BENCH); scene.add(bench);
+  { const w = RT.plastic('#7a5236', { roughness: 0.9 }), m = RT.metal('#2a2a2c'); bench.add(RT.mesh(new THREE.BoxGeometry(2.6, 0.1, 0.6), w).translateY(0.48)); const bk = RT.mesh(new THREE.BoxGeometry(2.6, 0.5, 0.08), w); bk.position.set(0, 0.85, -0.32); bk.rotation.x = -0.15; bench.add(bk);
+    for (const x of [-1.15, 1.15]) { bench.add(RT.mesh(new THREE.BoxGeometry(0.08, 0.48, 0.55), m).translateX(x).translateY(0.24)); } }
+  const ringTex = RT.canvasTexture(64, 64, (g) => { g.strokeStyle = 'rgba(255,255,255,0.85)'; g.lineWidth = 4; g.beginPath(); g.arc(32, 32, 26, 0, 7); g.stroke(); });
+  const rings = []; for (let k = 0; k < 6; k++) { const r = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: ringTex, transparent: true, depthWrite: false })); r.rotation.x = -Math.PI / 2; scene.add(r); rings.push(r); }
+  const splashTex = RT.canvasTexture(64, 64, (g) => { const gr = g.createRadialGradient(32, 40, 2, 32, 40, 30); gr.addColorStop(0, 'rgba(255,255,255,0.95)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
+  const splash = new THREE.Sprite(new THREE.SpriteMaterial({ map: splashTex, transparent: true, depthWrite: false })); splash.userData.noDepth = true; scene.add(splash);
+  const glowTex = RT.canvasTexture(128, 128, (g) => { const gr = g.createRadialGradient(64, 64, 2, 64, 64, 64); gr.addColorStop(0, 'rgba(255,236,170,1)'); gr.addColorStop(0.35, 'rgba(255,200,90,0.55)'); gr.addColorStop(1, 'rgba(255,180,60,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); glow.userData.noDepth = true; scene.add(glow);
+  const glowLight = new THREE.PointLight('#ffc860', 0, 3.5, 2); scene.add(glowLight);
+  function sayGlow(ch, k) { glow.visible = k > 0.01; glowLight.intensity = 1.6 * k; if (!glow.visible) return; const p = head(ch, -0.16).add(fwd(ch, 0.32)); glow.position.copy(p); glowLight.position.copy(p); glow.scale.setScalar(0.38 + 0.2 * k); glow.material.opacity = 0.6 * k; }
+  // the Book of Once: the page of names (the hook), then the J page
+  const PAGE_A = [['Ada Moss · 22 · to Ben Moss', 'Ruth Hale · 30 · to Tom Hale', 'Ivo Grant · 41 · to his son', 'June Pike · 19 · to Sam Pike', 'Lena Ross · 27 · to Kai Ross', 'Otto Bram · 66 · to Marta', 'Hana Lee · 24 · to Leo Park', 'Joel Kerr · 35 · to Mae Kerr', 'Iris Bell · 52 · to Ana Bell'],
+    ['Cora Lind · 33 · to Max Lind', 'Eli Shaw · 28 · to Pia Shaw', 'Rosa Vale · 26 · to Daniel Vale', 'Tom Bay · 71 · to Edith Bay', 'Mae Ford · 20 · to Rob Ford']];
+  const JUNO_LINE = 'Juno · 9 · to Nara Vale', DATE_LINE = '    the fourteenth of June', NARA_LINE = 'Nara Vale · 15 · to Juno';
+  const PAGE_J = [['Ines Holt · 44 · to Cal Holt', 'Isak Dunn · 30 · to Lou Dunn', 'Ivy Marsh · 25 · to Tim Marsh', 'Ida Fenn · 58 · to Ray Fenn', 'Ira Cole · 19 · to Bea Cole', 'Iona Rees · 37 · to her twins'],
+    ['Jade Ono · 31 · to Finn Ono', 'Jay Moss · 18 · to Lia Cole', JUNO_LINE, DATE_LINE, 'Jules Day · 28 · to Max Day']];
+  let bookState = '';
+  function bookAt(t, s) {
+    const J = t > (shotOf(39) ? shotOf(39).t0 + 0.8 : 1e9);
+    const key = J ? 'J' : 'A';
+    if (key !== bookState) { bookState = key; if (J) lib.book.page(PAGE_J[0], PAGE_J[1], null, 'J'); else lib.book.page(PAGE_A[0], PAGE_A[1], null, 'R'); }
+    if (!J) { if (s.sc === 1) lib.book.write('Mae Ford · 20 · to Rob Ford', 4, clamp((t - 0.35) / 1.8, 0, 1), 1);
+      else if (s.sc === 7) lib.book.write('Eli Shaw · 28 · to Pia Shaw', 1, clamp((t - s.t0 - 0.1) / 1.4, 0, 1), 1); else lib.book.write('', 0, 0, 0); }
+    else if (s.sc === 56) { lib.book.write(NARA_LINE, 5, clamp((t - s.t0 - 0.1) / 1.4, 0, 1), 1); }
+    else if (s.sc >= 42 && s.sc <= 43) lib.book.write(JUNO_LINE, 2, 1, s.sc === 42 ? clamp((t - s.t0) / 0.5, 0, 1) : 0.6);
+    else lib.book.write(JUNO_LINE, 2, 1, 0);
+    lib.book.flip(s.sc === 40 ? clamp((t - s.t0) / 0.9, 0, 0.999) : 0, PAGE_A[1]);
+  }
+
+  // ---------- places ----------
+  const PIER_END = V3(PX, DECK, 61.3), SEA_RAIL = -31.25;
+  const FLASH_SAND = V3(20.4, 0, -5.4);                                              // dry sand above the waterline (the sea starts near z ≈ −2)
+  const DECKTOP = SP.DECK_Y + 0.07, BENCH_TOP = 3.4 + 0.535;
+  const JPATH_FEST = [[-0.3, 0.0], [-0.2, 4.3], [-0.8, 5.5]], JEND = V3(-0.8, 0, 5.5);   // Juno: off the bridge, down to Nara on the bank
+  // the festival crowd (dx, dz, yaw): at least 1.8 apart, clear of Nara's run lane, the cameras and the trees
+  const CROWD = [[-4.4, 6.0, 0.3], [2.9, 7.2, -0.3], [-6.4, 8.6, 0.5], [-0.6, 10.8, -0.1], [3.8, 12.6, -0.4], [-1.2, 13.4, 0.1], [-9.0, 8.8, 0.6], [1.6, 12.6, -0.2]];
+  const FEST_RUN_END = V3(-5.2, 0, 14.2);
+  const NARA_FEST = V3(-1.3, 0, 6.6);
+  const festY = (x, z) => Math.abs(z) < 4.25 && Math.abs(x) < 1.3 ? fest.deckY(z) : 0;
+  const curbY = (x, z) => { const d = Math.min(z - (FR.STREET.z - 3.5), FR.STREET.z + 3.5 - z); return lerp(0.18, 0.01, clamp((d + 0.15) / 0.3, 0, 1)); };   // sidewalk / road
+
+  const shots = RT.camera.list([
+    // 1–2. HOOK: a name writes itself in the Book of Once; Hollow Bay at golden hour
+    { t0: 0.0, sc: 1, set: 'libIn', pos: [[LS.BOOK.x + 0.1, LS.BOOK.y + 0.95, LS.BOOK.z + 1.0], [LS.BOOK.x + 0.12, LS.BOOK.y + 0.8, LS.BOOK.z + 0.82]], look: [[LS.BOOK.x + 0.25, LS.BOOK.y, LS.BOOK.z + 0.02]], fov: [40, 38], focusDist: 1.05 },
+    { t0: W(0, 'once') - 0.1, sc: 2, set: 'bay', pos: [[-6, 26, -70], [-2, 23, -62]], look: [[18, 2, 20], [20, 2, 24]], fov: [52, 50], fx: { aperture: 0 } },
+    // 3–4. say it twice and your voice stops (a couple on the seawall)
+    { t0: S(1) - 0.2, sc: 3, set: 'bay', cast: 'couple', pos: [[-5.6, 5.7, -28.6], [-5.65, 5.6, -28.9]], look: [[-5.7, 4.9, -31.6]], fov: [46, 44], focusDist: 3.1 },
+    { t0: W(1, 'and') - 0.1, sc: 4, set: 'bay', cast: 'couple', silent: true, pos: () => head(folk[3], -0.1).add(fwd(folk[3], 1.5)).add(V3(0, 0, 0.35)), look: () => head(folk[3], -0.15), fov: [38, 36], focusOn: () => head(folk[3]) },
+    // 5–7. the old library: outside, inside, the ink writing itself
+    { t0: S(2) - 0.2, sc: 5, set: 'libOut', pos: [[400.5, 1.2, 132.8], [400.3, 1.3, 132.1]], look: [[400, 3.0, 120.4]], fov: [50, 49], focusDist: 12, fx: { aperture: 0.2 } },
+    { t0: W(2, 'who') - 0.1, sc: 6, set: 'libIn', pos: [[405, 7.6, 5.2], [404.3, 5.2, 4.7]], look: [[399.5, 1.6, -0.8]], fov: [54, 52], focusDist: 7.5 },
+    { t0: W(2, 'the', 2) - 0.1, sc: 7, set: 'libIn', pos: [[LS.BOOK.x + 0.55, LS.BOOK.y + 0.8, LS.BOOK.z + 0.6]], look: [[LS.BOOK.x + 0.3, LS.BOOK.y, LS.BOOK.z - 0.1]], fov: [38, 38], focusDist: 0.95 },
+    // 8–10. so people save it: couples on the seawall; Grandma and Grandpa
+    { t0: S(3) - 0.25, sc: 8, set: 'bay', cast: 'couples', pos: [[-14, 5.6, -40], [-12, 5.5, -39.5]], look: [[-2, 3.8, -32.5]], fov: [48, 46], focusDist: 12, fx: { aperture: 0.2 } },
+    { t0: W(3, 'my') - 0.1, sc: 9, set: 'room', cast: 'grand', pos: (lt, p) => BS.BED.clone().add(V3(-1.8, 1.0, lerp(0.85, 0.7, p))), look: () => head(gma, -0.35).lerp(head(gpa, -0.35), 0.66), fov: [62, 60], focusOn: () => head(gma) },
+    { t0: W(3, 'and') - 0.1, sc: 10, set: 'room', cast: 'grand', grandSay: true, pos: (lt, p) => BS.BED.clone().add(V3(0.95, 1.25, lerp(-1.25, -1.15, p))), look: () => head(gma, -0.3), fov: [46, 44], focusOn: () => head(gma) },
+    // 11–14. saving mine for Juno: she watches him on the beach; "Vale!"; walking together
+    { t0: S(4) - 0.25, sc: 11, set: 'bay', cast: 'rail', pos: () => nara.position.clone().add(V3(2.4, 1.55, 0.7)), look: () => head(nara, -0.35).add(V3(-0.6, 0, 0.6)), fov: [44, 42], focusOn: () => head(nara) },
+    { t0: W(4, 'my') - 0.1, sc: 12, set: 'bay', cast: 'stones', pos: [[17.6, 1.9, -9.6], [17.2, 1.85, -9.1]], look: [[13.2, 1.0, -1.5]], fov: [46, 44], focusOn: () => head(juno) },
+    { t0: W(4, 'he') - 0.1, sc: 13, set: 'bay', cast: 'wave', pos: () => head(juno, -0.4).add(V3(0.6, 0.1, -3.0)), look: () => head(juno, -0.45), fov: [42, 40], focusOn: () => head(juno) },
+    { t0: S(5) - 0.25, sc: 14, set: 'bay', cast: 'beachWalk', pos: () => nara.position.clone().add(V3(5.8, 1.45, 0.95)), look: () => nara.position.clone().add(V3(0, 1.25, 0.95)), fov: [46, 44], focusOn: () => head(nara) },
+    // 15–18. FLASHBACK: she fell off the pier; underwater, a yellow shape dives toward her; today, the same spot
+    { t0: W(5, 'that') - 0.1, sc: 15, set: 'flash', cast: 'kidEdge', pos: [[PX + 0.6, 4.6, 54.6], [PX + 0.5, 4.4, 55.4]], look: [[PX, 3.9, 61.4]], fov: [46, 44], focusOn: () => head(kidN) },
+    { t0: W(5, 'fell') - 0.05, sc: 16, set: 'flash', cast: 'kidFall', pos: [[PX + 6.5, 1.6, 56.8]], look: [[PX + 0.3, 1.4, 62.6]], fov: [48, 48], focusDist: 8 },
+    { t0: W(5, 'someone') - 0.1, sc: 17, set: 'under', cast: 'underwater', pos: [[US.CENTER.x + 0.3, US.CENTER.y - 1.6, US.CENTER.z + 3.6]], look: [[US.CENTER.x, US.CENTER.y + 1.2, US.CENTER.z]], fov: [56, 54], focusOn: () => handW(kidN, 'R') },
+    { t0: W(5, 'i', 2) - 0.1, sc: 18, set: 'bay', cast: 'pierLook', pos: () => nara.position.clone().add(V3(1.4, 1.0, 1.9)), look: () => head(nara, -0.3), fov: [44, 42], focusOn: () => head(nara) },
+    // 19–23. he never said it: the birthday, crying on his shoulder, the hand, the notebook
+    { t0: S(6) - 0.3, sc: 19, set: 'bay', cast: 'birthday', pos: [[H2.X + 1.6, H2.F + 2.6, H2.fz + 7.6], [H2.X + 1.6, H2.F + 2.5, H2.fz + 7.1]], look: [[H2.X + 1.7, H2.F + 1.2, H2.fz + 1.4]], fov: [48, 46], focusOn: () => head(nara) },
+    { t0: W(6, 'not', 1) - 0.1, sc: 20, set: 'bay', cast: 'bench', pos: [[BENCH.x + 1.0, 5.3, BENCH.z + 6.3], [BENCH.x + 0.8, 5.25, BENCH.z + 5.9]], look: [[BENCH.x, 4.5, BENCH.z]], fov: [42, 41], focusOn: () => head(nara) },
+    { t0: W(6, 'he') - 0.1, sc: 21, set: 'bay', cast: 'bench', hands: true, pos: (lt, p) => head(nara).lerp(head(juno), 0.5).add(V3(0.1, 0.85, lerp(6.4, 5.9, p))), look: () => head(nara).lerp(head(juno), 0.5).lerp(handMid(), 0.45), fov: [40, 39], focusOn: () => handMid() },
+    { t0: W(6, 'and') - 0.1, sc: 22, set: 'bay', cast: 'benchNote', pos: (lt, p) => BENCH.clone().add(V3(lerp(2.9, 2.7, p), 1.75, lerp(2.4, 2.2, p))), look: () => head(juno, -0.75).lerp(head(nara, -0.6), 0.3), fov: [46, 44], focusOn: () => head(juno) },
+    { t0: W(6, 'he', 1) - 0.1, sc: 23, set: 'bay', cast: 'benchNote', closeNote: true, pos: (lt, p) => BENCH.clone().add(V3(-2.5, 1.9, lerp(1.5, 1.35, p))), look: () => head(juno, -0.45), fov: [44, 42], focusOn: () => head(juno) },
+    // 24–26. Mira moves to town; her family runs the library; Juno goes there every afternoon (Nara watching)
+    { t0: S(7) - 0.3, sc: 24, set: 'libOut', cast: 'boxes', pos: [[406.5, 2.3, 130.5], [406.0, 2.2, 129.8]], look: [[401.6, 1.4, 121.9]], fov: [48, 46], focusOn: () => head(mira) },
+    { t0: W(7, 'her') - 0.1, sc: 25, set: 'libIn', cast: 'shelving', pos: [[405.0, 1.9, -2.5]], look: () => head(mira, -0.45), fov: [46, 44], focusOn: () => head(mira) },
+    { t0: W(7, 'and') - 0.1, sc: 26, set: 'libOut', cast: 'junoIn', pos: () => FR.ACROSS.clone().add(V3(-2.0, 2.3, 2.2)), look: () => FR.DOOR.clone().add(V3(-1.2, 1.4, 0.6)), fov: [46, 44], focusOn: () => head(juno) },
+    // 27–29. everyone says he'll use his Once at the festival; Juno and Mira laughing; she turns away
+    { t0: S(8) - 0.3, sc: 27, set: 'festDay', cast: 'stringers', pos: () => FS.BRIDGE.clone().add(V3(6.5, 4.6, 12.5)), look: () => FS.BRIDGE.clone().add(V3(-1.5, 0.8, 4.0)), fov: [50, 48], focusDist: 10, fx: { aperture: 0.2 } },
+    { t0: W(8, 'i') - 0.1, sc: 28, set: 'libIn', cast: 'laughing', window: true, pos: [[392.4, 2.55, -0.25], [392.6, 2.55, -0.2]], look: [[403.4, 1.7, 2.6]], fov: [40, 38], focusOn: () => head(juno) },
+    { t0: W(8, 'who') - 0.05, sc: 29, set: 'libOut', cast: 'turnAway', pos: () => head(nara, -0.3).add(V3(0.5, 0, 2.2)), look: () => head(nara, -0.35), fov: [42, 40], focusOn: () => head(nara) },
+    // 30–36. the festival: the creek of lanterns; Juno and Mira on the bridge; he sees her, walks over, his lips move without sound; she runs
+    { t0: S(9) - 0.3, sc: 30, set: 'fest', cast: 'festival', pos: () => FS.BRIDGE.clone().add(V3(13, 9.5, 15)), look: () => FS.BRIDGE.clone().add(V3(0, 0.6, 0)), fov: [50, 48], fx: { aperture: 0, bloom: 0.7 } },
+    { t0: W(9, 'i') - 0.1, sc: 31, set: 'fest', cast: 'festival', pos: () => FS.BRIDGE.clone().add(V3(1.6, 1.6, 10.4)), look: () => FS.BRIDGE.clone().add(V3(0.1, 1.2, 0.0)), fov: [42, 40], focusOn: () => head(juno), fx: { bloom: 0.7 } },
+    { t0: W(9, 'then') - 0.1, sc: 32, set: 'fest', cast: 'festival', pos: () => head(juno, -0.3).add(V3(1.2, 0.1, 2.2)), look: () => head(juno, -0.35), fov: [42, 40], focusOn: () => head(juno), fx: { bloom: 0.7 } },
+    { t0: W(9, 'he', 1) - 0.1, sc: 33, set: 'fest', cast: 'festival', pos: () => FS.BRIDGE.clone().add(V3(3.6, 2.1, 9.6)), look: () => FS.BRIDGE.clone().add(V3(-0.4, 1.0, 4.2)), fov: [48, 46], focusOn: () => head(juno), fx: { bloom: 0.7 } },
+    { t0: W(9, 'and') - 0.1, sc: 34, set: 'fest', cast: 'festival', silentJuno: true, pos: (lt, p) => single(juno, lerp(1.3, 1.18, p), lerp(1.08, 0.98, p), 0.06), look: () => head(juno, -0.24), fov: [47, 45], focusOn: () => head(juno), fx: { bloom: 0.75 } },
+    { t0: W(9, 'just') - 0.1, sc: 35, set: 'fest', cast: 'festival', pos: (lt, p) => single(nara, lerp(1.3, 1.18, p), lerp(1.08, 0.98, p), 0.02), look: () => head(nara, -0.26), fov: [47, 45], focusOn: () => head(nara), fx: { bloom: 0.8, aperture: 0.9 } },
+    { t0: S(10) - 0.5, sc: 36, set: 'fest', cast: 'festRun', pos: [[FS.BRIDGE.x - 3.6, 2.6, 18.6]], look: [[FS.BRIDGE.x - 3.0, 1.1, 9.0]], fov: [50, 48], focusOn: () => head(nara), fx: { bloom: 0.7 } },
+    // 37–43. the next morning: the library, the Book, the letter J, his line, the date
+    { t0: S(11) - 0.3, sc: 37, set: 'libOut', cast: 'morningWalk', pos: [[403.8, 2.1, 131.5], [403.4, 2.0, 130.8]], look: () => head(nara, -0.6), fov: [48, 46], focusOn: () => head(nara) },
+    { t0: W(11, 'i', 1) - 0.1, sc: 38, set: 'libIn', cast: 'toLectern', pos: [[404.6, 4.2, 5.6], [404.2, 3.9, 5.3]], look: () => nara.position.clone().add(V3(0, 1.0, -0.6)), fov: [52, 50], focusOn: () => head(nara) },
+    { t0: S(12) - 0.25, sc: 39, set: 'libIn', cast: 'atBook', pos: () => head(nara, 0.25).add(V3(0.6, 0.15, 0.9)), look: () => LS.BOOK.clone().add(V3(0, 0, 0)), fov: [44, 42], focusDist: 1.4 },
+    { t0: W(12, 'to') - 0.1, sc: 40, set: 'libIn', cast: 'atBook', pos: [[LS.BOOK.x + 0.15, LS.BOOK.y + 1.0, LS.BOOK.z + 0.85]], look: [[LS.BOOK.x, LS.BOOK.y, LS.BOOK.z]], fov: [44, 44], focusDist: 1.25 },
+    { t0: W(12, 'and') - 0.1, sc: 41, set: 'libIn', cast: 'atBook', finger: true, pos: [[LS.BOOK.x + 0.55, LS.BOOK.y + 0.75, LS.BOOK.z + 0.6]], look: [[LS.BOOK.x + 0.32, LS.BOOK.y, LS.BOOK.z - 0.05]], fov: [38, 38], focusDist: 0.9 },
+    { t0: W(12, 'juno') - 0.15, sc: 42, set: 'libIn', cast: 'atBook', pos: [[LS.BOOK.x + 0.3, LS.BOOK.y + 1.5, LS.BOOK.z + 0.42], [LS.BOOK.x + 0.3, LS.BOOK.y + 1.3, LS.BOOK.z + 0.36]], look: [[LS.BOOK.x + 0.3, LS.BOOK.y + 0.05, LS.BOOK.z - 0.12]], fov: [36, 34], focusDist: 1.45 },
+    { t0: S(13) - 0.4, sc: 43, set: 'libIn', cast: 'atBook', pos: [[LS.BOOK.x + 0.3, LS.BOOK.y + 1.25, LS.BOOK.z + 0.34]], look: [[LS.BOOK.x + 0.3, LS.BOOK.y + 0.05, LS.BOOK.z - 0.08]], fov: [34, 34], focusDist: 1.25 },
+    { t0: W(13, 'was') + 0.2, sc: 43.5, set: 'flash', cast: 'kidFall', splashOnly: true, cut: true, pos: [[PX + 6.5, 1.6, 56.8]], look: [[PX + 0.3, 1.0, 62.6]], fov: [48, 48], focusDist: 8 },
+    // 44–47. FLASHBACK (the truth): young Juno pulls her out; she isn't breathing; he says his Once; she wakes, he slips away
+    { t0: S(14) - 0.3, sc: 44, set: 'flash', cast: 'rescue', pos: [[FLASH_SAND.x - 3.6, 1.7, FLASH_SAND.z - 1.8], [FLASH_SAND.x - 3.4, 1.65, FLASH_SAND.z - 1.6]], look: [[FLASH_SAND.x + 0.2, 0.4, FLASH_SAND.z + 3.2]], fov: [48, 46], focusOn: () => head(kidJ) },
+    { t0: W(14, 'i') - 0.1, sc: 45, set: 'flash', cast: 'kneel', pos: () => FLASH_SAND.clone().add(V3(-2.8, 2.3, -2.6)), look: () => FLASH_SAND.clone().add(V3(0.6, 0.35, 0.6)), fov: [46, 44], focusOn: () => head(kidJ) },
+    { t0: W(14, 'and') - 0.1, sc: 46, set: 'flash', cast: 'kneel', kidSay: true, pos: (lt, p) => head(kidJ, 0.1).add(V3(-1.9, 0.25, lerp(-1.05, -0.9, p))), look: () => head(kidJ, -0.3), fov: [42, 40], focusOn: () => head(kidJ) },
+    { t0: W(14, 'to') - 0.1, sc: 47, set: 'flash', cast: 'wake', pos: [[FLASH_SAND.x - 1.4, 3.0, FLASH_SAND.z + 9.2], [FLASH_SAND.x - 1.2, 2.9, FLASH_SAND.z + 8.8]], look: [[FLASH_SAND.x - 0.2, 0.5, FLASH_SAND.z - 1.8]], fov: [50, 48], focusDist: 8.5 },
+    // 48–51. Mira finds her crying; "He comes here every day"; Juno searching old books; "There isn't."
+    { t0: S(15) - 0.4, sc: 48, set: 'libIn', cast: 'miraComes', pos: [[398.7, 2.35, -2.5], [398.75, 2.3, -2.3]], look: [[398.6, 1.5, 1.2]], fov: [50, 48], focusOn: () => head(nara) },
+    { t0: W(15, 'he') - 0.1, sc: 49, set: 'libIn', cast: 'miraTalks', pos: [[400.6, 2.15, 3.3]], look: () => head(mira, -0.3).lerp(head(nara, -0.3), 0.5), fov: [46, 44], focusOn: () => head(mira) },
+    { t0: W(15, 'asking') - 0.1, sc: 50, set: 'libIn', cast: 'junoSearch', pos: [[406.2, 3.2, 6.0], [405.9, 3.0, 5.6]], look: [[403.0, 1.5, 1.8]], fov: [46, 44], focusOn: () => head(juno) },
+    { t0: S(16) - 0.4, sc: 51, set: 'libIn', cast: 'miraTalks', headShake: true, pos: [[400.6, 2.15, 3.3]], look: () => head(mira, -0.3), fov: [44, 42], focusOn: () => head(mira) },
+    // 52–58. the end of the pier: she runs to him; he sits alone; she says hers; the Book writes it; his lips move, no sound; she smiles through tears
+    { t0: S(17) - 0.5, sc: 52, set: 'bay', cast: 'pierRun', pos: () => nara.position.clone().add(V3(1.6, 1.8, 4.6)), look: () => nara.position.clone().add(V3(0, 1.3, 0)), fov: [50, 48], focusOn: () => head(nara), fx: { motion: 0.4 } },
+    { t0: W(17, 'the', 2) - 0.1, sc: 53, set: 'bay', cast: 'junoAlone', pos: [[PX - 1.2, DECK + 1.7, 56.2], [PX - 1.0, DECK + 1.6, 56.8]], look: [[PX, DECK + 0.8, 62]], fov: [46, 44], focusOn: () => head(juno) },
+    { t0: S(18) - 0.5, sc: 54, set: 'bay', cast: 'face', pos: [[PX + 2.4, DECK + 1.9, 62.8], [PX + 2.25, DECK + 1.85, 62.6]], look: [[PX - 0.05, DECK + 1.65, 60.6]], fov: [42, 40], focusOn: () => head(nara) },
+    { t0: W(18, 'i', 1) - 0.15, sc: 55, set: 'bay', cast: 'face', naraSay: true, pos: () => head(nara, -0.1).add(fwd(nara, 1.1)).add(V3(Math.cos(nara.rotation.y) * -1.0, 0, -Math.sin(nara.rotation.y) * -1.0)), look: () => head(nara, -0.15), fov: [38, 36], focusOn: () => head(nara) },
+    { t0: W(18, 'my') - 0.1, sc: 56, set: 'libIn', pos: [[LS.BOOK.x + 0.3, LS.BOOK.y + 1.35, LS.BOOK.z + 0.5]], look: [[LS.BOOK.x + 0.3, LS.BOOK.y + 0.03, LS.BOOK.z + 0.02]], fov: [36, 36], focusDist: 1.35 },
+    { t0: S(19) - 0.7, sc: 57, set: 'bay', cast: 'face', silentJuno: true, pos: () => head(juno, -0.1).add(fwd(juno, 0.85)).add(V3(Math.cos(juno.rotation.y) * 0.85, 0, -Math.sin(juno.rotation.y) * 0.85)), look: () => head(juno, -0.12), fov: [36, 34], focusOn: () => head(juno) },
+    { t0: W(19, 'of') - 0.1, sc: 58, set: 'bay', cast: 'face', pos: () => head(nara, -0.3).add(fwd(nara, 0.9)).add(V3(Math.cos(nara.rotation.y) * -1.1, 0, -Math.sin(nara.rotation.y) * -1.1)), look: () => head(nara, -0.35), fov: [40, 38], focusOn: () => head(nara) },
+    // 59–62. the notebook: every page "I love you"; hand in hand at sunset; the camera rises over the bay
+    { t0: S(20) - 0.4, sc: 59, set: 'bay', cast: 'giveNote', pos: [[PX + 3.9, DECK + 1.55, 60.75], [PX + 3.7, DECK + 1.52, 60.72]], look: [[PX + 0.35, DECK + 1.3, 60.72]], fov: [50, 49], focusOn: () => handW(juno, 'R') },
+    { t0: S(21) - 0.4, sc: 60, set: 'bay', cast: 'readNote', note: 'open', pos: (lt, p) => noteCam(lerp(1.12, 0.98, p)), look: () => noteOpen.position.clone(), fov: [52, 50], focusDist: 1.05 },
+    { t0: W(21, 'six') - 0.1, sc: 61, set: 'bay', cast: 'readNote', note: 'flip', pos: (lt) => lt <= 1.6 ? noteCam(0.98) : head(nara, -0.4).add(fwd(nara, 1.95 - 0.2 * clamp((lt - 1.6) / 2, 0, 1))).add(V3(Math.cos(nara.rotation.y) * -1.25, 0, -Math.sin(nara.rotation.y) * -1.25)), look: (lt) => lt <= 1.6 ? noteOpen.position.clone() : head(nara, -0.5), fov: [50, 42], focusOn: () => noteOpen.visible ? noteOpen.position.clone() : head(nara) },
+    { t0: S(22) - 1.0, sc: 62, set: 'bay', cast: 'sunset', pos: [[PX - 0.3, DECK + 1.6, 57.6], [PX - 2, 22, 30]], look: [[PX, DECK + 1.2, 62], [PX, 2, 70]], fov: [48, 54], focusOn: () => head(nara), fx: { aperture: 0.2 } },
+  ]);
+  for (const s of shots.shots) s.t1 = shots.shots[s.i + 1] ? shots.shots[s.i + 1].t0 : DURATION;
+  function shotOf(sc) { return shots.shots.find((x) => x.sc === sc); }
+  const T = { kidFall: W(5, 'fell') + 0.15, rescueSay: W(14, 'said') - 0.1, grandSay: W(3, 'said') - 0.1, naraSay: W(18, 'love') - 0.25 };
+
+  // ---------- the world at time t ----------
+  const tmpV = new THREE.Vector3();
+  function frame(t, so, noCam) {
+    const s = so || shots.at(t), lt = t - s.t0, set = s.set;
+    env.set(set === 'fest' ? 'festival' : set === 'flash' ? 'flashback' : 'golden');
+    if (set === 'libIn' || set === 'room' || set === 'under') { env.sun.intensity = 0; env.hemi.intensity = 0.12; env.fill.intensity = 0.12; }
+    lib.setLit(set === 'libIn'); room.setLit(set === 'room'); under.setLit(set === 'under'); fest.setNight(set === 'fest');
+    for (const p of lib.panes) p.visible = !(s.window); 
+    bay.update(t, { red: 0, amp: set === 'flash' ? 0.45 : 0.16, seaLight: 0, mist: 0, ash: 0, embers: 0, water: set === 'flash' ? [0.05, 0.07, 0.08] : [0.05, 0.11, 0.15] });
+    lib.update(t); fest.update(t); under.update(t);
+    bookAt(t, s);
+
+    // reset
+    for (const c of CAST) { c.visible = false; c.rig.setEyes(null); c.rig.setMouth(false); c.rotation.set(0, 0, 0); }
+    juno.rig.props.leaves.visible = false;
+    noteClosed.parent && noteClosed.parent.remove(noteClosed); noteClosed.scale.setScalar(1); noteOpen.visible = false; cake.visible = table.visible = false; for (const [l] of tableLegs) l.visible = false;
+    gift.parent && gift.parent.remove(gift); bench.visible = set === 'bay';
+    for (const r of rings) r.visible = false; splash.visible = false; sayGlow(nara, 0);
+    const C = s.cast;
+
+    // 3–4, 8: couples on the seawall (one tries to say it twice)
+    if (C === 'couple') {
+      put(folk[3], -6.25, 3.4, SEA_RAIL - 0.35, Math.PI / 2 - 0.25); put(folk[2], -5.15, 3.4, SEA_RAIL - 0.3, -Math.PI / 2 + 0.25);
+      A.apply(folk[3], Object.assign(A.pose('idle', t), { aRf: 0.5, hz: 0.05 })); A.apply(folk[2], A.pose('idle', t + 1));
+      folk[3].rig.setFace(s.silent ? 'worried' : 'smiling'); folk[2].rig.setFace(s.silent ? 'sad' : 'smiling');
+      if (!s.silent) talk(folk[3], t, s.t0 + 0.3, s.t0 + 1.2); else { talk(folk[3], t, s.t0 + 0.2, s.t1 - 0.2); }
+    }
+    if (C === 'couples') [[-9, 0], [-3.5, 2], [2, 4]].forEach(([x0, k]) => {
+      walk(folk[4 + k], [[x0, -34.2], [x0 + 12, -34.2]], 0.9, s.t0 - 2, t, { y0: 3.4, amp: 0.4 });
+      walk(folk[5 + k], [[x0, -36.1], [x0 + 12, -36.1]], 0.9, s.t0 - 2, t, { y0: 3.4, amp: 0.4 }); folk[4 + k].rig.setFace('smiling'); folk[5 + k].rig.setFace('smiling');
+    });
+    // 9–10: Grandma by Grandpa's bed (he sits up against the pillows); she says her Once
+    if (C === 'grand') {
+      put(gpa, BS.BED.x, 0, BS.BED.z - 0.85, 0); A.apply(gpa, SIT(t, { wx: -0.05, hx: 0.05, hy: 0.22, aLf: 0.35, aRf: 0.8, aRo: -0.2 })); settle(gpa, BS.MATTRESS_TOP + 0.005); gpa.rig.setFace('smiling');
+      put(gma, BS.CHAIR.x + 0.05, 0, BS.CHAIR.z, -Math.PI / 2 - 0.2); A.apply(gma, SIT(t, { aRf: 1.15, aLf: 0.6, wx: 0.12, hy: -0.25, hx: 0.12 })); settle(gma, BS.CHAIR_TOP + 0.005); gma.rig.setFace(s.grandSay && t > T.grandSay ? 'smiling' : 'sad');
+      if (s.grandSay) { talk(gma, t, T.grandSay, T.grandSay + 0.7); sayGlow(gma, clamp((t - T.grandSay) / 0.3, 0, 1) * clamp((T.grandSay + 1.6 - t) / 0.4, 0, 1)); gpa.rig.setFace('smiling'); }
+    }
+    // 11–14: Nara at the seawall rail; Juno skipping stones; "Vale!"; walking the beach
+    if (C === 'rail' || C === 'stones' || C === 'wave') {
+      put(nara, 12, 3.4, SEA_RAIL - 0.45, 0.05); A.apply(nara, Object.assign(A.pose('idle', t), { aLf: 0.85, aRf: 0.85, lean: 0.06 })); nara.rig.setFace('smiling');
+      put(juno, 13.6, gy(13.6, -4.0), -4.0, C === 'wave' ? Math.PI - 0.15 : 0.1);
+      if (C === 'wave') { const k = ease(clamp(lt / 0.4, 0, 1)); A.apply(juno, Object.assign(A.pose('idle', t), { aRf: 2.6 * k + Math.sin(t * 9) * 0.15 * k, aRo: 0.3 })); juno.rig.setFace('smiling'); talk(juno, t, W(4, 'vale') - 0.05, W(4, 'vale') + 0.35); }
+      else { const ph = ((t * 0.7) % 1); A.apply(juno, Object.assign(A.pose('idle', t), { aRf: ph < 0.3 ? -0.6 + ph * 7 : 1.5 - (ph - 0.3) * 2, aRo: 0.2, turn: ph < 0.3 ? 0.3 : -0.1 })); juno.rig.setFace('smirk');
+        for (let k = 0; k < 3; k++) { const dt = t - (Math.floor(t * 0.7) / 0.7 + 0.45) - k * 0.22; const r = rings[k]; if (dt > 0 && dt < 1.2) { r.visible = true; r.position.set(13.3 - k * 0.4, 0.03, 1.5 + k * 2.4); r.scale.setScalar(0.3 + dt * 1.4); r.material.opacity = 1 - dt / 1.2; } } }
+    }
+    if (C === 'beachWalk') {
+      walk(nara, [[5.5, -6.0], [13, -5.6]], 1.0, s.t0 - 0.5, t, { y: gy }); walk(juno, [[5.5, -4.1], [13, -3.7]], 1.0, s.t0 - 0.5, t, { y: gy });   // side by side, 1.9 apart
+      nara.rig.setFace('smiling'); juno.rig.setFace('smiling'); talk(juno, t, s.t0 + 0.4, s.t0 + 1.4);
+    }
+    // 15–17: the flashback fall; underwater
+    if (C === 'kidEdge' || C === 'kidFall') {
+      const tf = s.splashOnly ? s.t0 - 0.62 : T.kidFall;
+      const fk = C === 'kidFall' ? clamp((t - tf) / 0.65, 0, 1) : 0;
+      const y = DECK - fk * fk * (DECK + 0.6), z = 61.6 + fk * 1.2;
+      put(kidN, PX - 0.2, y, z, 0.15); kidN.rotation.x = fk * 0.9;
+      A.apply(kidN, C === 'kidEdge' ? Object.assign(A.pose('idle', t), { lean: 0.25 + Math.sin(t * 3) * 0.04, aLf: 0.7, aRf: 0.9, hx: 0.4 }) : { aLf: 2.6 * fk, aRf: 2.3 * fk, aLo: 0.5, aRo: 0.4, lLf: 0.4, lRf: -0.2 });
+      kidN.rig.setFace(fk > 0 ? 'scared' : 'smiling');
+      if (fk >= 1) { const dt = t - tf - 0.65; splash.visible = dt < 0.7; splash.position.set(PX - 0.2, 0.4 + dt * 1.2, 62.8); splash.scale.set(1.6 + dt * 2, 1.3 + dt * 2.6, 1); splash.material.opacity = 1 - dt / 0.7; kidN.visible = false; }
+    }
+    if (C === 'underwater') {
+      const c = US.CENTER; kidN.position.set(c.x, c.y - 0.6, c.z); kidN.rotation.set(0.25, 0.3, 0); kidN.visible = true;
+      A.apply(kidN, { aLf: 2.6 + Math.sin(t * 2) * 0.1, aRf: 2.9, aLo: 0.3, aRo: 0.2, lLf: 0.3 + Math.sin(t * 1.6) * 0.15, lRf: -0.2, hx: -0.6 }); kidN.rig.setFace('neutral'); kidN.rig.setEyes('closed');
+      const k = clamp(lt / 2.2, 0, 1); kidJ.position.set(c.x + 0.7, c.y + 4.2 - k * 2.4, c.z - 0.4); kidJ.rotation.set(Math.PI * 0.92, 0.2, 0); kidJ.visible = true;   // head first, from above: only a yellow shape
+      A.apply(kidJ, { aLf: 2.9, aRf: 2.9, lLf: 0.2, lRf: -0.2 });
+    }
+    // 18: today, the same spot at the end of the pier
+    if (C === 'pierLook') { put(nara, PX - 0.2, DECK, 61.2, 0.1); A.apply(nara, Object.assign(A.pose('idle', t), { hx: 0.45, aLf: 0.3, aRf: 0.3 })); nara.rig.setFace('sad'); }
+    // 19: the birthday on Nara's porch (cake, gift); she waits, hopeful
+    if (C === 'birthday') {
+      const tx = H2.X + 1.7, tz = H2.fz + 1.3; table.visible = cake.visible = true; table.position.set(tx, H2.F + 0.9, tz); for (const [l, x, z] of tableLegs) { l.visible = true; l.position.set(tx + x, H2.F + 0.45, tz + z); } cake.position.set(tx, H2.F + 0.94, tz);
+      put(nara, tx - 1.65, H2.F, tz + 0.55, 1.0); A.apply(nara, Object.assign(A.pose('idle', t), { aLf: 0.5, aRf: 0.5 })); nara.rig.setFace('smiling');
+      put(juno, tx + 1.25, H2.F, tz + 0.55, -1.1); A.apply(juno, Object.assign(A.pose('idle', t + 1), { aLf: 1.25, aRf: 1.25, aLo: -0.25, aRo: -0.25 })); juno.rig.setFace('smiling'); juno.rig.hold('R', gift); gift.position.set(0.55, -0.35, 0.6); gift.scale.setScalar(1);
+    }
+    // 20–23: the bench on the seawall at dusk: crying on his shoulder, the hand, the notebook
+    if (C === 'bench' || C === 'benchNote') {
+      put(nara, BENCH.x - 0.9, 0, BENCH.z + 0.05, 0); put(juno, BENCH.x + 0.9, 0, BENCH.z + 0.05, 0);
+      const cry = C === 'bench';
+      A.apply(nara, SIT(t, { aLf: 0.55, aRf: cry ? 0.55 : 0.5, wz: cry ? -0.12 : -0.04, hz: cry ? -0.42 : 0, hy: cry ? -0.25 : -0.5, hx: cry ? 0.22 : 0.15 }));
+      nara.rig.setFace(cry ? 'crying' : 'neutral');
+      if (C === 'bench' && s.hands) { const sq = Math.max(0, Math.sin(clamp((t - s.t0 - 0.5) / 0.5, 0, 1) * Math.PI)); A.apply(juno, SIT(t, { aRf: 0.5 + 0.08 * sq, aRo: 0.07, aLf: 0.3, hy: 0.3, hx: 0.12 })); A.apply(nara, SIT(t, { aLf: 0.5, aLo: 0.07, aRf: 0.3, wz: -0.12, hz: -0.42, hy: -0.25, hx: 0.22 })); juno.rig.setFace('sad'); }
+      else if (C === 'bench') { A.apply(juno, SIT(t, { aLf: 0.55, aLo: -0.32, hy: 0.25, hx: 0.1 })); juno.rig.setFace('sad'); }
+      else { const closing = s.closeNote ? ease(clamp((t - s.t0 - 0.5) / 0.4, 0, 1)) : 0;
+        A.apply(juno, SIT(t, { aLf: 1.05, aRf: 1.05, aLo: -0.2, aRo: -0.2, hx: 0.45 - 0.3 * closing, hy: closing * 0.6 })); juno.rig.setFace(closing > 0.5 ? 'smiling' : 'neutral');
+        juno.rig.hold('R', noteClosed); noteClosed.position.set(-0.35, -0.1, 0.5); noteClosed.rotation.set(-1.25 + closing * 0.5, 0, 0); }
+      settle(nara, BENCH_TOP + 0.005); settle(juno, BENCH_TOP + 0.005);
+    }
+    // 24–26: outside the library: Mira and the boxes; Juno walks in while Nara watches from across the street
+    if (C === 'boxes') { const p = walk(mira, [[402.2, 123.1], [400.7, 121.95]], 0.8, s.t0 - 0.2, t, { y0: 0.18, amp: 0.35, P: { aLf: 1.4, aRf: 1.4, aLo: -0.25, aRo: -0.25 } }); mira.rig.setFace('smiling');
+      if (t > s.t0 + 1.6) { A.apply(mira, Object.assign(A.pose('idle', t), { aLf: 1.2, aRf: 2.2 + Math.sin(t * 9) * 0.2, aRo: 0.3 })); mira.rotation.y = 0.5; } }
+    if (C === 'shelving') { put(mira, 405.55, 0, 0.4, Math.PI); A.apply(mira, Object.assign(A.pose('idle', t), { aRf: 0.75 + Math.sin(t * 2) * 0.08, aRo: 1.15, aLf: 0.95, aLo: -0.1, hy: -0.45, hx: -0.05 })); mira.rig.setFace('smiling'); }   // along the right-wall shelf, sliding a book in
+    if (C === 'junoIn' || C === 'turnAway') {
+      put(nara, FR.ACROSS.x, FR.ACROSS.y, FR.ACROSS.z, Math.PI); A.apply(nara, Object.assign(A.pose('idle', t), { aLf: 0.2, aRf: 0.2 })); nara.rig.setFace('worried');
+      if (C === 'junoIn') { walk(juno, [[396.0, 123.4], [399.4, 122.6], [400.0, 121.5]], 1.25, s.t0 - 0.3, t, { y0: 0.18 }); juno.rig.setFace('smiling'); }
+      else { const k = ease(clamp((t - s.t0 - 0.15) / 0.5, 0, 1)); nara.rotation.y = lerp(Math.PI, 0.2, k); nara.rig.setFace(k > 0.5 ? 'sad' : 'worried'); }
+    }
+    // 27: stringing lanterns in the park, whispering
+    if (C === 'stringers') {
+      const B = FS.BRIDGE; [[-3.2, 5.6, 0.4], [-2.0, 6.4, -0.3], [2.2, 6.0, -2.6]].forEach(([dx, dz, yw], k) => { put(folk[8 + k], B.x + dx, 0, dz, yw + Math.PI); A.apply(folk[8 + k], Object.assign(A.pose('idle', t + k), { aRf: k === 2 ? 2.4 : 0.6, aLf: k === 2 ? 2.3 : 0.3, hy: k < 2 ? (k ? 0.5 : -0.5) : 0 })); folk[8 + k].rig.setFace('neutral'); talk(folk[8 + k], t, s.t0 + 0.3 + k * 0.6, s.t0 + 1.0 + k * 0.6); });
+      walk(juno, [[B.x, -4.0], [B.x, 4.0]], 1.0, s.t0 - 0.5, t, { y: (x, z) => fest.deckY(z) }); juno.rig.setFace('smiling');
+    }
+    // 28: Juno and Mira at the reading table, laughing (seen through the window)
+    if (C === 'laughing' || C === 'junoSearch') {
+      put(juno, 402.9, 0, 1.42, 0); A.apply(juno, SIT(t, { aLf: 0.7, aRf: 0.7, aLo: -0.08, aRo: -0.08, hx: C === 'junoSearch' ? 0.45 : 0.1 })); settle(juno, 1.005); juno.rig.setFace(C === 'laughing' ? 'smiling' : 'worried');
+      if (C === 'laughing') { put(mira, 402.9, 0, 3.78, Math.PI); A.apply(mira, SIT(t, { aLf: 0.7, aRf: 0.7, aLo: -0.08, aRo: -0.08, hx: 0.05, hz: 0.1 })); settle(mira, 1.005); mira.rig.setFace('smiling'); talk(mira, t, s.t0 + 0.2, s.t0 + 0.9); }
+    }
+    // 30–36: the festival at night
+    if (C === 'festival' || C === 'festRun') {
+      const B = FS.BRIDGE;
+      CROWD.forEach(([dx, dz, yw], k) => {
+        put(folk[k + 2], B.x + dx, 0, dz, Math.PI + yw); A.apply(folk[k + 2], A.pose('idle', t + k * 0.7)); folk[k + 2].rig.setFace('smiling'); });
+      // Juno and Mira face each other on the bridge, talking; when he sees Nara he turns to her (head first), then walks over
+      put(mira, B.x + 0.84, fest.deckY(0), 0, -Math.PI / 2 + 0.25); A.apply(mira, A.pose('idle', t + 2)); mira.rig.setFace('smiling'); if (s.sc === 31) talk(mira, t, s.t0 + 0.9, s.t1 - 0.1);
+      const jStart = shotOf(33).t0 - 0.2, turnT = W(9, 'then') + 0.1, yawN = yawTo(V3(B.x - 0.3, 0, 0), V3(B.x + NARA_FEST.x, 0, NARA_FEST.z));
+      if (t < jStart) { const tk = ease(clamp((t - turnT) / 0.6, 0, 1));
+        put(juno, B.x - 0.3, fest.deckY(0), 0, lerp(Math.PI / 2 - 0.25, yawN, tk)); A.apply(juno, Object.assign(A.pose('idle', t), { hy: Math.sin(tk * Math.PI) * -0.35 }));
+        juno.rig.setFace(tk > 0.3 ? 'neutral' : 'smiling'); if (s.sc === 31) talk(juno, t, s.t0 + 0.15, s.t0 + 0.85); }
+      else { const p = walk(juno, JPATH_FEST.map(([x, z]) => [B.x + x, z]), 1.6, jStart, t, { y: (x, z) => festY(x - B.x, z) });
+        if (p.done || t > jStart + 3.3) { put(juno, B.x + JEND.x, 0, JEND.z, yawTo(V3(B.x + JEND.x, 0, JEND.z), V3(B.x + NARA_FEST.x, 0, NARA_FEST.z))); A.apply(juno, Object.assign(A.pose('idle', t), { lean: 0.05 })); } juno.rig.setFace('neutral'); }
+      if (s.silentJuno) { talk(juno, t, s.t0 + 0.15, s.t1 - 0.25); juno.rig.setFace('worried'); }
+      put(nara, B.x + NARA_FEST.x, 0, NARA_FEST.z, Math.PI - 0.2); A.apply(nara, A.pose('idle', t + 0.5)); nara.rig.setFace(s.sc === 35 ? 'sad' : s.sc >= 33 ? 'worried' : 'neutral');
+      if (C === 'festRun') { walk(nara, [[B.x + NARA_FEST.x, NARA_FEST.z], [B.x + FEST_RUN_END.x, FEST_RUN_END.z]], 3.6, s.t0 + 0.2, t, { run: true, P: { hx: 0.2 } }); nara.rig.setFace('crying');
+        { const yN = yawTo(V3(B.x + JEND.x, 0, JEND.z), V3(B.x + NARA_FEST.x, 0, NARA_FEST.z)); put(juno, B.x + JEND.x, 0, JEND.z, yN + 0.9 * ease(clamp((lt - 0.5) / 1.4, 0, 1))); } A.apply(juno, Object.assign(A.pose('idle', t), { aRf: 0.9, hx: 0.25 })); juno.rig.setFace('sad'); }
+    }
+    // 37–43: the next morning: the walk in, the Book
+    if (C === 'morningWalk') { walk(nara, [[396.6, 127.6], [399.4, 123.0], [400.0, 121.8]], 1.2, s.t0 - 0.3, t, { y: curbY }); nara.rig.setFace('sad'); }
+    if (C === 'toLectern') { walk(nara, [[401.4, 5.0], [400.2, 2.2], [LS.STAND.x, LS.STAND.z]], 1.3, s.t0 - 0.3, t); nara.rig.setFace('sad'); }
+    if (C === 'atBook' || C === 'miraComes' || C === 'miraTalks') {
+      put(nara, LS.STAND.x, 0, LS.STAND.z, Math.PI); const turnTo = C === 'miraTalks' ? 0.9 : 0;
+      A.apply(nara, Object.assign(A.pose('idle', t), { aLf: s.finger ? 1.2 : 0.75, aRf: 0.75, aLo: -0.15, hx: C === 'atBook' ? 0.55 : 0.2, hy: turnTo, turn: turnTo * 0.6 }));
+      nara.rig.setFace(C === 'atBook' && s.sc < 42 ? 'neutral' : C === 'atBook' ? 'shocked' : 'crying');
+    }
+    if (C === 'miraComes') { walk(mira, [[396.5, 3.6], [398.0, 1.2]], 1.0, s.t0 - 0.2, t); mira.rig.setFace('worried'); }
+    if (C === 'miraTalks') { put(mira, 398.0, 0, 1.2, yawTo(V3(398, 0, 1.2), V3(LS.STAND.x, 0, LS.STAND.z)));
+      A.apply(mira, Object.assign(A.pose('idle', t), { aLf: 0.5, aRf: 0.4, hy: s.headShake ? Math.sin(t * 7) * 0.25 : 0 })); mira.rig.setFace('sad'); if (!s.headShake) talk(mira, t, s.t0 + 0.1, s.t1 - 0.1); }
+    if (C === 'junoSearch') { /* juno placed above, reading among stacks */ }
+    // 44–47: the rescue (flashback)
+    if (C === 'rescue') {         // he walks backwards up the sand, pulling her out of the water by the hands
+      const k = clamp(lt / 1.6, 0, 1), jx = FLASH_SAND.x + 0.2, jz = FLASH_SAND.z + lerp(3.4, 1.5, k);
+      put(kidJ, jx, 0, jz, 0); A.apply(kidJ, Object.assign(A.pose('walk', t, { phase: -lt * 7, amp: 0.28 }), { lean: -0.18, aLf: 0.95, aRf: 0.95, aLo: -0.1, aRo: -0.1 })); settle(kidJ, gy(jx, jz)); kidJ.rig.setFace('scared');
+      put(kidN, jx, 0, jz + 2.0, 0); A.apply(kidN, { fallX: 1.38, aLf: 2.8, aRf: 2.8, aLo: -0.06, aRo: -0.06, hx: -0.15 });
+      kidN.updateMatrixWorld(true); const hj = handW(kidJ, 'L').lerp(handW(kidJ, 'R'), 0.5), hn = handW(kidN, 'L').lerp(handW(kidN, 'R'), 0.5);
+      kidN.position.x += hj.x - hn.x; kidN.position.z += hj.z - hn.z + 0.18; settle(kidN, gy(kidN.position.x, kidN.position.z - 0.7));
+      kidN.rig.setEyes('closed'); kidN.rig.setFace('neutral');
+    }
+    if (C === 'kneel' || C === 'wake') {   // she lies on the sand (head toward the land); he kneels at her side, legs folded back
+      const nx = FLASH_SAND.x, nz = FLASH_SAND.z + 1.4, wk = C === 'wake' ? ease(clamp((t - s.t0 - 0.3) / 0.5, 0, 1)) : 0;
+      put(kidN, nx, 0, nz, 0); A.apply(kidN, { fallX: 1.5 - wk * 0.85, aLf: 0.3 + wk * 0.5, aRf: 0.4 + wk * 0.5, aLo: -0.04, aRo: 0.1, lLf: wk * 0.25, hx: -wk * 0.2 }); settle(kidN, gy(nx, nz - 0.6));
+      if (wk < 0.5) kidN.rig.setEyes('closed'); kidN.rig.setFace(wk > 0.5 ? 'scared' : 'neutral');
+      const leave = C === 'wake' ? clamp((t - s.t0 - 0.4) / 2.0, 0, 1) : 0, KX = nx + 1.1, KZ = nz - 0.95;
+      if (leave > 0) { const p = walk(kidJ, [[KX, KZ], [nx + 0.7, nz - 2.6], [nx + 0.7, nz - 9.0]], 3.4, s.t0 + 0.4, t, { run: true, y: gy }); }
+      else { put(kidJ, KX, 0, KZ, -Math.PI / 2); A.apply(kidJ, { lLf: -1.3, lRf: -1.25, lean: 0.22, wx: 0.12, hx: 0.42, aLf: 1.05, aRf: 0.95, aLo: -0.12, aRo: -0.08 }); settle(kidJ, gy(KX, KZ)); }
+      kidJ.rig.setFace('crying');
+      if (s.kidSay) { const a = T.rescueSay; talk(kidJ, t, a, a + 0.8); sayGlow(kidJ, clamp((t - a) / 0.3, 0, 1) * clamp((a + 1.8 - t) / 0.5, 0, 1)); }
+      if (C === 'wake') { [[-2.2, -12.0, -1.2, -1.7], [-6.0, -11.5, -2.0, 0.6]].forEach(([ax, az, bx, bz], k) => { walk(folk[k], [[nx + ax, nz + az], [nx + bx, nz + bz]], 3.2, s.t0, t, { run: true, y: gy }); folk[k].rig.setFace('scared'); }); }
+    }
+    // 52–62: the pier at golden hour (Juno sits on the deck near the end; they stand 1.4 apart; side by side 1.84 apart)
+    if (C === 'pierRun') { walk(nara, [[PX - 0.4, 40], [PX - 0.15, 59.9]], 4.6, s.t0 - 0.3, t, { run: true, y0: DECK }); nara.rig.setFace('determined'); }
+    if (C === 'junoAlone' || C === 'pierRun') { put(juno, PX + 0.1, 0, 60.95, 0); A.apply(juno, SIT(t, { aLf: 1.0, aRf: 1.0, hx: 0.45 })); settle(juno, DECKTOP + 0.005); juno.rig.setFace('sad'); juno.rig.hold('R', noteClosed); noteClosed.position.set(-0.3, -0.15, 0.55); }
+    if (C === 'face' || C === 'giveNote' || C === 'readNote' || C === 'sunset') {
+      put(nara, PX - 0.1, DECK, 59.9, 0); put(juno, PX + 0.05, DECK, 61.3, Math.PI);
+      if (s.sc === 54) {   // he gets up (still facing the sea), steps back to the end, then turns around to her
+        const up = ease(clamp((lt - 0.12) / 0.55, 0, 1)), turn = ease(clamp((lt - 0.55) / 0.6, 0, 1));
+        juno.position.z = lerp(60.95, 61.3, up); juno.rotation.y = lerp(0, Math.PI, turn);
+        A.apply(juno, A.mix(SIT(t, { aLf: 1.0, aRf: 1.0, hx: 0.45 }), A.pose('idle', t + 1), up)); settle(juno, DECKTOP + 0.005);
+        if (up < 0.6) { juno.rig.hold('R', noteClosed); noteClosed.position.set(-0.3, -0.15, 0.55); }
+      } else A.apply(juno, A.pose('idle', t + 1));
+      A.apply(nara, Object.assign(A.pose('idle', t), { lean: 0.04 }));
+      nara.rig.setFace(s.sc === 54 ? 'determined' : s.sc === 55 ? 'crying' : s.sc >= 58 ? 'crying' : 'neutral'); juno.rig.setFace(s.sc >= 57 ? 'crying' : 'shocked');
+      if (s.naraSay) { talk(nara, t, T.naraSay, T.naraSay + 0.6); sayGlow(nara, clamp((t - T.naraSay) / 0.3, 0, 1) * clamp((T.naraSay + 2.0 - t) / 0.5, 0, 1)); }
+      if (s.silentJuno) talk(juno, t, s.t0 + 0.75, s.t0 + 2.4);
+      if (C === 'giveNote') { const k = ease(clamp((t - s.t0 - 0.2) / 0.6, 0, 1)); A.apply(juno, Object.assign(A.pose('idle', t), { aRf: 1.3 * k, aRo: -0.1, hx: 0.1 * k })); juno.rig.hold('R', noteClosed); noteClosed.position.set(0, -0.2, 0.45); noteClosed.rotation.set(-1.4, 0, 0); juno.rig.setFace('smiling'); }
+      if (C === 'readNote') { juno.position.z = 61.75; A.apply(nara, Object.assign(A.pose('idle', t), { aLf: 1.45, aRf: 1.45, aLo: -0.2, aRo: -0.2, hx: 0.5 })); nara.rig.setFace(s.sc === 61 && shots.at(t) === s && t - s.t0 > 1.3 ? 'crying' : 'neutral');
+        noteOpen.visible = true; const hc = handW(nara, 'L').lerp(handW(nara, 'R'), 0.5); noteOpen.position.copy(hc).add(V3(0, 0.12, 0.25)); noteOpen.rotation.set(-0.15, Math.PI, 0);
+        const fk = s.note === 'flip' ? clamp((t - s.t0) / 1.5, 0, 1) : 0; flipPages.forEach((pv, k) => { const f = clamp(fk * 10 - k, 0, 1); pv.rotation.z = Math.PI * f; pv.position.y = 0.018 + (f < 0.5 ? 9 - k : 10 + k) * 0.0004; });
+        if (s.sc === 61 && t - s.t0 > 1.6) { noteOpen.visible = false; const hk = ease(clamp((t - s.t0 - 1.6) / 0.5, 0, 1)); A.apply(nara, Object.assign(A.pose('idle', t), { aLf: lerp(1.45, 0.62, hk), aRf: lerp(1.45, 0.62, hk), aLo: lerp(-0.2, -0.5, hk), aRo: lerp(-0.2, -0.5, hk), hx: lerp(0.5, 0.3, hk), hz: 0.08 * hk })); scene.add(noteClosed); noteClosed.position.copy(head(nara, -0.82)).add(fwd(nara, 0.36)); noteClosed.rotation.set(0.12, nara.rotation.y, 0); noteClosed.scale.setScalar(0.75); } }
+      if (C === 'sunset') { put(nara, PX - 0.92, DECK, 61.3, 0); put(juno, PX + 0.92, DECK, 61.3, 0); const sw = Math.sin(t * 0.9) * 0.03;
+        A.apply(nara, Object.assign(A.pose('idle', t), { aLf: 0.12, aLo: 0.07, hz: -0.12 + sw, hy: 0.15 })); A.apply(juno, Object.assign(A.pose('idle', t + 1), { aRf: 0.12, aRo: 0.07, hz: 0.12 + sw, hy: -0.15 })); nara.rig.setFace('smiling'); juno.rig.setFace('smiling'); }
+    }
+    for (const c of CAST) { c.rig.update(t); if (!c.visible) c.position.y = -999; }
+    if (noCam) return;
+    placeCamera(s, t);
+    camera.getWorldDirection(tmpV);
+    env.follow(camera); env.shadowFocus(camera.position.x + tmpV.x * 6, camera.position.y + tmpV.y * 6, camera.position.z + tmpV.z * 6, set === 'bay' && (s.sc === 2 || s.sc === 62) ? 60 : 16);
+  }
+
+  // ---------- the camera: smooth transitions, gentle drift, never too close to a face ----------
+  // Same place and a compatible angle: the camera GLIDES from the last framing into the new one (GLIDE s).
+  // Another place, or a very different angle: the old picture DISSOLVES into the new one (XF s). cut: true keeps a hard cut.
+  // Locked-off shots drift in slowly (a 4 % push). No face may fill more than MAX_FACE of the frame height: the camera
+  // backs off along its line of sight instead (s.maxFace overrides).
+  const GLIDE = 0.55, XF = 0.4, MAX_FACE = 0.2, tmpCam = new THREE.PerspectiveCamera(45, 9 / 16, 0.05, 2400);
+  const prevOf = (s) => (s.i > 0 ? shots.shots[s.i - 1] : null);
+  const still = (s) => Array.isArray(s.pos) && s.pos.length === 1 && (typeof s.look === 'function' || s.look.length === 1);
+  function camAt(cam, s, t) {
+    const r = RT.camera.apply(cam, s, t);
+    if (still(s)) { r.pos.lerp(r.look, 0.04 * RT.ease((t - s.t0) / Math.max(0.5, s.t1 - s.t0))); cam.position.copy(r.pos); cam.lookAt(r.look); }
+    return r;
+  }
+  function transOf(s) {
+    if (s.trans) return s.trans;
+    const pr = prevOf(s);
+    if (!pr || s.cut) return (s.trans = 'cut');
+    if (pr.set !== s.set || s.dissolve) return (s.trans = 'fade');
+    frame(s.t0, s, true); tmpCam.aspect = camera.aspect;
+    const a = camAt(tmpCam, pr, s.t0), b = camAt(tmpCam, s, s.t0);
+    const oa = a.pos.clone().sub(a.look).normalize(), ob = b.pos.clone().sub(b.look).normalize();
+    const da = a.pos.distanceTo(a.look), db = b.pos.distanceTo(b.look);
+    const far = a.look.distanceTo(b.look) > 2.5 * Math.max(1, Math.min(da, db)) || a.pos.distanceTo(b.pos) > 10;
+    return (s.trans = oa.dot(ob) < 0.35 || far ? 'fade' : 'glide');
+  }
+  function limitFace(s) {
+    const lim = s.maxFace ?? MAX_FACE; if (!lim) return;
+    camera.updateMatrixWorld(); camera.getWorldDirection(_v3);
+    let best = 0, depth = 0;
+    for (const ch of CAST) { if (!ch.visible || ch.position.y < -500) continue;
+      ch.rig.head.updateWorldMatrix(true, false); _bb.setFromObject(ch.rig.head); const c = _bb.getCenter(_v1);
+      const cc = _v2.copy(c).project(camera); if (cc.z > 1 || cc.z < -1 || Math.abs(cc.x) > 0.62 || Math.abs(cc.y) > 0.9) continue;   // the subject, not a foreground shoulder
+      const f = Math.abs(_v2.set(c.x, _bb.max.y, c.z).project(camera).y - _v2.set(c.x, _bb.min.y, c.z).project(camera).y) / 2;
+      if (f > best) { best = f; depth = c.clone().sub(camera.position).dot(_v3); } }
+    if (!(best > lim && depth > 0)) return;
+    // back off along the line of sight (indoors only a little: walls), then widen the lens for the rest
+    const want = depth * (best / lim - 1), room = s.maxBack ?? (s.set === 'room' ? 0.3 : s.set === 'libIn' ? 1.0 : 99), back = Math.min(want, room);
+    camera.position.addScaledVector(_v3, -back); camera.updateMatrixWorld();
+    const rest = (best * depth / (depth + back)) / lim;
+    if (rest > 1.001) { camera.fov = Math.min(72, 2 * Math.atan(Math.tan((camera.fov * Math.PI) / 360) * rest) * 180 / Math.PI); camera.updateProjectionMatrix(); }
+  }
+  function placeCamera(s, t) {
+    tmpCam.aspect = camera.aspect;
+    const r = camAt(camera, s, t), pr = prevOf(s), lt = t - s.t0, BL = Math.min(GLIDE, (s.t1 - s.t0) * 0.6);
+    if (pr && lt < BL && transOf(s) === 'glide') {
+      const a = camAt(tmpCam, pr, t), k = RT.ease(lt / BL);
+      const L = a.look.clone().lerp(r.look, k), oa = a.pos.clone().sub(a.look), ob = r.pos.clone().sub(r.look), da = oa.length(), db = ob.length();
+      const dir = oa.normalize().clone().lerp(ob.normalize(), k); if (dir.lengthSq() < 1e-4) dir.copy(ob);
+      camera.position.copy(L).addScaledVector(dir.normalize(), lerp(da, db, k)); camera.lookAt(L);
+      camera.fov = lerp(a.fov, r.fov, k); camera.updateProjectionMatrix();
+    }
+    limitFace(s);
+  }
+
+  // natural colours, warm glow; the flashback a little faded; a soft white flash on the cuts into and out of memories
+  function fxAt(t, so) {
+    const s = so || shots.at(t), fx = Object.assign({ grade: 0, bloom: 0.4, vignette: 0.32, grain: 0.04, aperture: 0.55, t }, s.fx);
+    if (s.focusOn) fx.focus = camera.position.distanceTo(s.focusOn()); else if (s.focusDist) fx.focus = s.focusDist;
+    if (s.set === 'flash' || s.set === 'under') { fx.vignette = 0.5; fx.grain = 0.09; fx.mono = 0.35; }
+    return fx;
+  }
+  function drawShot(s, t) {
+    const dt = 1 / 30;
+    if (t - dt >= 0) { frame(t - dt, s); post.capturePrev(camera); } else post.clearPrev();
+    frame(t, s); post.render(scene, camera, fxAt(t, s));
+  }
+  let fadeCv = null, decided = false;
+  function fadeLayer() {
+    if (fadeCv) return fadeCv;
+    if (!renderer.domElement.parentNode) return null;
+    fadeCv = document.createElement('canvas'); fadeCv.width = renderer.domElement.width; fadeCv.height = renderer.domElement.height;
+    fadeCv.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:0;';
+    renderer.domElement.after(fadeCv); return fadeCv;
+  }
+  function render(t) {
+    window.__t = t;
+    if (!decided) { decided = true; shots.shots.forEach(transOf); }
+    const s = shots.at(t), pr = prevOf(s), lt = t - s.t0, fv = fadeLayer(), XL = Math.min(XF, (s.t1 - s.t0) * 0.6);
+    if (fv) {
+      if (pr && lt < XL && transOf(s) === 'fade') {
+        drawShot(pr, t);
+        if (fv.width !== renderer.domElement.width || fv.height !== renderer.domElement.height) { fv.width = renderer.domElement.width; fv.height = renderer.domElement.height; }
+        const c = fv.getContext('2d'); c.clearRect(0, 0, fv.width, fv.height); c.drawImage(renderer.domElement, 0, 0, fv.width, fv.height);
+        fv.style.opacity = (1 - RT.ease(lt / XL)).toFixed(3);
+      } else fv.style.opacity = '0';
+    }
+    drawShot(s, t);
+  }
+  // short white flashes into and out of the memories; a fade at the start; the end card darkens
+  const memoryCuts = () => shots.shots.filter((x, i) => i && ((x.set === 'flash' || x.set === 'under') !== (shots.shots[i - 1].set === 'flash' || shots.shots[i - 1].set === 'under'))).map((x) => x.t0);
+  const white = (t) => { let w = 0; for (const c of memoryCuts()) w = Math.max(w, clamp(1 - Math.abs(t - c) / 0.18, 0, 1) * 0.55); return w; };
+  const black = (t) => Math.max(clamp(1 - t / 0.3, 0, 1), t > TITLE_T ? 0.45 * clamp((t - TITLE_T) / 0.5, 0, 1) : 0);
+
+  bay.sea.userData.water = true; for (const o of [noteClosed, noteOpen, gift, glow, splash, ...rings]) o.userData.noClip = true;
+  window.__clip = { scene, cast: CAST, frame: (t) => { if (!decided) { decided = true; shots.shots.forEach(transOf); } frame(t); }, camera, shotAt: (t) => shots.at(t), duration: DURATION };
+  window.__shots = () => shots.shots.map((x) => [x.sc, +x.t0.toFixed(2), +x.t1.toFixed(2), transOf(x)]);
+  window.__dbg = () => { const P = (o) => [o.position.x, o.position.y, o.position.z].map((v) => +v.toFixed(2)); const s = shots.at(window.__t || 0);
+    return { sc: s.sc, cam: P(camera), nara: nara.visible ? P(nara) : null, juno: juno.visible ? P(juno) : null, mira: mira.visible ? P(mira) : null, hNL: P({ position: handW(nara, 'L') }), hJR: P({ position: handW(juno, 'R') }), nHead: P({ position: head(nara) }), note: P(noteOpen), kidN: kidN.visible ? P(kidN) : null, kidJ: kidJ.visible ? P(kidJ) : null, folk: folk.filter((f) => f.visible).map(P), jHead: P({ position: head(juno) }) }; };
+  RT.player.start({
+    name: 'once', duration: DURATION, renderer, scene, camera, frame, render, narration: NAR, speakers: {},
+    black, white, audio: '../audio/mix/once_mix.mp3',
+    title: { t0: TITLE_T + 0.1, html: '<div class="t1" style="color:#ffe7c2;text-shadow:0 0 calc(var(--u)*6) rgba(255,160,60,.55),0 calc(var(--u)*.6) calc(var(--u)*1.2) #000">ONLY ONCE</div><div class="t3" style="color:#ffe45c">Follow for more.</div>' },
+    menu: { title: 'Only Once', sub: 'In this town, you can only say "I love you" once in your whole life.' },
+    thumbnail(n) {
+      render(n === '2' ? 115.8 : 74.6);
+      const d = document.createElement('div');
+      d.style.cssText = 'position:absolute;left:4%;right:4%;top:' + (n === '2' ? '8%' : '60%') + ';text-align:center;font:900 calc(var(--u)*12) Montserrat,Arial Black,sans-serif;line-height:1.02;color:#fff;-webkit-text-stroke:calc(var(--u)*1.3) #000;paint-order:stroke fill;text-shadow:0 calc(var(--u)*.9) 0 #000';
+      d.innerHTML = n === '2' ? 'HE SAID IT<br><span style="color:#ffe45c">WHEN I</span><br>COULDN\'T HEAR' : 'YOU CAN SAY IT<br><span style="color:#ffe45c">ONLY ONCE</span>';
+      document.getElementById('stage').appendChild(d);
+    },
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+[
+ {
+  "id": 1,
+  "scene": 1,
+  "text": "Hoy, mga apo!",
+  "say": "[angry] Hoy, mga apo! [coughs]"
+ },
+ {
+  "id": 2,
+  "scene": 1,
+  "text": "Alam n'yo ba kung bakit ayaw dumaan ng ibang taxi driver",
+  "say": "Alam n'yo ba kung bakit ayaw dumaan ng ibang taxi driver"
+ },
+ {
+  "id": 3,
+  "scene": 1,
+  "text": "sa Balete Drive pag hatinggabi?!",
+  "say": "sa Balete Drive pag hatinggabi?! [sighs]"
+ },
+ {
+  "id": 4,
+  "scene": 1,
+  "text": "Makinig kayo!",
+  "say": "Makinig kayo!"
+ },
+ {
+  "id": 5,
+  "scene": 2,
+  "text": "Nasa New Manila, Quezon City 'yan.",
+  "say": "[annoyed] Nasa New Manila, Quezon City 'yan."
+ },
+ {
+  "id": 6,
+  "scene": 2,
+  "text": "Daan na puno ng malalaking balete.",
+  "say": "Daan na puno ng malalaking balete. [wheezing]"
+ },
+ {
+  "id": 7,
+  "scene": 2,
+  "text": "Noong araw, may dambuhalang balete pa raw sa mismong gitna ng kalsada!",
+  "say": "Noong araw, may dambuhalang balete pa raw sa mismong gitna ng kalsada!"
+ },
+ {
+  "id": 8,
+  "scene": 3,
+  "text": "Noong dekada singkwenta, nagkagulo ang Maynila.",
+  "say": "[angry] Noong dekada singkwenta, nagkagulo ang Maynila. [coughs]"
+ },
+ {
+  "id": 9,
+  "scene": 3,
+  "text": "Leche… halos lahat ng diyaryo,",
+  "say": "Leche… halos lahat ng diyaryo,"
+ },
+ {
+  "id": 10,
+  "scene": 3,
+  "text": "iisa ang pinag-uusapan: ang White Lady ng Balete Drive!",
+  "say": "iisa ang pinag-uusapan: ang White Lady ng Balete Drive!"
+ },
+ {
+  "id": 11,
+  "scene": 4,
+  "text": "Ang pinakasikat na saksi?",
+  "say": "[quietly] Ang pinakasikat na saksi?"
+ },
+ {
+  "id": 12,
+  "scene": 4,
+  "text": "Isang kapitan ng pulis sa Quezon City.",
+  "say": "Isang kapitan ng pulis sa Quezon City. [sighs]"
+ },
+ {
+  "id": 13,
+  "scene": 4,
+  "text": "Nagpapatrolya raw siya nang may makita siyang babaeng nakaputi…",
+  "say": "Nagpapatrolya raw siya nang may makita siyang babaeng nakaputi…"
+ },
+ {
+  "id": 14,
+  "scene": 4,
+  "text": "pumapara.",
+  "say": "pumapara."
+ },
+ {
+  "id": 15,
+  "scene": 5,
+  "text": "Pinasakay niya!",
+  "say": "[shouting] Pinasakay niya! [coughs]"
+ },
+ {
+  "id": 16,
+  "scene": 5,
+  "text": "Pero bago pa sila makarating sa dulo ng kalsada…",
+  "say": "Pero bago pa sila makarating sa dulo ng kalsada… [quietly]"
+ },
+ {
+  "id": 17,
+  "scene": 5,
+  "text": "wala na.",
+  "say": "wala na."
+ },
+ {
+  "id": 18,
+  "scene": 5,
+  "text": "Naglaho ang babae sa likod ng sasakyan! Lintik!",
+  "say": "Naglaho ang babae sa likod ng sasakyan! Lintik!"
+ },
+ {
+  "id": 19,
+  "scene": 6,
+  "text": "May batang reporter na inutusang imbestigahan 'yan.",
+  "say": "[annoyed] May batang reporter na inutusang imbestigahan 'yan. [wheezing]"
+ },
+ {
+  "id": 20,
+  "scene": 6,
+  "text": "May nakausap daw siyang babae,",
+  "say": "May nakausap daw siyang babae,"
+ },
+ {
+  "id": 21,
+  "scene": 6,
+  "text": "kaibigan daw ng White Lady noong buhay pa ito.",
+  "say": "kaibigan daw ng White Lady noong buhay pa ito."
+ },
+ {
+  "id": 22,
+  "scene": 7,
+  "text": "Ang sabi niya… namatay raw ito sa Balete Drive.",
+  "say": "[sighs] Ang sabi niya… namatay raw ito sa Balete Drive."
+ },
+ {
+  "id": 23,
+  "scene": 7,
+  "text": "Hit-and-run. Walang saksi.",
+  "say": "Hit-and-run. [coughs] Walang saksi."
+ },
+ {
+  "id": 24,
+  "scene": 7,
+  "text": "At ang driver… hindi kailanman nahuli.",
+  "say": "At ang driver… hindi kailanman nahuli."
+ },
+ {
+  "id": 25,
+  "scene": 8,
+  "text": "Kaya hanggang ngayon, may mga driver na ayaw dumaan diyan pag alas-dose na!",
+  "say": "[angry] Kaya hanggang ngayon, may mga driver na ayaw dumaan diyan pag alas-dose na!"
+ },
+ {
+  "id": 26,
+  "scene": 8,
+  "text": "May nakikita raw sa salamin…",
+  "say": "May nakikita raw sa salamin…"
+ },
+ {
+  "id": 27,
+  "scene": 8,
+  "text": "may biglang tumatawid!",
+  "say": "may biglang tumatawid!"
+ },
+ {
+  "id": 28,
+  "scene": 9,
+  "text": "Eh may mga nagsasabi naman… gawa-gawa lang daw 'yan",
+  "say": "[annoyed] Eh may mga nagsasabi naman… gawa-gawa lang daw 'yan"
+ },
+ {
+  "id": 29,
+  "scene": 9,
+  "text": "ng isang reporter na walang maisulat.",
+  "say": "ng isang reporter na walang maisulat. [sighs]"
+ },
+ {
+  "id": 30,
+  "scene": 9,
+  "text": "Mga pasaway!",
+  "say": "Mga pasaway!"
+ },
+ {
+  "id": 31,
+  "scene": 10,
+  "text": "Pero kung gawa-gawa lang…",
+  "say": "[shouting] Pero kung gawa-gawa lang… [coughs] [wheezing]"
+ },
+ {
+  "id": 32,
+  "scene": 10,
+  "text": "sino 'yung nakaupo ngayon sa likod mo?!",
+  "say": "sino 'yung nakaupo ngayon sa likod mo?!"
+ },
+ {
+  "id": 33,
+  "scene": 10,
+  "text": "Putik!",
+  "say": "Putik!"
+ }
+]

@@ -1,0 +1,130 @@
+{
+ "_note": "Balete Drive sound: low slow eerie bed (code-made), ducked under the lolo; crickets + wind in the balete leaves at night; engine (scenes 4, 10, and the hook taxi), car door (5), tyre screech (7), typewriter (9). Before the final line (\"sino 'yung nakaupo ngayon sa likod mo?!\") a low drone swells, then everything but the lolo goes silent through his cough. Final loudness -14 LUFS.",
+ "mood": "eerie",
+ "key": "D",
+ "bpm": 56,
+ "music": 0.17,
+ "bedDb": 14,
+ "duckDb": 8,
+ "lufs": -14,
+ "amb": {
+  "1": "night",
+  "2": "night",
+  "3": "nightIn",
+  "4": "night",
+  "5": "wind",
+  "6": "wind",
+  "7": "wind",
+  "8": "wind",
+  "9": "wind",
+  "10": "wind",
+  "11": "night",
+  "12": "nightIn",
+  "13": "nightIn",
+  "14": "night",
+  "15": "night",
+  "16": "nightIn",
+  "17": "nightIn",
+  "18": "nightIn",
+  "19": "wind",
+  "20": "wind",
+  "21": "wind",
+  "22": "night",
+  "23": "night",
+  "24": "night",
+  "25": "nightIn",
+  "26": "nightIn",
+  "27": "nightIn",
+  "28": "room",
+  "29": "room",
+  "30": "night",
+  "31": "night",
+  "32": "nightIn"
+ },
+ "sfx": [
+  {
+   "shot": 1,
+   "at": 0.2,
+   "type": "engine",
+   "dur": 3.4,
+   "gain": 0.8
+  },
+  {
+   "shot": 2,
+   "at": 0,
+   "type": "engine",
+   "dur": 2.6,
+   "gain": 0.6
+  },
+  {
+   "shot": 11,
+   "at": 0,
+   "type": "engine",
+   "dur": 3
+  },
+  {
+   "shot": 12,
+   "at": 0,
+   "type": "engine",
+   "dur": 2.6,
+   "gain": 0.45
+  },
+  {
+   "shot": 15,
+   "at": 0.3,
+   "type": "door"
+  },
+  {
+   "shot": 22,
+   "at": 0.05,
+   "type": "screech"
+  },
+  {
+   "shot": 22,
+   "at": 0.35,
+   "type": "engine",
+   "dur": 2,
+   "gain": 0.7
+  },
+  {
+   "shot": 28,
+   "at": 0,
+   "type": "typewriter",
+   "dur": 2.4
+  },
+  {
+   "shot": 29,
+   "at": 0,
+   "type": "typewriter",
+   "dur": 1.6,
+   "gain": 0.7
+  },
+  {
+   "shot": 31,
+   "at": 0.1,
+   "type": "engine",
+   "dur": 1.8,
+   "gain": 0.6
+  },
+  {
+   "shot": 32,
+   "at": 0,
+   "type": "engine",
+   "dur": 2.6,
+   "gain": 0.4
+  },
+  {
+   "shot": 31,
+   "at": 0,
+   "type": "drone",
+   "dur": 1.9
+  }
+ ],
+ "silence": [
+  {
+   "shot": 32,
+   "at": -1.1,
+   "len": 1.1
+  }
+ ]
+}

@@ -1,0 +1,2355 @@
+{
+ "video": "once",
+ "voice": "Adam (sped up 1.3x)",
+ "tempo": 1.3,
+ "lines": [
+  {
+   "at": 0.5,
+   "who": "narrator",
+   "text": "In this town, you can only say \"I love you\" once in your whole life.",
+   "raw": "audio/voice/once/l01_2df3b11416.mp3",
+   "clip": "midnight-sea/build/once/voice/l01_2df3b11416_r1.3_p0.5.wav",
+   "start": 0.5,
+   "end": 3.322,
+   "words": [
+    {
+     "w": "In",
+     "start": 0.5,
+     "end": 0.607
+    },
+    {
+     "w": "this",
+     "start": 0.634,
+     "end": 0.741
+    },
+    {
+     "w": "town,",
+     "start": 0.786,
+     "end": 1.018
+    },
+    {
+     "w": "you",
+     "start": 1.062,
+     "end": 1.134
+    },
+    {
+     "w": "can",
+     "start": 1.178,
+     "end": 1.259
+    },
+    {
+     "w": "only",
+     "start": 1.304,
+     "end": 1.465
+    },
+    {
+     "w": "say",
+     "start": 1.509,
+     "end": 1.724
+    },
+    {
+     "w": "\"I",
+     "start": 1.804,
+     "end": 1.866
+    },
+    {
+     "w": "love",
+     "start": 1.992,
+     "end": 2.161
+    },
+    {
+     "w": "you\"",
+     "start": 2.197,
+     "end": 2.277
+    },
+    {
+     "w": "once",
+     "start": 2.348,
+     "end": 2.527
+    },
+    {
+     "w": "in",
+     "start": 2.554,
+     "end": 2.608
+    },
+    {
+     "w": "your",
+     "start": 2.652,
+     "end": 2.751
+    },
+    {
+     "w": "whole",
+     "start": 2.778,
+     "end": 2.938
+    },
+    {
+     "w": "life.",
+     "start": 2.974,
+     "end": 3.215
+    }
+   ]
+  },
+  {
+   "at": 3.922,
+   "who": "narrator",
+   "text": "Say it a second time… and your voice just stops. Your lips move, but nothing comes out.",
+   "raw": "audio/voice/once/l02_a9422b0dee.mp3",
+   "clip": "midnight-sea/build/once/voice/l02_a9422b0dee_r1.3_p0.5.wav",
+   "start": 3.922,
+   "end": 8.791,
+   "words": [
+    {
+     "w": "Say",
+     "start": 3.922,
+     "end": 4.1
+    },
+    {
+     "w": "it",
+     "start": 4.118,
+     "end": 4.154
+    },
+    {
+     "w": "a",
+     "start": 4.181,
+     "end": 4.208
+    },
+    {
+     "w": "second",
+     "start": 4.244,
+     "end": 4.44
+    },
+    {
+     "w": "time…",
+     "start": 4.476,
+     "end": 4.788
+    },
+    {
+     "w": "and",
+     "start": 5.173,
+     "end": 5.28
+    },
+    {
+     "w": "your",
+     "start": 5.316,
+     "end": 5.396
+    },
+    {
+     "w": "voice",
+     "start": 5.44,
+     "end": 5.637
+    },
+    {
+     "w": "just",
+     "start": 5.664,
+     "end": 5.816
+    },
+    {
+     "w": "stops.",
+     "start": 5.843,
+     "end": 6.173
+    },
+    {
+     "w": "Your",
+     "start": 6.557,
+     "end": 6.691
+    },
+    {
+     "w": "lips",
+     "start": 6.736,
+     "end": 6.914
+    },
+    {
+     "w": "move,",
+     "start": 6.968,
+     "end": 7.388
+    },
+    {
+     "w": "but",
+     "start": 7.773,
+     "end": 7.907
+    },
+    {
+     "w": "nothing",
+     "start": 7.96,
+     "end": 8.193
+    },
+    {
+     "w": "comes",
+     "start": 8.246,
+     "end": 8.434
+    },
+    {
+     "w": "out.",
+     "start": 8.487,
+     "end": 8.684
+    }
+   ]
+  },
+  {
+   "at": 9.391,
+   "who": "narrator",
+   "text": "Every Once is written in the Book at the old library: who said it, and to whom. The ink appears by itself.",
+   "raw": "audio/voice/once/l03_11dfee005b.mp3",
+   "clip": "midnight-sea/build/once/voice/l03_11dfee005b_r1.3_p0.5.wav",
+   "start": 9.391,
+   "end": 14.661,
+   "words": [
+    {
+     "w": "Every",
+     "start": 9.391,
+     "end": 9.713
+    },
+    {
+     "w": "Once",
+     "start": 9.766,
+     "end": 9.972
+    },
+    {
+     "w": "is",
+     "start": 9.998,
+     "end": 10.069
+    },
+    {
+     "w": "written",
+     "start": 10.114,
+     "end": 10.302
+    },
+    {
+     "w": "in",
+     "start": 10.329,
+     "end": 10.373
+    },
+    {
+     "w": "the",
+     "start": 10.418,
+     "end": 10.472
+    },
+    {
+     "w": "Book",
+     "start": 10.507,
+     "end": 10.677
+    },
+    {
+     "w": "at",
+     "start": 10.722,
+     "end": 10.784
+    },
+    {
+     "w": "the",
+     "start": 10.811,
+     "end": 10.873
+    },
+    {
+     "w": "old",
+     "start": 10.927,
+     "end": 11.159
+    },
+    {
+     "w": "library:",
+     "start": 11.222,
+     "end": 11.731
+    },
+    {
+     "w": "who",
+     "start": 11.945,
+     "end": 12.088
+    },
+    {
+     "w": "said",
+     "start": 12.15,
+     "end": 12.311
+    },
+    {
+     "w": "it,",
+     "start": 12.347,
+     "end": 12.392
+    },
+    {
+     "w": "and",
+     "start": 12.436,
+     "end": 12.535
+    },
+    {
+     "w": "to",
+     "start": 12.588,
+     "end": 12.642
+    },
+    {
+     "w": "whom.",
+     "start": 12.686,
+     "end": 12.99
+    },
+    {
+     "w": "The",
+     "start": 13.374,
+     "end": 13.473
+    },
+    {
+     "w": "ink",
+     "start": 13.526,
+     "end": 13.642
+    },
+    {
+     "w": "appears",
+     "start": 13.669,
+     "end": 13.982
+    },
+    {
+     "w": "by",
+     "start": 14.026,
+     "end": 14.151
+    },
+    {
+     "w": "itself.",
+     "start": 14.196,
+     "end": 14.553
+    }
+   ]
+  },
+  {
+   "at": 15.361,
+   "who": "narrator",
+   "text": "So people save it. My grandma saved hers for sixty years… and said it on Grandpa's last day.",
+   "raw": "audio/voice/once/l04_23f9b074a0.mp3",
+   "clip": "midnight-sea/build/once/voice/l04_23f9b074a0_r1.3_p0.5.wav",
+   "start": 15.361,
+   "end": 20.006,
+   "words": [
+    {
+     "w": "So",
+     "start": 15.361,
+     "end": 15.486
+    },
+    {
+     "w": "people",
+     "start": 15.531,
+     "end": 15.736
+    },
+    {
+     "w": "save",
+     "start": 15.772,
+     "end": 15.977
+    },
+    {
+     "w": "it.",
+     "start": 16.004,
+     "end": 16.076
+    },
+    {
+     "w": "My",
+     "start": 16.46,
+     "end": 16.558
+    },
+    {
+     "w": "grandma",
+     "start": 16.603,
+     "end": 16.862
+    },
+    {
+     "w": "saved",
+     "start": 16.916,
+     "end": 17.112
+    },
+    {
+     "w": "hers",
+     "start": 17.139,
+     "end": 17.264
+    },
+    {
+     "w": "for",
+     "start": 17.299,
+     "end": 17.38
+    },
+    {
+     "w": "sixty",
+     "start": 17.425,
+     "end": 17.683
+    },
+    {
+     "w": "years…",
+     "start": 17.737,
+     "end": 18.059
+    },
+    {
+     "w": "and",
+     "start": 18.443,
+     "end": 18.559
+    },
+    {
+     "w": "said",
+     "start": 18.604,
+     "end": 18.756
+    },
+    {
+     "w": "it",
+     "start": 18.783,
+     "end": 18.827
+    },
+    {
+     "w": "on",
+     "start": 18.863,
+     "end": 18.952
+    },
+    {
+     "w": "Grandpa's",
+     "start": 18.996,
+     "end": 19.381
+    },
+    {
+     "w": "last",
+     "start": 19.426,
+     "end": 19.622
+    },
+    {
+     "w": "day.",
+     "start": 19.676,
+     "end": 19.899
+    }
+   ]
+  },
+  {
+   "at": 20.806,
+   "who": "narrator",
+   "text": "I was saving mine for Juno. My best friend since we were five. He calls me Vale. He always has.",
+   "raw": "audio/voice/once/l05_b88702c0a8.mp3",
+   "clip": "midnight-sea/build/once/voice/l05_b88702c0a8_r1.3_p0.5.wav",
+   "start": 20.806,
+   "end": 25.638,
+   "words": [
+    {
+     "w": "I",
+     "start": 20.806,
+     "end": 20.868
+    },
+    {
+     "w": "was",
+     "start": 20.922,
+     "end": 21.002
+    },
+    {
+     "w": "saving",
+     "start": 21.038,
+     "end": 21.271
+    },
+    {
+     "w": "mine",
+     "start": 21.315,
+     "end": 21.556
+    },
+    {
+     "w": "for",
+     "start": 21.592,
+     "end": 21.672
+    },
+    {
+     "w": "Juno.",
+     "start": 21.726,
+     "end": 22.048
+    },
+    {
+     "w": "My",
+     "start": 22.235,
+     "end": 22.324
+    },
+    {
+     "w": "best",
+     "start": 22.378,
+     "end": 22.538
+    },
+    {
+     "w": "friend",
+     "start": 22.583,
+     "end": 22.807
+    },
+    {
+     "w": "since",
+     "start": 22.86,
+     "end": 23.012
+    },
+    {
+     "w": "we",
+     "start": 23.038,
+     "end": 23.101
+    },
+    {
+     "w": "were",
+     "start": 23.146,
+     "end": 23.244
+    },
+    {
+     "w": "five.",
+     "start": 23.28,
+     "end": 23.646
+    },
+    {
+     "w": "He",
+     "start": 23.861,
+     "end": 23.941
+    },
+    {
+     "w": "calls",
+     "start": 23.985,
+     "end": 24.191
+    },
+    {
+     "w": "me",
+     "start": 24.227,
+     "end": 24.298
+    },
+    {
+     "w": "Vale.",
+     "start": 24.351,
+     "end": 24.709
+    },
+    {
+     "w": "He",
+     "start": 24.87,
+     "end": 24.95
+    },
+    {
+     "w": "always",
+     "start": 24.994,
+     "end": 25.209
+    },
+    {
+     "w": "has.",
+     "start": 25.236,
+     "end": 25.531
+    }
+   ]
+  },
+  {
+   "at": 26.338,
+   "who": "narrator",
+   "text": "I've loved him since I was nine. That was the year I fell off the pier. Someone pulled me out of the water… I never found out who.",
+   "raw": "audio/voice/once/l06_f8d1e02f33.mp3",
+   "clip": "midnight-sea/build/once/voice/l06_f8d1e02f33_r1.3_p0.5.wav",
+   "start": 26.338,
+   "end": 31.634,
+   "words": [
+    {
+     "w": "I've",
+     "start": 26.338,
+     "end": 26.57
+    },
+    {
+     "w": "loved",
+     "start": 26.597,
+     "end": 26.749
+    },
+    {
+     "w": "him",
+     "start": 26.766,
+     "end": 26.82
+    },
+    {
+     "w": "since",
+     "start": 26.856,
+     "end": 27.026
+    },
+    {
+     "w": "I",
+     "start": 27.07,
+     "end": 27.097
+    },
+    {
+     "w": "was",
+     "start": 27.16,
+     "end": 27.24
+    },
+    {
+     "w": "nine.",
+     "start": 27.293,
+     "end": 27.669
+    },
+    {
+     "w": "That",
+     "start": 27.999,
+     "end": 28.133
+    },
+    {
+     "w": "was",
+     "start": 28.16,
+     "end": 28.223
+    },
+    {
+     "w": "the",
+     "start": 28.25,
+     "end": 28.303
+    },
+    {
+     "w": "year",
+     "start": 28.33,
+     "end": 28.473
+    },
+    {
+     "w": "I",
+     "start": 28.517,
+     "end": 28.535
+    },
+    {
+     "w": "fell",
+     "start": 28.616,
+     "end": 28.75
+    },
+    {
+     "w": "off",
+     "start": 28.794,
+     "end": 28.91
+    },
+    {
+     "w": "the",
+     "start": 28.937,
+     "end": 28.99
+    },
+    {
+     "w": "pier.",
+     "start": 29.026,
+     "end": 29.276
+    },
+    {
+     "w": "Someone",
+     "start": 29.428,
+     "end": 29.705
+    },
+    {
+     "w": "pulled",
+     "start": 29.74,
+     "end": 29.946
+    },
+    {
+     "w": "me",
+     "start": 29.973,
+     "end": 30.036
+    },
+    {
+     "w": "out",
+     "start": 30.089,
+     "end": 30.196
+    },
+    {
+     "w": "of",
+     "start": 30.223,
+     "end": 30.259
+    },
+    {
+     "w": "the",
+     "start": 30.286,
+     "end": 30.339
+    },
+    {
+     "w": "water…",
+     "start": 30.383,
+     "end": 30.607
+    },
+    {
+     "w": "I",
+     "start": 30.696,
+     "end": 30.741
+    },
+    {
+     "w": "never",
+     "start": 30.794,
+     "end": 30.937
+    },
+    {
+     "w": "found",
+     "start": 30.991,
+     "end": 31.17
+    },
+    {
+     "w": "out",
+     "start": 31.214,
+     "end": 31.33
+    },
+    {
+     "w": "who.",
+     "start": 31.357,
+     "end": 31.526
+    }
+   ]
+  },
+  {
+   "at": 32.934,
+   "who": "narrator",
+   "text": "Juno never said it. Not on my birthday. Not when I cried on his shoulder. He just squeezed my hand… and wrote something in his little black notebook. He never let me read it.",
+   "raw": "audio/voice/once/l07_9eea6ebc5d.mp3",
+   "clip": "midnight-sea/build/once/voice/l07_9eea6ebc5d_r1.3_p0.5.wav",
+   "start": 32.934,
+   "end": 41.956,
+   "words": [
+    {
+     "w": "Juno",
+     "start": 32.934,
+     "end": 33.175
+    },
+    {
+     "w": "never",
+     "start": 33.229,
+     "end": 33.38
+    },
+    {
+     "w": "said",
+     "start": 33.426,
+     "end": 33.595
+    },
+    {
+     "w": "it.",
+     "start": 33.622,
+     "end": 33.702
+    },
+    {
+     "w": "Not",
+     "start": 34.086,
+     "end": 34.22
+    },
+    {
+     "w": "on",
+     "start": 34.265,
+     "end": 34.319
+    },
+    {
+     "w": "my",
+     "start": 34.363,
+     "end": 34.462
+    },
+    {
+     "w": "birthday.",
+     "start": 34.515,
+     "end": 34.908
+    },
+    {
+     "w": "Not",
+     "start": 35.292,
+     "end": 35.435
+    },
+    {
+     "w": "when",
+     "start": 35.462,
+     "end": 35.56
+    },
+    {
+     "w": "I",
+     "start": 35.605,
+     "end": 35.622
+    },
+    {
+     "w": "cried",
+     "start": 35.686,
+     "end": 35.936
+    },
+    {
+     "w": "on",
+     "start": 35.971,
+     "end": 36.042
+    },
+    {
+     "w": "his",
+     "start": 36.096,
+     "end": 36.186
+    },
+    {
+     "w": "shoulder.",
+     "start": 36.221,
+     "end": 36.552
+    },
+    {
+     "w": "He",
+     "start": 36.936,
+     "end": 37.016
+    },
+    {
+     "w": "just",
+     "start": 37.06,
+     "end": 37.176
+    },
+    {
+     "w": "squeezed",
+     "start": 37.203,
+     "end": 37.507
+    },
+    {
+     "w": "my",
+     "start": 37.552,
+     "end": 37.659
+    },
+    {
+     "w": "hand…",
+     "start": 37.712,
+     "end": 38.043
+    },
+    {
+     "w": "and",
+     "start": 38.428,
+     "end": 38.562
+    },
+    {
+     "w": "wrote",
+     "start": 38.616,
+     "end": 38.839
+    },
+    {
+     "w": "something",
+     "start": 38.875,
+     "end": 39.268
+    },
+    {
+     "w": "in",
+     "start": 39.348,
+     "end": 39.429
+    },
+    {
+     "w": "his",
+     "start": 39.491,
+     "end": 39.607
+    },
+    {
+     "w": "little",
+     "start": 39.687,
+     "end": 39.875
+    },
+    {
+     "w": "black",
+     "start": 39.892,
+     "end": 40.089
+    },
+    {
+     "w": "notebook.",
+     "start": 40.142,
+     "end": 40.509
+    },
+    {
+     "w": "He",
+     "start": 40.893,
+     "end": 40.991
+    },
+    {
+     "w": "never",
+     "start": 41.045,
+     "end": 41.215
+    },
+    {
+     "w": "let",
+     "start": 41.259,
+     "end": 41.366
+    },
+    {
+     "w": "me",
+     "start": 41.402,
+     "end": 41.465
+    },
+    {
+     "w": "read",
+     "start": 41.518,
+     "end": 41.688
+    },
+    {
+     "w": "it.",
+     "start": 41.732,
+     "end": 41.849
+    }
+   ]
+  },
+  {
+   "at": 42.756,
+   "who": "narrator",
+   "text": "Then Mira moved to town. Her family runs the library. And Juno started going there every afternoon.",
+   "raw": "audio/voice/once/l08_84c6aaca59.mp3",
+   "clip": "midnight-sea/build/once/voice/l08_84c6aaca59_r1.3_p0.5.wav",
+   "start": 42.756,
+   "end": 47.517,
+   "words": [
+    {
+     "w": "Then",
+     "start": 42.756,
+     "end": 42.917
+    },
+    {
+     "w": "Mira",
+     "start": 42.971,
+     "end": 43.149
+    },
+    {
+     "w": "moved",
+     "start": 43.194,
+     "end": 43.39
+    },
+    {
+     "w": "to",
+     "start": 43.408,
+     "end": 43.453
+    },
+    {
+     "w": "town.",
+     "start": 43.506,
+     "end": 43.792
+    },
+    {
+     "w": "Her",
+     "start": 43.98,
+     "end": 44.087
+    },
+    {
+     "w": "family",
+     "start": 44.131,
+     "end": 44.408
+    },
+    {
+     "w": "runs",
+     "start": 44.462,
+     "end": 44.658
+    },
+    {
+     "w": "the",
+     "start": 44.712,
+     "end": 44.774
+    },
+    {
+     "w": "library.",
+     "start": 44.828,
+     "end": 45.274
+    },
+    {
+     "w": "And",
+     "start": 45.408,
+     "end": 45.534
+    },
+    {
+     "w": "Juno",
+     "start": 45.587,
+     "end": 45.873
+    },
+    {
+     "w": "started",
+     "start": 45.935,
+     "end": 46.185
+    },
+    {
+     "w": "going",
+     "start": 46.221,
+     "end": 46.435
+    },
+    {
+     "w": "there",
+     "start": 46.471,
+     "end": 46.65
+    },
+    {
+     "w": "every",
+     "start": 46.685,
+     "end": 46.864
+    },
+    {
+     "w": "afternoon.",
+     "start": 46.918,
+     "end": 47.409
+    }
+   ]
+  },
+  {
+   "at": 48.217,
+   "who": "narrator",
+   "text": "Everyone said he'd use his Once at the Lantern Festival. I didn't have to ask who it was for.",
+   "raw": "audio/voice/once/l09_1946332eeb.mp3",
+   "clip": "midnight-sea/build/once/voice/l09_1946332eeb_r1.3_p0.5.wav",
+   "start": 48.217,
+   "end": 52.397,
+   "words": [
+    {
+     "w": "Everyone",
+     "start": 48.217,
+     "end": 48.574
+    },
+    {
+     "w": "said",
+     "start": 48.619,
+     "end": 48.789
+    },
+    {
+     "w": "he'd",
+     "start": 48.833,
+     "end": 48.976
+    },
+    {
+     "w": "use",
+     "start": 49.03,
+     "end": 49.226
+    },
+    {
+     "w": "his",
+     "start": 49.262,
+     "end": 49.36
+    },
+    {
+     "w": "Once",
+     "start": 49.422,
+     "end": 49.619
+    },
+    {
+     "w": "at",
+     "start": 49.646,
+     "end": 49.699
+    },
+    {
+     "w": "the",
+     "start": 49.726,
+     "end": 49.78
+    },
+    {
+     "w": "Lantern",
+     "start": 49.825,
+     "end": 50.129
+    },
+    {
+     "w": "Festival.",
+     "start": 50.182,
+     "end": 50.539
+    },
+    {
+     "w": "I",
+     "start": 50.834,
+     "end": 50.879
+    },
+    {
+     "w": "didn't",
+     "start": 50.932,
+     "end": 51.111
+    },
+    {
+     "w": "have",
+     "start": 51.137,
+     "end": 51.253
+    },
+    {
+     "w": "to",
+     "start": 51.28,
+     "end": 51.325
+    },
+    {
+     "w": "ask",
+     "start": 51.388,
+     "end": 51.638
+    },
+    {
+     "w": "who",
+     "start": 51.664,
+     "end": 51.745
+    },
+    {
+     "w": "it",
+     "start": 51.799,
+     "end": 51.843
+    },
+    {
+     "w": "was",
+     "start": 51.879,
+     "end": 51.968
+    },
+    {
+     "w": "for.",
+     "start": 52.022,
+     "end": 52.289
+    }
+   ]
+  },
+  {
+   "at": 53.297,
+   "who": "narrator",
+   "text": "At the festival, I saw them together on the bridge. Then he saw me. He walked over, took a breath… and his lips moved. No sound. Just the music, I told myself.",
+   "raw": "audio/voice/once/l10_2c99c87155.mp3",
+   "clip": "midnight-sea/build/once/voice/l10_2c99c87155_r1.3_p0.5.wav",
+   "start": 53.297,
+   "end": 62.509,
+   "words": [
+    {
+     "w": "At",
+     "start": 53.297,
+     "end": 53.413
+    },
+    {
+     "w": "the",
+     "start": 53.449,
+     "end": 53.502
+    },
+    {
+     "w": "festival,",
+     "start": 53.547,
+     "end": 53.895
+    },
+    {
+     "w": "I",
+     "start": 53.949,
+     "end": 53.967
+    },
+    {
+     "w": "saw",
+     "start": 54.029,
+     "end": 54.19
+    },
+    {
+     "w": "them",
+     "start": 54.235,
+     "end": 54.342
+    },
+    {
+     "w": "together",
+     "start": 54.378,
+     "end": 54.655
+    },
+    {
+     "w": "on",
+     "start": 54.708,
+     "end": 54.779
+    },
+    {
+     "w": "the",
+     "start": 54.815,
+     "end": 54.869
+    },
+    {
+     "w": "bridge.",
+     "start": 54.905,
+     "end": 55.279
+    },
+    {
+     "w": "Then",
+     "start": 55.645,
+     "end": 55.789
+    },
+    {
+     "w": "he",
+     "start": 55.825,
+     "end": 55.86
+    },
+    {
+     "w": "saw",
+     "start": 55.914,
+     "end": 56.092
+    },
+    {
+     "w": "me.",
+     "start": 56.146,
+     "end": 56.36
+    },
+    {
+     "w": "He",
+     "start": 56.745,
+     "end": 56.825
+    },
+    {
+     "w": "walked",
+     "start": 56.87,
+     "end": 57.102
+    },
+    {
+     "w": "over,",
+     "start": 57.146,
+     "end": 57.352
+    },
+    {
+     "w": "took",
+     "start": 57.737,
+     "end": 57.889
+    },
+    {
+     "w": "a",
+     "start": 57.925,
+     "end": 57.942
+    },
+    {
+     "w": "breath…",
+     "start": 57.987,
+     "end": 58.309
+    },
+    {
+     "w": "and",
+     "start": 58.693,
+     "end": 58.827
+    },
+    {
+     "w": "his",
+     "start": 58.872,
+     "end": 58.952
+    },
+    {
+     "w": "lips",
+     "start": 59.006,
+     "end": 59.185
+    },
+    {
+     "w": "moved.",
+     "start": 59.239,
+     "end": 59.667
+    },
+    {
+     "w": "No",
+     "start": 60.052,
+     "end": 60.168
+    },
+    {
+     "w": "sound.",
+     "start": 60.221,
+     "end": 60.596
+    },
+    {
+     "w": "Just",
+     "start": 60.981,
+     "end": 61.186
+    },
+    {
+     "w": "the",
+     "start": 61.222,
+     "end": 61.275
+    },
+    {
+     "w": "music,",
+     "start": 61.329,
+     "end": 61.632
+    },
+    {
+     "w": "I",
+     "start": 61.677,
+     "end": 61.704
+    },
+    {
+     "w": "told",
+     "start": 61.785,
+     "end": 61.963
+    },
+    {
+     "w": "myself.",
+     "start": 62.008,
+     "end": 62.401
+    }
+   ]
+  },
+  {
+   "at": 64.109,
+   "who": "narrator",
+   "text": "I couldn't look at them. I ran home.",
+   "raw": "audio/voice/once/l11_67b3e149d8.mp3",
+   "clip": "midnight-sea/build/once/voice/l11_67b3e149d8_r1.3_p0.5.wav",
+   "start": 64.109,
+   "end": 65.958,
+   "words": [
+    {
+     "w": "I",
+     "start": 64.109,
+     "end": 64.171
+    },
+    {
+     "w": "couldn't",
+     "start": 64.225,
+     "end": 64.404
+    },
+    {
+     "w": "look",
+     "start": 64.421,
+     "end": 64.529
+    },
+    {
+     "w": "at",
+     "start": 64.555,
+     "end": 64.601
+    },
+    {
+     "w": "them.",
+     "start": 64.636,
+     "end": 64.787
+    },
+    {
+     "w": "I",
+     "start": 65.172,
+     "end": 65.217
+    },
+    {
+     "w": "ran",
+     "start": 65.279,
+     "end": 65.457
+    },
+    {
+     "w": "home.",
+     "start": 65.511,
+     "end": 65.851
+    }
+   ]
+  },
+  {
+   "at": 66.958,
+   "who": "narrator",
+   "text": "The next morning, I went to the library. I had to know if he'd said it to her.",
+   "raw": "audio/voice/once/l12_a076e27707.mp3",
+   "clip": "midnight-sea/build/once/voice/l12_a076e27707_r1.3_p0.5.wav",
+   "start": 66.958,
+   "end": 70.093,
+   "words": [
+    {
+     "w": "The",
+     "start": 66.958,
+     "end": 67.074
+    },
+    {
+     "w": "next",
+     "start": 67.11,
+     "end": 67.253
+    },
+    {
+     "w": "morning,",
+     "start": 67.297,
+     "end": 67.556
+    },
+    {
+     "w": "I",
+     "start": 67.61,
+     "end": 67.628
+    },
+    {
+     "w": "went",
+     "start": 67.681,
+     "end": 67.797
+    },
+    {
+     "w": "to",
+     "start": 67.824,
+     "end": 67.86
+    },
+    {
+     "w": "the",
+     "start": 67.905,
+     "end": 67.958
+    },
+    {
+     "w": "library.",
+     "start": 67.994,
+     "end": 68.423
+    },
+    {
+     "w": "I",
+     "start": 68.807,
+     "end": 68.843
+    },
+    {
+     "w": "had",
+     "start": 68.906,
+     "end": 69.003
+    },
+    {
+     "w": "to",
+     "start": 69.03,
+     "end": 69.066
+    },
+    {
+     "w": "know",
+     "start": 69.102,
+     "end": 69.191
+    },
+    {
+     "w": "if",
+     "start": 69.236,
+     "end": 69.29
+    },
+    {
+     "w": "he'd",
+     "start": 69.316,
+     "end": 69.423
+    },
+    {
+     "w": "said",
+     "start": 69.468,
+     "end": 69.62
+    },
+    {
+     "w": "it",
+     "start": 69.656,
+     "end": 69.709
+    },
+    {
+     "w": "to",
+     "start": 69.745,
+     "end": 69.825
+    },
+    {
+     "w": "her.",
+     "start": 69.879,
+     "end": 69.986
+    }
+   ]
+  },
+  {
+   "at": 70.893,
+   "who": "narrator",
+   "text": "I opened the Book of Once to the letter J. And there it was. \"Juno. Age nine. To Nara Vale.\"",
+   "raw": "audio/voice/once/l13_adc3cd78ec.mp3",
+   "clip": "midnight-sea/build/once/voice/l13_adc3cd78ec_r1.3_p0.5.wav",
+   "start": 70.893,
+   "end": 75.958,
+   "words": [
+    {
+     "w": "I",
+     "start": 70.893,
+     "end": 70.965
+    },
+    {
+     "w": "opened",
+     "start": 71.027,
+     "end": 71.205
+    },
+    {
+     "w": "the",
+     "start": 71.224,
+     "end": 71.277
+    },
+    {
+     "w": "Book",
+     "start": 71.313,
+     "end": 71.438
+    },
+    {
+     "w": "of",
+     "start": 71.482,
+     "end": 71.518
+    },
+    {
+     "w": "Once",
+     "start": 71.598,
+     "end": 71.831
+    },
+    {
+     "w": "to",
+     "start": 71.858,
+     "end": 71.929
+    },
+    {
+     "w": "the",
+     "start": 71.982,
+     "end": 72.036
+    },
+    {
+     "w": "letter",
+     "start": 72.072,
+     "end": 72.259
+    },
+    {
+     "w": "J.",
+     "start": 72.313,
+     "end": 72.545
+    },
+    {
+     "w": "And",
+     "start": 72.93,
+     "end": 73.055
+    },
+    {
+     "w": "there",
+     "start": 73.1,
+     "end": 73.251
+    },
+    {
+     "w": "it",
+     "start": 73.278,
+     "end": 73.332
+    },
+    {
+     "w": "was.",
+     "start": 73.377,
+     "end": 73.671
+    },
+    {
+     "w": "\"Juno.",
+     "start": 74.056,
+     "end": 74.404
+    },
+    {
+     "w": "Age",
+     "start": 74.565,
+     "end": 74.815
+    },
+    {
+     "w": "nine.",
+     "start": 74.868,
+     "end": 75.145
+    },
+    {
+     "w": "To",
+     "start": 75.19,
+     "end": 75.252
+    },
+    {
+     "w": "Nara",
+     "start": 75.306,
+     "end": 75.502
+    },
+    {
+     "w": "Vale.\"",
+     "start": 75.547,
+     "end": 75.851
+    }
+   ]
+  },
+  {
+   "at": 77.358,
+   "who": "narrator",
+   "text": "The date… was the day I fell off the pier.",
+   "raw": "audio/voice/once/l14_2b22e7bdf7.mp3",
+   "clip": "midnight-sea/build/once/voice/l14_2b22e7bdf7_r1.3_p0.5.wav",
+   "start": 77.358,
+   "end": 79.717,
+   "words": [
+    {
+     "w": "The",
+     "start": 77.358,
+     "end": 77.474
+    },
+    {
+     "w": "date…",
+     "start": 77.51,
+     "end": 77.796
+    },
+    {
+     "w": "was",
+     "start": 78.18,
+     "end": 78.305
+    },
+    {
+     "w": "the",
+     "start": 78.359,
+     "end": 78.413
+    },
+    {
+     "w": "day",
+     "start": 78.457,
+     "end": 78.618
+    },
+    {
+     "w": "I",
+     "start": 78.663,
+     "end": 78.68
+    },
+    {
+     "w": "fell",
+     "start": 78.787,
+     "end": 78.975
+    },
+    {
+     "w": "off",
+     "start": 79.02,
+     "end": 79.172
+    },
+    {
+     "w": "the",
+     "start": 79.216,
+     "end": 79.279
+    },
+    {
+     "w": "pier.",
+     "start": 79.333,
+     "end": 79.61
+    }
+   ]
+  },
+  {
+   "at": 80.717,
+   "who": "narrator",
+   "text": "He pulled me out. I wasn't breathing. And he said it, with the only Once he'd ever have… to a girl who couldn't hear him.",
+   "raw": "audio/voice/once/l15_66ad9baf08.mp3",
+   "clip": "midnight-sea/build/once/voice/l15_66ad9baf08_r1.3_p0.5.wav",
+   "start": 80.717,
+   "end": 87.641,
+   "words": [
+    {
+     "w": "He",
+     "start": 80.717,
+     "end": 80.824
+    },
+    {
+     "w": "pulled",
+     "start": 80.869,
+     "end": 81.074
+    },
+    {
+     "w": "me",
+     "start": 81.11,
+     "end": 81.19
+    },
+    {
+     "w": "out.",
+     "start": 81.235,
+     "end": 81.449
+    },
+    {
+     "w": "I",
+     "start": 81.834,
+     "end": 81.869
+    },
+    {
+     "w": "wasn't",
+     "start": 81.923,
+     "end": 82.119
+    },
+    {
+     "w": "breathing.",
+     "start": 82.155,
+     "end": 82.539
+    },
+    {
+     "w": "And",
+     "start": 82.924,
+     "end": 83.049
+    },
+    {
+     "w": "he",
+     "start": 83.102,
+     "end": 83.156
+    },
+    {
+     "w": "said",
+     "start": 83.236,
+     "end": 83.432
+    },
+    {
+     "w": "it,",
+     "start": 83.469,
+     "end": 83.558
+    },
+    {
+     "w": "with",
+     "start": 83.897,
+     "end": 84.022
+    },
+    {
+     "w": "the",
+     "start": 84.049,
+     "end": 84.112
+    },
+    {
+     "w": "only",
+     "start": 84.165,
+     "end": 84.389
+    },
+    {
+     "w": "Once",
+     "start": 84.442,
+     "end": 84.629
+    },
+    {
+     "w": "he'd",
+     "start": 84.656,
+     "end": 84.782
+    },
+    {
+     "w": "ever",
+     "start": 84.817,
+     "end": 84.951
+    },
+    {
+     "w": "have…",
+     "start": 85.005,
+     "end": 85.398
+    },
+    {
+     "w": "to",
+     "start": 85.782,
+     "end": 85.872
+    },
+    {
+     "w": "a",
+     "start": 85.935,
+     "end": 85.961
+    },
+    {
+     "w": "girl",
+     "start": 86.015,
+     "end": 86.345
+    },
+    {
+     "w": "who",
+     "start": 86.577,
+     "end": 86.702
+    },
+    {
+     "w": "couldn't",
+     "start": 86.756,
+     "end": 87.015
+    },
+    {
+     "w": "hear",
+     "start": 87.069,
+     "end": 87.274
+    },
+    {
+     "w": "him.",
+     "start": 87.336,
+     "end": 87.533
+    }
+   ]
+  },
+  {
+   "at": 88.741,
+   "who": "narrator",
+   "text": "Mira found me crying over the book. \"He comes here every day,\" she said. \"Asking if there's any way to say it twice.\"",
+   "raw": "audio/voice/once/l16_21fe5f6026.mp3",
+   "clip": "midnight-sea/build/once/voice/l16_21fe5f6026_r1.3_p0.5.wav",
+   "start": 88.741,
+   "end": 93.77,
+   "words": [
+    {
+     "w": "Mira",
+     "start": 88.741,
+     "end": 88.956
+    },
+    {
+     "w": "found",
+     "start": 89.009,
+     "end": 89.179
+    },
+    {
+     "w": "me",
+     "start": 89.214,
+     "end": 89.277
+    },
+    {
+     "w": "crying",
+     "start": 89.322,
+     "end": 89.616
+    },
+    {
+     "w": "over",
+     "start": 89.661,
+     "end": 89.768
+    },
+    {
+     "w": "the",
+     "start": 89.804,
+     "end": 89.857
+    },
+    {
+     "w": "book.",
+     "start": 89.893,
+     "end": 90.089
+    },
+    {
+     "w": "\"He",
+     "start": 90.474,
+     "end": 90.563
+    },
+    {
+     "w": "comes",
+     "start": 90.608,
+     "end": 90.769
+    },
+    {
+     "w": "here",
+     "start": 90.805,
+     "end": 90.929
+    },
+    {
+     "w": "every",
+     "start": 90.956,
+     "end": 91.099
+    },
+    {
+     "w": "day,\"",
+     "start": 91.144,
+     "end": 91.34
+    },
+    {
+     "w": "she",
+     "start": 91.59,
+     "end": 91.68
+    },
+    {
+     "w": "said.",
+     "start": 91.733,
+     "end": 91.966
+    },
+    {
+     "w": "\"Asking",
+     "start": 92.216,
+     "end": 92.475
+    },
+    {
+     "w": "if",
+     "start": 92.51,
+     "end": 92.546
+    },
+    {
+     "w": "there's",
+     "start": 92.573,
+     "end": 92.734
+    },
+    {
+     "w": "any",
+     "start": 92.752,
+     "end": 92.859
+    },
+    {
+     "w": "way",
+     "start": 92.886,
+     "end": 92.975
+    },
+    {
+     "w": "to",
+     "start": 93.01,
+     "end": 93.046
+    },
+    {
+     "w": "say",
+     "start": 93.091,
+     "end": 93.198
+    },
+    {
+     "w": "it",
+     "start": 93.234,
+     "end": 93.287
+    },
+    {
+     "w": "twice.\"",
+     "start": 93.306,
+     "end": 93.663
+    }
+   ]
+  },
+  {
+   "at": 94.87,
+   "who": "narrator",
+   "text": "There isn't.",
+   "raw": "audio/voice/once/l17_e78d8fe862.mp3",
+   "clip": "midnight-sea/build/once/voice/l17_e78d8fe862_r1.3_p0.5.wav",
+   "start": 94.87,
+   "end": 95.487,
+   "words": [
+    {
+     "w": "There",
+     "start": 94.87,
+     "end": 95.129
+    },
+    {
+     "w": "isn't.",
+     "start": 95.165,
+     "end": 95.379
+    }
+   ]
+  },
+  {
+   "at": 96.887,
+   "who": "narrator",
+   "text": "I found him at the end of the pier. The place he never goes.",
+   "raw": "audio/voice/once/l18_781aaad8e9.mp3",
+   "clip": "midnight-sea/build/once/voice/l18_781aaad8e9_r1.3_p0.5.wav",
+   "start": 96.887,
+   "end": 99.459,
+   "words": [
+    {
+     "w": "I",
+     "start": 96.887,
+     "end": 96.949
+    },
+    {
+     "w": "found",
+     "start": 97.03,
+     "end": 97.244
+    },
+    {
+     "w": "him",
+     "start": 97.289,
+     "end": 97.379
+    },
+    {
+     "w": "at",
+     "start": 97.414,
+     "end": 97.459
+    },
+    {
+     "w": "the",
+     "start": 97.485,
+     "end": 97.539
+    },
+    {
+     "w": "end",
+     "start": 97.584,
+     "end": 97.673
+    },
+    {
+     "w": "of",
+     "start": 97.709,
+     "end": 97.745
+    },
+    {
+     "w": "the",
+     "start": 97.771,
+     "end": 97.825
+    },
+    {
+     "w": "pier.",
+     "start": 97.86,
+     "end": 98.129
+    },
+    {
+     "w": "The",
+     "start": 98.361,
+     "end": 98.45
+    },
+    {
+     "w": "place",
+     "start": 98.477,
+     "end": 98.655
+    },
+    {
+     "w": "he",
+     "start": 98.682,
+     "end": 98.718
+    },
+    {
+     "w": "never",
+     "start": 98.772,
+     "end": 98.923
+    },
+    {
+     "w": "goes.",
+     "start": 98.977,
+     "end": 99.352
+    }
+   ]
+  },
+  {
+   "at": 100.459,
+   "who": "narrator",
+   "text": "So I said mine. \"I love you.\" Out loud. My one and only.",
+   "raw": "audio/voice/once/l19_5fe3e11d41.mp3",
+   "clip": "midnight-sea/build/once/voice/l19_5fe3e11d41_r1.3_p0.5.wav",
+   "start": 100.459,
+   "end": 104.194,
+   "words": [
+    {
+     "w": "So",
+     "start": 100.459,
+     "end": 100.593
+    },
+    {
+     "w": "I",
+     "start": 100.655,
+     "end": 100.682
+    },
+    {
+     "w": "said",
+     "start": 100.763,
+     "end": 100.914
+    },
+    {
+     "w": "mine.",
+     "start": 100.959,
+     "end": 101.263
+    },
+    {
+     "w": "\"I",
+     "start": 101.647,
+     "end": 101.692
+    },
+    {
+     "w": "love",
+     "start": 101.772,
+     "end": 101.924
+    },
+    {
+     "w": "you.\"",
+     "start": 101.96,
+     "end": 102.058
+    },
+    {
+     "w": "Out",
+     "start": 102.443,
+     "end": 102.604
+    },
+    {
+     "w": "loud.",
+     "start": 102.657,
+     "end": 102.97
+    },
+    {
+     "w": "My",
+     "start": 103.354,
+     "end": 103.47
+    },
+    {
+     "w": "one",
+     "start": 103.533,
+     "end": 103.694
+    },
+    {
+     "w": "and",
+     "start": 103.711,
+     "end": 103.765
+    },
+    {
+     "w": "only.",
+     "start": 103.818,
+     "end": 104.087
+    }
+   ]
+  },
+  {
+   "at": 105.694,
+   "who": "narrator",
+   "text": "He opened his mouth… and nothing came out. Of course it didn't.",
+   "raw": "audio/voice/once/l20_a98f938dc9.mp3",
+   "clip": "midnight-sea/build/once/voice/l20_a98f938dc9_r1.3_p0.5.wav",
+   "start": 105.694,
+   "end": 108.839,
+   "words": [
+    {
+     "w": "He",
+     "start": 105.694,
+     "end": 105.81
+    },
+    {
+     "w": "opened",
+     "start": 105.864,
+     "end": 106.078
+    },
+    {
+     "w": "his",
+     "start": 106.105,
+     "end": 106.176
+    },
+    {
+     "w": "mouth…",
+     "start": 106.23,
+     "end": 106.498
+    },
+    {
+     "w": "and",
+     "start": 106.882,
+     "end": 106.999
+    },
+    {
+     "w": "nothing",
+     "start": 107.052,
+     "end": 107.239
+    },
+    {
+     "w": "came",
+     "start": 107.284,
+     "end": 107.445
+    },
+    {
+     "w": "out.",
+     "start": 107.489,
+     "end": 107.677
+    },
+    {
+     "w": "Of",
+     "start": 108.062,
+     "end": 108.151
+    },
+    {
+     "w": "course",
+     "start": 108.196,
+     "end": 108.366
+    },
+    {
+     "w": "it",
+     "start": 108.392,
+     "end": 108.437
+    },
+    {
+     "w": "didn't.",
+     "start": 108.472,
+     "end": 108.732
+    }
+   ]
+  },
+  {
+   "at": 109.739,
+   "who": "narrator",
+   "text": "So he handed me his little black notebook.",
+   "raw": "audio/voice/once/l21_88d101b96f.mp3",
+   "clip": "midnight-sea/build/once/voice/l21_88d101b96f_r1.3_p0.5.wav",
+   "start": 109.739,
+   "end": 111.392,
+   "words": [
+    {
+     "w": "So",
+     "start": 109.739,
+     "end": 109.855
+    },
+    {
+     "w": "he",
+     "start": 109.909,
+     "end": 109.954
+    },
+    {
+     "w": "handed",
+     "start": 110.007,
+     "end": 110.239
+    },
+    {
+     "w": "me",
+     "start": 110.275,
+     "end": 110.355
+    },
+    {
+     "w": "his",
+     "start": 110.4,
+     "end": 110.481
+    },
+    {
+     "w": "little",
+     "start": 110.525,
+     "end": 110.677
+    },
+    {
+     "w": "black",
+     "start": 110.704,
+     "end": 110.882
+    },
+    {
+     "w": "notebook.",
+     "start": 110.936,
+     "end": 111.284
+    }
+   ]
+  },
+  {
+   "at": 112.292,
+   "who": "narrator",
+   "text": "Every page said the same thing. \"I love you.\" Six years of pages. One for every day since the water.",
+   "raw": "audio/voice/once/l22_6cbb145b1e.mp3",
+   "clip": "midnight-sea/build/once/voice/l22_6cbb145b1e_r1.3_p0.5.wav",
+   "start": 112.292,
+   "end": 117.858,
+   "words": [
+    {
+     "w": "Every",
+     "start": 112.292,
+     "end": 112.507
+    },
+    {
+     "w": "page",
+     "start": 112.551,
+     "end": 112.899
+    },
+    {
+     "w": "said",
+     "start": 112.98,
+     "end": 113.158
+    },
+    {
+     "w": "the",
+     "start": 113.185,
+     "end": 113.239
+    },
+    {
+     "w": "same",
+     "start": 113.274,
+     "end": 113.534
+    },
+    {
+     "w": "thing.",
+     "start": 113.569,
+     "end": 113.837
+    },
+    {
+     "w": "\"I",
+     "start": 114.222,
+     "end": 114.275
+    },
+    {
+     "w": "love",
+     "start": 114.356,
+     "end": 114.499
+    },
+    {
+     "w": "you.\"",
+     "start": 114.534,
+     "end": 114.633
+    },
+    {
+     "w": "Six",
+     "start": 115.017,
+     "end": 115.214
+    },
+    {
+     "w": "years",
+     "start": 115.267,
+     "end": 115.437
+    },
+    {
+     "w": "of",
+     "start": 115.473,
+     "end": 115.517
+    },
+    {
+     "w": "pages.",
+     "start": 115.554,
+     "end": 115.91
+    },
+    {
+     "w": "One",
+     "start": 116.098,
+     "end": 116.34
+    },
+    {
+     "w": "for",
+     "start": 116.384,
+     "end": 116.509
+    },
+    {
+     "w": "every",
+     "start": 116.571,
+     "end": 116.804
+    },
+    {
+     "w": "day",
+     "start": 116.867,
+     "end": 117.063
+    },
+    {
+     "w": "since",
+     "start": 117.125,
+     "end": 117.33
+    },
+    {
+     "w": "the",
+     "start": 117.367,
+     "end": 117.429
+    },
+    {
+     "w": "water.",
+     "start": 117.483,
+     "end": 117.75
+    }
+   ]
+  },
+  {
+   "at": 119.658,
+   "who": "narrator",
+   "text": "In this town, you can only say it once. Juno said his before I could hear it… and he's been writing it ever since.",
+   "raw": "audio/voice/once/l23_5908fc6957.mp3",
+   "clip": "midnight-sea/build/once/voice/l23_5908fc6957_r1.3_p0.5.wav",
+   "start": 119.658,
+   "end": 124.303,
+   "words": [
+    {
+     "w": "In",
+     "start": 119.658,
+     "end": 119.765
+    },
+    {
+     "w": "this",
+     "start": 119.801,
+     "end": 119.908
+    },
+    {
+     "w": "town,",
+     "start": 119.953,
+     "end": 120.123
+    },
+    {
+     "w": "you",
+     "start": 120.158,
+     "end": 120.22
+    },
+    {
+     "w": "can",
+     "start": 120.256,
+     "end": 120.355
+    },
+    {
+     "w": "only",
+     "start": 120.4,
+     "end": 120.551
+    },
+    {
+     "w": "say",
+     "start": 120.586,
+     "end": 120.712
+    },
+    {
+     "w": "it",
+     "start": 120.747,
+     "end": 120.801
+    },
+    {
+     "w": "once.",
+     "start": 120.855,
+     "end": 121.158
+    },
+    {
+     "w": "Juno",
+     "start": 121.346,
+     "end": 121.596
+    },
+    {
+     "w": "said",
+     "start": 121.65,
+     "end": 121.81
+    },
+    {
+     "w": "his",
+     "start": 121.855,
+     "end": 122.051
+    },
+    {
+     "w": "before",
+     "start": 122.096,
+     "end": 122.328
+    },
+    {
+     "w": "I",
+     "start": 122.364,
+     "end": 122.382
+    },
+    {
+     "w": "could",
+     "start": 122.436,
+     "end": 122.543
+    },
+    {
+     "w": "hear",
+     "start": 122.57,
+     "end": 122.694
+    },
+    {
+     "w": "it…",
+     "start": 122.739,
+     "end": 122.783
+    },
+    {
+     "w": "and",
+     "start": 122.99,
+     "end": 123.096
+    },
+    {
+     "w": "he's",
+     "start": 123.132,
+     "end": 123.23
+    },
+    {
+     "w": "been",
+     "start": 123.257,
+     "end": 123.356
+    },
+    {
+     "w": "writing",
+     "start": 123.382,
+     "end": 123.606
+    },
+    {
+     "w": "it",
+     "start": 123.641,
+     "end": 123.686
+    },
+    {
+     "w": "ever",
+     "start": 123.713,
+     "end": 123.837
+    },
+    {
+     "w": "since.",
+     "start": 123.883,
+     "end": 124.195
+    }
+   ]
+  }
+ ]
+}

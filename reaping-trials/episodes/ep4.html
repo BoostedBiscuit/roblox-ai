@@ -1,0 +1,606 @@
+<!--
+=====================================================================================
+THE REAPING TRIALS · EPISODE 4 · BETRAYAL
+1080 × 1920 · 30 fps · about 2:00 (max 3:00)
+Render:  npm run render -- reaping-ep4        → out/reaping-trials/ep4.mp4 (+ ep4-no-voice.mp4, ep4-voice.mp3)
+Voice:   npm run narrate -- ep4                (after changing NARRATION lines)
+Story (master prompt Stages 1–4, approved): reaping-trials/stories/EP4_BETRAYAL.md. Picks up the night episode 3 ends.
+Product (Shopee affiliate): the LED emergency lamp (house4.js RT.ep4.lamp), from the user's listing screenshot.
+who = pip~radio / vire~radio: the line plays through a walkie-talkie (radio filter in the mix, same recording).
+
+=== VOICE ===  (narrator of this episode: name + ElevenLabs voice id [+ rant=1.3: sped up 1.3x, pitch rises with it]; without this block voice.json decides)
+Adam  pNInz6obpgDQGcFmaJgB  rant=1.3
+=== END ===
+
+=== NARRATION ===  (start: seconds, or +gap after the previous line · who: narrator = big captions, others = speaker subtitle · *word* = yellow · word⬆ = the voice rises)
+at     who         text
++0.6   narrator    In this town? Every light in the dark is *bait.*
++0.5   narrator    My name is Rhea Vance. Last night, a light turned on in my house… and my little brother called my name.
++2.3   pip~radio   Rhea? Is that you?
++0.6   juno        Rhea, wait. Nobody lives in these houses. It's a *trap.*
++0.5   narrator    I didn't care. I ran.
++0.9   narrator    Juno followed me through the wheat. In the dark, every row looked the same.
++1.6   narrator    The front door was open. The light was coming from the kitchen.
++0.5   narrator    A little white lamp, hanging on the hook where Mom always hangs hers.
++1.4   narrator    But Pip wasn't there. Just a walkie-talkie on the table.
++0.6   pip~radio   Rhea… what if they pick me?
++0.7   narrator    That was the morning of the Choosing. Word for word. The Capital records *everything.*
++0.5   narrator    And Juno didn't even look surprised.
++0.9   dax         Knock, knock, farm girl.
++0.5   narrator    Dax. Right outside the door.
++0.6   narrator    I clicked the lamp down to its lowest light. Just enough to see Juno's face.
++0.5   juno        Back window. It's already open.
++0.6   narrator    The door creaked open. Dax stepped in, sword first.
++0.5   narrator    I clicked the lamp twice. Full brightness. Right in his eyes.
++0.4   dax         Argh! I can't see!
++0.4   narrator    We dove out the window and didn't stop running until we reached the windmill.
++1.6   narrator    That night, Juno told me about her little sister, Ivy. Eight years old. Scared of the dark.
++0.5   juno        Ivy would love that lamp.
++1.0   narrator    Later, something crackled inside her bag. She said it was just static from the dome.
++1.8   narrator    At sunrise, Juno found us a shortcut back to the barn. Straight through the wheat.
++0.8   narrator    Then I saw it, sticking out of her bag. A walkie-talkie. The twin of the one in my kitchen.
++0.6   vire~radio  Well done, Juno. The bell rings in ten seconds.
++0.7   narrator    I looked down. Under the straw… was the *road.* She'd hidden it. That's what Juno does. Traps.
++0.6   rhea        Juno… what did you do?
++0.6   juno        I'm sorry, Rhea. He has my *sister.*
++0.9   narrator    And the bell began to ring.
+=== END ===
+
+=== CUE SHEET ===  (time, sound, volume, options; music 0.50 = 50 %)
+time    sound                     volume  options
+0.00    music:dreamcore           0.50    from=0 fadein=1.5 fadeout=110.05-112.05 duck=0.7
+0.00    title_boom                1.00    align=onset dur=1.6 fadeout=0.7
+0.60    wind_night                0.28    dur=21.7 loop fadein=1.0 fadeout=1.0
+0.60    forcefield_hum            0.10    dur=21.7 loop fadein=1.0 fadeout=1.0
+1.75    whoosh                    0.35    align=peak
+8.98    title_boom                0.55    align=onset dur=1.4 fadeout=0.6
+15.87   running_steps             0.45    dur=6.2 fadeout=0.8
+22.31   whoosh                    0.40    align=peak
+22.45   footsteps_dirt            0.30    dur=3.6 fadeout=0.4
+25.75   riser                     0.28    dur=3.0 fadeout=0.6
+34.00   mic_tap                   0.55
+36.07   whoosh                    0.35    align=peak
+38.63   braam_hit                 0.50    align=onset dur=1.8 fadeout=0.8
+42.78   body_thump                0.70    dur=0.4 fadeout=0.1
+43.08   body_thump                0.70    dur=0.4 fadeout=0.1
+44.29   heartbeat                 0.55    dur=4.0 loop fadeout=0.5
+46.64   trap_click                0.85
+53.95   footsteps_dirt            0.35    dur=1.5 fadeout=0.3
+56.57   trap_click                0.85
+57.10   trap_click                0.90
+57.10   braam_hit                 0.60    align=onset dur=1.8 fadeout=0.8
+61.43   whoosh                    0.45    align=peak
+62.33   body_thump                0.50    dur=0.5 fadeout=0.2
+62.88   body_thump                0.45    dur=0.5 fadeout=0.2
+62.39   running_steps             0.40    dur=3.0 fadeout=0.6
+62.39   wind_night                0.28    dur=16.1 loop fadein=0.8 fadeout=1.0
+62.39   forcefield_hum            0.10    dur=16.1 loop fadein=0.8 fadeout=1.0
+73.96   mic_tap                   0.60
+74.40   mic_tap                   0.45
+78.51   whoosh                    0.35    align=peak
+78.51   birds_morning             0.35    dur=24.0 loop fadein=1.5 fadeout=1.5
+78.51   wind_wheat                0.20    dur=33.5 loop fadein=1.0 fadeout=1.5
+81.24   footsteps_grass           0.30    dur=7.5 loop fadeout=0.4
+88.43   mic_tap                   0.60
+88.78   heartbeat                 0.45    dur=3.0 fadeout=0.4
+92.53   footsteps_dirt            0.35    dur=0.6 fadeout=0.2
+93.80   forcefield_hum            0.35    dur=11.8 fadein=0.5 fadeout=1.5
+93.90   braam_hit                 0.55    align=onset dur=1.8 fadeout=0.8
+100.00  riser                     0.40    dur=1.9 fadeout=0.3
+101.86  bell_noon                 0.95    dur=6.0 fadeout=2.0
+105.65  title_boom                1.00    align=onset
+=== END ===
+=====================================================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>The Reaping Trials · Episode 4</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../fonts/fonts.css">
+</head>
+<body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../common.js"></script>
+<script src="../mood.js"></script>
+<script src="../characters.js"></script>
+<script src="../animations.js"></script>
+<script src="../scenery.js"></script>
+<script src="../arena7.js"></script>
+<script src="../house4.js"></script>
+<script src="../camera.js"></script>
+<script src="../player.js"></script>
+<script src="../qa.js"></script>
+<script src="../audio/voice/ep4_narration.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { clamp, lerp, ease, easeOut } = RT, C = RT.characters, A = RT.anim, V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+  const RENDER = RT.player.RENDER || !!RT.player.THUMB;
+  const sm = (a, b, x) => RT.smooth(a, b, x);
+  // ---------- narration timing (L(0) = "In this town…") ----------
+  const NAR = window.RT_NARRATION.ep4, L = (n) => NAR.lines[n], S = (n) => L(n).start, E = (n) => L(n).end;
+  const W = (n, w) => { const x = L(n).words.find((k) => k.w.toLowerCase().replace(/[^a-z0-9']/g, '') === w); if (!x) throw new Error(`word "${w}" not in line ${n + 1}`); return x.start; };
+  const TITLE_T = E(29) + 2.8, DURATION = +(TITLE_T + 6.4).toFixed(2);
+  // ---------- renderer, camera, light ----------
+  const renderer = RT.mood.renderer(null, { preserve: true });
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 9 / 16, 0.05, 4200);
+  const env = RT.mood.create(scene, renderer, { mood: 'studio', shadowSize: 2048 });
+  const key = new THREE.DirectionalLight('#fff1e0', 0); scene.add(key); scene.add(key.target);
+  const NIGHT4 = Object.assign({}, RT.arena7.MOODS.night, { exposure: 1.12, hemi: 0.78, sunI: 0.7 });
+  const MOOD = (n) => (n === 'night' ? NIGHT4 : RT.ep4.MOODS[n] || RT.arena7.MOODS[n] || n);
+  // ---------- the two sets: the Arena (with Juno's straw road) and the inside of Rhea's house ----------
+  const AR = RT.arena7.build({ strawRoad: { z0: 97, z1: 109 }, houseLightColor: '#eaf2ff' }); scene.add(AR);
+  const SP = AR.spots, ground = SP.ground, ST = SP.STRAW;
+  const K = RT.ep4.kitchen(); scene.add(K);
+  const KS = K.spots, D2 = KS.D / 2, DX = KS.DOOR.x, BWX = KS.BWIN.x, HOOK = KS.HOOK, TAB = KS.TABLE;
+  // ---------- cast ----------
+  const rhea = C.rhea(), juno = C.juno(), dax = C.dax(), pip = C.pip();
+  rhea.name = 'Rhea'; juno.name = 'Juno'; dax.name = 'Dax'; pip.name = 'Pip';
+  const PEOPLE = [rhea, juno, dax, pip]; for (const p of PEOPLE) scene.add(p);
+  const unitOf = (ch) => ch.rig.inner.scale.x;
+  const yawTo = (from, to) => Math.atan2(to[0] - from[0], to[1] - from[1]);          // [x, z] → [x, z]
+  const head = (ch, dy = 0) => { const v = new THREE.Vector3(); ch.rig.head.getWorldPosition(v); v.y += dy; return v; };
+  const place = (ch, x, y, z, yaw) => { ch.position.set(x, y, z); ch.rotation.set(0, yaw, 0); ch.visible = true; };
+  // ---------- props ----------
+  const lamp = RT.ep4.lamp({ shadows: true }); scene.add(lamp);
+  const lampC = () => lamp.localToWorld(V3(0, lamp.size.center, 0));
+  const upright = (o) => { o.parent.updateWorldMatrix(true, false); const q = new THREE.Quaternion(); o.parent.getWorldQuaternion(q); o.quaternion.copy(q.invert()); };
+  const wkA = RT.ep4.walkie(); scene.add(wkA); wkA.position.set(TAB.x + 0.15, TAB.y, TAB.z + 0.25); wkA.rotation.y = 0.5;
+  const wkB = RT.ep4.walkie();
+  const steel = RT.metal('#d5dae2', { roughness: 0.25 }), goldM = RT.metal('#e2b54a'), wood = RT.plastic('#8a5a34', { roughness: 0.6 });
+  const sword = new THREE.Group(); sword.add(RT.mesh(new THREE.BoxGeometry(0.1, 1.35, 0.22), steel).translateY(0.85)); sword.add(RT.mesh(new THREE.BoxGeometry(0.5, 0.08, 0.12), goldM).translateY(0.16)); sword.add(RT.mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.32, 8), wood));
+  dax.rig.hold('R', sword); sword.rotation.set(Math.PI / 2, 0, 0); sword.position.set(0, -0.05, 0.05);
+  // the hay bales by the barn door (where episode 3 ends)
+  const BX = SP.BARN.x, BZ = SP.BARN.z, DOOR_X = BX + SP.BD / 2;
+  const N_RHEA = [DOOR_X + 2.6, BZ - 1.0], N_JUNO = [DOOR_X + 2.4, BZ + 1.2];
+  const seatM = RT.plastic('#d9b85a', { roughness: 0.85 }), twineM = RT.plastic('#8a6a2a', { roughness: 0.9 });
+  const seats = [N_RHEA, N_JUNO].map((p, i) => { const g = new THREE.Group(); g.position.set(p[0] - 0.3, 0, p[1]); g.rotation.y = i ? -0.15 : 0.15;
+    g.add(RT.mesh(new THREE.BoxGeometry(1.05, 0.62, 1.55), seatM)).children[0].position.y = 0.31;
+    for (const z of [-0.42, 0.42]) { const tw = RT.mesh(new THREE.BoxGeometry(1.07, 0.64, 0.05), twineM); tw.position.set(0, 0.31, z); g.add(tw); }
+    scene.add(g); return g; });
+  // soft glow cards: the lit window seen from the field, the red blink inside Juno's pack at night
+  const glowTex = RT.canvasTexture(128, 128, (g) => { const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.3, 'rgba(255,255,255,0.5)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
+  const glowCard = (color) => new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 }));
+  const winGlow = glowCard('#eaf2ff'); winGlow.position.copy(SP.WINDOW).add(V3(-0.15, 0, 0)); winGlow.scale.set(3.2, 2.8, 1); scene.add(winGlow);
+  const packBlink = glowCard('#ff3a2a'); packBlink.scale.set(1.9, 1.9, 1); packBlink.material.depthTest = false; packBlink.renderOrder = 9; scene.add(packBlink);
+  // the straw over the hole in Juno's straw mat (Rhea's foot scuffs it away)
+  const coverTex = RT.canvasTexture(256, 256, (g) => { const r = RT.rng(77); g.clearRect(0, 0, 256, 256);
+    for (let i = 0; i < 2600; i++) { const a = r() * 6.3, x = 128 + Math.cos(a) * Math.sqrt(r()) * 120, y = 128 + Math.sin(a) * Math.sqrt(r()) * 120, b = (r() - 0.5) * 1.2 + (r() < 0.5 ? 0 : 1.57), l = 8 + r() * 20, v = 170 + r() * 70;
+      g.strokeStyle = `rgba(${v | 0},${(v * 0.8) | 0},${(v * 0.42) | 0},0.95)`; g.lineWidth = 2 + r() * 2; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(b) * l, y + Math.sin(b) * l); g.stroke(); } });
+  const cover = new THREE.Mesh(new THREE.CircleGeometry(1.0, 32), new THREE.MeshStandardMaterial({ map: coverTex, transparent: true, alphaTest: 0.2, roughness: 0.9, side: THREE.DoubleSide }));
+  cover.rotation.x = -Math.PI / 2; cover.receiveShadow = true; scene.add(cover);
+  const HOLE = [38.4, ST.zc];
+  // who is speaking (Adam voices every line; the speaker's mouth moves; walkie lines move no mouth)
+  const SPEAK = { dax: [dax], juno: [juno], rhea: [rhea] };
+  function lips(t) {
+    for (const k in SPEAK) for (const ch of SPEAK[k]) ch.rig.setMouth(false);
+    const l = NAR.lines.find((x) => SPEAK[x.who] && t >= x.start && t < x.end); if (!l) return;
+    const n = Math.floor(t * 7.5), open = RT.hash(n * 3.1 + l.start) > 0.3 && t * 7.5 - n < 0.72; for (const ch of SPEAK[l.who]) ch.rig.setMouth(open);
+  }
+
+  // =====================================================================================
+  // THE STORY IN TIME
+  // =====================================================================================
+  const T_STAND = S(1) + 0.35, T_JUP = S(3) - 0.75, T_RUN = S(4) + 0.3;
+  const PLACE1 = S(6) - 0.6, PLACE2 = S(23) - 0.7;                                 // night field → the house; night → dawn
+  const T_DOOR = PLACE1 + 1.15, T_JIN = S(11) - 0.5, T_KNOCK = W(12, 'knock'), T_TOLAMP = S(13) + 0.15;
+  const T_DIM = W(14, 'clicked') + 0.08, T_TAKE = W(14, 'lowest') + 0.1, T_CROUCH = W(14, 'just') - 0.2;
+  const T_CREAK = S(16) + 0.05, T_STEP = W(16, 'dax') - 0.1;
+  const T_UP = W(17, 'clicked') - 0.35, T_C1 = W(17, 'clicked') + 0.05, T_C2 = W(17, 'twice') + 0.05, T_RAISE = W(17, 'full') - 0.15;
+  const T_DIVE = S(19) + 0.2, T_RUN2 = W(19, "didn't") - 0.15, T_SIT = S(20) - 0.35, T_SLEEP = S(22) - 0.3, T_WAKE = W(22, 'she') - 0.1;
+  const T_WALK = W(23, 'straight') - 0.7, STOP = S(25) + 0.35, T_SCUFF = W(26, 'under') - 0.05, T_GLOW = W(26, 'road') - 0.1, T_WK = S(28) - 0.55;
+  const BELL_T = S(29) + 0.15, SWEEP = Math.hypot(HOLE[0] - SP.BELL.x, HOLE[1] - SP.BELL.z) / (TITLE_T - 0.35 - BELL_T);
+  // walking/running routes
+  const R_STAND = [N_RHEA[0] + 0.5, N_RHEA[1]], J_STAND = [N_JUNO[0] + 0.45, N_JUNO[1] - 0.95];
+  const RUN1 = A.path([R_STAND, [-58, 97.6], [-36, 102]], 5.6, T_RUN, 1.15), RUN1J = A.path([J_STAND, [-58.5, 98.8], [-36.5, 103.2]], 5.6, T_RUN + 0.75, 1.15);
+  const RUN2 = A.path([[-12, 106], [30, 113.5]], 5.6, S(5) - 0.6, 1.15), RUN2J = A.path([[-14.6, 107.2], [27.4, 114.7]], 5.6, S(5) - 0.6, 1.15);
+  const P_IN = A.path([[DX + 0.6, D2 + 3.3], [DX + 0.15, D2 + 0.8], [DX + 0.35, D2 - 0.9], [-1.0, 0.95]], 1.45, PLACE1 + 0.15);
+  const J_BACK = A.path([[DX + 0.05, D2 - 0.35], [0.75, 1.75]], 2.6, T_KNOCK + 0.1);
+  const D_IN = A.path([[DX + 0.1, D2 + 0.75], [DX + 0.15, D2 - 0.9]], 1.25, T_STEP);
+  const RUN3 = A.path([[53.9, 116.4], [56.6, 106.5]], 4.6, T_RUN2, 1.1), RUN3J = A.path([[53.4, 117.7], [57.6, 106.9]], 4.6, T_RUN2 + 0.3, 1.1);
+  const JX0 = 33.55 + 1.4 * (STOP - T_WALK), GAP = 5.4;
+  const WALK_J = A.path([[JX0, ST.zc], [33.55, ST.zc]], 1.4, T_WALK), WALK_R = A.path([[JX0 + GAP, ST.zc + 0.06], [33.55 + GAP, ST.zc + 0.06]], 1.4, T_WALK);
+  const R_SPOT = [33.55 + GAP, ST.zc + 0.06], J_SPOT = [33.55, ST.zc];
+  const R_SIT = [56.9, 101.6], J_SIT = [58.5, 101.3], LAMP_G = [57.7, 100.9];
+  const groundSit = (t, o = {}) => Object.assign(A.pose('sit', t, { slump: o.slump ?? 0.3 }), { kL: 0.3, kR: 0.4, lLf: 1.45, lRf: 1.35 });
+  const SIT_Y = 0.0;
+  // lamp: where it is and how bright it is (0 off · 1 low · 2 mid · 3 full)
+  function lampLevel(t) {
+    if (t < T_DIM) return 2;
+    if (t < T_C1) return 1;
+    if (t < T_C2) return 2;
+    if (t < T_DIVE + 0.3) return 3;
+    if (t < PLACE2) return 1;
+    return 0;
+  }
+  // =====================================================================================
+  // CASTING (pure functions of t; `where` is the set the current shot shows)
+  // =====================================================================================
+  function holdLamp(ch, raise) {
+    ch.rig.hold('R', lamp); lamp.scale.setScalar(1 / unitOf(ch)); lamp.position.set(0, -0.05, 0.02);
+  }
+  function castNightField(t) {
+    // the barn door: both on the hay bales, Rhea stands up, Juno grabs her arm, Rhea runs
+    for (const sx of seats) sx.visible = true;
+    if (t < T_RUN) {
+      const k = ease(clamp((t - T_STAND) / 0.6, 0, 1));
+      place(rhea, lerp(N_RHEA[0], R_STAND[0], k), lerp(0.58, 0, k), lerp(N_RHEA[1], R_STAND[1], k), lerp(Math.PI / 2 + 0.15, 1.37, k));
+      const look = t > S(3) - 0.1 ? { hy: -0.9 * clamp((t - S(3) + 0.1) / 0.3, 0, 1) } : {};
+      A.apply(rhea, Object.assign(A.mix(A.pose('sit', t, { slump: 0.2 }), A.pose('idle', t), k), look));
+      rhea.rig.setFace(t > S(2) - 0.3 ? 'shocked' : 'determined');
+      const kj = ease(clamp((t - T_JUP) / 0.6, 0, 1));
+      place(juno, lerp(N_JUNO[0], J_STAND[0], kj), lerp(0.58, 0, kj), lerp(N_JUNO[1], J_STAND[1], kj), lerp(Math.PI / 2 - 0.15, 2.75, kj));
+      const grab = clamp((t - S(3) + 0.25) / 0.3, 0, 1) * (1 - clamp((t - S(4) - 0.15) / 0.2, 0, 1));
+      A.apply(juno, Object.assign(A.mix(A.pose('sit', t + 1, { slump: 0.3 }), A.pose('idle', t), kj), { aRf: 1.1 * grab, aRo: -0.25 * grab, eR: 0.3 * grab, lean: 0.06 * grab }));
+      juno.rig.setFace(t > S(3) - 0.3 ? 'scared' : 'neutral');
+    } else if (t < S(5) - 0.25) {
+      const p = RUN1(t), q = RUN1J(t);
+      place(rhea, p.x, 0, p.z, p.yaw); A.set(rhea, 'run', t, { phase: p.phase }); rhea.rig.setFace('determined');
+      if (t > T_RUN + 0.75) { place(juno, q.x, 0, q.z, q.yaw); A.set(juno, 'run', t, { phase: q.phase }); } else { place(juno, J_STAND[0], 0, J_STAND[1], 2.75 - 1.4 * clamp((t - T_RUN) / 0.5, 0, 1)); A.set(juno, 'idle', t); }
+      juno.rig.setFace('scared');
+    } else {
+      for (const sx of seats) sx.visible = false;
+      const p = RUN2(t), q = RUN2J(t);
+      place(rhea, p.x, 0, p.z, p.yaw); A.set(rhea, 'run', t, { phase: p.phase }); rhea.rig.setFace('determined');
+      place(juno, q.x, 0, q.z, q.yaw); A.set(juno, 'run', t, { phase: q.phase + 1.3 }); juno.rig.setFace('scared');
+    }
+  }
+  function castKitchen(t) {
+    // ---- Rhea ----
+    if (t < S(13) + 0.1) {
+      const p = P_IN(t); place(rhea, p.x, 0, p.z, p.yaw);
+      if (p.moving) A.set(rhea, 'walk', t, { phase: p.phase });
+      else {
+        const P = A.pose('idle', t);
+        if (t < S(8) - 0.1) Object.assign(P, { hx: -0.5, hy: 0.1 });                                            // looking up at the lamp
+        else if (t < W(8, 'just')) Object.assign(P, { hy: Math.sin((t - S(8)) * 2.2) * 0.7 });                    // where is Pip?
+        else { rhea.rotation.y = 2.39; Object.assign(P, { hx: 0.4, lean: 0.06 }); }                               // the walkie
+        if (t > T_KNOCK - 0.05) { rhea.rotation.y = lerp(2.39, -0.42, ease(clamp((t - T_KNOCK) / 0.35, 0, 1))); P.hx = 0; }
+        A.apply(rhea, P);
+      }
+      rhea.rig.setFace(t > T_KNOCK ? 'scared' : t > S(9) ? 'shocked' : t > S(8) ? 'sad' : 'shocked');
+      if (p.moving && t < T_DOOR + 0.6 && t > T_DOOR - 0.6) A.apply(rhea, Object.assign(A.pose('walk', t, { phase: p.phase }), { aRf: 1.2, eR: 0.3 }));
+    } else if (t < T_CROUCH) {
+      const k = ease(clamp((t - T_TOLAMP) / 0.45, 0, 1));
+      place(rhea, lerp(-1.0, -0.25, k), 0, lerp(0.95, 0.8, k), lerp(-0.42, Math.PI, k));
+      const reach = clamp((t - S(14) + 0.15) / 0.35, 0, 1) * (1 - clamp((t - T_TAKE - 0.1) / 0.4, 0, 1));
+      A.apply(rhea, Object.assign(A.pose('idle', t), { aRf: 2.25 * reach + (t > T_TAKE ? 0.7 : 0) * (1 - reach), aRo: 0.08 * reach, eR: 0.15, hx: -0.4 * reach, lean: 0.08 * reach }));
+      rhea.rig.setFace('determined');
+    } else if (t < T_UP) {
+      place(rhea, 2.35, 0, 0.35, -0.99); A.apply(rhea, Object.assign(A.pose('kneel', 2), { hy: t > S(15) ? -0.5 : 0 })); rhea.rig.setFace('scared');
+    } else {
+      const k = ease(clamp((t - T_UP) / 0.4, 0, 1)), up = ease(clamp((t - T_RAISE) / 0.25, 0, 1));
+      const back = t > S(18) ? 0 : 0;
+      place(rhea, 2.2 + back, 0, 0.3, -1.11);
+      A.apply(rhea, Object.assign(A.mix(A.pose('kneel', 2), A.pose('idle', t), k), { aRf: lerp(0.15, 1.35, k) + 0.75 * up, eR: 0.35 - 0.3 * up, aRo: 0.05, hx: 0.15 * (1 - up) - 0.05 * up, lean: 0.06 * up }));
+      rhea.rig.setFace(t > T_C2 ? 'determined' : 'scared');
+    }
+    // ---- Juno ----
+    juno.visible = t > T_JIN;
+    if (t < T_KNOCK + 0.1) {
+      place(juno, DX + 0.05, 0, D2 - 0.35, Math.PI); A.apply(juno, Object.assign(A.pose('idle', t), t < S(11) + 0.8 ? { aLf: 0.9 * (1 - clamp((t - S(11) - 0.3) / 0.5, 0, 1)), aLo: -0.2 } : {}));
+      juno.rig.setFace('neutral'); juno.visible = t > T_JIN;
+    } else if (t < T_CROUCH) {
+      const p = J_BACK(t); place(juno, p.x, 0, p.z, p.moving ? p.yaw : -0.9); if (p.moving) A.set(juno, 'walk', t, { phase: p.phase, speed: 1.6 }); else A.set(juno, 'idle', t); juno.rig.setFace('scared');
+    } else {
+      const toWin = t > S(15) - 0.1 ? ease(clamp((t - S(15) + 0.1) / 0.35, 0, 1)) : 0, down = t > T_UP ? 1 : 0;
+      place(juno, 2.75, 0, -0.5, lerp(-0.99, -2.63, toWin * (1 - clamp((t - S(16)) / 0.4, 0, 1))));
+      A.apply(juno, Object.assign(A.pose('kneel', 2), { aRf: 1.45 * toWin * (1 - clamp((t - S(16) - 0.2) / 0.4, 0, 1)), eR: 0.1, aLf: t > T_C2 ? 2.2 : 0.45, eL: t > T_C2 ? 1.4 : 0.7, hx: t > T_C2 ? 0.45 : 0.35 }));
+      juno.rig.setFace(t > T_C2 ? 'scared' : 'neutral');
+    }
+    // ---- Dax: knocks on the porch, then steps in, sword first; blinded at full brightness ----
+    if (t < T_STEP) {
+      place(dax, DX + 0.15, 0, D2 + 1.0, Math.PI);
+      const kn = Math.max(0, Math.sin(clamp((t - T_KNOCK + 0.12) / 0.3, 0, 2) * Math.PI)) * (t < T_KNOCK + 0.5 ? 1 : 0);
+      A.apply(dax, Object.assign(A.pose('idle', t), { aLf: t > S(12) - 0.2 && t < S(12) + 1.1 ? 1.35 + kn * 0.35 : 0, eL: 1.2, aRf: 0.5, eR: 0.3 }));
+      dax.rig.setFace('smirk');
+    } else {
+      const p = D_IN(t), blind = ease(clamp((t - T_C2) / 0.2, 0, 1)), stum = ease(clamp((t - S(18) + 0.1) / 0.5, 0, 1));
+      place(dax, p.x, 0, p.z + 0.6 * stum, Math.PI);
+      const P = p.moving ? A.pose('walk', t, { phase: p.phase, speed: 0.8 }) : A.pose('idle', t);
+      A.apply(dax, Object.assign(P, { aRf: 1.4 * (1 - blind) + 0.6 * blind, eR: 0.1, aLf: 2.3 * blind, aLo: -0.55 * blind, eL: 1.5 * blind, hx: -0.25 * blind, lean: -0.15 * stum }));
+      dax.rig.setFace(blind > 0.5 ? 'shocked' : 'smirk');
+    }
+    dax.visible = t > S(12) - 0.5; sword.visible = dax.visible;
+    // ---- the lamp: on the hook until Rhea takes it, on the floor while they hide, back in her hand for the two clicks ----
+    if (t < T_TAKE) { scene.add(lamp); lamp.scale.setScalar(1); lamp.rotation.set(0, 0.3, 0); lamp.position.copy(HOOK).add(V3(0, -0.03, 0)); }
+    else if (t < T_CROUCH) holdLamp(rhea);
+    else if (t < T_UP + 0.15) { scene.add(lamp); lamp.scale.setScalar(1); lamp.rotation.set(0, 0.4, 0); lamp.position.set(2.0, lamp.size.total, -0.15); }
+    else holdLamp(rhea);
+    pip.visible = false;
+  }
+  function castBackYard(t) {
+    // the dive out of the back window, then running off
+    dax.visible = false; sword.visible = false;
+    for (const [ch, t0, dx] of [[rhea, T_DIVE, 0], [juno, T_DIVE + 0.55, -0.2]]) {
+      const k = clamp((t - t0) / 0.7, 0, 1);
+      if (t < t0) { place(ch, BWX + dx, 0, -D2 + 0.75, Math.PI); A.set(ch, 'run', t); }
+      else if (k < 1) { place(ch, BWX + dx + 0.2 * k, Math.sin(k * Math.PI) * 1.15 + 0.15 * (1 - k), lerp(-D2 + 0.75, -D2 - 1.6, k), Math.PI);
+        A.apply(ch, { fallX: -1.35 * Math.sin(k * Math.PI * 0.5) * (1 - sm(0.8, 1, k)), lift: 0.3, aLf: 2.7, aRf: 2.6, lLf: -0.3, lRf: -0.2, hx: 0.35 }); }
+      else { const r = t - t0 - 0.7; place(ch, BWX + dx + 0.2 + r * 3.6, 0, -D2 - 1.6 - r * 1.2, Math.PI / 2 + 0.4); A.set(ch, 'run', t); }
+      ch.rig.setFace('scared');
+    }
+    holdLamp(rhea);
+  }
+  function castWindmill(t) {
+    for (const sx of seats) sx.visible = false;
+    dax.visible = false; sword.visible = false;
+    if (t < T_SIT) {
+      const p = RUN3(t), q = RUN3J(t);
+      place(rhea, p.x, 0, p.z, p.yaw); A.set(rhea, p.moving ? 'run' : 'idle', t, { phase: p.phase }); rhea.rig.setFace('scared');
+      place(juno, q.x, 0, q.z, q.yaw); A.set(juno, q.moving ? 'run' : 'idle', t, { phase: q.phase + 1.2 }); juno.rig.setFace('scared');
+      holdLamp(rhea);
+    } else {
+      place(rhea, R_SIT[0], SIT_Y, R_SIT[1], -2.6); place(juno, J_SIT[0], SIT_Y, J_SIT[1], 2.7);
+      const asleep = t > T_SLEEP && t < T_WAKE, shrug = ease(clamp((t - T_WAKE - 0.2) / 0.35, 0, 1)) * (1 - ease(clamp((t - T_WAKE - 1.6) / 0.4, 0, 1)));
+      A.apply(rhea, Object.assign(groundSit(t), { hy: t > T_SLEEP ? 0.5 : 0.35, hx: 0.05 }));
+      const reach = t > S(21) - 0.2 && t < E(21) + 0.4 ? ease(clamp((t - S(21) + 0.2) / 0.4, 0, 1)) : 0;
+      A.apply(juno, Object.assign(groundSit(t + 1, { slump: 0.4 }), asleep ? { hx: 0.6, wx: 0.3 } : {}, { aRf: 0.75 + 0.5 * reach, aRo: -0.25 * reach, eR: 0.75 - 0.5 * reach },
+        shrug ? { aLo: 0.75 * shrug, aRo: 0.75 * shrug, eL: 1.3 * shrug, eR: 1.3 * shrug, aLf: 0.3, aRf: 0.3, hx: -0.35 * shrug, hz: 0.15 * shrug } : {}));
+      rhea.rig.setFace('sad'); juno.rig.setFace(shrug > 0.1 ? 'neutral' : 'sad'); juno.rig.setEyes(asleep ? 'closed' : null);
+      scene.add(lamp); lamp.scale.setScalar(1); lamp.rotation.set(0, 0.6, 0); lamp.position.set(LAMP_G[0], ground(LAMP_G[0], LAMP_G[1]) + lamp.size.total - 0.02, LAMP_G[1]);
+    }
+    const bl = t > W(22, 'crackled') - 0.15 && t < W(22, 'crackled') + 1.6 ? Math.min(1, 0.55 + 0.6 * Math.sin((t - W(22, 'crackled')) * 14)) : 0;
+    packBlink.material.opacity = bl; if (bl > 0) { juno.updateMatrixWorld(true); packBlink.position.copy(packW()).add(V3(0, -0.25, 0)); }
+  }
+  function castDawn(t) {
+    for (const sx of seats) sx.visible = false;
+    dax.visible = false; sword.visible = false;
+    const pj = WALK_J(t), pr = WALK_R(t);
+    const turn = ease(clamp((t - S(25) - 0.9) / 0.5, 0, 1)), face = ease(clamp((t - S(26) - 0.2) / 0.4, 0, 1));
+    place(juno, pj.x, 0, pj.z, pj.moving || t < STOP ? -Math.PI / 2 : lerp(-Math.PI / 2, Math.PI / 2, turn));
+    place(rhea, pr.x, 0, pr.z, -Math.PI / 2);
+    if (t < T_WALK) {   // at the windmill: Juno points the way
+      const pt = clamp((t - S(23) - 0.6) / 0.4, 0, 1) * (1 - clamp((t - T_WALK + 0.3) / 0.3, 0, 1));
+      A.apply(juno, Object.assign(A.pose('idle', t), { aRf: 1.6 * ease(pt), eR: 0.05, hy: 0.15 })); A.set(rhea, 'idle', t);
+    } else {
+      if (pj.moving) A.set(juno, 'walk', t, { phase: pj.phase }); else A.apply(juno, Object.assign(A.pose('idle', t), t > T_WK ? { aRf: 0.9 * ease(clamp((t - T_WK) / 0.4, 0, 1)), eR: 0.6 } : {}));
+      if (pr.moving) A.set(rhea, 'walk', t, { phase: pr.phase + 0.6 });
+      else {
+        const down = t > S(26) - 0.1 && t < W(26, "she'd") ? 1 : 0, scuff = t > T_SCUFF && t < T_SCUFF + 0.7 ? Math.sin((t - T_SCUFF) / 0.7 * Math.PI) : 0;
+        A.apply(rhea, Object.assign(A.pose('idle', t), { hx: 0.55 * down, lRf: 0.35 * scuff, lRo: 0.3 * scuff, aRf: 0.1 }));
+      }
+    }
+    rhea.rig.setFace(t > S(27) - 0.2 ? 'sad' : t > T_SCUFF + 0.3 ? 'shocked' : t > STOP ? 'scared' : 'neutral');
+    juno.rig.setFace(t > S(28) - 0.3 ? 'crying' : t > STOP ? 'sad' : 'neutral');
+    holdLamp(rhea);
+    // the walkie: in her pack, then in her hand for "I'm sorry, Rhea."
+    if (t < T_WK) { juno.rig.waist.add(wkB); wkB.scale.setScalar(1 / unitOf(juno)); const d = juno.rig.dims; wkB.position.set(-0.38, d.uh * 0.52 + 0.3, -(d.ud / 2 + 0.3)); wkB.rotation.set(-0.25, Math.PI, 0.35); }
+    else { juno.rig.hold('R', wkB); wkB.scale.setScalar(1 / unitOf(juno)); wkB.position.set(0, -0.15, 0.05); wkB.rotation.set(Math.PI / 2 + 0.2, Math.PI, 0); }
+    wkB.visible = true; wkB.setTalk(t > S(25) && t < E(25), t);
+    // the straw cover over the hole slides away when Rhea's foot scuffs it
+    const sc = ease(clamp((t - T_SCUFF - 0.15) / 0.45, 0, 1));
+    cover.visible = sc < 0.99; cover.position.set(HOLE[0] - 0.1 * sc, 0.2, HOLE[1] + 0.95 * sc); cover.rotation.z = sc * 0.9; cover.scale.setScalar(1 - 0.35 * sc); cover.material.opacity = 1 - sc;
+  }
+  function castMemory(t) {
+    // the morning of the Choosing (episode 1): Rhea kneels in front of Pip in the wheat at sunrise
+    for (const sx of seats) sx.visible = false;
+    juno.visible = dax.visible = sword.visible = false;
+    place(rhea, -18.3, 0, 14.47, -0.77); A.apply(rhea, Object.assign(A.pose('kneel', 2), { hy: 0.1, aRf: 0.7, eR: 0.6, aLf: 0.6, eL: 0.6 })); rhea.rig.setFace('smiling');
+    place(pip, -19.1, 0, 15.3, -2.6); A.apply(pip, Object.assign(A.pose('idle', t), { hx: 0.15, aLf: 0.25 })); pip.rig.setFace('scared'); pip.rig.setMouth(Math.sin(t * 9) > 0.2 && t < S(10) + 1.2);
+  }
+
+  // =====================================================================================
+  // SHOTS (anchored to the narration). set: arena | kitchen · tr: undefined = dissolve, 'cut', 'dip'
+  // =====================================================================================
+  const TITLE1 = [E(1) + 0.1, S(2) - 0.25];
+  const RS = () => rhea.position, JS = () => juno.position;
+  const packW = () => { const d = juno.rig.dims, v = V3(-0.38, d.uh * 0.52 + 0.55, -(d.ud / 2 + 0.3)); juno.rig.waist.updateWorldMatrix(true, false); return juno.rig.waist.localToWorld(v); };
+  const WK_TABLE = [TAB.x + 0.15, TAB.y + 0.17, TAB.z + 0.25];
+  const shots = RT.camera.list([
+    // --- Part 1: the light (night, the Arena) ---
+    { t0: 0, set: 'arena', mood: 'night', pos: [[150, 112, -40], [74, 26, 78]], look: [[47, 2, 119], [47, 2.6, 118.5]], fov: [56, 44], ease: 'out', moveDur: W(0, 'light') + 0.2 },
+    { t0: W(0, 'light') - 0.15, set: 'arena', mood: 'night', pos: [[22, 5.4, 108.2], [32.4, 3.4, 113.2]], look: [[47.1, 2.3, 119.4]], fov: [36, 24], ease: 'out', moveDur: 2.6 },
+    { t0: S(1) - 0.25, set: 'arena', mood: 'night', pos: [[DOOR_X + 8.8, 2.2, BZ + 0.3], [DOOR_X + 8.1, 2.1, BZ + 0.2]], look: [[DOOR_X + 2.4, 1.45, BZ]], fov: [46, 44], subj: [rhea] },
+    { t0: W(1, 'last') - 0.15, set: 'arena', mood: 'night', pos: () => head(rhea, 0.15).add(V3(-1.7, 0.4, -1.0)), look: [[47.1, 2.3, 119.4]], fov: [30, 15], moveDur: S(2) - W(1, 'last') },
+    { t0: S(2) - 0.25, set: 'arena', mood: 'night', pos: [[30.6, 1.9, 111.0], [31.4, 1.95, 111.7]], look: [[47.6, 2.6, 119.2]], fov: [34, 31] },
+    { t0: S(3) - 0.25, set: 'arena', mood: 'night', pos: [[DOOR_X + 8.6, 1.9, BZ + 0.35], [DOOR_X + 8.2, 1.9, BZ + 0.25]], look: [[DOOR_X + 2.7, 1.45, BZ + 0.1]], fov: [44, 42], subj: [juno, rhea], tr: 'cut' },
+    { t0: S(4) - 0.15, set: 'arena', mood: 'night', pos: [[-62.6, 1.75, 93.6]], look: () => head(rhea, -0.35), fov: [54, 52], shake: 0.004, subj: [rhea], tr: 'cut' },
+    { t0: S(5) - 0.25, set: 'arena', mood: 'night', pos: () => V3(RS().x - 5.6, 2.5, RS().z - 1.8), look: () => V3(RS().x + 7, 1.3, RS().z + 1.0), fov: [50, 50], ease: 'linear', shake: 0.006 },
+    { t0: W(5, 'in') - 0.15, set: 'arena', mood: 'night', pos: () => V3(RS().x - 14, 26, RS().z - 9), look: () => V3(RS().x + 24, 0, RS().z + 6.5), fov: [50, 48], ease: 'linear' },
+    // --- Part 2: the house ---
+    { t0: PLACE1, set: 'kitchen', mood: 'porchNight', pos: [[DX + 3.1, 1.75, D2 + 4.2], [DX + 2.6, 1.7, D2 + 3.7]], look: [[DX + 0.2, 1.3, D2 + 0.3]], fov: [50, 48], tr: 'dip' },
+    { t0: W(6, 'light') - 0.3, set: 'kitchen', mood: 'kitchenNight', pos: [[DX + 0.25, 2.1, D2 + 2.8], [DX + 0.2, 2.05, D2 + 2.3]], look: [[-1.1, 1.8, -0.6]], fov: [52, 50], mood: 'porchNight' },
+    { t0: S(7) - 0.25, set: 'kitchen', mood: 'kitchenNight', fov: [40, 38], moveDur: E(7) - S(7) - 0.25,
+      pos: (lt, p) => { const a = lerp(0.9, -0.1, p), r = lerp(2.45, 1.95, p), c = lampC(); return V3(c.x + Math.sin(a) * r, c.y + 0.1 - 0.15 * p, c.z + Math.cos(a) * r); }, look: () => lampC() },
+    { t0: E(7) - 0.45, set: 'kitchen', mood: 'kitchenNight', pos: [[1.25, 2.95, -0.75], [1.2, 2.85, -0.6]], look: () => head(rhea, -0.05), fov: [50, 50], inside: true },
+    { t0: S(8) - 0.25, set: 'kitchen', mood: 'kitchenNight', pos: [[-3.35, 2.4, -2.75], [-3.2, 2.3, -2.4]], look: [[1.8, 1.35, 1.0]], fov: [58, 56], inside: true },
+    { t0: W(8, 'just') - 0.15, set: 'kitchen', mood: 'kitchenNight', pos: [[0.95, 1.7, 1.35], [0.65, 1.55, 1.0]], look: [WK_TABLE], fov: [32, 32] },
+    { t0: S(9) - 0.15, set: 'kitchen', mood: 'kitchenNight', pos: [[0.55, 1.42, 0.78], [0.5, 1.38, 0.7]], look: [WK_TABLE], fov: [28, 26], tr: 'cut' },
+    { t0: W(9, 'pick') + 0.05, set: 'kitchen', mood: 'kitchenNight', pos: [[-1.15, 2.1, -2.05], [-1.1, 2.1, -2.0]], look: () => head(rhea, -0.1), fov: [44, 44], subj: [rhea], inside: true, tr: 'cut' },
+    { t0: S(10) - 0.1, set: 'arena', mood: 'sunrise', memory: true, pos: [[-21.2, 1.6, 11.9], [-21.0, 1.55, 12.2]], look: [[-18.75, 1.3, 14.9]], fov: [42, 40], subj: [pip, rhea] },
+    { t0: W(10, 'capital') - 0.4, set: 'kitchen', mood: 'kitchenNight', pos: [[1.1, 2.5, 1.95], [2.25, 2.45, 1.15]], look: [[KS.CAM.x, KS.CAM.y + 0.07, KS.CAM.z]], fov: [32, 26] },
+    { t0: S(11) - 0.25, set: 'kitchen', mood: 'kitchenNight', pos: [[1.65, 2.1, 0.25], [1.55, 2.1, 0.35]], look: () => head(juno, -0.15), fov: [42, 40], subj: [juno], inside: true },
+    { t0: S(12) - 0.3, set: 'kitchen', mood: 'porchNight', pos: [[DX + 2.6, 1.55, D2 + 3.6], [DX + 2.45, 1.55, D2 + 3.4]], look: [[DX - 0.05, 1.55, D2 + 0.7]], fov: [46, 46], subj: [dax], tr: 'cut' },
+    { t0: S(13) - 0.2, set: 'kitchen', mood: 'kitchenNight', pos: [[-3.35, 2.4, 2.9], [-3.3, 2.4, 2.85]], look: [[-0.3, 1.5, 1.1]], fov: [56, 56], inside: true, tr: 'cut' },
+    // --- Part 3: the lamp ---
+    { t0: S(14) - 0.25, set: 'kitchen', mood: 'kitchenNight', pos: [[0.95, 2.15, -2.7], [0.85, 2.15, -2.55]], look: [[-0.2, 2.05, 0.35]], fov: [48, 46], inside: true },
+    { t0: T_CROUCH, set: 'kitchen', mood: 'kitchenNight', pos: [[0.2, 1.3, 1.8], [0.3, 1.25, 1.65]], look: [[2.5, 0.8, -0.05]], fov: [54, 52], subj: [juno, rhea], inside: true, tr: 'cut' },
+    { t0: S(15) - 0.2, set: 'kitchen', mood: 'kitchenNight', pos: [[0.0, 1.6, -1.35], [0.1, 1.6, -1.3]], look: [[2.7, 1.0, -0.4]], fov: [48, 48], subj: [juno], inside: true },
+    { t0: W(15, 'already') - 0.25, set: 'kitchen', mood: 'kitchenNight', pos: [[0.0, 1.55, -0.9], [0.1, 1.55, -1.05]], look: [[BWX, 1.4, -D2]], fov: [48, 46], inside: true },
+    { t0: S(16) - 0.2, set: 'kitchen', mood: 'kitchenNight', pos: [[1.25, 1.5, 0.55], [1.2, 1.5, 0.6]], look: [[DX, 1.4, D2]], fov: [52, 50], inside: true },
+    { t0: T_STEP - 0.1, set: 'kitchen', mood: 'kitchenNight', pos: [[0.95, 0.55, 1.35], [0.9, 0.55, 1.4]], look: [[DX + 0.15, 1.7, D2 - 0.6]], fov: [58, 58], inside: true, tr: 'cut' },
+    { t0: S(17) - 0.2, set: 'kitchen', mood: 'kitchenNight', pos: [[0.35, 1.8, 1.95], [0.4, 1.8, 1.9]], look: () => lampC().add(V3(0, 0.2, 0)), fov: [46, 46], inside: true, tr: 'cut' },
+    { t0: T_RAISE - 0.1, set: 'kitchen', mood: 'kitchenNight', pos: [[-1.35, 2.5, 2.95], [-1.3, 2.5, 2.9]], look: () => head(rhea, -0.35), fov: [44, 42], inside: true, tr: 'cut' },
+    { t0: S(18) - 0.15, set: 'kitchen', mood: 'kitchenNight', pos: [[0.45, 2.0, 0.65], [0.4, 2.0, 0.7]], look: () => head(dax, -0.25), fov: [44, 44], subj: [dax], inside: true, tr: 'cut' },
+    { t0: S(19) - 0.2, set: 'kitchen', pos: [[BWX + 4.6, 1.9, -D2 - 5.0], [BWX + 4.3, 1.85, -D2 - 4.8]], look: [[BWX + 0.3, 1.0, -D2 - 1.0]], fov: [54, 52], tr: 'cut', mood: 'porchNight' },
+    { t0: T_RUN2, set: 'arena', mood: 'night', pos: [[54.6, 2.4, 121.8], [55.0, 2.45, 120.9]], look: () => V3(RS().x + 0.4, 1.3, RS().z - 1.2), fov: [46, 42] },
+    // --- Part 4: the windmill (night) ---
+    { t0: T_SIT, set: 'arena', mood: 'night', pos: [[53.0, 2.8, 94.3], [53.4, 2.55, 95.1]], look: [[57.6, 1.15, 101.5]], fov: [48, 46] },
+    { t0: W(20, 'eight') - 0.2, set: 'arena', mood: 'night', pos: [[60.4, 1.55, 98.0], [60.3, 1.55, 98.15]], look: () => head(juno, -0.15), fov: [42, 40], subj: [juno] },
+    { t0: S(21) - 0.25, set: 'arena', mood: 'night', pos: [[56.55, 0.8, 99.3], [56.7, 0.75, 99.5]], look: [[57.75, 0.6, 100.9]], fov: [40, 38] },
+    { t0: S(22) - 0.25, set: 'arena', mood: 'night', pos: [[60.2, 1.7, 104.2], [60.0, 1.65, 104.0]], look: [[58.4, 1.05, 101.4]], fov: [44, 42] },
+    { t0: T_WAKE, set: 'arena', mood: 'night', pos: [[60.2, 0.85, 98.4], [60.1, 0.9, 98.5]], look: [[57.6, 4.6, 104.6], [57.4, 5.8, 104.9]], fov: [58, 58], dome: 1.9 },
+    // --- Part 5: the shortcut (dawn) ---
+    { t0: PLACE2, set: 'arena', mood: 'dawn', pos: [[JX0 - 7.5, 2.7, ST.zc - 0.45], [JX0 - 6.6, 2.6, ST.zc - 0.4]], look: [[JX0 + 4, 2.2, ST.zc + 0.6]], fov: [52, 50], tr: 'dip' },
+    { t0: W(23, 'straight') - 0.2, set: 'arena', mood: 'dawn', pos: () => V3(RS().x + 4.6, 3.2, ST.zc + 1.9), look: () => V3(RS().x - 4, 1.1, ST.zc), fov: [46, 46], ease: 'linear' },
+    { t0: S(24) - 0.2, set: 'arena', mood: 'dawn', pos: () => head(rhea, 0.05).add(V3(-0.5, 0.22, 0.14)), look: () => packW(), fov: [42, 20], moveDur: 2.0 },
+    { t0: W(24, 'walkietalkie') - 0.2, set: 'arena', mood: 'dawn', pos: () => packW().add(V3(1.45, 0.25, 0.4)), look: () => packW(), fov: [34, 32] },
+    { t0: W(24, 'twin') - 0.1, set: 'kitchen', mood: 'kitchenNight', memory: true, pos: [[0.6, 1.45, 0.75], [0.55, 1.42, 0.7]], look: [WK_TABLE], fov: [30, 28] },
+    { t0: W(24, 'kitchen') + 0.3, set: 'arena', mood: 'dawn', pos: () => packW().add(V3(1.35, 0.3, 0.45)), look: () => packW(), fov: [32, 30] },
+    { t0: S(25) - 0.15, set: 'arena', mood: 'dawn', pos: () => V3(JS().x + 2.9, 2.15, JS().z + 1.7), look: () => head(juno, -0.55), fov: [44, 44], subj: [juno], tr: 'cut' },
+    { t0: S(26) - 0.2, set: 'arena', mood: 'dawn', pos: [[R_SPOT[0] + 0.7, 4.3, R_SPOT[1] + 1.9], [R_SPOT[0] + 0.6, 4.2, R_SPOT[1] + 1.75]], look: [[HOLE[0] + 0.2, 0.4, HOLE[1]]], fov: [46, 44] },
+    { t0: W(26, 'under') - 0.25, set: 'arena', mood: 'dawn', pos: [[HOLE[0] - 1.95, 1.45, HOLE[1] + 0.3], [HOLE[0] - 1.85, 1.4, HOLE[1] + 0.28]], look: [[HOLE[0] + 0.15, 0.15, HOLE[1]]], fov: [48, 46], tr: 'cut' },
+    { t0: W(26, "she'd") - 0.2, set: 'arena', mood: 'dawn', pos: [[HOLE[0] + 2.2, 3.2, HOLE[1] + 3.4], [HOLE[0] + 13, 25, HOLE[1] + 11]], look: [[HOLE[0], 0.5, HOLE[1]], [HOLE[0] - 1.5, 0, HOLE[1] - 1.5]], fov: [50, 52] },
+    { t0: S(27) - 0.2, set: 'arena', mood: 'dawn', pos: () => V3(RS().x - 3.5, 2.05, RS().z + 1.05), look: () => head(rhea, -0.1), fov: [42, 42], subj: [rhea], tr: 'cut' },
+    { t0: S(28) - 0.2, set: 'arena', mood: 'dawn', pos: () => V3(JS().x + 3.5, 2.05, JS().z - 0.95), look: () => head(juno, -0.1), fov: [42, 42], subj: [juno], tr: 'cut' },
+    { t0: S(29) - 0.25, set: 'arena', mood: 'dawn', pos: [[17.2, 7.0, -3.2], [16.6, 7.4, -4.2]], look: [[SP.BELL.x, 8.0, SP.BELL.z]], fov: [40, 38], tr: 'cut' },
+    { t0: E(29) + 0.25, set: 'arena', mood: 'dawn', pos: [[38.0, 2.5, 114.5], [38.3, 2.1, 110.8]], look: [[R_SPOT[0], 1.35, R_SPOT[1]]], fov: [46, 42], moveDur: TITLE_T - E(29) - 0.25 },
+    { t0: TITLE_T, set: 'arena', mood: 'dawn', pos: [[R_SPOT[0] + 8, 9, R_SPOT[1] + 8], [R_SPOT[0] + 26, 46, R_SPOT[1] + 34]], look: [[R_SPOT[0], 0.8, R_SPOT[1]], [R_SPOT[0] - 4, 0, R_SPOT[1] - 4]], fov: [52, 54], moveDur: 6.4, tr: 'cut' },
+  ]);
+  for (const s of shots.shots) s.t1 = shots.shots[s.i + 1] ? shots.shots[s.i + 1].t0 : DURATION;
+  const PLACE_CUTS = [PLACE1, PLACE2], DIS = 0.4;
+
+  // =====================================================================================
+  // ONE PICTURE: set everything for time t as seen by shot s
+  // =====================================================================================
+  const MEMF = 'sepia(0.5) saturate(0.75) brightness(1.08) contrast(0.92)';
+  const MAXF = 0.24, HEAD_H = 0.62;
+  function limitFace(s) {
+    if (!s.subj) return;
+    const dir = camera.getWorldDirection(V3(0, 0, 0)), aim = camera.position.clone().addScaledVector(dir, 6);
+    for (const ch of s.subj) {
+      if (!ch.visible) continue;
+      const h = head(ch), d = camera.position.distanceTo(h), f = HEAD_H / (2 * d * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+      if (f > MAXF) { const away = camera.position.clone().sub(h).normalize(); camera.position.copy(h).addScaledVector(away, d * f / MAXF); camera.lookAt(aim); }
+    }
+    if (s.inside) { const p = camera.position; p.x = clamp(p.x, -KS.W / 2 + 0.2, KS.W / 2 - 0.2); p.z = clamp(p.z, -D2 + 0.2, D2 - 0.2); p.y = Math.min(p.y, KS.H - 0.15); camera.lookAt(aim); }
+  }
+  function stageAt(t, s) {
+    const inK = s.set === 'kitchen', night = s.mood === 'night', dawn = s.mood === 'dawn';
+    env.set(MOOD(s.mood));
+    AR.visible = !inK; K.visible = inK;
+    for (const p of PEOPLE) p.visible = false;
+    for (const sx of seats) sx.visible = false;
+    rhea.rig.setEyes(null); juno.rig.setEyes(null);
+    packBlink.material.opacity = 0; wkB.visible = false; winGlow.material.opacity = 0;
+    cover.visible = !inK; cover.position.set(HOLE[0], 0.2, HOLE[1]); cover.rotation.z = 0; cover.scale.setScalar(1); cover.material.opacity = 1;
+    const lv = lampLevel(t);
+    // which part of the story this moment belongs to
+    if (s.memory && !inK) castMemory(t);
+    else if (inK && s.memory) castKitchen(W(8, 'just') + 0.5);
+    else if (inK && t >= S(19) - 0.25 && t < T_RUN2) castBackYard(t);
+    else if (inK) castKitchen(t);
+    else if (t < PLACE1) castNightField(t);
+    else if (t < PLACE2) castWindmill(t);
+    else castDawn(t);
+    if (s.memory && inK) { juno.visible = rhea.visible = dax.visible = sword.visible = false; }
+    // the lamp: only on the set it is on; casts shadows only indoors (cheap outside)
+    const lampHere = s.memory ? inK : inK ? (t < T_RUN2) : (t >= T_RUN2);
+    lamp.visible = lampHere; lamp.light.castShadow = inK && lamp.parent === scene;   // held: the hand would block it
+    const lv2 = s.memory && inK ? 2 : lv;
+    lamp.setLevel(lv2, { glowSize: lv2 === 3 ? 1.35 : 1, power: inK ? (lv2 <= 1 ? 7 : 4.2) : (lv2 <= 1 ? 5.5 : 3.0) });
+    wkA.visible = inK; wkA.setTalk(inK && t > S(9) && t < E(9) + 0.05, t);
+    // the Arena: bell, roads, house light, dome
+    const roads = t > T_GLOW ? 1 : 0, floor = t > T_GLOW ? 0.26 + 0.08 * Math.sin(t * 6.5) : 0;
+    AR.update(t, { night: night ? 1 : 0, houseLight: night && t < PLACE1 + 1 ? 1 : 0, bell: t > BELL_T ? t - BELL_T : -1,
+      roads, roadFloor: floor, sweep: t > BELL_T ? (t - BELL_T) * SWEEP : 0, domeStrength: s.memory ? 0 : s.dome ?? (night ? 1.25 : dawn ? 0.55 : 0.75) });
+    winGlow.material.opacity = !inK && night && t < PLACE1 + 1 ? 0.9 : 0;
+    K.update(t, { door: t < T_DOOR ? 0.3 : t < T_JIN ? 0.3 + 0.65 * ease(clamp((t - T_DOOR) / 0.7, 0, 1)) : t < T_CREAK ? lerp(0.95, 0.1, ease(clamp((t - S(11) - 0.1) / 0.8, 0, 1))) : lerp(0.1, 0.95, ease(clamp((t - T_CREAK) / 1.4, 0, 1))) });
+    lips(t);
+    for (const p of PEOPLE) if (p.visible) { p.rig.update(t); }
+    for (const p of PEOPLE) p.updateMatrixWorld(true);
+    if (lamp.parent && lamp.parent !== scene) upright(lamp);
+    lamp.updateMatrixWorld(true);
+    // camera
+    RT.camera.apply(camera, s, t);
+    limitFace(s);
+    if (!inK) { const gy = ground(camera.position.x, camera.position.z) + 0.35; if (camera.position.y < gy) camera.position.y = gy; }
+    env.follow(camera);
+    const look = camera.getWorldDirection(new THREE.Vector3()).multiplyScalar(inK ? 4 : 14).add(camera.position);
+    env.shadowFocus(look.x, look.y, look.z, inK ? 9 : camera.position.y > 15 ? 70 : 20);
+    key.intensity = s.subj ? (inK ? 0.12 : night ? 0.25 : 0.35) : 0; key.position.copy(camera.position).add(V3(-1, 1.5, 0)); key.target.position.copy(look);
+    renderer.domElement.style.filter = s.memory ? MEMF : '';
+  }
+  // dissolves: the outgoing shot is drawn into a canvas above the picture and fades out
+  let fadeCv = null, fadeCtx = null;
+  function frame(t) {
+    const s = shots.at(t);
+    if (!fadeCv) { const st = document.getElementById('stage'); if (st) { fadeCv = document.createElement('canvas'); fadeCv.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:0;'; st.insertBefore(fadeCv, renderer.domElement.nextSibling); fadeCtx = fadeCv.getContext('2d'); } }
+    let fo = 0;
+    if (fadeCv && s.i > 0 && !s.tr && t < s.t0 + DIS) {
+      const prev = shots.shots[s.i - 1];
+      stageAt(t, prev); renderer.render(scene, camera);
+      const cv = renderer.domElement; if (fadeCv.width !== cv.width || fadeCv.height !== cv.height) { fadeCv.width = cv.width; fadeCv.height = cv.height; }
+      fadeCtx.clearRect(0, 0, fadeCv.width, fadeCv.height); fadeCtx.drawImage(cv, 0, 0);
+      fadeCv.style.filter = prev.memory ? MEMF : ''; fo = 1 - ease(clamp((t - s.t0) / DIS, 0, 1));
+    }
+    if (fadeCv) fadeCv.style.opacity = fo.toFixed(3);
+    stageAt(t, s);
+  }
+
+  function black(t) {
+    if (t < 0.6) return 1 - t / 0.6;
+    if (t >= TITLE1[0] && t < TITLE1[1]) return 0.45;
+    for (const c of PLACE_CUTS) if (t > c - 0.5 && t < c + 0.45) return 1 - Math.abs(t - c) / (t < c ? 0.5 : 0.45);
+    if (t >= TITLE_T) return Math.max(0.42, clamp((t - DURATION + 0.7) / 0.7, 0, 1));
+    return 0;
+  }
+  function white(t) { const fl = (c, d, a = 1) => (t >= c && t < c + d ? (1 - (t - c) / d) * a : 0); return Math.max(fl(T_C2, 0.5, 0.85), fl(TITLE_T, 0.25, 0.7)); }
+
+  // ---------- THUMBNAILS: npm run render -- reaping-ep4 --thumbs → out/reaping-trials/ep4-thumb-option1.png / 2.png ----------
+  function thumbnail(n) {
+    const T = Number(n) || 1, stage = document.getElementById('stage');
+    renderer.domElement.style.filter = 'saturate(1.25) contrast(1.08) brightness(1.03)';
+    if (T === 1) {   // "SHE BETRAYED ME?!": Rhea on the glowing road, Juno behind her with the walkie
+      const t = S(28) + 0.6; stageAt(t, shots.at(t));
+      AR.update(t, { roads: 1, roadFloor: 0.9, sweep: 9999, domeStrength: 0.55 });
+      camera.fov = 46; camera.position.set(R_SPOT[0] + 5.8, 2.0, ST.zc + 0.3); camera.lookAt(R_SPOT[0] - 1.2, 1.75, ST.zc); camera.updateProjectionMatrix();
+      rhea.rotation.y = Math.PI / 2 - 0.35; A.set(rhea, 'idle', 1); rhea.rig.setFace('shocked'); rhea.rig.setEyes('open'); rhea.rig.setMouth(true);
+      juno.rig.setFace('sad'); cover.visible = false;
+    } else {         // "ONE CLICK.": the lamp at full in Dax's face
+      const t = S(18) + 0.4; stageAt(t, shots.at(t));
+      camera.fov = 46; camera.position.set(0.75, 1.95, 0.55); camera.lookAt(DX + 0.1, 1.85, D2 - 0.4); camera.updateProjectionMatrix();
+      // the lamp at full brightness in the foreground (bottom left), pointed at Dax
+      scene.add(lamp); lamp.scale.setScalar(1); lamp.rotation.set(0, 0, 0); lamp.updateMatrixWorld(true);
+      camera.updateMatrixWorld(); const v = V3(-0.42, -0.5, 0.5).unproject(camera).sub(camera.position).normalize(); lamp.position.copy(camera.position).addScaledVector(v, 2.3).add(V3(0, 0.55, 0));
+      lamp.rotation.z = -0.3; lamp.visible = true; lamp.setLevel(3, { glowSize: 0.75, glow: 0.8, power: 1.6 }); lamp.light.castShadow = false;
+    }
+    for (const p of PEOPLE) if (p.visible) { p.rig.update(0); p.updateMatrixWorld(true); }
+    if (lamp.parent && lamp.parent !== scene) upright(lamp);
+    key.intensity = T === 1 ? 0.6 : 0.2; key.position.copy(camera.position).add(V3(-1, 1, 0)); key.target.position.copy(rhea.position);
+    env.follow(camera); env.shadowFocus(camera.position.x, 0, camera.position.z, 12); renderer.render(scene, camera);
+    const css = document.createElement('style'); css.textContent = `.th{position:absolute;left:0;right:0;text-align:center;font-family:Montserrat,'Arial Black',sans-serif;font-weight:900;line-height:.95;color:#fff;-webkit-text-stroke:calc(var(--u)*1.6) #000;paint-order:stroke fill;text-shadow:0 calc(var(--u)*1) 0 #000,0 0 calc(var(--u)*4) rgba(0,0,0,.6);transform:rotate(-3deg);} .th .y{color:#ffd23f;} .th .r{color:#ff4b3a;}`;
+    document.head.appendChild(css);
+    const add = (html) => { const d = document.createElement('div'); d.innerHTML = html; stage.appendChild(d.firstChild); };
+    if (T === 1) add('<div class="th" style="top:11%"><div style="font-size:calc(var(--u)*13)">SHE</div><div class="r" style="font-size:calc(var(--u)*15)">BETRAYED</div><div style="font-size:calc(var(--u)*13)">ME?!</div></div>');
+    else add('<div class="th" style="top:12%"><div class="y" style="font-size:calc(var(--u)*17)">ONE CLICK.</div></div>');
+    if (window.RT_BRAND !== false) add('<img src="../brand/watermark.png" style="position:absolute;left:60%;top:6%;width:36%;opacity:.4">');
+  }
+
+  // clip check (node reaping-trials/tools/qa.js ep4): camera inside / touching something, a subject's face hidden
+  window.sceneInfo = { duration: DURATION };
+  let qaReady = false;
+  window.qa = (t) => {
+    if (!qaReady) { RT.qa.prepare(scene); qaReady = true; }
+    frame(t); scene.updateMatrixWorld(true);
+    const s = shots.at(t), issues = [], c = RT.qa.camera(scene, camera, { ground: s.set === 'kitchen' ? null : ground });
+    if (c.inside) issues.push('camera inside ' + c.inside);
+    else if (c.near && c.near.d < 0.12) issues.push('camera touching ' + c.near.name);
+    for (const ch of s.subj || []) if (ch.visible) { const b = RT.qa.blocked(scene, camera, ch); if (b) issues.push(ch.name + "'s face hidden by " + b); }
+    return { shot: s.i, issues };
+  };
+  // debug view (tools only): the moment t, seen from any camera
+  window.__cam = () => { const lc = lampC(); return { cam: camera.position.toArray().map((v) => +v.toFixed(2)), lamp: lc.toArray().map((v) => +v.toFixed(2)), lampParent: lamp.parent && lamp.parent.name, lampVis: lamp.visible, blink: [packBlink.material.opacity, ...packBlink.position.toArray().map((v) => +v.toFixed(2)), packBlink.visible], crackled: W(22, 'crackled'), rhea: rhea.position.toArray().map((v) => +v.toFixed(2)) }; };
+  window.EP4_VIEW = (t, pos, look, fov = 60) => { frame(t); for (const id of ['black', 'white', 'cap']) { const e = document.getElementById(id); if (e) e.style.opacity = '0'; } if (fadeCv) fadeCv.style.opacity = '0'; if (!pos) { renderer.render(scene, camera); return; } camera.position.set(...pos); camera.lookAt(...look); camera.fov = fov; camera.updateProjectionMatrix(); env.follow(camera); renderer.render(scene, camera); camera.fov = 45; };
+  RT.player.start({
+    name: 'ep4', duration: DURATION, renderer, scene, camera, frame, black, white,
+    narration: NAR,
+    speakers: { 'pip~radio': 'PIP', 'vire~radio': 'VIRE', dax: 'DAX', juno: 'JUNO', rhea: 'RHEA' },
+    noCaptions: [[TITLE1[0], TITLE1[1]], [TITLE_T, 9999]],
+    hooks: [{ t0: TITLE1[0] + 0.1, t1: TITLE1[1] - 0.05, html: 'EPISODE 4<br><span style="font-size:.62em">BETRAYAL</span>' }],
+    title: { t0: TITLE_T, stagger: [0, 0.6, 1.3], html: '<div class="t1">THE REAPING<br>TRIALS</div><div class="t2">EPISODE 5 · TEN SECONDS<br>COMING SOON</div><div class="t3">Follow so you don\'t miss it.</div>' },
+    audio: '../audio/mix/ep4_mix.mp3',
+    menu: { title: 'The Reaping Trials', sub: 'Episode 4 · Betrayal' },
+    thumbnail,
+    idleTime: (x) => 47 + (x % 3) * 0.2,
+    stills: shots.shots.map((x) => +((x.t0 + x.t1) / 2).toFixed(2)).sort((a, b) => a - b),
+  });
+})();
+</script>
+</body>
+</html>

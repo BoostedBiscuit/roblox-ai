@@ -1,0 +1,94 @@
+<!--
+=====================================================================================
+THE REAPING TRIALS · EPISODE 4 · PROMO IMAGE for the affiliate post: the LED lamp from the episode, glowing on Mom's hook
+in Rhea's kitchen at night, Rhea and Juno looking up at it; headline + product card.
+Option 1 = laid out for a 4:5 crop (1080 × 1350), option 2 = for a square crop (1080 × 1080).
+Render:  node reaping-trials/tools/render.js reaping-ep4-promo --thumbs   (then crop, see the commit that added this file)
+Only features from the user's listing are named: LED, rechargeable, 3-speed dimming.
+=====================================================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>The Reaping Trials · Episode 4 · lamp promo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  .pr-kick{position:absolute;left:0;right:0;text-align:center;font:600 calc(var(--u)*4.2) Cinzel,serif;letter-spacing:.08em;color:#f2d27a;text-shadow:0 calc(var(--u)*.4) calc(var(--u)*1.2) rgba(0,0,0,.9);}
+  .pr-head{position:absolute;left:0;right:0;text-align:center;font:900 calc(var(--u)*15) Montserrat,'Arial Black',sans-serif;line-height:1;letter-spacing:.01em;
+    color:#ffd23f;-webkit-text-stroke:calc(var(--u)*1.6) #000;paint-order:stroke fill;text-shadow:0 calc(var(--u)*1) 0 #000,0 0 calc(var(--u)*5) rgba(255,230,120,.45);}
+  .pr-sub{position:absolute;left:4%;right:4%;text-align:center;font:900 calc(var(--u)*4.6) Montserrat,sans-serif;line-height:1.15;color:#fff;-webkit-text-stroke:calc(var(--u)*.75) #000;paint-order:stroke fill;text-shadow:0 calc(var(--u)*.6) 0 #000;}
+  .pr-sub b{color:#9fd8ff;}
+  .pr-card{position:absolute;left:4%;right:4%;background:rgba(255,255,255,.96);border-radius:calc(var(--u)*4);padding:calc(var(--u)*2.4) calc(var(--u)*3);box-shadow:0 calc(var(--u)*1) calc(var(--u)*3) rgba(0,0,0,.45);
+    font-family:Montserrat,sans-serif;color:#1d1d24;text-align:center;}
+  .pr-card .t{font:900 calc(var(--u)*4.6) Montserrat,sans-serif;white-space:nowrap;}
+  .pr-card .t b{color:#2558b0;}
+  .pr-chips{display:flex;flex-wrap:nowrap;justify-content:center;gap:calc(var(--u)*1.2);margin:calc(var(--u)*1.5) 0;}
+  .pr-chips span{font:800 calc(var(--u)*3.0) Montserrat,sans-serif;white-space:nowrap;background:#eaf1fd;color:#2558b0;border:calc(var(--u)*.35) solid #2558b0;border-radius:calc(var(--u)*3);padding:calc(var(--u)*.6) calc(var(--u)*1.7);}
+  .pr-chips i{display:inline-block;width:calc(var(--u)*1.5);height:calc(var(--u)*1.5);border-radius:50%;background:#2558b0;margin-right:calc(var(--u)*.4);vertical-align:middle;}
+  .pr-chips i.l1{opacity:.3}.pr-chips i.l2{opacity:.6}
+  .pr-cta{display:inline-block;font:900 calc(var(--u)*4.2) Montserrat,sans-serif;color:#fff;background:#ee4d2d;border-radius:calc(var(--u)*5);padding:calc(var(--u)*1.4) calc(var(--u)*4.4);}
+  .pr-ad{margin-top:calc(var(--u)*1.1);font:700 calc(var(--u)*2.4) Inter,sans-serif;color:#6a6a74;}
+</style>
+</head>
+<body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../common.js"></script>
+<script src="../mood.js"></script>
+<script src="../characters.js"></script>
+<script src="../animations.js"></script>
+<script src="../house4.js"></script>
+<script src="../camera.js"></script>
+<script src="../player.js"></script>
+<script>
+(function () {
+  'use strict';
+  const C = RT.characters, A = RT.anim, V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+  const renderer = RT.mood.renderer(null, { preserve: true });
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 9 / 16, 0.05, 400);
+  const env = RT.mood.create(scene, renderer, { mood: 'studio', shadowSize: 2048 });
+  const key = new THREE.DirectionalLight('#fff1e0', 0); scene.add(key); scene.add(key.target);
+  const K = RT.ep4.kitchen(); scene.add(K); const KS = K.spots, HOOK = KS.HOOK;
+  const lamp = RT.ep4.lamp({ shadows: true }); scene.add(lamp);
+  const wk = RT.ep4.walkie(); scene.add(wk); wk.position.set(KS.TABLE.x + 0.15, KS.TABLE.y, KS.TABLE.z + 0.25); wk.rotation.y = 0.5;
+  const rhea = C.rhea(), juno = C.juno(); scene.add(rhea); scene.add(juno);
+  const head = (ch) => { const v = new THREE.Vector3(); ch.rig.head.getWorldPosition(v); return v; };
+  function frame(sq) {
+    env.set(Object.assign({}, RT.ep4.MOODS.kitchenNight, { hemi: 0.2, fillI: 0.08, exposure: 1.15 })); K.update(2, { door: 0.15 });
+    lamp.position.copy(HOOK).add(V3(0, -0.03, 0)); lamp.rotation.set(0, 0.25, 0); lamp.setLevel(2, { power: 3.6, glowSize: 0.85, glow: 0.75 });
+    // Rhea and Juno in front of the table, looking up at the lamp
+    rhea.position.set(-0.95, 0, 0.95); rhea.rotation.y = Math.atan2(HOOK.x + 0.95, HOOK.z - 0.95);
+    A.apply(rhea, Object.assign(A.pose('idle', 1.3), { hx: -0.45, hy: 0.1 })); rhea.rig.setFace('shocked'); rhea.rig.setEyes('open');
+    juno.position.set(0.55, 0, 1.2); juno.rotation.y = Math.atan2(HOOK.x - 0.55, HOOK.z - 1.2);
+    A.apply(juno, Object.assign(A.pose('idle', 2.1), { hx: -0.4, hy: -0.1 })); juno.rig.setFace('neutral'); juno.rig.setEyes('open');
+    for (const c of [rhea, juno]) { c.rig.update(0.3); c.updateMatrixWorld(true); }
+    // camera behind the lamp's side of the table, looking at their faces with the lamp in the middle of the frame
+    lamp.updateMatrixWorld(true); const c = lamp.localToWorld(V3(0, lamp.size.center, 0));
+    camera.fov = sq ? 78 : 60; camera.position.set(0.05, 2.2, -3.02); camera.lookAt(c.x, c.y - (sq ? 0.02 : 0.02), c.z); camera.updateProjectionMatrix();
+    env.follow(camera); env.shadowFocus(-0.2, 1, 0.3, 8);
+    key.intensity = 0.18; key.position.copy(camera.position).add(V3(-1, 1.5, 0)); key.target.position.set(-0.2, 1.8, 0.8);
+  }
+  const U = 177.78;
+  RT.player.start({
+    name: 'ep4-promo', duration: 2, renderer, scene, camera, frame, narration: { lines: [] }, speakers: {},
+    black: () => 0, white: () => 0, menu: { title: 'The Reaping Trials', sub: 'Lamp promo image' }, stills: [1],
+    thumbnail(n) {
+      const sq = n === '2'; lamp.updateMatrixWorld(true); frame(sq); renderer.render(scene, camera);
+      const top = sq ? 38.9 : 26.4, bot = sq ? 138.9 : 151.4, st = document.getElementById('stage');
+      const el = (cls, css, html) => { const d = document.createElement('div'); d.className = cls; d.style.cssText = css; d.innerHTML = html; st.appendChild(d); return d; };
+      const u = (x) => `calc(var(--u)*${x})`;
+      el('pr-head', `top:${u(top + (sq ? 5.4 : 7))};${sq ? 'font-size:' + u(10.4) : ''}`, 'ONE CLICK.');
+      el('pr-sub', `top:${u(top + (sq ? 16.4 : 23.5))};${sq ? 'font-size:' + u(3.5) : ''}`, sq ? 'Lowest light to <b>hide</b>. Full brightness for <b>Dax</b>.' : 'Lowest light to <b>hide</b>.<br>Full brightness for <b>Dax</b>.');
+      el('pr-card', `bottom:${u(U - bot + (sq ? 1.6 : 2.6))};${sq ? 'padding:' + u(1.6) + ' ' + u(3) : ''}`, `<div class="t">The lamp from <b>the video</b></div>${sq ? '' : '<div class="pr-ad" style="margin:calc(var(--u)*.4) 0 0">The Reaping Trials &middot; Episode 4</div>'}
+        <div class="pr-chips"><span>LED</span><span>Rechargeable</span><span><i class="l1"></i><i class="l2"></i><i></i>3 brightness levels</span></div>
+        <div class="pr-cta">Shop link in the comments &darr;</div><div class="pr-ad">#ad &middot; affiliate link</div>`);
+      if (window.RT_BRAND !== false) el('', `position:absolute;left:${sq ? 70 : 64}%;top:${u(top + (sq ? 0.7 : 1.2))};width:${sq ? 26 : 32}%;opacity:.45`, '<img src="../brand/watermark.png" style="width:100%">');
+    },
+  });
+})();
+</script>
+</body>
+</html>

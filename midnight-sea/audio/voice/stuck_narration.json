@@ -1,0 +1,2672 @@
+{
+ "video": "stuck",
+ "voice": "Adam (sped up 1.3x)",
+ "tempo": 1.3,
+ "lines": [
+  {
+   "at": 0.5,
+   "who": "narrator",
+   "text": "In this town, when you turn fifteen, a red thread appears on your wrist.",
+   "raw": "audio/voice/stuck/l01_84aa031a7d.mp3",
+   "clip": "midnight-sea/build/stuck/voice/l01_84aa031a7d_r1.3_p0.5.wav",
+   "start": 0.5,
+   "end": 4.198,
+   "words": [
+    {
+     "w": "In",
+     "start": 0.5,
+     "end": 0.607
+    },
+    {
+     "w": "this",
+     "start": 0.643,
+     "end": 0.75
+    },
+    {
+     "w": "town,",
+     "start": 0.786,
+     "end": 1.062
+    },
+    {
+     "w": "when",
+     "start": 1.375,
+     "end": 1.492
+    },
+    {
+     "w": "you",
+     "start": 1.518,
+     "end": 1.572
+    },
+    {
+     "w": "turn",
+     "start": 1.616,
+     "end": 1.786
+    },
+    {
+     "w": "fifteen,",
+     "start": 1.831,
+     "end": 2.224
+    },
+    {
+     "w": "a",
+     "start": 2.608,
+     "end": 2.662
+    },
+    {
+     "w": "red",
+     "start": 2.724,
+     "end": 2.867
+    },
+    {
+     "w": "thread",
+     "start": 2.92,
+     "end": 3.215
+    },
+    {
+     "w": "appears",
+     "start": 3.242,
+     "end": 3.518
+    },
+    {
+     "w": "on",
+     "start": 3.563,
+     "end": 3.652
+    },
+    {
+     "w": "your",
+     "start": 3.688,
+     "end": 3.786
+    },
+    {
+     "w": "wrist.",
+     "start": 3.813,
+     "end": 4.09
+    }
+   ]
+  },
+  {
+   "at": 4.798,
+   "who": "narrator",
+   "text": "It ties you to the one person you're stuck with. Forever. Everyone can see it. Nothing can cut it.",
+   "raw": "audio/voice/stuck/l02_4841d655d5.mp3",
+   "clip": "midnight-sea/build/stuck/voice/l02_4841d655d5_r1.3_p0.5.wav",
+   "start": 4.798,
+   "end": 9.112,
+   "words": [
+    {
+     "w": "It",
+     "start": 4.798,
+     "end": 4.905
+    },
+    {
+     "w": "ties",
+     "start": 4.932,
+     "end": 5.155
+    },
+    {
+     "w": "you",
+     "start": 5.182,
+     "end": 5.244
+    },
+    {
+     "w": "to",
+     "start": 5.28,
+     "end": 5.316
+    },
+    {
+     "w": "the",
+     "start": 5.36,
+     "end": 5.414
+    },
+    {
+     "w": "one",
+     "start": 5.459,
+     "end": 5.575
+    },
+    {
+     "w": "person",
+     "start": 5.611,
+     "end": 5.825
+    },
+    {
+     "w": "you're",
+     "start": 5.861,
+     "end": 5.995
+    },
+    {
+     "w": "stuck",
+     "start": 6.022,
+     "end": 6.236
+    },
+    {
+     "w": "with.",
+     "start": 6.28,
+     "end": 6.468
+    },
+    {
+     "w": "Forever.",
+     "start": 6.638,
+     "end": 7.022
+    },
+    {
+     "w": "Everyone",
+     "start": 7.254,
+     "end": 7.603
+    },
+    {
+     "w": "can",
+     "start": 7.638,
+     "end": 7.745
+    },
+    {
+     "w": "see",
+     "start": 7.799,
+     "end": 7.95
+    },
+    {
+     "w": "it.",
+     "start": 7.986,
+     "end": 8.066
+    },
+    {
+     "w": "Nothing",
+     "start": 8.272,
+     "end": 8.504
+    },
+    {
+     "w": "can",
+     "start": 8.549,
+     "end": 8.647
+    },
+    {
+     "w": "cut",
+     "start": 8.701,
+     "end": 8.853
+    },
+    {
+     "w": "it.",
+     "start": 8.897,
+     "end": 9.004
+    }
+   ]
+  },
+  {
+   "at": 9.712,
+   "who": "narrator",
+   "text": "But it only appears once you and your person are both fifteen. And it always ties itself in your person's knot.",
+   "raw": "audio/voice/stuck/l03_71d854160a.mp3",
+   "clip": "midnight-sea/build/stuck/voice/l03_71d854160a_r1.3_p0.5.wav",
+   "start": 9.712,
+   "end": 14.384,
+   "words": [
+    {
+     "w": "But",
+     "start": 9.712,
+     "end": 9.855
+    },
+    {
+     "w": "it",
+     "start": 9.882,
+     "end": 9.935
+    },
+    {
+     "w": "only",
+     "start": 9.971,
+     "end": 10.123
+    },
+    {
+     "w": "appears",
+     "start": 10.158,
+     "end": 10.454
+    },
+    {
+     "w": "once",
+     "start": 10.507,
+     "end": 10.65
+    },
+    {
+     "w": "you",
+     "start": 10.677,
+     "end": 10.757
+    },
+    {
+     "w": "and",
+     "start": 10.81,
+     "end": 10.873
+    },
+    {
+     "w": "your",
+     "start": 10.9,
+     "end": 10.989
+    },
+    {
+     "w": "person",
+     "start": 11.034,
+     "end": 11.257
+    },
+    {
+     "w": "are",
+     "start": 11.284,
+     "end": 11.364
+    },
+    {
+     "w": "both",
+     "start": 11.391,
+     "end": 11.543
+    },
+    {
+     "w": "fifteen.",
+     "start": 11.587,
+     "end": 12.06
+    },
+    {
+     "w": "And",
+     "start": 12.293,
+     "end": 12.409
+    },
+    {
+     "w": "it",
+     "start": 12.454,
+     "end": 12.507
+    },
+    {
+     "w": "always",
+     "start": 12.543,
+     "end": 12.793
+    },
+    {
+     "w": "ties",
+     "start": 12.837,
+     "end": 13.097
+    },
+    {
+     "w": "itself",
+     "start": 13.141,
+     "end": 13.41
+    },
+    {
+     "w": "in",
+     "start": 13.463,
+     "end": 13.517
+    },
+    {
+     "w": "your",
+     "start": 13.552,
+     "end": 13.633
+    },
+    {
+     "w": "person's",
+     "start": 13.677,
+     "end": 13.99
+    },
+    {
+     "w": "knot.",
+     "start": 14.017,
+     "end": 14.276
+    }
+   ]
+  },
+  {
+   "at": 15.284,
+   "who": "narrator",
+   "text": "I've worn a red string on my wrist since I was five. Juno tied it on me on the frozen lake, so I'd never get lost in the snow.",
+   "raw": "audio/voice/stuck/l04_0cad19bea1.mp3",
+   "clip": "midnight-sea/build/stuck/voice/l04_0cad19bea1_r1.3_p0.5.wav",
+   "start": 15.284,
+   "end": 21.027,
+   "words": [
+    {
+     "w": "I've",
+     "start": 15.284,
+     "end": 15.436
+    },
+    {
+     "w": "worn",
+     "start": 15.462,
+     "end": 15.615
+    },
+    {
+     "w": "a",
+     "start": 15.641,
+     "end": 15.659
+    },
+    {
+     "w": "red",
+     "start": 15.704,
+     "end": 15.829
+    },
+    {
+     "w": "string",
+     "start": 15.873,
+     "end": 16.123
+    },
+    {
+     "w": "on",
+     "start": 16.177,
+     "end": 16.257
+    },
+    {
+     "w": "my",
+     "start": 16.302,
+     "end": 16.4
+    },
+    {
+     "w": "wrist",
+     "start": 16.454,
+     "end": 16.669
+    },
+    {
+     "w": "since",
+     "start": 16.713,
+     "end": 16.9
+    },
+    {
+     "w": "I",
+     "start": 16.927,
+     "end": 16.945
+    },
+    {
+     "w": "was",
+     "start": 16.999,
+     "end": 17.088
+    },
+    {
+     "w": "five.",
+     "start": 17.132,
+     "end": 17.579
+    },
+    {
+     "w": "Juno",
+     "start": 17.838,
+     "end": 18.133
+    },
+    {
+     "w": "tied",
+     "start": 18.196,
+     "end": 18.409
+    },
+    {
+     "w": "it",
+     "start": 18.436,
+     "end": 18.481
+    },
+    {
+     "w": "on",
+     "start": 18.526,
+     "end": 18.616
+    },
+    {
+     "w": "me",
+     "start": 18.66,
+     "end": 18.731
+    },
+    {
+     "w": "on",
+     "start": 18.785,
+     "end": 18.856
+    },
+    {
+     "w": "the",
+     "start": 18.892,
+     "end": 18.946
+    },
+    {
+     "w": "frozen",
+     "start": 18.99,
+     "end": 19.312
+    },
+    {
+     "w": "lake,",
+     "start": 19.366,
+     "end": 19.562
+    },
+    {
+     "w": "so",
+     "start": 19.598,
+     "end": 19.678
+    },
+    {
+     "w": "I'd",
+     "start": 19.732,
+     "end": 19.839
+    },
+    {
+     "w": "never",
+     "start": 19.875,
+     "end": 20.009
+    },
+    {
+     "w": "get",
+     "start": 20.044,
+     "end": 20.151
+    },
+    {
+     "w": "lost",
+     "start": 20.196,
+     "end": 20.437
+    },
+    {
+     "w": "in",
+     "start": 20.482,
+     "end": 20.536
+    },
+    {
+     "w": "the",
+     "start": 20.562,
+     "end": 20.616
+    },
+    {
+     "w": "snow.",
+     "start": 20.652,
+     "end": 20.919
+    }
+   ]
+  },
+  {
+   "at": 21.627,
+   "who": "narrator",
+   "text": "A messy double knot. He ties everything like that. His boots. His scarf. Me.",
+   "raw": "audio/voice/stuck/l05_0dd0ccda71.mp3",
+   "clip": "midnight-sea/build/stuck/voice/l05_0dd0ccda71_r1.3_p0.5.wav",
+   "start": 21.627,
+   "end": 26.747,
+   "words": [
+    {
+     "w": "A",
+     "start": 21.627,
+     "end": 21.689
+    },
+    {
+     "w": "messy",
+     "start": 21.77,
+     "end": 22.002
+    },
+    {
+     "w": "double",
+     "start": 22.055,
+     "end": 22.279
+    },
+    {
+     "w": "knot.",
+     "start": 22.297,
+     "end": 22.574
+    },
+    {
+     "w": "He",
+     "start": 22.959,
+     "end": 23.048
+    },
+    {
+     "w": "ties",
+     "start": 23.102,
+     "end": 23.396
+    },
+    {
+     "w": "everything",
+     "start": 23.45,
+     "end": 23.745
+    },
+    {
+     "w": "like",
+     "start": 23.799,
+     "end": 23.959
+    },
+    {
+     "w": "that.",
+     "start": 23.985,
+     "end": 24.245
+    },
+    {
+     "w": "His",
+     "start": 24.584,
+     "end": 24.718
+    },
+    {
+     "w": "boots.",
+     "start": 24.772,
+     "end": 25.066
+    },
+    {
+     "w": "His",
+     "start": 25.361,
+     "end": 25.495
+    },
+    {
+     "w": "scarf.",
+     "start": 25.54,
+     "end": 25.942
+    },
+    {
+     "w": "Me.",
+     "start": 26.326,
+     "end": 26.639
+    }
+   ]
+  },
+  {
+   "at": 27.447,
+   "who": "narrator",
+   "text": "Juno's my best friend. He's exactly one month younger than me… and I never let him forget it.",
+   "raw": "audio/voice/stuck/l06_eaa773fbf6.mp3",
+   "clip": "midnight-sea/build/stuck/voice/l06_eaa773fbf6_r1.3_p0.5.wav",
+   "start": 27.447,
+   "end": 31.636,
+   "words": [
+    {
+     "w": "Juno's",
+     "start": 27.447,
+     "end": 27.769
+    },
+    {
+     "w": "my",
+     "start": 27.813,
+     "end": 27.885
+    },
+    {
+     "w": "best",
+     "start": 27.929,
+     "end": 28.09
+    },
+    {
+     "w": "friend.",
+     "start": 28.135,
+     "end": 28.429
+    },
+    {
+     "w": "He's",
+     "start": 28.742,
+     "end": 28.894
+    },
+    {
+     "w": "exactly",
+     "start": 28.929,
+     "end": 29.206
+    },
+    {
+     "w": "one",
+     "start": 29.26,
+     "end": 29.394
+    },
+    {
+     "w": "month",
+     "start": 29.429,
+     "end": 29.609
+    },
+    {
+     "w": "younger",
+     "start": 29.662,
+     "end": 29.859
+    },
+    {
+     "w": "than",
+     "start": 29.885,
+     "end": 30.001
+    },
+    {
+     "w": "me…",
+     "start": 30.055,
+     "end": 30.162
+    },
+    {
+     "w": "and",
+     "start": 30.546,
+     "end": 30.662
+    },
+    {
+     "w": "I",
+     "start": 30.707,
+     "end": 30.734
+    },
+    {
+     "w": "never",
+     "start": 30.796,
+     "end": 30.939
+    },
+    {
+     "w": "let",
+     "start": 30.975,
+     "end": 31.073
+    },
+    {
+     "w": "him",
+     "start": 31.1,
+     "end": 31.153
+    },
+    {
+     "w": "forget",
+     "start": 31.189,
+     "end": 31.412
+    },
+    {
+     "w": "it.",
+     "start": 31.448,
+     "end": 31.529
+    }
+   ]
+  },
+  {
+   "at": 32.536,
+   "who": "narrator",
+   "text": "On my fifteenth birthday, I stayed up until midnight. I didn't even blink.",
+   "raw": "audio/voice/stuck/l07_764efc2471.mp3",
+   "clip": "midnight-sea/build/stuck/voice/l07_764efc2471_r1.3_p0.5.wav",
+   "start": 32.536,
+   "end": 35.761,
+   "words": [
+    {
+     "w": "On",
+     "start": 32.536,
+     "end": 32.643
+    },
+    {
+     "w": "my",
+     "start": 32.688,
+     "end": 32.751
+    },
+    {
+     "w": "fifteenth",
+     "start": 32.795,
+     "end": 33.134
+    },
+    {
+     "w": "birthday,",
+     "start": 33.179,
+     "end": 33.563
+    },
+    {
+     "w": "I",
+     "start": 33.617,
+     "end": 33.644
+    },
+    {
+     "w": "stayed",
+     "start": 33.697,
+     "end": 33.911
+    },
+    {
+     "w": "up",
+     "start": 33.947,
+     "end": 34.01
+    },
+    {
+     "w": "until",
+     "start": 34.045,
+     "end": 34.215
+    },
+    {
+     "w": "midnight.",
+     "start": 34.26,
+     "end": 34.626
+    },
+    {
+     "w": "I",
+     "start": 34.938,
+     "end": 34.983
+    },
+    {
+     "w": "didn't",
+     "start": 35.037,
+     "end": 35.198
+    },
+    {
+     "w": "even",
+     "start": 35.224,
+     "end": 35.349
+    },
+    {
+     "w": "blink.",
+     "start": 35.394,
+     "end": 35.653
+    }
+   ]
+  },
+  {
+   "at": 36.461,
+   "who": "narrator",
+   "text": "Nothing came.",
+   "raw": "audio/voice/stuck/l08_6b22f10266.mp3",
+   "clip": "midnight-sea/build/stuck/voice/l08_6b22f10266_r1.3_p0.5.wav",
+   "start": 36.461,
+   "end": 37.256,
+   "words": [
+    {
+     "w": "Nothing",
+     "start": 36.461,
+     "end": 36.773
+    },
+    {
+     "w": "came.",
+     "start": 36.818,
+     "end": 37.149
+    }
+   ]
+  },
+  {
+   "at": 38.256,
+   "who": "narrator",
+   "text": "At school, everyone's wrists were glowing. Threads ran down the halls, out the windows, all across town. Mine just had the old string.",
+   "raw": "audio/voice/stuck/l09_3d459e07fc.mp3",
+   "clip": "midnight-sea/build/stuck/voice/l09_3d459e07fc_r1.3_p0.5.wav",
+   "start": 38.256,
+   "end": 44.982,
+   "words": [
+    {
+     "w": "At",
+     "start": 38.256,
+     "end": 38.363
+    },
+    {
+     "w": "school,",
+     "start": 38.408,
+     "end": 38.721
+    },
+    {
+     "w": "everyone's",
+     "start": 38.783,
+     "end": 39.167
+    },
+    {
+     "w": "wrists",
+     "start": 39.203,
+     "end": 39.524
+    },
+    {
+     "w": "were",
+     "start": 39.569,
+     "end": 39.685
+    },
+    {
+     "w": "glowing.",
+     "start": 39.721,
+     "end": 40.042
+    },
+    {
+     "w": "Threads",
+     "start": 40.427,
+     "end": 40.775
+    },
+    {
+     "w": "ran",
+     "start": 40.82,
+     "end": 40.981
+    },
+    {
+     "w": "down",
+     "start": 41.034,
+     "end": 41.186
+    },
+    {
+     "w": "the",
+     "start": 41.222,
+     "end": 41.275
+    },
+    {
+     "w": "halls,",
+     "start": 41.32,
+     "end": 41.606
+    },
+    {
+     "w": "out",
+     "start": 41.651,
+     "end": 41.776
+    },
+    {
+     "w": "the",
+     "start": 41.811,
+     "end": 41.865
+    },
+    {
+     "w": "windows,",
+     "start": 41.91,
+     "end": 42.321
+    },
+    {
+     "w": "all",
+     "start": 42.445,
+     "end": 42.606
+    },
+    {
+     "w": "across",
+     "start": 42.642,
+     "end": 42.901
+    },
+    {
+     "w": "town.",
+     "start": 42.945,
+     "end": 43.303
+    },
+    {
+     "w": "Mine",
+     "start": 43.66,
+     "end": 43.946
+    },
+    {
+     "w": "just",
+     "start": 43.973,
+     "end": 44.089
+    },
+    {
+     "w": "had",
+     "start": 44.115,
+     "end": 44.231
+    },
+    {
+     "w": "the",
+     "start": 44.258,
+     "end": 44.312
+    },
+    {
+     "w": "old",
+     "start": 44.357,
+     "end": 44.491
+    },
+    {
+     "w": "string.",
+     "start": 44.544,
+     "end": 44.874
+    }
+   ]
+  },
+  {
+   "at": 45.682,
+   "who": "narrator",
+   "text": "\"Maybe your person isn't fifteen yet,\" Juno said. He didn't look at me when he said it.",
+   "raw": "audio/voice/stuck/l10_4914310406.mp3",
+   "clip": "midnight-sea/build/stuck/voice/l10_4914310406_r1.3_p0.5.wav",
+   "start": 45.682,
+   "end": 49.768,
+   "words": [
+    {
+     "w": "\"Maybe",
+     "start": 45.713,
+     "end": 45.91
+    },
+    {
+     "w": "your",
+     "start": 45.945,
+     "end": 46.044
+    },
+    {
+     "w": "person",
+     "start": 46.079,
+     "end": 46.311
+    },
+    {
+     "w": "isn't",
+     "start": 46.356,
+     "end": 46.507
+    },
+    {
+     "w": "fifteen",
+     "start": 46.544,
+     "end": 46.892
+    },
+    {
+     "w": "yet,\"",
+     "start": 46.945,
+     "end": 47.142
+    },
+    {
+     "w": "Juno",
+     "start": 47.383,
+     "end": 47.597
+    },
+    {
+     "w": "said.",
+     "start": 47.66,
+     "end": 47.954
+    },
+    {
+     "w": "He",
+     "start": 48.33,
+     "end": 48.41
+    },
+    {
+     "w": "didn't",
+     "start": 48.454,
+     "end": 48.634
+    },
+    {
+     "w": "look",
+     "start": 48.66,
+     "end": 48.794
+    },
+    {
+     "w": "at",
+     "start": 48.83,
+     "end": 48.884
+    },
+    {
+     "w": "me",
+     "start": 48.919,
+     "end": 49.044
+    },
+    {
+     "w": "when",
+     "start": 49.089,
+     "end": 49.205
+    },
+    {
+     "w": "he",
+     "start": 49.231,
+     "end": 49.267
+    },
+    {
+     "w": "said",
+     "start": 49.321,
+     "end": 49.508
+    },
+    {
+     "w": "it.",
+     "start": 49.544,
+     "end": 49.66
+    }
+   ]
+  },
+  {
+   "at": 50.768,
+   "who": "narrator",
+   "text": "Then Wren moved to Pinecrest. Fifteen. No thread. Waiting… just like me.",
+   "raw": "audio/voice/stuck/l11_5a91be668d.mp3",
+   "clip": "midnight-sea/build/stuck/voice/l11_5a91be668d_r1.3_p0.5.wav",
+   "start": 50.768,
+   "end": 55.752,
+   "words": [
+    {
+     "w": "Then",
+     "start": 50.768,
+     "end": 50.946
+    },
+    {
+     "w": "Wren",
+     "start": 50.991,
+     "end": 51.233
+    },
+    {
+     "w": "moved",
+     "start": 51.286,
+     "end": 51.554
+    },
+    {
+     "w": "to",
+     "start": 51.59,
+     "end": 51.643
+    },
+    {
+     "w": "Pinecrest.",
+     "start": 51.688,
+     "end": 52.26
+    },
+    {
+     "w": "Fifteen.",
+     "start": 52.51,
+     "end": 53
+    },
+    {
+     "w": "No",
+     "start": 53.322,
+     "end": 53.447
+    },
+    {
+     "w": "thread.",
+     "start": 53.492,
+     "end": 53.831
+    },
+    {
+     "w": "Waiting…",
+     "start": 54.216,
+     "end": 54.537
+    },
+    {
+     "w": "just",
+     "start": 54.921,
+     "end": 55.091
+    },
+    {
+     "w": "like",
+     "start": 55.144,
+     "end": 55.314
+    },
+    {
+     "w": "me.",
+     "start": 55.359,
+     "end": 55.644
+    }
+   ]
+  },
+  {
+   "at": 56.352,
+   "who": "narrator",
+   "text": "And suddenly, everywhere Juno went, Wren was there. The library. The ice rink. The cable car home.",
+   "raw": "audio/voice/stuck/l12_242fe4b000.mp3",
+   "clip": "midnight-sea/build/stuck/voice/l12_242fe4b000_r1.3_p0.5.wav",
+   "start": 56.352,
+   "end": 61.541,
+   "words": [
+    {
+     "w": "And",
+     "start": 56.352,
+     "end": 56.477
+    },
+    {
+     "w": "suddenly,",
+     "start": 56.53,
+     "end": 56.861
+    },
+    {
+     "w": "everywhere",
+     "start": 56.914,
+     "end": 57.334
+    },
+    {
+     "w": "Juno",
+     "start": 57.388,
+     "end": 57.638
+    },
+    {
+     "w": "went,",
+     "start": 57.7,
+     "end": 57.924
+    },
+    {
+     "w": "Wren",
+     "start": 58.022,
+     "end": 58.281
+    },
+    {
+     "w": "was",
+     "start": 58.334,
+     "end": 58.433
+    },
+    {
+     "w": "there.",
+     "start": 58.477,
+     "end": 58.817
+    },
+    {
+     "w": "The",
+     "start": 59.004,
+     "end": 59.094
+    },
+    {
+     "w": "library.",
+     "start": 59.147,
+     "end": 59.612
+    },
+    {
+     "w": "The",
+     "start": 59.657,
+     "end": 59.728
+    },
+    {
+     "w": "ice",
+     "start": 59.781,
+     "end": 59.978
+    },
+    {
+     "w": "rink.",
+     "start": 60.031,
+     "end": 60.255
+    },
+    {
+     "w": "The",
+     "start": 60.442,
+     "end": 60.523
+    },
+    {
+     "w": "cable",
+     "start": 60.567,
+     "end": 60.808
+    },
+    {
+     "w": "car",
+     "start": 60.844,
+     "end": 61.04
+    },
+    {
+     "w": "home.",
+     "start": 61.094,
+     "end": 61.434
+    }
+   ]
+  },
+  {
+   "at": 62.241,
+   "who": "narrator",
+   "text": "I saw them whispering behind the bookshelves. When I walked in, Juno hid a piece of red string behind his back.",
+   "raw": "audio/voice/stuck/l13_ceade32e21.mp3",
+   "clip": "midnight-sea/build/stuck/voice/l13_ceade32e21_r1.3_p0.5.wav",
+   "start": 62.241,
+   "end": 66.903,
+   "words": [
+    {
+     "w": "I",
+     "start": 62.241,
+     "end": 62.295
+    },
+    {
+     "w": "saw",
+     "start": 62.357,
+     "end": 62.491
+    },
+    {
+     "w": "them",
+     "start": 62.536,
+     "end": 62.643
+    },
+    {
+     "w": "whispering",
+     "start": 62.687,
+     "end": 63.045
+    },
+    {
+     "w": "behind",
+     "start": 63.089,
+     "end": 63.322
+    },
+    {
+     "w": "the",
+     "start": 63.357,
+     "end": 63.411
+    },
+    {
+     "w": "bookshelves.",
+     "start": 63.438,
+     "end": 63.929
+    },
+    {
+     "w": "When",
+     "start": 64.134,
+     "end": 64.259
+    },
+    {
+     "w": "I",
+     "start": 64.304,
+     "end": 64.322
+    },
+    {
+     "w": "walked",
+     "start": 64.376,
+     "end": 64.608
+    },
+    {
+     "w": "in,",
+     "start": 64.653,
+     "end": 64.795
+    },
+    {
+     "w": "Juno",
+     "start": 64.876,
+     "end": 65.116
+    },
+    {
+     "w": "hid",
+     "start": 65.179,
+     "end": 65.286
+    },
+    {
+     "w": "a",
+     "start": 65.313,
+     "end": 65.331
+    },
+    {
+     "w": "piece",
+     "start": 65.366,
+     "end": 65.554
+    },
+    {
+     "w": "of",
+     "start": 65.581,
+     "end": 65.626
+    },
+    {
+     "w": "red",
+     "start": 65.679,
+     "end": 65.804
+    },
+    {
+     "w": "string",
+     "start": 65.858,
+     "end": 66.117
+    },
+    {
+     "w": "behind",
+     "start": 66.17,
+     "end": 66.403
+    },
+    {
+     "w": "his",
+     "start": 66.447,
+     "end": 66.519
+    },
+    {
+     "w": "back.",
+     "start": 66.563,
+     "end": 66.796
+    }
+   ]
+  },
+  {
+   "at": 67.703,
+   "who": "narrator",
+   "text": "Everyone did the math. Two people waiting. One birthday left. His.",
+   "raw": "audio/voice/stuck/l14_a7809e9a75.mp3",
+   "clip": "midnight-sea/build/stuck/voice/l14_a7809e9a75_r1.3_p0.5.wav",
+   "start": 67.703,
+   "end": 71.428,
+   "words": [
+    {
+     "w": "Everyone",
+     "start": 67.703,
+     "end": 68.015
+    },
+    {
+     "w": "did",
+     "start": 68.042,
+     "end": 68.141
+    },
+    {
+     "w": "the",
+     "start": 68.168,
+     "end": 68.221
+    },
+    {
+     "w": "math.",
+     "start": 68.257,
+     "end": 68.516
+    },
+    {
+     "w": "Two",
+     "start": 68.748,
+     "end": 68.873
+    },
+    {
+     "w": "people",
+     "start": 68.918,
+     "end": 69.105
+    },
+    {
+     "w": "waiting.",
+     "start": 69.132,
+     "end": 69.409
+    },
+    {
+     "w": "One",
+     "start": 69.748,
+     "end": 69.918
+    },
+    {
+     "w": "birthday",
+     "start": 69.954,
+     "end": 70.266
+    },
+    {
+     "w": "left.",
+     "start": 70.32,
+     "end": 70.632
+    },
+    {
+     "w": "His.",
+     "start": 70.989,
+     "end": 71.32
+    }
+   ]
+  },
+  {
+   "at": 72.228,
+   "who": "narrator",
+   "text": "\"Do you think he'd mind?\" Wren asked me. \"Being stuck with me?\"",
+   "raw": "audio/voice/stuck/l15_f2db979f81.mp3",
+   "clip": "midnight-sea/build/stuck/voice/l15_f2db979f81_r1.3_p0.5.wav",
+   "start": 72.228,
+   "end": 75.43,
+   "words": [
+    {
+     "w": "\"Do",
+     "start": 72.259,
+     "end": 72.339
+    },
+    {
+     "w": "you",
+     "start": 72.375,
+     "end": 72.428
+    },
+    {
+     "w": "think",
+     "start": 72.464,
+     "end": 72.571
+    },
+    {
+     "w": "he'd",
+     "start": 72.606,
+     "end": 72.732
+    },
+    {
+     "w": "mind?\"",
+     "start": 72.767,
+     "end": 73.053
+    },
+    {
+     "w": "Wren",
+     "start": 73.393,
+     "end": 73.616
+    },
+    {
+     "w": "asked",
+     "start": 73.67,
+     "end": 73.92
+    },
+    {
+     "w": "me.",
+     "start": 73.964,
+     "end": 74.161
+    },
+    {
+     "w": "\"Being",
+     "start": 74.546,
+     "end": 74.742
+    },
+    {
+     "w": "stuck",
+     "start": 74.786,
+     "end": 74.992
+    },
+    {
+     "w": "with",
+     "start": 75.028,
+     "end": 75.126
+    },
+    {
+     "w": "me?\"",
+     "start": 75.162,
+     "end": 75.323
+    }
+   ]
+  },
+  {
+   "at": 76.03,
+   "who": "narrator",
+   "text": "I said I didn't know. I knew exactly how much I'd mind.",
+   "raw": "audio/voice/stuck/l16_aa43b8fa0b.mp3",
+   "clip": "midnight-sea/build/stuck/voice/l16_aa43b8fa0b_r1.3_p0.5.wav",
+   "start": 76.03,
+   "end": 78.772,
+   "words": [
+    {
+     "w": "I",
+     "start": 76.03,
+     "end": 76.084
+    },
+    {
+     "w": "said",
+     "start": 76.137,
+     "end": 76.271
+    },
+    {
+     "w": "I",
+     "start": 76.307,
+     "end": 76.325
+    },
+    {
+     "w": "didn't",
+     "start": 76.369,
+     "end": 76.539
+    },
+    {
+     "w": "know.",
+     "start": 76.566,
+     "end": 76.753
+    },
+    {
+     "w": "I",
+     "start": 77.138,
+     "end": 77.182
+    },
+    {
+     "w": "knew",
+     "start": 77.236,
+     "end": 77.352
+    },
+    {
+     "w": "exactly",
+     "start": 77.397,
+     "end": 77.736
+    },
+    {
+     "w": "how",
+     "start": 77.772,
+     "end": 77.87
+    },
+    {
+     "w": "much",
+     "start": 77.924,
+     "end": 78.085
+    },
+    {
+     "w": "I'd",
+     "start": 78.129,
+     "end": 78.245
+    },
+    {
+     "w": "mind.",
+     "start": 78.281,
+     "end": 78.665
+    }
+   ]
+  },
+  {
+   "at": 79.772,
+   "who": "narrator",
+   "text": "The night before his birthday, Juno asked me to be there at midnight. I said I was busy.",
+   "raw": "audio/voice/stuck/l17_3b0ded5866.mp3",
+   "clip": "midnight-sea/build/stuck/voice/l17_3b0ded5866_r1.3_p0.5.wav",
+   "start": 79.772,
+   "end": 83.274,
+   "words": [
+    {
+     "w": "The",
+     "start": 79.772,
+     "end": 79.879
+    },
+    {
+     "w": "night",
+     "start": 79.924,
+     "end": 80.049
+    },
+    {
+     "w": "before",
+     "start": 80.076,
+     "end": 80.299
+    },
+    {
+     "w": "his",
+     "start": 80.326,
+     "end": 80.397
+    },
+    {
+     "w": "birthday,",
+     "start": 80.442,
+     "end": 80.772
+    },
+    {
+     "w": "Juno",
+     "start": 80.826,
+     "end": 81.022
+    },
+    {
+     "w": "asked",
+     "start": 81.085,
+     "end": 81.227
+    },
+    {
+     "w": "me",
+     "start": 81.254,
+     "end": 81.317
+    },
+    {
+     "w": "to",
+     "start": 81.344,
+     "end": 81.38
+    },
+    {
+     "w": "be",
+     "start": 81.433,
+     "end": 81.523
+    },
+    {
+     "w": "there",
+     "start": 81.567,
+     "end": 81.728
+    },
+    {
+     "w": "at",
+     "start": 81.754,
+     "end": 81.808
+    },
+    {
+     "w": "midnight.",
+     "start": 81.862,
+     "end": 82.246
+    },
+    {
+     "w": "I",
+     "start": 82.451,
+     "end": 82.496
+    },
+    {
+     "w": "said",
+     "start": 82.55,
+     "end": 82.684
+    },
+    {
+     "w": "I",
+     "start": 82.719,
+     "end": 82.737
+    },
+    {
+     "w": "was",
+     "start": 82.79,
+     "end": 82.88
+    },
+    {
+     "w": "busy.",
+     "start": 82.924,
+     "end": 83.166
+    }
+   ]
+  },
+  {
+   "at": 84.074,
+   "who": "narrator",
+   "text": "Instead, I took off my old string. Ten years, and I'd never taken it off.",
+   "raw": "audio/voice/stuck/l18_2cb3ce59c7.mp3",
+   "clip": "midnight-sea/build/stuck/voice/l18_2cb3ce59c7_r1.3_p0.5.wav",
+   "start": 84.074,
+   "end": 88.559,
+   "words": [
+    {
+     "w": "Instead,",
+     "start": 84.074,
+     "end": 84.485
+    },
+    {
+     "w": "I",
+     "start": 84.869,
+     "end": 84.905
+    },
+    {
+     "w": "took",
+     "start": 84.968,
+     "end": 85.102
+    },
+    {
+     "w": "off",
+     "start": 85.146,
+     "end": 85.262
+    },
+    {
+     "w": "my",
+     "start": 85.316,
+     "end": 85.405
+    },
+    {
+     "w": "old",
+     "start": 85.459,
+     "end": 85.575
+    },
+    {
+     "w": "string.",
+     "start": 85.619,
+     "end": 85.959
+    },
+    {
+     "w": "Ten",
+     "start": 86.343,
+     "end": 86.557
+    },
+    {
+     "w": "years,",
+     "start": 86.638,
+     "end": 87.058
+    },
+    {
+     "w": "and",
+     "start": 87.442,
+     "end": 87.559
+    },
+    {
+     "w": "I'd",
+     "start": 87.603,
+     "end": 87.702
+    },
+    {
+     "w": "never",
+     "start": 87.737,
+     "end": 87.862
+    },
+    {
+     "w": "taken",
+     "start": 87.898,
+     "end": 88.103
+    },
+    {
+     "w": "it",
+     "start": 88.139,
+     "end": 88.193
+    },
+    {
+     "w": "off.",
+     "start": 88.238,
+     "end": 88.452
+    }
+   ]
+  },
+  {
+   "at": 89.159,
+   "who": "narrator",
+   "text": "I left it on his windowsill with a note. \"You're not stuck with me.\"",
+   "raw": "audio/voice/stuck/l19_0f3d47ece6.mp3",
+   "clip": "midnight-sea/build/stuck/voice/l19_0f3d47ece6_r1.3_p0.5.wav",
+   "start": 89.159,
+   "end": 92.142,
+   "words": [
+    {
+     "w": "I",
+     "start": 89.159,
+     "end": 89.221
+    },
+    {
+     "w": "left",
+     "start": 89.302,
+     "end": 89.445
+    },
+    {
+     "w": "it",
+     "start": 89.481,
+     "end": 89.534
+    },
+    {
+     "w": "on",
+     "start": 89.57,
+     "end": 89.659
+    },
+    {
+     "w": "his",
+     "start": 89.704,
+     "end": 89.784
+    },
+    {
+     "w": "windowsill",
+     "start": 89.829,
+     "end": 90.302
+    },
+    {
+     "w": "with",
+     "start": 90.347,
+     "end": 90.445
+    },
+    {
+     "w": "a",
+     "start": 90.481,
+     "end": 90.498
+    },
+    {
+     "w": "note.",
+     "start": 90.552,
+     "end": 90.794
+    },
+    {
+     "w": "\"You're",
+     "start": 91.141,
+     "end": 91.311
+    },
+    {
+     "w": "not",
+     "start": 91.338,
+     "end": 91.445
+    },
+    {
+     "w": "stuck",
+     "start": 91.499,
+     "end": 91.704
+    },
+    {
+     "w": "with",
+     "start": 91.74,
+     "end": 91.838
+    },
+    {
+     "w": "me.\"",
+     "start": 91.874,
+     "end": 92.034
+    }
+   ]
+  },
+  {
+   "at": 92.842,
+   "who": "narrator",
+   "text": "Then I ran home and shut the curtains. I didn't want to see where his thread would go.",
+   "raw": "audio/voice/stuck/l20_fb03edf098.mp3",
+   "clip": "midnight-sea/build/stuck/voice/l20_fb03edf098_r1.3_p0.5.wav",
+   "start": 92.842,
+   "end": 96.04,
+   "words": [
+    {
+     "w": "Then",
+     "start": 92.842,
+     "end": 92.985
+    },
+    {
+     "w": "I",
+     "start": 93.03,
+     "end": 93.047
+    },
+    {
+     "w": "ran",
+     "start": 93.11,
+     "end": 93.28
+    },
+    {
+     "w": "home",
+     "start": 93.334,
+     "end": 93.539
+    },
+    {
+     "w": "and",
+     "start": 93.574,
+     "end": 93.673
+    },
+    {
+     "w": "shut",
+     "start": 93.726,
+     "end": 93.896
+    },
+    {
+     "w": "the",
+     "start": 93.931,
+     "end": 93.985
+    },
+    {
+     "w": "curtains.",
+     "start": 94.021,
+     "end": 94.36
+    },
+    {
+     "w": "I",
+     "start": 94.477,
+     "end": 94.512
+    },
+    {
+     "w": "didn't",
+     "start": 94.566,
+     "end": 94.717
+    },
+    {
+     "w": "want",
+     "start": 94.744,
+     "end": 94.843
+    },
+    {
+     "w": "to",
+     "start": 94.869,
+     "end": 94.905
+    },
+    {
+     "w": "see",
+     "start": 94.94,
+     "end": 95.057
+    },
+    {
+     "w": "where",
+     "start": 95.084,
+     "end": 95.217
+    },
+    {
+     "w": "his",
+     "start": 95.244,
+     "end": 95.325
+    },
+    {
+     "w": "thread",
+     "start": 95.37,
+     "end": 95.584
+    },
+    {
+     "w": "would",
+     "start": 95.62,
+     "end": 95.744
+    },
+    {
+     "w": "go.",
+     "start": 95.771,
+     "end": 95.932
+    }
+   ]
+  },
+  {
+   "at": 97.14,
+   "who": "narrator",
+   "text": "At midnight, the snow on our street turned red.",
+   "raw": "audio/voice/stuck/l21_68b07a19bc.mp3",
+   "clip": "midnight-sea/build/stuck/voice/l21_68b07a19bc_r1.3_p0.5.wav",
+   "start": 97.14,
+   "end": 99.561,
+   "words": [
+    {
+     "w": "At",
+     "start": 97.14,
+     "end": 97.256
+    },
+    {
+     "w": "midnight,",
+     "start": 97.31,
+     "end": 97.721
+    },
+    {
+     "w": "the",
+     "start": 97.899,
+     "end": 97.979
+    },
+    {
+     "w": "snow",
+     "start": 98.024,
+     "end": 98.274
+    },
+    {
+     "w": "on",
+     "start": 98.337,
+     "end": 98.435
+    },
+    {
+     "w": "our",
+     "start": 98.479,
+     "end": 98.569
+    },
+    {
+     "w": "street",
+     "start": 98.614,
+     "end": 98.846
+    },
+    {
+     "w": "turned",
+     "start": 98.882,
+     "end": 99.114
+    },
+    {
+     "w": "red.",
+     "start": 99.167,
+     "end": 99.453
+    }
+   ]
+  },
+  {
+   "at": 100.161,
+   "who": "narrator",
+   "text": "A thread shot out of Juno's window. Across the road. Past the library. Past Wren's house…",
+   "raw": "audio/voice/stuck/l22_83cc12dd4e.mp3",
+   "clip": "midnight-sea/build/stuck/voice/l22_83cc12dd4e_r1.3_p0.5.wav",
+   "start": 100.161,
+   "end": 104.85,
+   "words": [
+    {
+     "w": "A",
+     "start": 100.161,
+     "end": 100.223
+    },
+    {
+     "w": "thread",
+     "start": 100.277,
+     "end": 100.545
+    },
+    {
+     "w": "shot",
+     "start": 100.599,
+     "end": 100.804
+    },
+    {
+     "w": "out",
+     "start": 100.839,
+     "end": 100.947
+    },
+    {
+     "w": "of",
+     "start": 100.974,
+     "end": 101.009
+    },
+    {
+     "w": "Juno's",
+     "start": 101.063,
+     "end": 101.331
+    },
+    {
+     "w": "window.",
+     "start": 101.366,
+     "end": 101.635
+    },
+    {
+     "w": "Across",
+     "start": 101.688,
+     "end": 101.974
+    },
+    {
+     "w": "the",
+     "start": 102.009,
+     "end": 102.063
+    },
+    {
+     "w": "road.",
+     "start": 102.117,
+     "end": 102.447
+    },
+    {
+     "w": "Past",
+     "start": 102.706,
+     "end": 102.966
+    },
+    {
+     "w": "the",
+     "start": 103.001,
+     "end": 103.063
+    },
+    {
+     "w": "library.",
+     "start": 103.117,
+     "end": 103.608
+    },
+    {
+     "w": "Past",
+     "start": 103.743,
+     "end": 104.01
+    },
+    {
+     "w": "Wren's",
+     "start": 104.064,
+     "end": 104.367
+    },
+    {
+     "w": "house…",
+     "start": 104.412,
+     "end": 104.743
+    }
+   ]
+  },
+  {
+   "at": 105.15,
+   "who": "narrator",
+   "text": "…and straight through my curtains.",
+   "raw": "audio/voice/stuck/l23_fead32d7bf.mp3",
+   "clip": "midnight-sea/build/stuck/voice/l23_fead32d7bf_r1.3_p0.5.wav",
+   "start": 105.15,
+   "end": 106.387,
+   "words": [
+    {
+     "w": "…and",
+     "start": 105.181,
+     "end": 105.288
+    },
+    {
+     "w": "straight",
+     "start": 105.332,
+     "end": 105.547
+    },
+    {
+     "w": "through",
+     "start": 105.574,
+     "end": 105.743
+    },
+    {
+     "w": "my",
+     "start": 105.779,
+     "end": 105.859
+    },
+    {
+     "w": "curtains.",
+     "start": 105.913,
+     "end": 106.279
+    }
+   ]
+  },
+  {
+   "at": 107.187,
+   "who": "narrator",
+   "text": "It wrapped around my wrist, right where the old string used to be. And it tied itself. A messy double knot.",
+   "raw": "audio/voice/stuck/l24_6b811a4f80.mp3",
+   "clip": "midnight-sea/build/stuck/voice/l24_6b811a4f80_r1.3_p0.5.wav",
+   "start": 107.187,
+   "end": 112.252,
+   "words": [
+    {
+     "w": "It",
+     "start": 107.187,
+     "end": 107.294
+    },
+    {
+     "w": "wrapped",
+     "start": 107.33,
+     "end": 107.553
+    },
+    {
+     "w": "around",
+     "start": 107.58,
+     "end": 107.803
+    },
+    {
+     "w": "my",
+     "start": 107.857,
+     "end": 107.964
+    },
+    {
+     "w": "wrist,",
+     "start": 108.018,
+     "end": 108.303
+    },
+    {
+     "w": "right",
+     "start": 108.464,
+     "end": 108.616
+    },
+    {
+     "w": "where",
+     "start": 108.634,
+     "end": 108.741
+    },
+    {
+     "w": "the",
+     "start": 108.768,
+     "end": 108.822
+    },
+    {
+     "w": "old",
+     "start": 108.875,
+     "end": 109.072
+    },
+    {
+     "w": "string",
+     "start": 109.125,
+     "end": 109.384
+    },
+    {
+     "w": "used",
+     "start": 109.438,
+     "end": 109.589
+    },
+    {
+     "w": "to",
+     "start": 109.607,
+     "end": 109.652
+    },
+    {
+     "w": "be.",
+     "start": 109.705,
+     "end": 109.893
+    },
+    {
+     "w": "And",
+     "start": 110.072,
+     "end": 110.215
+    },
+    {
+     "w": "it",
+     "start": 110.259,
+     "end": 110.312
+    },
+    {
+     "w": "tied",
+     "start": 110.349,
+     "end": 110.599
+    },
+    {
+     "w": "itself.",
+     "start": 110.625,
+     "end": 110.955
+    },
+    {
+     "w": "A",
+     "start": 111.259,
+     "end": 111.313
+    },
+    {
+     "w": "messy",
+     "start": 111.375,
+     "end": 111.59
+    },
+    {
+     "w": "double",
+     "start": 111.643,
+     "end": 111.84
+    },
+    {
+     "w": "knot.",
+     "start": 111.858,
+     "end": 112.144
+    }
+   ]
+  },
+  {
+   "at": 113.252,
+   "who": "narrator",
+   "text": "Someone was banging on my door. Juno. Out of breath. Holding my old string.",
+   "raw": "audio/voice/stuck/l25_130a41839c.mp3",
+   "clip": "midnight-sea/build/stuck/voice/l25_130a41839c_r1.3_p0.5.wav",
+   "start": 113.252,
+   "end": 117.334,
+   "words": [
+    {
+     "w": "Someone",
+     "start": 113.252,
+     "end": 113.591
+    },
+    {
+     "w": "was",
+     "start": 113.618,
+     "end": 113.707
+    },
+    {
+     "w": "banging",
+     "start": 113.77,
+     "end": 114.047
+    },
+    {
+     "w": "on",
+     "start": 114.1,
+     "end": 114.172
+    },
+    {
+     "w": "my",
+     "start": 114.225,
+     "end": 114.333
+    },
+    {
+     "w": "door.",
+     "start": 114.395,
+     "end": 114.654
+    },
+    {
+     "w": "Juno.",
+     "start": 114.868,
+     "end": 115.234
+    },
+    {
+     "w": "Out",
+     "start": 115.467,
+     "end": 115.61
+    },
+    {
+     "w": "of",
+     "start": 115.637,
+     "end": 115.681
+    },
+    {
+     "w": "breath.",
+     "start": 115.726,
+     "end": 116.003
+    },
+    {
+     "w": "Holding",
+     "start": 116.137,
+     "end": 116.431
+    },
+    {
+     "w": "my",
+     "start": 116.485,
+     "end": 116.574
+    },
+    {
+     "w": "old",
+     "start": 116.628,
+     "end": 116.797
+    },
+    {
+     "w": "string.",
+     "start": 116.842,
+     "end": 117.226
+    }
+   ]
+  },
+  {
+   "at": 118.034,
+   "who": "narrator",
+   "text": "\"Wren was teaching me a proper knot,\" he said. \"In case it was you. I wanted it to look nice.\"",
+   "raw": "audio/voice/stuck/l26_b296bc186e.mp3",
+   "clip": "midnight-sea/build/stuck/voice/l26_b296bc186e_r1.3_p0.5.wav",
+   "start": 118.034,
+   "end": 122.379,
+   "words": [
+    {
+     "w": "\"Wren",
+     "start": 118.065,
+     "end": 118.279
+    },
+    {
+     "w": "was",
+     "start": 118.324,
+     "end": 118.413
+    },
+    {
+     "w": "teaching",
+     "start": 118.458,
+     "end": 118.699
+    },
+    {
+     "w": "me",
+     "start": 118.735,
+     "end": 118.798
+    },
+    {
+     "w": "a",
+     "start": 118.824,
+     "end": 118.851
+    },
+    {
+     "w": "proper",
+     "start": 118.887,
+     "end": 119.119
+    },
+    {
+     "w": "knot,\"",
+     "start": 119.164,
+     "end": 119.432
+    },
+    {
+     "w": "he",
+     "start": 119.744,
+     "end": 119.798
+    },
+    {
+     "w": "said.",
+     "start": 119.851,
+     "end": 120.137
+    },
+    {
+     "w": "\"In",
+     "start": 120.387,
+     "end": 120.486
+    },
+    {
+     "w": "case",
+     "start": 120.53,
+     "end": 120.691
+    },
+    {
+     "w": "it",
+     "start": 120.718,
+     "end": 120.771
+    },
+    {
+     "w": "was",
+     "start": 120.789,
+     "end": 120.86
+    },
+    {
+     "w": "you.",
+     "start": 120.905,
+     "end": 121.048
+    },
+    {
+     "w": "I",
+     "start": 121.253,
+     "end": 121.298
+    },
+    {
+     "w": "wanted",
+     "start": 121.379,
+     "end": 121.592
+    },
+    {
+     "w": "it",
+     "start": 121.619,
+     "end": 121.664
+    },
+    {
+     "w": "to",
+     "start": 121.691,
+     "end": 121.727
+    },
+    {
+     "w": "look",
+     "start": 121.762,
+     "end": 121.896
+    },
+    {
+     "w": "nice.\"",
+     "start": 121.95,
+     "end": 122.272
+    }
+   ]
+  },
+  {
+   "at": 123.179,
+   "who": "narrator",
+   "text": "It didn't. The thread had tied his knot. The messy one.",
+   "raw": "audio/voice/stuck/l27_03954d0726.mp3",
+   "clip": "midnight-sea/build/stuck/voice/l27_03954d0726_r1.3_p0.5.wav",
+   "start": 123.179,
+   "end": 126.555,
+   "words": [
+    {
+     "w": "It",
+     "start": 123.179,
+     "end": 123.295
+    },
+    {
+     "w": "didn't.",
+     "start": 123.34,
+     "end": 123.625
+    },
+    {
+     "w": "The",
+     "start": 123.983,
+     "end": 124.09
+    },
+    {
+     "w": "thread",
+     "start": 124.134,
+     "end": 124.474
+    },
+    {
+     "w": "had",
+     "start": 124.527,
+     "end": 124.644
+    },
+    {
+     "w": "tied",
+     "start": 124.688,
+     "end": 124.921
+    },
+    {
+     "w": "his",
+     "start": 124.947,
+     "end": 125.019
+    },
+    {
+     "w": "knot.",
+     "start": 125.064,
+     "end": 125.349
+    },
+    {
+     "w": "The",
+     "start": 125.734,
+     "end": 125.823
+    },
+    {
+     "w": "messy",
+     "start": 125.876,
+     "end": 126.108
+    },
+    {
+     "w": "one.",
+     "start": 126.162,
+     "end": 126.447
+    }
+   ]
+  },
+  {
+   "at": 127.255,
+   "who": "narrator",
+   "text": "He tied my old string back on, right over the thread. \"Guess you're stuck with me.\"",
+   "raw": "audio/voice/stuck/l28_10877ba4fe.mp3",
+   "clip": "midnight-sea/build/stuck/voice/l28_10877ba4fe_r1.3_p0.5.wav",
+   "start": 127.255,
+   "end": 130.936,
+   "words": [
+    {
+     "w": "He",
+     "start": 127.255,
+     "end": 127.362
+    },
+    {
+     "w": "tied",
+     "start": 127.416,
+     "end": 127.603
+    },
+    {
+     "w": "my",
+     "start": 127.639,
+     "end": 127.728
+    },
+    {
+     "w": "old",
+     "start": 127.782,
+     "end": 127.933
+    },
+    {
+     "w": "string",
+     "start": 127.987,
+     "end": 128.291
+    },
+    {
+     "w": "back",
+     "start": 128.353,
+     "end": 128.523
+    },
+    {
+     "w": "on,",
+     "start": 128.586,
+     "end": 128.72
+    },
+    {
+     "w": "right",
+     "start": 128.791,
+     "end": 128.97
+    },
+    {
+     "w": "over",
+     "start": 128.997,
+     "end": 129.095
+    },
+    {
+     "w": "the",
+     "start": 129.13,
+     "end": 129.184
+    },
+    {
+     "w": "thread.",
+     "start": 129.22,
+     "end": 129.514
+    },
+    {
+     "w": "\"Guess",
+     "start": 129.899,
+     "end": 130.077
+    },
+    {
+     "w": "you're",
+     "start": 130.104,
+     "end": 130.238
+    },
+    {
+     "w": "stuck",
+     "start": 130.265,
+     "end": 130.462
+    },
+    {
+     "w": "with",
+     "start": 130.507,
+     "end": 130.613
+    },
+    {
+     "w": "me.\"",
+     "start": 130.658,
+     "end": 130.828
+    }
+   ]
+  },
+  {
+   "at": 132.136,
+   "who": "narrator",
+   "text": "Wren's thread showed up a week later. Tied to the boy who runs the ski lift.",
+   "raw": "audio/voice/stuck/l29_73a2f7909f.mp3",
+   "clip": "midnight-sea/build/stuck/voice/l29_73a2f7909f_r1.3_p0.5.wav",
+   "start": 132.136,
+   "end": 135.906,
+   "words": [
+    {
+     "w": "Wren's",
+     "start": 132.136,
+     "end": 132.422
+    },
+    {
+     "w": "thread",
+     "start": 132.458,
+     "end": 132.69
+    },
+    {
+     "w": "showed",
+     "start": 132.734,
+     "end": 132.958
+    },
+    {
+     "w": "up",
+     "start": 133.002,
+     "end": 133.101
+    },
+    {
+     "w": "a",
+     "start": 133.154,
+     "end": 133.208
+    },
+    {
+     "w": "week",
+     "start": 133.27,
+     "end": 133.44
+    },
+    {
+     "w": "later.",
+     "start": 133.494,
+     "end": 133.761
+    },
+    {
+     "w": "Tied",
+     "start": 134.146,
+     "end": 134.396
+    },
+    {
+     "w": "to",
+     "start": 134.423,
+     "end": 134.458
+    },
+    {
+     "w": "the",
+     "start": 134.503,
+     "end": 134.557
+    },
+    {
+     "w": "boy",
+     "start": 134.592,
+     "end": 134.789
+    },
+    {
+     "w": "who",
+     "start": 134.824,
+     "end": 134.914
+    },
+    {
+     "w": "runs",
+     "start": 134.968,
+     "end": 135.182
+    },
+    {
+     "w": "the",
+     "start": 135.227,
+     "end": 135.289
+    },
+    {
+     "w": "ski",
+     "start": 135.324,
+     "end": 135.477
+    },
+    {
+     "w": "lift.",
+     "start": 135.539,
+     "end": 135.798
+    }
+   ]
+  },
+  {
+   "at": 136.906,
+   "who": "narrator",
+   "text": "In this town, the thread ties itself in your person's knot. I'd been wearing his since I was five.",
+   "raw": "audio/voice/stuck/l30_c8c1bd6494.mp3",
+   "clip": "midnight-sea/build/stuck/voice/l30_c8c1bd6494_r1.3_p0.5.wav",
+   "start": 136.906,
+   "end": 141.274,
+   "words": [
+    {
+     "w": "In",
+     "start": 136.906,
+     "end": 137.022
+    },
+    {
+     "w": "this",
+     "start": 137.058,
+     "end": 137.183
+    },
+    {
+     "w": "town,",
+     "start": 137.228,
+     "end": 137.54
+    },
+    {
+     "w": "the",
+     "start": 137.603,
+     "end": 137.692
+    },
+    {
+     "w": "thread",
+     "start": 137.737,
+     "end": 137.969
+    },
+    {
+     "w": "ties",
+     "start": 138.014,
+     "end": 138.272
+    },
+    {
+     "w": "itself",
+     "start": 138.308,
+     "end": 138.576
+    },
+    {
+     "w": "in",
+     "start": 138.612,
+     "end": 138.665
+    },
+    {
+     "w": "your",
+     "start": 138.701,
+     "end": 138.791
+    },
+    {
+     "w": "person's",
+     "start": 138.826,
+     "end": 139.138
+    },
+    {
+     "w": "knot.",
+     "start": 139.184,
+     "end": 139.442
+    },
+    {
+     "w": "I'd",
+     "start": 139.674,
+     "end": 139.8
+    },
+    {
+     "w": "been",
+     "start": 139.826,
+     "end": 139.924
+    },
+    {
+     "w": "wearing",
+     "start": 139.951,
+     "end": 140.184
+    },
+    {
+     "w": "his",
+     "start": 140.219,
+     "end": 140.344
+    },
+    {
+     "w": "since",
+     "start": 140.38,
+     "end": 140.541
+    },
+    {
+     "w": "I",
+     "start": 140.577,
+     "end": 140.604
+    },
+    {
+     "w": "was",
+     "start": 140.657,
+     "end": 140.738
+    },
+    {
+     "w": "five.",
+     "start": 140.782,
+     "end": 141.166
+    }
+   ]
+  }
+ ]
+}

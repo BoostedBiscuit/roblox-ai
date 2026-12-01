@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lava Hour · look sheet</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<!--
+=====================================================================================
+LAVA HOUR · LOOK SHEET (12 s, one shot per second): Cinderbrook from the air in Lava Hour, the street turning to lava,
+Nara and Juno on Nara's roof, Tilly (backpack clue, juice box), THE TRAMPOLINE (product shot), Tilly bouncing behind
+the net, the square (clock tower, fountain, poster, stage) with the mayor, the ice cream truck, the kitchen, the
+overhead route map, the clock tower top + flag rope, the night square with the volcano fireworks. No sound.
+Stills:  node midnight-sea/tools/render.js midnight-lava-look --stills
+=====================================================================================
+-->
+</head>
+<body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../common.js"></script>
+<script src="../mood.js"></script>
+<script src="../characters.js"></script>
+<script src="../animations.js"></script>
+<script src="../camera.js"></script>
+<script src="../player.js"></script>
+<script src="../post.js"></script>
+<script src="../cinderbrook.js"></script>
+<script src="../cast.js"></script>
+<script>
+(function () {
+  'use strict';
+  const RT = window.RT, A = RT.anim, { clamp, lerp, ease } = RT;
+  const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+  const DURATION = 14;
+  const renderer = RT.mood.renderer(null, { pixelRatio: 1 });
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 9 / 16, 0.05, 2400);
+  const env = RT.mood.create(scene, renderer, { mood: 'sunnyDay', shadowSize: 2048 });
+  const cb = RT.cinder.town(scene), kit = RT.cinder.kitchen(scene, { at: [600, 0, 0] }), fx = RT.cinder.fx(scene);
+  const post = RT.post.create(renderer);
+  const SP = cb.spots;
+  const nara = RT.cast.nara({ style: 'ref' }), juno = RT.cast.juno({ summer: true }), tilly = RT.cast.tilly(), mayor = RT.cast.mayor(), lady = RT.cast.iceLady();
+  const folk = []; for (let k = 0; k < 10; k++) folk.push(RT.cast.summerFolk(k + 3, { kid: k > 6 }));
+  const all = [nara, juno, tilly, mayor, lady, ...folk]; for (const c of all) scene.add(c);
+  const head = (ch, dy = 0) => { ch.rig.head.updateWorldMatrix(true, false); return new THREE.Vector3().setFromMatrixPosition(ch.rig.head.matrixWorld).add(V3(0, dy, 0)); };
+  const put = (ch, p, yaw) => { ch.position.copy(p); ch.rotation.set(0, yaw, 0); ch.visible = true; };
+  // props
+  const bino = RT.cinderProps.binoculars(); bino.scale.setScalar(1 / RT.STUD); nara.rig.waist.add(bino); bino.position.set(0, 1.3, 0.62); bino.rotation.x = 0.2;
+  const juice = RT.cinderProps.juiceBox(); juice.scale.setScalar(1 / (RT.STUD * 0.64)); tilly.rig.hold('L', juice);
+  const sign = RT.cinderProps.sign(['JUNO.', 'JUST ASK HER', 'ALREADY.']); scene.add(sign);
+  // the mayor's poster: render the mayor himself to a texture, then fade it like a 30-year-old print
+  function makePoster() {
+    const rt = new THREE.WebGLRenderTarget(256, 340), ps = new THREE.Scene(), pc = new THREE.PerspectiveCamera(30, 256 / 340, 0.1, 50);
+    ps.background = new THREE.Color('#c8b48a'); ps.add(new THREE.HemisphereLight('#ffffff', '#6a5a40', 0.55)); const dl = new THREE.DirectionalLight('#fff', 0.7); dl.position.set(2, 3, 4); ps.add(dl);
+    const m = RT.cast.mayor(); ps.add(m); A.apply(m, Object.assign(A.pose('idle', 0), { aRf: 1.2, eR: 1.1, aRo: 0.2 })); m.rig.setFace('smiling'); m.updateMatrixWorld(true);
+    pc.position.set(0, 2.4, 5.2); pc.lookAt(0, 2.05, 0);
+    renderer.setRenderTarget(rt); renderer.render(ps, pc); renderer.setRenderTarget(null);
+    const px = new Uint8Array(256 * 340 * 4); renderer.readRenderTargetPixels(rt, 0, 0, 256, 340, px);
+    const cv = RT.canvas(256, 340), g = cv.getContext('2d'), im = g.createImageData(256, 340);
+    for (let y = 0; y < 340; y++) for (let x = 0; x < 256; x++) { const i = ((339 - y) * 256 + x) * 4, o = (y * 256 + x) * 4, l = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2];
+      im.data[o] = Math.min(255, l * 0.35 + px[i] * 0.5 + 22); im.data[o + 1] = Math.min(255, l * 0.35 + px[i + 1] * 0.45 + 16); im.data[o + 2] = Math.min(255, l * 0.3 + px[i + 2] * 0.3 + 8); im.data[o + 3] = 255; }
+    g.putImageData(im, 0, 0);
+    g.fillStyle = 'rgba(120,80,40,0.18)'; for (let k = 0; k < 30; k++) g.fillRect(Math.random() * 256, Math.random() * 340, 40, 2);
+    g.fillStyle = '#7a1e22'; g.fillRect(0, 262, 256, 78); g.fillStyle = '#f6e6b8'; g.textAlign = 'center'; g.font = '900 30px Montserrat, "Arial Black", sans-serif'; g.fillText('PEMBERTON', 128, 296); g.font = '800 20px Montserrat, sans-serif'; g.fillText('SAFETY FIRST!', 128, 326);
+    const tex = new THREE.CanvasTexture(cv); return tex;
+  }
+  cb.posterMat.map = makePoster(); cb.posterMat.needsUpdate = true;
+  // route lines for the overhead map
+  const routeM = (c) => new THREE.MeshBasicMaterial({ color: c, toneMapped: false, depthTest: false, transparent: true });
+  const route = (pts, c, r = 0.5) => { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 120, r, 6, false), routeM(c)); m.renderOrder = 9; m.userData.noClip = true; scene.add(m); return m; };
+  const H = cb.houses, y8 = 8;
+  const shortWay = route([V3(-52, y8, -10), V3(-37, y8, -9), V3(-27, y8, -3), V3(-10, y8, -4), V3(15, y8, -4), V3(35, y8, -4), V3(47, y8, -6), V3(47.5, y8, 9.6)], '#ffffff', 0.35);
+  const longWay = route([V3(-52, y8, -10), V3(-37, y8, -9), V3(-27, y8, -3), V3(-21, y8, -12.5), V3(2, y8, -27.5), V3(19, y8, -12), V3(30, y8, -10), V3(39.5, y8, -2.3), V3(47, y8, -9), V3(47.5, y8, 9.6)], '#ffd23a', 0.6);
+
+  const shots = RT.camera.list([
+    { t0: 0, set: 'lava', pos: [[-80, 60, 60]], look: [[10, 0, -20]], fov: [50, 50], fx: { aperture: 0, bloom: 0.7 } },
+    { t0: 1, set: 'lava', cast: 'street', pos: [[-14, 2.2, 3.5]], look: [[0, 0.8, -1]], fov: [55, 55], fx: { aperture: 0.2, bloom: 0.8 } },
+    { t0: 2, set: 'day', cast: 'roof', pos: () => SP.NARA.roof.clone().add(V3(4.5, 2.6, 6.5)), look: () => SP.NARA.roof.clone().add(V3(-0.5, 1.1, 0.5)), fov: [44, 44], focusOn: () => head(nara) },
+    { t0: 3, set: 'day', cast: 'tilly', pos: () => V3(-10, 1.3, 1.8), look: () => V3(-10.6, 0.95, -1.2), fov: [44, 44], focusOn: () => head(tilly) },
+    { t0: 4, set: 'day', cast: 'product', pos: () => SP.TRAMP.c.clone().add(V3(0.0, 3.2, 17.0)), look: () => SP.TRAMP.c.clone().add(V3(0, 1.85, 0)), fov: [34, 34], focusOn: () => SP.TRAMP.c.clone().add(V3(0, 1.5, 0)) },
+    { t0: 5, set: 'day', cast: 'bounce', pos: () => SP.TRAMP.c.clone().add(V3(-2.5, 2.2, 7.5)), look: () => SP.TRAMP.c.clone().add(V3(0, 2.4, 0)), fov: [40, 40], focusOn: () => head(tilly) },
+    { t0: 6, set: 'day', cast: 'square', pos: () => V3(8, 2.2, 0.5), look: () => V3(2, 3.5, -18), fov: [56, 56], focusDist: 12 },
+    { t0: 7, set: 'day', cast: 'truck', pos: () => V3(46, 4.6, 6), look: () => V3(38.5, 3.2, -2.3), fov: [46, 46], focusOn: () => head(lady) },
+    { t0: 8, set: 'kitchen', cast: 'kitchen', pos: () => kit.spots.CENTER.clone().add(V3(0.4, 1.7, 2.2)), look: () => kit.spots.CENTER.clone().add(V3(0.2, 1.3, -2.4)), fov: [58, 58], focusDist: 4 },
+    { t0: 9, set: 'lava', cast: 'map', pos: [[0, 130, 18]], look: [[0, 0, -6]], fov: [52, 52], fx: { aperture: 0, bloom: 0.5 } },
+    { t0: 10, set: 'lava', cast: 'tower', pos: () => SP.TOWER.top.clone().add(V3(6, 3.2, 8)), look: () => SP.TOWER.top.clone().add(V3(4, 1.2, 6)), fov: [56, 56], fx: { aperture: 0.15, bloom: 0.7 } },
+    { t0: 11, set: 'night', cast: 'night', pos: () => V3(2, 2.4, -3.5), look: () => V3(8, 30, -400), fov: [58, 58], fx: { aperture: 0, bloom: 1.0 } },
+    { t0: 12, set: 'day', cast: 'tramp', pos: () => SP.TRAMP.c.clone().add(V3(4.8, 3.0, 7.2)), look: () => SP.TRAMP.c.clone().add(V3(0, 1.9, 0)), fov: [44, 44], focusOn: () => SP.TRAMP.c.clone().add(V3(0, 2.0, 0)) },
+    { t0: 13, set: 'day', cast: 'poster', pos: () => SP.BOARD.poster.clone().add(V3(1.4, 0.1, 2.6)), look: () => SP.BOARD.poster.clone(), fov: [40, 40], focusOn: () => SP.BOARD.poster.clone() },
+  ]);
+  for (const s of shots.shots) s.t1 = shots.shots[s.i + 1] ? shots.shots[s.i + 1].t0 : DURATION;
+  const bursts = [{ t0: 10.2, p: V3(-40, 330, -600), col: '#ffd23a', n: 180, r: 100 }, { t0: 10.5, p: V3(90, 310, -600), col: '#ff5aa8', n: 160, r: 90 }, { t0: 10.4, p: V3(30, 390, -600), col: '#6aff8a', n: 180, r: 110 }].map((b) => Object.assign(b, { from: SP.CRATER, rise: 0.2 }));
+
+  function frame(t) {
+    const s = shots.at(t), set = s.set, night = set === 'night';
+    env.set(night ? 'emberNight' : 'sunnyDay');
+    const inside = set === 'kitchen'; if (inside) { env.sun.intensity = 0; env.hemi.intensity = 0.1; env.fill.intensity = 0.1; }
+    kit.setLit(inside); kit.setLava(inside ? 1 : 0, t);
+    cb.setNight(night ? 1 : 0); cb.setLava(set === 'lava' || s.cast === 'kitchen' ? 1 : 0, 0, t); cb.update(t, {});
+    cb.setClock(11, 59); cb.tr.setSag(0);
+    shortWay.visible = longWay.visible = s.cast === 'map';
+    sign.visible = false;
+    for (const c of all) { c.visible = false; c.rig.setEyes(null); c.rig.setMouth(false); }
+    const C = s.cast;
+    if (C === 'street') folk.slice(0, 3).forEach((f, k) => { put(f, SP.CARS[0].clone().add(V3(-0.8 + k * 0.9, 0, 0)), Math.PI * 0.1); A.apply(f, Object.assign(A.pose('sit', t + k, { slump: 0.1 }), { lRf: 1.4, lLf: 1.4 })); f.position.y = SP.CARS[0].y - 0.06; });
+    if (C === 'roof') { const ch = SP.NARA.chairs; put(nara, ch[0].seat.clone().add(V3(0, -0.232, 0)), ch[0].yaw); put(juno, ch[1].seat.clone().add(V3(0, -0.232, 0)), ch[1].yaw);
+      for (const c of [nara, juno]) A.apply(c, Object.assign(A.pose('sit', t, { slump: 0.2 }), { lRf: 1.57, lLf: 1.57 })); nara.rig.setFace('smirk'); juno.rig.setFace('smiling'); }
+    if (C === 'tilly') { put(tilly, V3(-10.6, 0.12, -1.2), 0.2); A.apply(tilly, Object.assign(A.pose('idle', t), { aLf: 0.9, eL: 0.8 })); tilly.rig.setFace('grin'); put(juno, V3(-9.0, 0.12, -1.6), -0.3); A.apply(juno, A.pose('idle', t)); juno.rig.setFace('worried'); }
+    if (C === 'bounce') { const b = Math.abs(Math.sin(t * 3.2)); put(tilly, SP.TRAMP.c.clone().add(V3(0.2, SP.TRAMP.matY - 0.12 * (1 - b) + b * 1.2, 0.2)), 0.2); A.apply(tilly, Object.assign(A.pose('jump', 0.4), { aLf: 1.0, eL: 0.8 })); tilly.rig.setFace('grin'); cb.tr.setSag(0.25 * (1 - b), 0.2, 0.2); }
+    if (C === 'tramp') { put(nara, SP.TRAMP.c.clone().add(V3(-0.9, SP.TRAMP.matY, 0.3)), 0.3); put(juno, SP.TRAMP.c.clone().add(V3(0.9, SP.TRAMP.matY, 0.1)), -0.3); put(tilly, SP.TRAMP.c.clone().add(V3(0, SP.TRAMP.matY, 0.9)), 0);
+      A.apply(nara, A.pose('idle', t)); A.apply(juno, A.pose('idle', t + 1)); A.apply(tilly, Object.assign(A.pose('idle', t), { aLf: 1.6, aRf: 1.6, eL: 0.4, eR: 0.4 })); nara.rig.setFace('smiling'); juno.rig.setFace('flustered'); tilly.rig.setFace('grin');
+      sign.visible = true; sign.position.copy(SP.TRAMP.c).add(V3(0, SP.TRAMP.matY + 2.15, 1.25)); sign.rotation.set(0, 0.25, 0); cb.tr.setSag(0.15, 0, 0); }
+    if (C === 'square') { put(mayor, SP.STAGE.front.clone().add(V3(0, 0, -0.6)), 0.1); A.apply(mayor, Object.assign(A.pose('talk', t), { aRf: 1.3, eR: 1.2 })); mayor.rig.setFace('smiling'); mayor.rig.setMouth(true); }
+    if (C === 'truck') { put(lady, SP.truckLady.clone().add(V3(0, -0.232, 0)), Math.PI / 2 + 0.3); A.apply(lady, Object.assign(A.pose('sit', t), { lRf: 1.57, lLf: 1.57, aRf: 2.6, aRo: 0.3 })); lady.rig.setFace('smiling'); }
+    if (C === 'kitchen') { const dad = folk[0]; put(dad, kit.spots.COUNTER.clone(), 0.2); A.apply(dad, Object.assign(A.pose('idle', t), { aLf: 0.6, aRf: 0.6, aLo: 0.5, aRo: 0.5 })); dad.rig.setFace('scared'); }
+    if (C === 'tower') { put(nara, SP.TOWER.top.clone().add(V3(0.6, 0, 1.2)), 0.6); put(juno, SP.TOWER.top.clone().add(V3(-0.8, 0, 0.9)), 0.4); A.apply(nara, Object.assign(A.pose('idle', t), { aRf: 2.9, aLf: 2.9 })); A.apply(juno, A.pose('idle', t + 1)); nara.rig.setFace('determined'); juno.rig.setFace('scared'); }
+    if (C === 'night') { put(nara, SP.FOUNTAIN.c.clone().add(V3(-1.0, 0, 6.2)), Math.PI); put(juno, SP.FOUNTAIN.c.clone().add(V3(1.0, 0, 6.2)), Math.PI); A.apply(nara, A.pose('idle', t)); A.apply(juno, A.pose('idle', t + 1));
+      put(mayor, SP.FOUNTAIN.c.clone().add(V3(0, 0.1, 2.6)), 0); A.apply(mayor, Object.assign(A.pose('idle', t), { aRf: 1.3, eR: 1.1 })); mayor.rig.setFace('sooty'); }
+    for (const c of all) { c.rig.update(t); if (!c.visible) c.position.y = -999; }
+    RT.camera.apply(camera, s, t);
+    fx.fireworks(t, night ? bursts : []); fx.embers(t, set === 'lava' && C === 'street' ? 1 : 0, camera); fx.puffs(t, []); fx.notes(t, C === 'truck' ? [{ p: SP.TRUCK.clone().add(V3(3.2, 0.2, 0)), t0: 6.6 }] : []);
+    const L = new THREE.Vector3(); camera.getWorldDirection(L);
+    env.follow(camera); env.shadowFocus(camera.position.x + L.x * 8, Math.max(0, camera.position.y + L.y * 8), camera.position.z + L.z * 8, s.i === 0 || s.i === 9 ? 90 : 18);
+  }
+  function fxAt(t) {
+    const s = shots.at(t), fx2 = Object.assign({ grade: 0, bloom: 0.45, bloomThreshold: 0.8, vignette: 0.25, grain: 0.03, aperture: 0.5, t }, s.fx);
+    if (s.focusOn) fx2.focus = camera.position.distanceTo(s.focusOn()); else if (s.focusDist) fx2.focus = s.focusDist;
+    return fx2;
+  }
+  function render(t) { post.clearPrev(); frame(t); post.render(scene, camera, fxAt(t)); }
+  RT.player.start({
+    name: 'lava-look', duration: DURATION, renderer, scene, camera, frame, render, narration: { lines: [] }, speakers: {},
+    black: () => 0, white: () => 0, stills: [0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5, 8.5, 9.5, 10.5, 11.5, 12.5, 13.5],
+    menu: { title: 'Lava Hour', sub: 'Look sheet.' }, thumbnail() { render(0.5); },
+  });
+})();
+</script>
+</body>
+</html>

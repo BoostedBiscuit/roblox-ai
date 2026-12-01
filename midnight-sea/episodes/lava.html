@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lava Hour</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<!--
+=====================================================================================
+LAVA HOUR (standalone "In this town…" story in Cinderbrook, Type B played for comedy + two twists; idea, script, bible and scene plan approved: midnight-sea/stories/LAVA_HOUR.md)
+1080 × 1920 · 30 fps · about 2:30
+Render:  node midnight-sea/tools/render.js midnight-lava      → out/midnight-sea/lava.mp4
+Voice:   node midnight-sea/tools/narrate.js lava             (after changing NARRATION lines)
+Audio:   narrator + dreamcore at 50 %; no sound effects
+
+=== VOICE ===  (narrator of this episode: name + ElevenLabs voice id [+ rant=1.3: sped up 1.3x, pitch rises with it])
+Adam  pNInz6obpgDQGcFmaJgB  rant=1.3
+=== END ===
+
+=== NARRATION ===  (start: seconds, or +gap after the previous line · who: narrator = big captions)
+at     who       text
++0.5   narrator  In this town, for one hour every year, the floor is lava. For real.
++0.5   narrator  At noon, the siren on the old water tower goes off. Ten seconds later, every street, every lawn, every kitchen floor… turns to lava.
++0.5   narrator  Nobody knows what happens if you touch it. The only person who ever fell in was Mayor Pemberton, thirty years ago… right in the middle of his safety speech. Nobody's seen him since.
++0.5   narrator  So at noon, the whole town climbs. Roofs. Fences. Car tops. Anything off the ground.
++0.6   narrator  This year, Juno was babysitting his little cousin, Tilly. Seven years old. Zero fear.
++0.4   narrator  All week, Juno kept saying, "Hey, Nara… do you want to…" and then never finishing.
++0.5   narrator  That morning, Tilly asked me, "Do you like my cousin?" I pretended I didn't hear her.
++0.6   narrator  At eleven fifty-nine, we were up on my roof. Then Juno turned around. "Where's Tilly?"
++0.5   narrator  The siren went off.
++0.4   narrator  The street below us cracked… and turned bright orange.
++0.5   narrator  Juno's walkie-talkie crackled. "Cousin Juno? I'm at the park. It's getting lower!"
++0.4   narrator  Through my binoculars, I found her. Across town. Going up and down… like whatever she was on was sinking.
++0.4   narrator  Nine blocks. Fifty-eight minutes.
++0.5   narrator  Juno is scared of heights. And lava. Mostly lava.
++0.4   narrator  "Hold my hand," I said. "And don't look down."
++0.4   narrator  My roof. The neighbour's shed. The bakery awning. The roof of a stopped school bus.
++0.4   narrator  The walkie crackled again. "Go left! Over the clock tower! Hurry!"
++0.3   narrator  Left was the long way. But she sounded so scared.
++0.4   narrator  We crawled across a washing line. Swung down from the clock tower on the flag rope. Juno lost a shoe. It went… fsss.
++0.4   narrator  We landed on the ice cream truck so hard, its music started playing.
++0.5   narrator  One gap left. The whole main road, glowing, between the last roof and the park.
++0.4   narrator  This time, Juno grabbed my hand first. "Together?" We jumped.
++0.5   narrator  We landed on a giant trampoline. Safety net and all. Right next to Tilly.
++0.4   narrator  She wasn't sinking. She was bouncing. With a juice box.
++0.4   narrator  And she was holding up a cardboard sign: "JUNO. JUST ASK HER ALREADY."
++0.6   narrator  She'd planned all of it. The long way. The clock tower. All so he'd have to hold my hand.
++0.6   narrator  Juno went redder than the lava. "Do you want to… go to the volcano fireworks with me tonight?"
++0.6   narrator  The siren rang again. The lava faded back into grass. And I said yes. Obviously.
++0.9   narrator  That night, the whole town watched Mount Ember light up the sky. Like it does every year.
++0.5   narrator  Then something fell out of the sky and landed at our feet. Still smoking. A shoe. Juno's shoe.
++0.5   narrator  Then something much bigger splashed into the fountain.
++0.4   narrator  A man climbed out. Old suit. Thirty-year-old haircut. Still holding a microphone.
++0.4   narrator  "As I was saying," said Mayor Pemberton, "safety comes first."
++0.8   narrator  In this town, nobody knew what happens if you fall in the lava. Now we do. You come back… eventually.
+=== END ===
+
+=== CUE SHEET ===  (time, sound, volume, options; music 0.50 = 50 %)
+time    sound                     volume  options
+0.00    music:dreamcore           0.50    from=0 fadein=1.0 duck=0.75
+=== END ===
+=====================================================================================
+-->
+</head>
+<body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../common.js"></script>
+<script src="../mood.js"></script>
+<script src="../characters.js"></script>
+<script src="../animations.js"></script>
+<script src="../camera.js"></script>
+<script src="../player.js"></script>
+<script src="../post.js"></script>
+<script src="../cinderbrook.js"></script>
+<script src="../cast.js"></script>
+<script src="../audio/voice/lava_narration.js"></script>
+<script>
+(function () {
+  'use strict';
+  const RT = window.RT, A = RT.anim, { clamp, lerp, ease, easeOut } = RT;
+  const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+  const NAR = window.RT_NARRATION.lava, L = (n) => NAR.lines[n], S = (n) => L(n).start;
+  const W = (n, word, nth = 0) => { const cl = (x) => x.toLowerCase().replace(/[^a-z']/g, ''), ws = L(n).words;
+    let m = ws.filter((x) => cl(x.w) === word); if (!m.length) m = ws.filter((x) => cl(x.w).startsWith(word));
+    if (!m[nth]) throw new Error('no word ' + word + ' in line ' + n); return m[nth].start; };
+  const TITLE_T = 151.25, DURATION = 154.85;
+
+  // ---------- world: Cinderbrook (sunny day / Lava Hour / the night of the volcano fireworks) + the kitchen ----------
+  const renderer = RT.mood.renderer(null, { pixelRatio: 1 });
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 9 / 16, 0.05, 2400); scene.add(camera);
+  const env = RT.mood.create(scene, renderer, { mood: 'sunnyDay', shadowSize: 2048 });
+  const cb = RT.cinder.town(scene), kit = RT.cinder.kitchen(scene, { at: [600, 0, 0] }), fx = RT.cinder.fx(scene);
+  const post = RT.post.create(renderer);
+  const SP = cb.spots, HS = cb.houses, TR = cb.tr, TC = SP.TRAMP.c, MATY = SP.TRAMP.matY, PR = RT.cinderProps;
+  const NR = HS.nara, ROOF = NR.h + 0.12, CH = SP.NARA.chairs, CAFE = HS.cafe, CAFEY = CAFE.h + 0.12, BUSY = SP.BUS.y + cb.SINK.bus, TRUCKY = 3.0 + cb.SINK.truck;   // the bus and the truck are sunk into the lava
+  const FT = SP.FOUNTAIN.c, MAYOR_AT = SP.BOARD.mayor.clone().setY(0), DIR_OUT = MAYOR_AT.clone().sub(V3(SP.FOUNTAIN.c.x, 0, SP.FOUNTAIN.c.z)).normalize();
+
+  // ---------- cast ----------
+  const nara = RT.cast.nara({ style: 'ref' }), juno = RT.cast.juno({ summer: true }), tilly = RT.cast.tilly(), mayor = RT.cast.mayor(), lady = RT.cast.iceLady();
+  const folk = []; for (let k = 0; k < 14; k++) folk.push(RT.cast.summerFolk(k + 3, { kid: [4, 5, 10, 11].includes(k), old: k === 9, female: k % 2 === 1 }));
+  const CAST = [nara, juno, tilly, mayor, lady, ...folk]; for (const c of CAST) scene.add(c);
+  const head = (ch, dy = 0) => { ch.rig.head.updateWorldMatrix(true, false); return new THREE.Vector3().setFromMatrixPosition(ch.rig.head.matrixWorld).add(V3(0, dy, 0)); };
+  const handW = (ch, side) => { const h = side === 'L' ? ch.rig.handL : ch.rig.handR; h.updateWorldMatrix(true, false); return new THREE.Vector3().setFromMatrixPosition(h.matrixWorld); };
+  const footW = (ch, side) => { const f = side === 'L' ? ch.rig.footL : ch.rig.footR; f.updateWorldMatrix(true, false); return new THREE.Vector3().setFromMatrixPosition(f.matrixWorld); };
+  const put = (ch, p, yaw) => { ch.position.copy(p); ch.rotation.set(0, yaw, 0); ch.visible = true; };
+  const yawTo = (a, b) => Math.atan2(b.x - a.x, b.z - a.z);
+  const mid = (a, b) => a.clone().lerp(b, 0.5);
+  const P = (name, t, o, extra) => Object.assign(A.pose(name, t, o), extra || {});
+  const _bb = new THREE.Box3(), _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3();
+  function settle(ch, y, arms = false) {
+    ch.updateMatrixWorld(true); const r = ch.rig; let low = 1e9;
+    for (const m of [r.upper, r.legL.children[0], r.legR.children[0], ...(arms ? [r.armL.children[0], r.armR.children[0]] : [])]) low = Math.min(low, _bb.setFromObject(m).min.y);
+    ch.position.y += y - low; ch.updateMatrixWorld(true);
+  }
+  const talk = (ch, t, a, b) => { const on = t > a && t < b; ch.rig.setMouth(on && Math.sin(t * 13) > -0.1); if (on) { ch.rig.neck.rotation.x += Math.sin(t * 7.3) * 0.04; ch.rig.neck.rotation.y += Math.sin(t * 3.1) * 0.03; } };
+  // hang a character so both hands are at height y (on a line / a rope)
+  function hangAt(ch, x, y, z, yaw, t) { put(ch, V3(x, y - 3, z), yaw); A.apply(ch, P('hang', t)); ch.updateMatrixWorld(true); const h = mid(handW(ch, 'L'), handW(ch, 'R')); ch.position.y += y - h.y - 0.12; ch.position.x += x - h.x; ch.position.z += z - h.z; }
+
+  // ---------- props ----------
+  const u = (ch) => 1 / ch.rig.unit;
+  const binoNeck = PR.binoculars(); binoNeck.scale.setScalar(u(nara)); nara.rig.waist.add(binoNeck); binoNeck.position.set(0, 1.25, 0.6); binoNeck.rotation.x = 0.25;
+  const binoEyes = PR.binoculars(); binoEyes.scale.setScalar(u(nara)); nara.rig.headTop.add(binoEyes); binoEyes.position.set(0, 0.05, 0.85);
+  const binoHand = PR.binoculars(); binoHand.scale.setScalar(u(nara)); nara.rig.hold('R', binoHand); binoHand.position.set(0, -0.2, 0.25); binoHand.rotation.x = 1.2;
+  const walkieHand = PR.walkie('#3c9a4a'); walkieHand.scale.setScalar(u(juno)); juno.rig.hold('R', walkieHand); walkieHand.position.set(0, 0.1, 0.25);
+  const tillyWalkie = PR.walkie('#ffd23a'); tillyWalkie.scale.setScalar(u(tilly)); tilly.rig.hold('R', tillyWalkie); tillyWalkie.position.set(0, 0.2, 0.3);
+  const juice = PR.juiceBox(); juice.scale.setScalar(u(tilly)); tilly.rig.hold('L', juice); juice.position.set(0, 0.1, 0.3);
+  const sign = PR.sign(['JUNO.', 'JUST ASK HER', 'ALREADY.']); scene.add(sign); sign.userData.noClip = true;
+  const rollHand = new THREE.Group(); { const r2 = RT.mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.75, 12), RT.plastic('#c9a46a', { roughness: 0.95 }), false); r2.rotation.z = Math.PI / 2; rollHand.add(r2); } scene.add(rollHand);
+  const shoe = PR.sneaker(); scene.add(shoe); shoe.userData.noClip = true;
+  const shoeHand = PR.sneaker(); shoeHand.scale.setScalar(u(juno)); juno.rig.hold('R', shoeHand); shoeHand.position.set(0, -0.1, 0.35); shoeHand.rotation.x = -1.2;
+  const shoeGlowT = RT.canvasTexture(64, 64, (g) => { const gr = g.createRadialGradient(32, 32, 1, 32, 32, 32); gr.addColorStop(0, 'rgba(255,220,150,1)'); gr.addColorStop(0.4, 'rgba(255,120,40,0.6)'); gr.addColorStop(1, 'rgba(255,80,20,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
+  const shoeGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: shoeGlowT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); shoeGlow.userData.noClip = shoeGlow.userData.noDepth = true; scene.add(shoeGlow);
+  const ball = PR.ball(); scene.add(ball); ball.userData.noClip = true;
+  const stick = PR.stick(); stick.scale.setScalar(u(folk[4])); folk[4].rig.hold('R', stick); stick.rotation.x = 1.2;
+  const basket = PR.basket(); basket.scale.setScalar(u(folk[7])); folk[7].rig.hold('R', basket);
+  const ladder = PR.ladder(6.1); scene.add(ladder); ladder.position.set(-16.6, 0.12, -5.3); ladder.rotation.x = -0.11;
+  const blanket = PR.blanket(); scene.add(blanket); blanket.position.set(HS.h6.x, HS.h6.h + 0.125, HS.h6.zc + 1.2);
+  const carChair = new THREE.Group(); { const m = RT.plastic('#3aa0c8'); const s2 = RT.mesh(new THREE.BoxGeometry(0.8, 0.06, 0.8), m); s2.position.y = 0.4; carChair.add(s2); const b2 = RT.mesh(new THREE.BoxGeometry(0.8, 0.8, 0.06), m); b2.position.set(0, 0.8, -0.4); b2.rotation.x = -0.2; carChair.add(b2);
+    for (const [x, z] of [[-0.36, 0.36], [0.36, 0.36], [-0.36, -0.36], [0.36, -0.36]]) { const l = RT.mesh(new THREE.BoxGeometry(0.05, 0.4, 0.05), RT.plastic('#ffffff')); l.position.set(x, 0.2, z); carChair.add(l); } }
+  scene.add(carChair); carChair.position.copy(SP.CARS[0]).add(V3(0.3, 0, 0)); carChair.rotation.y = Math.PI / 2;
+  const coolerHug = RT.mesh(RT.roundedBoxGeometry(0.9, 0.6, 0.6, 0.08, 2), RT.plastic('#e83a3a', { roughness: 0.5 })); coolerHug.scale.setScalar(u(juno)); juno.rig.waist.add(coolerHug); coolerHug.position.set(0, 0.7, 1.15);
+  const wrapper = RT.mesh(new THREE.BoxGeometry(0.22, 0.02, 0.06), RT.plastic('#ffffff'), false); scene.add(wrapper); wrapper.position.copy(CH[2].seat).add(V3(0.05, 0.05, 0.1)); wrapper.rotation.y = 0.6;
+  for (const o of [sign, rollHand, shoe, ball, ladder, blanket, carChair]) o.userData.noClip = true;
+  // the mayor's poster: render the mayor himself, fade it like a 30-year-old print
+  (function makePoster() {
+    const rt = new THREE.WebGLRenderTarget(256, 340), ps = new THREE.Scene(), pc = new THREE.PerspectiveCamera(30, 256 / 340, 0.1, 50);
+    ps.background = new THREE.Color('#c8b48a'); ps.add(new THREE.HemisphereLight('#ffffff', '#6a5a40', 0.55)); const dl = new THREE.DirectionalLight('#fff', 0.7); dl.position.set(2, 3, 4); ps.add(dl);
+    const m = RT.cast.mayor(); ps.add(m); A.apply(m, P('idle', 0, null, { aRf: 1.2, eR: 1.1, aRo: 0.2 })); m.rig.setFace('smiling'); m.updateMatrixWorld(true);
+    pc.position.set(0, 2.4, 5.2); pc.lookAt(0, 2.05, 0);
+    renderer.setRenderTarget(rt); renderer.render(ps, pc); renderer.setRenderTarget(null);
+    const px = new Uint8Array(256 * 340 * 4); renderer.readRenderTargetPixels(rt, 0, 0, 256, 340, px);
+    const cv = RT.canvas(256, 340), g = cv.getContext('2d'), im = g.createImageData(256, 340), rr = RT.rng(8);
+    for (let y = 0; y < 340; y++) for (let x = 0; x < 256; x++) { const i = ((339 - y) * 256 + x) * 4, o = (y * 256 + x) * 4, l = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2];
+      im.data[o] = Math.min(255, l * 0.35 + px[i] * 0.5 + 22); im.data[o + 1] = Math.min(255, l * 0.35 + px[i + 1] * 0.45 + 16); im.data[o + 2] = Math.min(255, l * 0.3 + px[i + 2] * 0.3 + 8); im.data[o + 3] = 255; }
+    g.putImageData(im, 0, 0); g.fillStyle = 'rgba(120,80,40,0.18)'; for (let k = 0; k < 30; k++) g.fillRect(rr() * 256, rr() * 340, 40, 2);
+    g.fillStyle = '#7a1e22'; g.fillRect(0, 262, 256, 78); g.fillStyle = '#f6e6b8'; g.textAlign = 'center'; g.font = '900 30px Montserrat, "Arial Black", sans-serif'; g.fillText('PEMBERTON', 128, 296); g.font = '800 20px Montserrat, sans-serif'; g.fillText('SAFETY FIRST!', 128, 326);
+    cb.posterMat.map = new THREE.CanvasTexture(cv); cb.posterMat.needsUpdate = true;
+  })();
+  // the overhead map: start + finish pins, the short way (white) and the long way (yellow), drawn as they are named
+  const routeMat = (c) => new THREE.MeshBasicMaterial({ color: c, toneMapped: false, depthTest: false, transparent: true });
+  const route = (pts, c, r) => { const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 160, r, 6, false), m = new THREE.Mesh(g, routeMat(c)); m.renderOrder = 9; m.userData.noClip = m.userData.noDepth = true; scene.add(m); m.userData.n = g.index.count; return m; };
+  const RY = 9;
+  const shortWay = route([V3(-52, RY, -10.5), V3(-37, RY, -8), V3(-27, RY, -2), V3(-8, RY, -3), V3(15, RY, -3.5), V3(35, RY, -3.5), V3(47, RY, -6), V3(47.5, RY, 9.6)], '#ffffff', 0.45);
+  const longWay = route([V3(-52, RY, -10.5), V3(-37, RY, -8), V3(-28, RY, -2), V3(-21, RY, -12.5), V3(2, RY, -27.5), V3(16, RY, -12), V3(30, RY, -10), V3(39.5, RY, -2.3), V3(47, RY, -9), V3(47.5, RY, 9.6)], '#ffd23a', 0.7);
+  const pinM = new THREE.MeshBasicMaterial({ color: '#ff3b3b', toneMapped: false, depthTest: false });
+  const pins = [V3(-52, RY, -10.5), V3(47.5, RY, 9.6)].map((p) => { const g = new THREE.Group(); g.position.copy(p); const c = new THREE.Mesh(new THREE.ConeGeometry(1.4, 3.2, 16), pinM); c.rotation.x = Math.PI; c.position.y = 1.6; g.add(c); const b = new THREE.Mesh(new THREE.SphereGeometry(1.5, 16, 10), pinM); b.position.y = 3.6; g.add(b); g.renderOrder = 10; c.renderOrder = b.renderOrder = 10; g.userData.noClip = true; scene.add(g); return g; });
+  const drawRoute = (m, k) => { m.visible = k > 0.001; m.geometry.setDrawRange(0, Math.floor((m.userData.n / 6) * clamp(k, 0, 1)) * 6); };
+  // the binocular view: a black mask with two round holes, fixed in front of the lens
+  const maskT = RT.canvasTexture(540, 960, (g) => { g.fillStyle = '#000'; g.fillRect(0, 0, 540, 960); g.globalCompositeOperation = 'destination-out'; for (const x of [178, 362]) { const gr = g.createRadialGradient(x, 480, 120, x, 480, 205); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.beginPath(); g.arc(x, 480, 205, 0, Math.PI * 2); g.fill(); } });
+  const mask = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: maskT, transparent: true, depthTest: false, depthWrite: false, toneMapped: false }));
+  mask.renderOrder = 999; mask.userData.noClip = mask.userData.noDepth = true; camera.add(mask); mask.position.set(0, 0, -0.2);
+
+  // ---------- the lava timeline: k (0 none … 0.5 cracks … 1 molten), cool (0 … 1 back to grass) ----------
+  const T_SIREN1 = W(1, 'siren'), T_SIREN2 = S(8), T_SIREN3 = S(27);
+  function lavaAt(t, s) {
+    if (s.lava !== undefined) return typeof s.lava === 'function' ? s.lava(t) : s.lava;
+    if (t < 46.0) return 0;
+    if (t < 48.4) return lerp(0, 1, clamp((t - 46.0) / 2.4, 0, 1));
+    return t < 124 ? 1 : 0;
+  }
+  const coolAt = (t) => clamp((t - 119.45) / 1.9, 0, 1);
+  function clockAt(t, s) { if (s.clock) return s.clock; if (t < 44.4) return [11, 59]; if (t < 58.5) return [12, 0]; if (t < 118) return [12, Math.min(59, Math.floor(2 + (t - 58.5) * 0.3))]; return [1, 0]; }
+
+  // ---------- the chase: Nara's and Juno's routes (key = [t, x, y, z, segment to the next key, jump apex]) ----------
+  const NAV = [
+    [64.4, -49.6, ROOF, -10.55, 'stand'], [66.25, -49.6, ROOF, -10.55, 'walk'], [66.8, -48.3, ROOF, -10.4, 'step'], [67.05, -47.62, 6.7, -10.4, 'stand'],
+    [67.6, -47.62, 6.7, -10.4, 'jump', 0.9], [68.12, -45.7, 2.74, -8.4, 'run'], [68.4, -44.3, 2.74, -7.4, 'jump', 2.8], [69.17, -38.4, 3.05, -5.05, 'run'],
+    [69.7, -36.4, 3.05, -5.05, 'jump', 1.1], [70.4, -31.6, BUSY, -1.85, 'run'], [70.95, -28.0, BUSY, -1.85, 'stand'],
+    [77.9, -28.0, BUSY, -1.85, 'run'], [78.7, -27.6, BUSY, -2.95, 'stand'],
+    [84.9, 33.0, HS.h8.h + 0.12, -8.6, 'jump', 1.4], [85.45, 40.9, TRUCKY, -2.35, 'stand'],
+    [88.5, 46.1, CAFEY, -8.6, 'run'], [88.95, 46.1, CAFEY, -6.85, 'stand'],
+    [94.95, 46.1, CAFEY, -6.85, 'run'], [95.4, 46.2, CAFEY + 0.38, -6.15, 'jumpSlow', 6.2], [96.9, TC.x - 0.75, MATY + cb.SINK.tramp, TC.z - 0.35, 'stand'], [999, TC.x - 0.75, MATY + cb.SINK.tramp, TC.z - 0.35, 'stand'],
+  ];
+  const JUV = [
+    [64.4, -51.4, ROOF, -10.55, 'stand'], [66.45, -51.4, ROOF, -10.55, 'walk'], [66.9, -49.5, ROOF, -8.4, 'step'], [67.15, -47.62, 6.7, -8.2, 'stand'],
+    [68.1, -47.62, 6.7, -8.2, 'jump', 0.9], [68.62, -45.6, 2.74, -7.2, 'run'], [68.9, -44.4, 2.74, -6.8, 'jump', 2.8], [69.67, -40.6, 3.05, -5.05, 'run'],
+    [70.1, -36.6, 3.05, -5.05, 'jump', 1.1], [70.8, -32.6, BUSY, -1.85, 'run'], [71.3, -30.1, BUSY, -1.85, 'stand'],
+    [77.9, -30.1, BUSY, -1.85, 'run'], [78.7, -29.7, BUSY, -2.95, 'stand'],
+    [85.07, 31.3, HS.h8.h + 0.12, -8.6, 'jump', 1.4], [85.57, 39.2, TRUCKY, -2.35, 'stand'],
+    [88.5, 47.9, CAFEY, -8.6, 'run'], [88.95, 47.9, CAFEY, -6.85, 'stand'],
+    [94.95, 47.9, CAFEY, -6.85, 'run'], [95.4, 47.8, CAFEY + 0.38, -6.15, 'jumpSlow', 6.2], [96.9, TC.x + 1.05, MATY + cb.SINK.tramp, TC.z - 0.25, 'stand'], [999, TC.x + 1.05, MATY + cb.SINK.tramp, TC.z - 0.25, 'stand'],
+  ];
+  function routeAt(keys, t) {
+    let i = 0; for (let k = 0; k < keys.length - 1; k++) if (t >= keys[k][0]) i = k;
+    const a = keys[i], b = keys[i + 1], dur = Math.max(1e-3, b[0] - a[0]), q = clamp((t - a[0]) / dur, 0, 1), mode = t < a[0] ? 'stand' : a[4];
+    const pa = V3(a[1], a[2], a[3]), pb = V3(b[1], b[2], b[3]);
+    let p, air = false;
+    if (mode === 'jump' || mode === 'jumpSlow') { const w = mode === 'jumpSlow' ? lerp(q, RT.ease(q), 0.35) : q; p = pa.clone().lerp(pb, w); p.y += 4 * (a[5] || 1) * w * (1 - w); air = q > 0 && q < 1; }
+    else if (mode === 'stand' || t >= b[0]) p = (t >= b[0] && mode !== 'stand') ? pb.clone() : pa.clone();
+    else p = pa.clone().lerp(pb, mode === 'step' ? RT.ease(q) : q);
+    // facing: the direction of travel of this segment, or of the last moving segment
+    let yaw = 0, j = i; while (j > 0 && (keys[j][4] === 'stand' || (keys[j + 1][1] === keys[j][1] && keys[j + 1][3] === keys[j][3]))) j--;
+    yaw = Math.atan2(keys[j + 1][1] - keys[j][1], keys[j + 1][3] - keys[j][3]);
+    const dist = pa.distanceTo(pb) * q;
+    return { p, mode, q, yaw, air, phase: (t - a[0]) * 9, i };
+  }
+  function playRoute(ch, keys, t, o = {}) {
+    const r = routeAt(keys, t); put(ch, r.p, o.yaw ?? r.yaw);
+    let Pp;
+    if (r.mode === 'run' && r.q < 1) Pp = P('run', t, { phase: r.phase });
+    else if (r.mode === 'walk' && r.q < 1) Pp = P('walk', t, { phase: r.phase * 0.6 });
+    else if ((r.mode === 'jump' || r.mode === 'jumpSlow') && r.air) { const w = r.q; Pp = { y: 0, aLf: 2.6 - w * 0.8, aRf: 2.6 - w * 0.8, aLo: 0.05, aRo: 0.05, lLf: 0.5 - w * 0.6, lRf: -0.2 + w * 0.5, kL: 0.6, kR: 0.4, hx: -0.15 + w * 0.3 }; }
+    else { const since = t - keys[r.i][0]; Pp = since < 0.3 && keys[Math.max(0, r.i - 1)][4].startsWith('jump') ? { y: -0.3 * Math.sin(since / 0.3 * Math.PI), kL: 0.6, kR: 0.6, lLf: 0.3, lRf: 0.3, aLf: 0.6, aRf: 0.6 } : P('idle', t); }
+    if (o.P) Object.assign(Pp, o.P); A.apply(ch, Pp); return r;
+  }
+
+  // ---------- Tilly on the trampoline ----------
+  function bounceY(t, period = 0.92, H = 1.15, t0 = 0) { const ph = (((t - t0) / period) % 1 + 1) % 1; return { h: 4 * H * ph * (1 - ph), contact: ph < 0.08 || ph > 0.92, ph }; }
+  function tillyBounce(t, at, o = {}) {
+    const b = bounceY(t, o.period || 0.92, o.H ?? 1.15), sag = b.contact ? 0.22 * (o.H ?? 1.15) / 1.15 : 0;
+    put(tilly, at.clone().setY(MATY + cb.off.tramp + b.h - sag * 0.8), o.yaw ?? 0);
+    A.apply(tilly, Object.assign(b.contact ? { y: -0.15, kL: 0.5, kR: 0.5, lLf: 0.25, lRf: 0.25, aLf: 0.4, aRf: 0.4 } : { aLf: 0.9 + b.h * 0.6, aRf: 0.9 + b.h * 0.6, aLo: 0.5, aRo: 0.5, lLf: 0.15, lRf: -0.1, kL: 0.3, kR: 0.2, hx: -0.1 }, o.P || {}));
+    return sag;
+  }
+  // Nara and Juno landing on the mat at TL, bouncing out of it
+  const TL = 96.9;
+  function landBounce(t) { const d = t - TL; if (d < 0) return { h: 0, sag: 0 }; const A1 = 1.35 * Math.exp(-d * 0.95), ph = d / 0.85, h = A1 * Math.abs(Math.sin(Math.PI * ph)); const near = Math.abs(Math.sin(Math.PI * ph)) < 0.25; return { h, sag: near ? 0.45 * Math.exp(-d * 0.9) * (1 - Math.abs(Math.sin(Math.PI * ph)) * 4) : 0 }; }
+
+  // ---------- the shots (83 scenes on the voice) ----------
+  const NPOS = (z) => V3(-51.0, ROOF, z);
+  const shots = RT.camera.list([
+    // 1–3. THE RULE (in Lava Hour): over the town; a family on a car roof; a beach ball goes fsss
+    { t0: 0.0, sc: 1, set: 'day', lava: 1, cast: 'hook', pos: [[-100, 66, 78], [-82, 52, 60]], look: [[-5, 0, -20], [2, 2, -16]], fov: [50, 48], fx: { aperture: 0, bloom: 0.7 } },
+    { t0: W(0, 'for') - 0.12, sc: 2, set: 'day', lava: 1, cast: 'carFamily', pos: [[-2.4, 1.1, 8.0], [-3.0, 1.2, 7.4]], look: [[-8.0, 2.4, 2.0]], fov: [52, 50], focusDist: 6.0, fx: { bloom: 0.75 } },
+    { t0: W(0, 'for', 1) - 0.12, sc: 3, set: 'day', lava: 1, cast: 'ball', pos: [[-42.0, 1.7, 1.4]], look: [[-36.4, 1.7, -4.2]], fov: [50, 50], focusDist: 7.5, fx: { bloom: 0.75 } },
+    // 4–7. noon: the siren; cracks; the kitchen; the whole street melts
+    { t0: S(1) - 0.12, sc: 4, set: 'day', lava: 0, cast: 'none', siren: T_SIREN1, clock: [12, 0], pos: [[-79, 5.5, -84], [-81, 6.5, -88]], look: [[-95, 26, -112]], fov: [46, 44], focusDist: 30, fx: { aperture: 0.1 } },
+    { t0: W(1, 'ten') - 0.12, sc: 5, set: 'day', lava: (t) => 0.5 * clamp((t - W(1, 'ten')) / 1.9, 0, 1), cast: 'none', pos: [[-24, 8.5, 13.5], [-22.5, 8.8, 12.5]], look: [[-15, 0, 2.5]], fov: [52, 50], focusDist: 16, fx: { aperture: 0.2, bloom: 0.8 } },
+    { t0: W(1, 'every', 2) - 0.1, sc: 6, set: 'kitchen', lava: (t) => 0.5 + 0.3 * clamp((t - W(1, 'every', 2)) / 1.1, 0, 1), cast: 'kitchen', pos: () => kit.spots.CENTER.clone().add(V3(1.4, 1.5, 1.9)), look: () => kit.spots.CENTER.clone().add(V3(0.2, 1.7, -2.4)), fov: [64, 62], focusDist: 4, fx: { bloom: 0.8 } },
+    { t0: W(1, 'turns') - 0.12, sc: 7, set: 'day', lava: (t) => 0.58 + 0.42 * RT.ease(clamp((t - W(1, 'turns')) / 1.1, 0, 1)), cast: 'carFamily', ease: 'in', pos: [[-4, 2.0, 4.0], [-6, 13, 14]], look: [[-7, 0.6, -1.0], [-9, 0, -6]], fov: [52, 52], focusDist: 10, fx: { aperture: 0.1, bloom: 0.8 } },
+    // 8–11. nobody knows: kids poke a stick; the mayor's poster; 30 years ago (old photo); the empty stage
+    { t0: S(2) - 0.12, sc: 8, set: 'day', lava: 1, cast: 'poke', pos: [[-8.3, 1.4, 2.4], [-8.6, 1.35, 2.7]], look: [[-10.8, 1.25, 6.0]], fov: [48, 46], focusOn: () => head(folk[4]), fx: { bloom: 0.75 } },
+    { t0: W(2, 'the') - 0.12, sc: 9, set: 'day', lava: 1, cast: 'none', pos: (lt) => SP.BOARD.poster.clone().addScaledVector(SP.BOARD.n, lerp(3.4, 2.0, ease(clamp(lt / 3.2, 0, 1)))).add(V3(0, 0.15, 0)), look: () => SP.BOARD.poster.clone(), fov: [40, 38], focusOn: () => SP.BOARD.poster.clone(), maxFace: 0, fx: { bloom: 0.7 } },
+    { t0: W(2, 'right') - 0.12, sc: 10, set: 'flash', lava: 1, cast: 'flashMayor', pos: [[SP.STAGE.c.x + 0.8, 2.0, SP.STAGE.c.z + 6.8], [SP.STAGE.c.x + 0.6, 1.9, SP.STAGE.c.z + 6.2]], look: [[SP.STAGE.c.x, 1.9, SP.STAGE.c.z - 0.6]], fov: [46, 46], focusOn: () => head(mayor) },
+    { t0: W(2, "nobody's") - 0.12, sc: 11, set: 'day', lava: 0, cast: 'none', pos: [[SP.STAGE.c.x + 3.2, 1.3, SP.STAGE.c.z + 5.2], [SP.STAGE.c.x + 2.4, 1.1, SP.STAGE.c.z + 4.0]], look: [[SP.STAGE.c.x + 0.4, 0.7, SP.STAGE.c.z + 1.0]], fov: [46, 44], focusDist: 4 },
+    // 12–14. so at noon, the whole town climbs: a ladder; roofs / fences / car tops; the ice cream lady
+    { t0: S(3) - 0.12, sc: 12, set: 'day', lava: 0, cast: 'climb', pos: [[-11.2, 2.4, 2.6], [-11.8, 2.7, 2.0]], look: [[-16.3, 3.2, -5.6]], fov: [52, 50], focusOn: () => head(folk[6]) },
+    { t0: W(3, 'roofs') - 0.12, sc: 13, sub: 'roofs', set: 'day', lava: 0, cast: 'roofs', pos: [[-9.0, 9.4, -3.0], [-9.4, 9.2, -3.4]], look: [[-14.6, 6.3, -9.6]], fov: [46, 46], focusOn: () => head(folk[1]) },
+    { t0: W(3, 'fences') - 0.12, sc: 13, sub: 'fences', set: 'day', lava: 0, cast: 'roofs', pos: [[-8.4, 1.5, 3.0], [-8.6, 1.5, 3.3]], look: [[-10.8, 1.6, 6.6]], fov: [48, 46], focusOn: () => head(folk[4]) },
+    { t0: W(3, 'car') - 0.12, sc: 13, sub: 'cars', set: 'day', lava: 0, cast: 'roofs', pos: [[-4.0, 2.7, 5.4], [-4.3, 2.7, 5.1]], look: [[-7.9, 2.7, 2.0]], fov: [48, 46], focusOn: () => head(folk[9]) },
+    { t0: W(3, 'anything') - 0.12, sc: 14, set: 'day', lava: 0, cast: 'lady', pos: [[44.5, 3.6, 4.6], [44.0, 3.8, 4.2]], look: [[37.8, 3.6, -2.2]], fov: [48, 46], focusOn: () => head(lady) },
+    // 15–17. Juno babysitting Tilly (the cardboard clue); seven; zero fear
+    { t0: S(4) - 0.12, sc: 15, set: 'day', lava: 0, cast: 'babysit', pos: (lt) => V3(13.2 + lt * 1.25, 2.4, 9.2), look: (lt) => V3(18.4 + lt * 1.25, 1.3, 4.3), fov: [50, 48], focusOn: () => head(tilly) },
+    { t0: W(4, 'seven') - 0.12, sc: 16, set: 'day', lava: 0, cast: 'tillyGrin', pos: [[41.6, 1.3, 1.6], [41.9, 1.3, 1.9]], look: () => head(tilly, -0.15), fov: [44, 44], focusOn: () => head(tilly) },
+    { t0: W(4, 'zero') - 0.12, sc: 17, set: 'day', lava: 0, cast: 'wallRun', pos: [[14.2, 1.7, 1.4], [14.6, 1.7, 1.6]], look: [[9.8, 1.3, 6.0]], fov: [50, 48], focusOn: () => head(tilly) },
+    // 18–21. "Hey, Nara… do you want to…" (twice); Tilly's question; Nara pretends not to hear
+    { t0: S(5) - 0.12, sc: 18, set: 'day', lava: 0, cast: 'door', pos: [[-50.2, 2.0, -4.9], [-50.4, 2.0, -5.0]], look: () => mid(head(nara, -0.35), head(juno, -0.35)), fov: [48, 46], focusOn: () => head(juno) },
+    { t0: W(5, 'and') - 0.12, sc: 19, set: 'day', lava: 0, cast: 'bench', pos: () => V3(62, 0, 14).add(V3(-0.3 * 6.0, 1.8, 0.955 * 6.0)), look: () => V3(62, 1.5, 14), fov: [50, 48], focusOn: () => head(nara) },
+    { t0: S(6) - 0.12, sc: 20, set: 'day', lava: 0, cast: 'porch', pos: [[-51.0, 1.35, -1.4], [-51.2, 1.35, -1.6]], look: () => mid(head(nara, -0.3), head(tilly, -0.1)), fov: [50, 48], focusOn: () => head(tilly) },
+    { t0: W(6, 'i') - 0.12, sc: 21, set: 'day', lava: 0, cast: 'porch', pretend: true, pos: [[-57.6, 1.9, -3.0]], look: () => head(nara, -0.45), fov: [44, 44], focusOn: () => head(nara) },
+    // 22–23. 11:59 on Nara's roof; the empty third deck chair
+    { t0: S(7) - 0.12, sc: 22, set: 'day', lava: 0, cast: 'chairs', pos: [[-58.6, 10.8, -10.4], [-58.2, 10.6, -10.4]], look: [[-20, 6, -14]], fov: [40, 40], focusDist: 9, fx: { aperture: 0.25 } },
+    { t0: W(7, 'then') - 0.12, sc: 23, set: 'day', lava: 0, cast: 'chairs', turn: true, pos: [[-48.6, 8.5, -9.4], [-48.8, 8.4, -9.5]], look: () => mid(head(juno, -0.4), CH[2].seat.clone().add(V3(0, 0.6, 0))), fov: [52, 50], focusOn: () => head(juno) },
+    // 24–28. the siren; the street cracks and turns orange; the walkie-talkie: "It's getting lower!"
+    { t0: S(8) - 0.12, sc: 24, set: 'day', lava: 0, cast: 'none', siren: T_SIREN2, clock: [12, 0], pos: [[-84, 18, -95], [-85, 19, -97]], look: [[-95, 26, -112]], fov: [48, 46], focusDist: 20, fx: { aperture: 0.1 } },
+    { t0: S(9) - 0.12, sc: 25, set: 'day', cast: 'peek', pos: [[-52.2, 11.6, -11.8], [-52.2, 11.4, -11.4]], look: [[-52.2, 0, -0.6]], fov: [56, 54], focusDist: 8.5, fx: { bloom: 0.8 } },
+    { t0: W(9, 'and') - 0.12, sc: 26, set: 'day', cast: 'peek', glow: true, pos: [[-52.1, 5.6, -2.6], [-52.1, 5.4, -3.0]], look: () => mid(head(nara, -0.3), head(juno, -0.3)), fov: [48, 46], focusOn: () => head(nara), fx: { bloom: 0.9 } },
+    { t0: S(10) - 0.12, sc: 27, set: 'day', cast: 'walkieClip', pos: () => juno.rig.props.walkieClip.getWorldPosition(new THREE.Vector3()).add(V3(-0.5, 0.18, 1.1)), look: () => juno.rig.props.walkieClip.getWorldPosition(new THREE.Vector3()), fov: [40, 40], focusDist: 1.2, maxFace: 0 },
+    { t0: W(10, 'cousin') - 0.12, sc: 28, set: 'day', cast: 'walkieTalk', pos: [[-49.3, 8.2, -3.8], [-49.5, 8.1, -4.0]], look: () => mid(head(nara, -0.35), head(juno, -0.35)), fov: [48, 46], focusOn: () => head(juno) },
+    // 29–32. binoculars: she finds her across town; going up and down; nine blocks, fifty-eight minutes
+    { t0: S(11) - 0.12, sc: 29, set: 'day', cast: 'bino', pos: [[-45.4, 8.3, -6.0], [-45.6, 8.3, -6.2]], look: () => head(nara, -0.2), fov: [46, 44], focusOn: () => head(nara) },
+    { t0: W(11, 'across') - 0.12, sc: 30, set: 'day', cast: 'bino', pos: [[-54.0, 9.4, -10.8]], look: [[40, 1.0, 8.5]], fov: [40, 38], focusDist: 30, fx: { aperture: 0.15 } },
+    { t0: W(11, 'going') - 0.12, sc: 31, set: 'day', cast: 'binoPOV', mask: true, pos: [[-49.0, 8.6, -9.0]], look: () => TC.clone().add(V3(0, 2.6, 0.2)), fov: [2.6, 2.4], maxFace: 0, focusDist: 98, fx: { aperture: 0, vignette: 0.6 } },
+    { t0: S(12) - 0.12, sc: 32, set: 'day', cast: 'map', map: 'nine', clock: [12, 2], pos: [[-2, 150, 22], [-2, 140, 18]], look: [[-2, 0, -4]], fov: [50, 50], maxFace: 0, fx: { aperture: 0, bloom: 0.5 } },
+    // 33–36. Juno is scared of heights (and lava); "Hold my hand"; up on the roof wall
+    { t0: S(13) - 0.12, sc: 33, set: 'day', cast: 'scared', pos: [[-45.4, 6.4, -7.2], [-45.6, 6.5, -7.4]], look: () => head(juno, -0.3), fov: [48, 46], focusOn: () => head(juno) },
+    { t0: W(13, 'and') - 0.12, sc: 34, set: 'day', cast: 'cooler', pos: (lt) => lt < 0.7 ? V3(-50.4, 8.1, -7.6) : V3(-49.2, 8.1, -12.4), look: (lt) => lt < 0.7 ? V3(-49.0, 0.2, -4.6) : head(juno, -0.5), fov: [50, 48], focusDist: 4.5 },
+    { t0: S(14) - 0.12, sc: 35, set: 'day', cast: 'holdHand', pos: [[-50.5, 8.2, -4.6], [-50.5, 8.1, -4.9]], look: () => mid(head(nara, -0.5), head(juno, -0.5)), fov: [50, 48], focusOn: () => head(nara) },
+    { t0: W(14, 'and') - 0.12, sc: 36, set: 'day', cast: 'chase', pos: [[-56.0, 9.8, -9.5], [-55.6, 9.6, -9.5]], look: [[-45.0, 6.0, -9.5]], fov: [54, 52], focusDist: 6.5, fx: { bloom: 0.8 } },
+    // 37–40. the rooftop run: my roof; the shed; the bakery awning; the school bus
+    { t0: S(15) - 0.12, sc: 37, set: 'day', cast: 'chase', pos: [[-46.6, 5.0, -1.2], [-46.4, 4.8, -1.6]], look: [[-46.4, 4.4, -8.6]], fov: [54, 54], focusDist: 7.5, fx: { bloom: 0.8 } },
+    { t0: W(15, 'the') - 0.12, sc: 38, set: 'day', cast: 'chase', pos: (lt) => V3(-43.6 + lt * 1.2, 4.6, -1.6), look: (lt) => V3(-43.0 + lt * 1.6, 3.6, -7.6), fov: [54, 54], focusDist: 6.5, fx: { bloom: 0.8 } },
+    { t0: W(15, 'the', 1) - 0.12, sc: 39, set: 'day', cast: 'chase', pos: [[-33.6, 2.4, 1.6], [-33.4, 2.5, 1.4]], look: [[-38.0, 3.4, -4.8]], fov: [52, 50], focusDist: 7, fx: { bloom: 0.8 } },
+    { t0: W(15, 'the', 2) - 0.12, sc: 40, set: 'day', cast: 'chase', busKids: true, pos: [[-19.5, 6.8, 6.4], [-20.2, 6.6, 5.6]], look: [[-29.0, 2.8, -2.2]], fov: [50, 48], focusDist: 13, fx: { bloom: 0.8 } },
+    // 41–43. "Go left! Over the clock tower!"; the long way on the map; she sounded so scared
+    { t0: S(16) - 0.12, sc: 41, set: 'day', cast: 'busTalk', busKids: true, pos: (lt, p) => V3(-28.9 + p * 0.4, 6.8 + p * 1.2, 4.6 + p * 0.8), look: (lt, p) => mid(head(nara, -0.6), head(juno, -0.6)).lerp(V3(2, 12, -27.5), 0.42 * RT.smooth(1.0, 3.0, lt)), fov: [46, 50], focusOn: () => head(juno) },
+    { t0: S(17) - 0.12, sc: 42, set: 'day', cast: 'map', map: 'long', pos: [[-2, 140, 18], [-2, 132, 15]], look: [[-2, 0, -6]], fov: [50, 50], maxFace: 0, fx: { aperture: 0, bloom: 0.5 } },
+    { t0: W(17, 'but') - 0.12, sc: 43, set: 'day', cast: 'busRun', pos: [[-27.0, 4.7, -5.3], [-27.1, 4.6, -5.1]], look: () => mid(head(nara, -0.4), head(juno, -0.4)), fov: [48, 46], focusOn: () => head(nara) },
+    // 44–47. the washing line; the flag rope down from the clock tower; Juno's shoe; fsss
+    { t0: S(18) - 0.12, sc: 44, set: 'day', cast: 'wash', pos: [[-21.0, 4.8, -4.4], [-20.8, 4.8, -4.7]], look: [[-21.0, 3.9, -12.5]], fov: [58, 56], focusDist: 7, fx: { bloom: 0.8 } },
+    { t0: W(18, 'swung') - 0.12, sc: 45, set: 'day', cast: 'rope', pos: [[-7.5, 9.0, -3.5], [-6.5, 8.6, -4.5]], look: (lt) => SP.TOWER.rope.getPoint(clamp(0.1 + lt * 0.35, 0, 0.9)).add(V3(0, -1.0, 0)), fov: [52, 50], focusDist: 18, fx: { bloom: 0.8 } },
+    { t0: W(18, 'juno') - 0.12, sc: 46, set: 'day', cast: 'rope', pos: [[10.6, 6.4, -9.6]], look: (lt) => (window.__t || 0) < SHOE_DROP ? footW(juno, 'L') : shoe.position.clone(), fov: [48, 48], focusDist: 4.5, maxFace: 0, fx: { bloom: 0.8 } },
+    { t0: W(18, 'it') - 0.12, sc: 47, set: 'day', cast: 'rope', pos: [[9.0, 1.5, -17.6], [9.2, 1.4, -17.3]], look: () => V3(shoe.position.x, Math.max(0.3, shoe.position.y), shoe.position.z), fov: [42, 40], focusDist: 4, maxFace: 0, fx: { bloom: 0.85 } },
+    // 48–49. the ice cream truck (its music starts)
+    { t0: S(19) - 0.12, sc: 48, set: 'day', cast: 'truck', pos: [[46.5, 4.8, 6.4], [46.0, 4.6, 6.0]], look: [[38.8, 3.6, -3.0]], fov: [50, 48], focusDist: 10, fx: { bloom: 0.8 } },
+    { t0: W(19, 'its') - 0.12, sc: 49, set: 'day', cast: 'truck', music: true, pos: [[40.6, 5.4, 4.4], [40.4, 5.3, 4.1]], look: [[39.4, 3.9, -2.3]], fov: [54, 52], focusOn: () => head(lady) },
+    // 50–54. one gap left: the café roof; the glowing main road; the park and the trampoline; "Together?"; the jump
+    { t0: S(20) - 0.12, sc: 50, set: 'day', cast: 'cafe', pos: [[47.0, 7.2, -13.8], [47.0, 7.0, -13.4]], look: [[47.0, 4.0, -3.0]], fov: [50, 48], focusDist: 5.5 },
+    { t0: W(20, 'the') - 0.12, sc: 51, set: 'day', cast: 'cafe', pos: [[44.0, 10.5, -7.6], [45.0, 10.6, -7.0]], look: [[49.0, 0, 2.0]], fov: [54, 52], focusDist: 10, fx: { bloom: 0.85 } },
+    { t0: W(20, 'between') - 0.12, sc: 52, set: 'day', cast: 'cafe', pos: [[47.6, 7.8, -10.8], [47.6, 7.6, -10.4]], look: () => TC.clone().add(V3(0, 1.6, 0)), fov: [42, 40], focusDist: 16, fx: { aperture: 0.2, bloom: 0.8 } },
+    { t0: S(21) - 0.12, sc: 53, set: 'day', cast: 'grab', pos: (lt) => lt < 0.85 ? V3(47.0, 4.65, -4.75) : V3(47.0, 5.5, -2.6), look: (lt) => lt < 0.85 ? mid(handW(nara, 'L'), handW(juno, 'R')) : mid(head(nara, -0.4), head(juno, -0.4)), fov: [36, 46], focusDist: 2.2, maxFace: 0.2 },
+    { t0: W(21, 'together') - 0.12, sc: 54, set: 'day', cast: 'leap', pos: [[63, 6.0, 2.0], [62.5, 6.4, 2.0]], look: (lt) => mid(nara.position, juno.position).lerp(V3(47.5, 3, 2), 0.55).add(V3(0, 0.6, 0)), fov: [52, 52], focusDist: 15, fx: { bloom: 0.85 } },
+    // 55–59. the trampoline (product): they drop in; the safety net; Tilly; bouncing, not sinking; the juice box
+    { t0: S(22) - 0.12, sc: 55, set: 'day', cast: 'tramp', pos: [[51.6, 3.9, 17.2], [51.2, 3.7, 16.6]], look: () => TC.clone().add(V3(0, 2.4, 0)), fov: [46, 44], focusDist: 8.5 },
+    { t0: W(22, 'safety') - 0.12, sc: 56, set: 'day', cast: 'tramp', pos: [[52.8, 2.5, 11.8], [52.6, 2.5, 11.6]], look: () => TC.clone().add(V3(1.6, 2.4, -0.1)), fov: [52, 50], focusDist: 6 },
+    { t0: W(22, 'right') - 0.12, sc: 57, set: 'day', cast: 'tramp', pos: [[48.9, 4.9, 14.4], [48.9, 4.8, 14.1]], look: () => head(tilly, -0.2), fov: [44, 42], focusOn: () => head(tilly) },
+    { t0: S(23) - 0.12, sc: 58, set: 'day', cast: 'tramp', pos: [[44.0, 4.9, 14.0], [44.3, 4.8, 13.7]], look: () => TC.clone().add(V3(0.2, 2.2, 0.8)), fov: [48, 46], focusOn: () => head(tilly) },
+    { t0: W(23, 'with') - 0.12, sc: 59, set: 'day', cast: 'tramp', pos: [[49.9, 4.7, 13.6]], look: () => head(tilly, -0.25), fov: [42, 42], focusOn: () => head(tilly) },
+    // 60–64. the cardboard sign; she planned all of it (the long way, the clock tower); their hands
+    { t0: S(24) - 0.12, sc: 60, set: 'day', cast: 'tramp', pos: [[47.4, 4.7, 13.8], [47.5, 4.6, 13.6]], look: () => head(tilly, -0.35), fov: [46, 44], focusOn: () => head(tilly) },
+    { t0: W(24, 'juno') - 0.15, sc: 61, set: 'day', cast: 'tramp', pos: () => sign.position.clone().add(V3(Math.sin(sign.rotation.y) * 2.3, 0.3, Math.cos(sign.rotation.y) * 2.3)), look: () => sign.position.clone(), fov: [40, 40], focusDist: 2.2, maxFace: 0 },
+    { t0: S(25) - 0.12, sc: 62, set: 'day', cast: 'tramp', pos: [[45.8, 4.8, 14.0], [46.0, 4.7, 13.7]], look: () => mid(head(nara, -0.3), head(tilly, -0.2)), fov: [46, 44], focusOn: () => head(tilly) },
+    { t0: W(25, 'the') - 0.12, sc: 63, set: 'day', cast: 'map', map: 'long', memory: true, pos: [[-2, 132, 15]], look: [[-2, 0, -6]], fov: [50, 50], maxFace: 0, fx: { aperture: 0, sepia: 0.45, vignette: 0.5 } },
+    { t0: W(25, 'clock') - 0.18, sc: 63, sub: 'swing', set: 'day', cast: 'rope', replay: 81.0, memory: true, pos: [[-6.5, 8.6, -4.5]], look: (lt) => SP.TOWER.rope.getPoint(clamp(0.45 + lt * 0.2, 0, 0.9)).add(V3(0, -1.0, 0)), fov: [50, 50], focusDist: 18, fx: { sepia: 0.45, vignette: 0.5, bloom: 0.8 } },
+    { t0: W(25, 'all', 1) - 0.12, sc: 64, set: 'day', cast: 'tramp', pos: [[47.6, 5.3, 13.8], [47.6, 5.1, 13.4]], look: () => mid(handW(nara, 'L'), handW(juno, 'R')).add(V3(0, 0.6, 0)), fov: [42, 40], focusDist: 2.4, maxFace: 0 },
+    // 65–70. redder than the lava; he asks; the siren; the lava fades; "And I said yes." (hero shot); "Obviously."
+    { t0: S(26) - 0.12, sc: 65, set: 'day', cast: 'tramp', pos: [[50.1, 4.8, 12.6], [50.0, 4.7, 12.3]], look: () => head(juno, -0.25), fov: [42, 40], focusOn: () => head(juno) },
+    { t0: W(26, 'do') - 0.15, sc: 66, set: 'day', cast: 'tramp', pos: [[47.6, 5.0, 14.8], [47.6, 4.9, 14.4]], look: () => mid(head(nara, -0.25), head(juno, -0.25)).add(V3(0, 0.3, -0.4)), fov: [46, 44], focusOn: () => head(juno) },
+    { t0: S(27) - 0.12, sc: 67, set: 'day', cast: 'none', siren: T_SIREN3, clock: [1, 0], pos: [[-84, 18, -95]], look: [[-95, 26, -112]], fov: [46, 46], focusDist: 20, fx: { aperture: 0.1, bloom: 0.8 } },
+    { t0: W(27, 'the', 1) - 0.12, sc: 68, set: 'day', cast: 'tramp', pos: [[57, 7.2, 1.0], [56, 7.0, 1.6]], look: [[47.5, 0.6, 8.8]], fov: [52, 50], focusDist: 12, fx: { bloom: 0.85 } },
+    { t0: W(27, 'and') - 0.12, sc: 69, set: 'day', cast: 'tramp', hero: true, pos: (lt, p) => TC.clone().add(V3(Math.sin(lerp(0.55, 0.1, p)) * 10.5, 3.9, Math.cos(lerp(0.55, 0.1, p)) * 10.5)), look: () => TC.clone().add(V3(0, 1.9, 0)), fov: [44, 44], focusDist: 10.5 },
+    { t0: W(27, 'obviously') - 0.12, sc: 70, set: 'day', cast: 'tramp', pos: [[46.0, 4.8, 13.0]], look: () => head(nara, -0.2), fov: [42, 42], focusOn: () => head(nara) },
+    // 71–76. that night: the volcano fireworks; the three of them; something falls; Juno's shoe; something bigger
+    { t0: S(28) - 0.15, sc: 71, set: 'night', cast: 'night', pos: [[7.5, 2.0, -1.5], [7.0, 2.4, -2.5]], look: [[10, 40, -400], [8, 60, -400]], fov: [60, 58], focusDist: 60, fx: { aperture: 0, bloom: 1.0 } },
+    { t0: W(28, 'like') - 0.12, sc: 72, set: 'night', cast: 'night', pos: [[8.9, 2.2, -13.4], [8.7, 2.2, -13.2]], look: () => mid(head(nara, -0.4), head(juno, -0.4)), fov: [48, 46], focusOn: () => head(juno), fx: { bloom: 0.9 } },
+    { t0: S(29) - 0.12, sc: 73, set: 'night', cast: 'night', pos: [[8.0, 1.6, -2.0]], look: () => shoe.position.clone().lerp(V3(2, 22, -27), 0.35), fov: [60, 60], focusDist: 30, fx: { aperture: 0, bloom: 1.0 } },
+    { t0: W(29, 'and') - 0.12, sc: 74, set: 'night', cast: 'night', pos: [[5.8, 0.45, -13.8], [5.8, 0.45, -13.5]], look: () => shoe.position.clone().add(V3(0, 0.3, 0)), fov: [46, 46], focusDist: 2.6, maxFace: 0, fx: { bloom: 0.9 } },
+    { t0: W(29, 'a') - 0.12, sc: 75, set: 'night', cast: 'night', pos: [[6.6, 1.7, -14.0], [6.5, 1.7, -13.7]], look: () => mid(head(nara, -0.6), head(juno, -0.6)), fov: [48, 46], focusOn: () => head(juno), fx: { bloom: 0.9 } },
+    { t0: S(30) - 0.12, sc: 76, set: 'night', cast: 'night', pos: [[9.0, 3.4, -5.0], [9.4, 3.2, -4.6]], look: () => V3(FT.x, Math.max(2.4, mayor.position.y * 0.6 + 1), FT.z), fov: [52, 50], focusDist: 12, fx: { aperture: 0, bloom: 1.0 } },
+    // 77–80. the man in the old suit climbs out; hair; the microphone; "safety comes first" in front of his poster
+    { t0: S(31) - 0.12, sc: 77, set: 'night', cast: 'night', pos: () => MAYOR_AT.clone().add(V3(-3.2, 1.4, 2.6)), look: () => head(mayor, -0.7), fov: [48, 46], focusOn: () => head(mayor) },
+    { t0: W(31, 'old') - 0.12, sc: 78, set: 'night', cast: 'night', pos: () => MAYOR_AT.clone().add(DIR_OUT.clone().multiplyScalar(3.0)).add(V3(0, 1.3, 0)), look: (lt, p) => MAYOR_AT.clone().add(V3(0, lerp(0.8, 2.4, p), 0)), fov: [44, 42], focusOn: () => head(mayor) },
+    { t0: W(31, 'still') - 0.12, sc: 79, set: 'night', cast: 'night', pos: () => mayor.rig.props.mic.getWorldPosition(new THREE.Vector3()).add(DIR_OUT.clone().multiplyScalar(1.5)).add(V3(0.25, 0.1, 0)), look: () => mayor.rig.props.mic.getWorldPosition(new THREE.Vector3()).add(V3(0, 0.12, 0)), fov: [40, 40], focusDist: 1.4, maxFace: 0.2 },
+    { t0: S(32) - 0.12, sc: 80, set: 'night', cast: 'night', pos: () => MAYOR_AT.clone().addScaledVector(SP.BOARD.n, 5.4).addScaledVector(SP.BOARD.r, -0.6).add(V3(0, 1.75, 0)), look: () => MAYOR_AT.clone().addScaledVector(SP.BOARD.r, -0.8).add(V3(0, 1.7, 0)), fov: [46, 46], focusOn: () => head(mayor) },
+    // 81–83. now we know; the shoe; "eventually": the beach ball comes back too
+    { t0: S(33) - 0.12, sc: 81, set: 'night', cast: 'night', ease: 'inout', pos: [[7.0, 2.4, -4.4], [11.0, 15, 6.0]], look: [[0.5, 1.6, -13.6], [1.0, 0.5, -14]], fov: [52, 54], focusDist: 12, fx: { aperture: 0, bloom: 1.0 } },
+    { t0: W(33, 'now') - 0.12, sc: 82, set: 'night', cast: 'night', pos: [[6.8, 1.9, -13.4], [6.7, 1.9, -13.1]], look: () => mid(head(nara, -0.45), head(juno, -0.45)), fov: [46, 46], focusOn: () => head(nara) },
+    { t0: W(33, 'eventually') - 0.15, sc: 83, set: 'night', cast: 'night', pos: [[7.6, 2.6, -3.4], [7.4, 2.6, -3.6]], look: [[4.8, 2.7, -9.6]], fov: [48, 48], focusOn: () => head(juno), fx: { bloom: 0.9 } },
+    { t0: TITLE_T, sc: 84, set: 'night', cast: 'night', end: true, pos: [[8.0, 3.2, 2.0], [7.2, 3.6, 0.8]], look: [[3.0, 6.5, -24]], fov: [56, 56], focusDist: 20, fx: { aperture: 0, bloom: 1.0 } },
+  ]);
+  for (const s of shots.shots) s.t1 = shots.shots[s.i + 1] ? shots.shots[s.i + 1].t0 : DURATION;
+  const shotOf = (sc) => shots.shots.find((x) => x.sc === sc);
+
+  // fireworks over Mount Ember (night): one every ~0.55 s
+  const FW = []; { const rr = RT.rng(77), cols = ['#ffd23a', '#ff5aa8', '#6aff8a', '#7ab8ff', '#ffffff', '#ff8a3a'];
+    for (let t0 = 123.2; t0 < DURATION; t0 += 0.42 + rr() * 0.4) FW.push({ t0, p: V3(SP.CRATER.x - 120 + rr() * 240, 300 + rr() * 110, SP.CRATER.z + (rr() - 0.5) * 80), col: cols[Math.floor(rr() * cols.length)], n: 150, r: 80 + rr() * 50, from: SP.CRATER, rise: 1.0 }); }
+  // the falling things (night): Juno's shoe, the mayor, the beach ball
+  const SHOE_T0 = W(29, 'fell') - 0.15, SHOE_T1 = W(29, 'landed') + 0.12, SHOE_END = V3(4.5, 0.0, -11.0);
+  const MAYOR_T0 = W(30, 'much') - 0.05, MAYOR_T1 = W(30, 'splashed') + 0.06;
+  const BALL_T0 = W(33, 'eventually') - 0.55, BALL_HIT = W(33, 'eventually') + 0.25;
+  // the flag-rope slide (45–47): hands on the rope at parameter u
+  const ROPE_N = [W(18, 'swung') - 0.05, W(18, 'swung') + 1.55], ROPE_J = [W(18, 'swung') + 0.2, W(18, 'it') + 0.15];
+  const SHOE_DROP = W(18, 'it') - 0.43;                      // Juno's left sneaker slips off; it reaches the lava on "fsss"
+  const ropeU = (span, tt, lo = 0.03, hi = 0.97) => clamp(lerp(lo, hi, (tt - span[0]) / (span[1] - span[0])), lo, hi);
+  const SHOE_P0 = SP.TOWER.rope.getPoint(ropeU(ROPE_J, SHOE_DROP, 0.2)).add(V3(0, -2.6, 0));
+
+  // ---------- the world at time t ----------
+  const tmpV = new THREE.Vector3();
+  function frame(t, so, noCam) {
+    const s = so || shots.at(t), lt0 = t - s.t0, set = s.set, C = s.cast, sc = s.sc;
+    window.__lt = lt0; window.__t = t;
+    const ts = s.replay ? s.replay + lt0 : t;                // memory shots replay an earlier moment
+    const night = set === 'night', inside = set === 'kitchen';
+    env.set(night ? 'emberNight' : 'sunnyDay');
+    if (inside) { env.sun.intensity = 0; env.hemi.intensity = 0.1; env.fill.intensity = 0.1; }
+    const k = lavaAt(ts, s.replay ? shotOf(45) : s), cool = s.cast === 'tramp' || sc >= 67 ? coolAt(t) : 0;
+    cb.setLava(night ? 0 : k, sc >= 67 && sc < 71 ? cool : 0, t); cb.setNight(night ? 1 : 0); cb.update(t, {});
+    kit.setLit(inside); kit.setLava(inside ? k : 0, t);
+    const ck = clockAt(t, s); cb.setClock(ck[0], ck[1]); cb.setAwning(0); TR.setSag(0);
+    // reset
+    for (const c of CAST) { c.visible = false; c.rig.setEyes(null); c.rig.setMouth(false); c.rotation.set(0, 0, 0); }
+    for (const o of [binoEyes, binoHand, walkieHand, tillyWalkie, juice, shoeHand, coolerHug]) o.visible = false;
+    binoNeck.visible = true; juno.rig.props.walkieClip.visible = true; juno.rig.props.shoeL.visible = !(t > SHOE_DROP && !(s.replay && s.replay < SHOE_DROP)); juno.rig.props.shoeR.visible = true;
+    cb.truck.position.y = cb.off.truck; carChair.position.y = SP.CARS[0].y + cb.off.car;
+    tilly.rig.props.roll.visible = tilly.rig.props.rollCore.visible = t < W(24, 'cardboard');
+    sign.visible = false; rollHand.visible = false; shoe.visible = false; shoeGlow.visible = false; ball.visible = false; ladder.visible = C === 'climb'; blanket.visible = C === 'roofs' || C === 'hook'; carChair.visible = C === 'roofs';
+    wrapper.visible = sc >= 22 && sc <= 23; mask.visible = !!s.mask;
+    drawRoute(shortWay, s.map === 'nine' ? clamp((t - s.t0) / 1.6, 0, 1) : s.map === 'long' ? 1 : 0); drawRoute(longWay, s.map === 'long' ? (s.memory ? 1 : clamp((t - s.t0 - 0.3) / 1.6, 0, 1)) : 0);
+    for (const pn of pins) pn.visible = !!s.map;
+    const puffs = [], notes = []; let siren = null, splash = null;
+    const day = !night && !inside;
+
+    // ---- the cast, scene by scene ----
+    if (C === 'hook') {
+      const spotsH = [[HS.next, -1, 0], [HS.next, 1, 0.5], [HS.h6, 0, 1], [HS.h7, 0.5, 0], [HS.h7, 2.6, 1], [HS.h8, 0, 0], [HS.bakery, 1, 1], [HS.nara, 1.6, 0], [HS.cafe, 0, 0]];
+      spotsH.forEach(([h, dx, w], i) => { const f = folk[i + 1]; put(f, V3(h.x + dx * 1.6, h.h + 0.12, h.zc + 2.0), 0.2); A.apply(f, P(w ? 'cheer' : 'wave', t + i)); });
+    }
+    if (C === 'carFamily') { const c0 = SP.CARS[0].clone().setY(SP.CARS[0].y + cb.off.car + 0.04); put(folk[1], c0.clone().add(V3(-1.05, 0, -0.05)), 0.15); put(folk[10], c0.clone().add(V3(0.6, 0, 0.05)), -0.2);
+      A.apply(folk[1], P('idle', t, null, { lRf: 0.4 + Math.sin(t * 6) * 0.1, kR: 0.25, aLo: 0.12, aRo: 0.9, hx: 0.25 })); A.apply(folk[10], P('tremble', t, null, { aLo: 0.5, aRo: 0.0 })); folk[1].rig.setFace('scared'); folk[10].rig.setFace('scared'); }
+    if (C === 'ball') { const tb = t - s.t0, a = V3(-36.4, 3.62, -5.75), e = V3(-36.2, 3.17, -4.4), ROLL = 0.32;
+      ball.visible = true; ball.rotation.x = tb * 9;
+      if (tb < ROLL) ball.position.copy(a).lerp(e, tb / ROLL);
+      else { const f = tb - ROLL, y = e.y - 4.9 * f * f; ball.position.set(e.x, Math.max(0.45, y), e.z + f * 1.4); if (y <= 0.45) { const sink = clamp((f - Math.sqrt((e.y - 0.45) / 4.9)) / 0.35, 0, 1); ball.position.y = 0.45 - sink * 0.6; ball.visible = sink < 0.98; } }
+      const tHit = s.t0 + ROLL + Math.sqrt((e.y - 0.45) / 4.9); puffs.push({ p: V3(e.x, 0.4, e.z + (tHit - s.t0 - ROLL) * 1.4), t0: tHit, size: 1.2, rise: 1.8, n: 7, spread: 0.8 }); }
+    if (C === 'kitchen') { const dad = folk[0]; put(dad, kit.spots.COUNTER.clone(), 0.25); A.apply(dad, P('tremble', t, null, { aLo: 0.6, aRo: 0.6, aLf: 0.5, aRf: 0.5 })); dad.rig.setFace('scared'); kit.cat.userData.tail.rotation.z = Math.sin(t * 9) * 0.4; }
+    if (C === 'poke') { const fz = 6.6, ft = SP.fenceTop; put(folk[4], V3(-10.9, ft, fz), Math.PI); put(folk[5], V3(-9.3, ft, fz), Math.PI - 0.2);
+      const yank = clamp((t - W(2, 'touch') - 0.15) / 0.2, 0, 1); A.apply(folk[4], P('idle', t, null, { aRf: lerp(0.95, 0.35, yank), eR: 0.1, lean: lerp(0.18, 0, yank), hx: 0.45, aLo: 0.7 })); A.apply(folk[5], P('idle', t + 1, null, { aLo: 0.8, aRo: 0.8, hx: 0.35 }));
+      folk[4].rig.setFace(yank > 0.5 ? 'shocked' : 'determined'); folk[5].rig.setFace('scared');
+      puffs.push({ p: V3(-10.85, 0.35, 5.15), t0: W(2, 'touch') + 0.05, size: 0.5, rise: 1.0, n: 5 }); }
+    if (C === 'flashMayor') { const st = SP.STAGE, lt = t - s.t0, back = clamp((lt - 0.75) / 0.45, 0, 1), fall = clamp((lt - 1.2) / 0.5, 0, 1);
+      put(mayor, V3(st.c.x, st.top, st.c.z + 0.4 - back * 2.2 - fall * 0.4), 0); mayor.rig.props.mic.visible = true;
+      if (fall <= 0) { A.apply(mayor, P('present', lt, null, { aRf: 1.4, eR: 1.3 })); talk(mayor, t, s.t0, s.t0 + 0.8); mayor.rig.setFace('smiling'); }
+      else { A.apply(mayor, P('fallOver', fall * 0.7)); mayor.position.y = st.top - fall * fall * 3.2; mayor.rig.setFace('shocked'); }
+      puffs.push({ p: V3(st.c.x, 0.6, st.c.z - 2.0), t0: s.t0 + 1.62, size: 1.6, rise: 2.4, n: 8, spread: 1.4 }); }
+    if (C === 'climb') { const lt = t - s.t0, y = clamp(0.4 + lt * 1.0, 0, 3.0); put(folk[6], V3(-16.6, y + 0.12, -5.3 + 0.75 - y * 0.11), Math.PI); A.apply(folk[6], P('climb', t));
+      put(folk[7], V3(-14.6, 0.12, -4.4), Math.PI - 0.5); A.apply(folk[7], P('idle', t, null, { aRf: 0.35, eR: 0.3 })); folk[7].rig.setFace('smiling');
+      put(folk[8], V3(-16.6, HS.h6.h + 0.12, -7.0), 0); A.apply(folk[8], P('idle', t, null, { aRf: 1.1, aLf: 1.1, lean: 0.25, hx: 0.5 })); folk[8].rig.setFace('smiling'); }
+    if (C === 'roofs') { const b0 = blanket.position;
+      put(folk[1], b0.clone().add(V3(-0.85, 0, 0)), Math.PI - 0.3); A.apply(folk[1], P('sit', t, { slump: 0.1 }, { lRf: 1.5, lLf: 1.5 })); settle(folk[1], b0.y);
+      put(folk[2], b0.clone().add(V3(1.45, 0, -0.1)), Math.PI + 0.3); A.apply(folk[2], P('sitDrink', t)); settle(folk[2], b0.y); folk[1].rig.setFace('smiling'); folk[2].rig.setFace('smiling');
+      const ft = SP.fenceTop; put(folk[4], V3(-11.9, ft, 6.6), Math.PI / 2 + Math.sin(t * 2) * 0.1); A.apply(folk[4], P('idle', t, null, { aLo: 1.45 + Math.sin(t * 5) * 0.15, aRo: 1.45 - Math.sin(t * 5) * 0.15, wz: Math.sin(t * 5) * 0.06 }));
+      put(folk[5], V3(-9.2, ft, 6.6), Math.PI / 2); A.apply(folk[5], P('idle', t + 2, null, { aLo: 1.4, aRo: 1.4 })); folk[4].rig.setFace('grin'); folk[5].rig.setFace('smiling');
+      const cs = carChair.position; put(folk[9], cs.clone(), Math.PI / 2); A.apply(folk[9], P('sit', t, { slump: 0.4 }, { lRf: 1.57, lLf: 1.57, aRf: 0.3 })); settle(folk[9], cs.y + 0.43); folk[9].rig.setFace('smiling'); }
+    if (C === 'lady') { put(lady, SP.truckLady.clone().setY(SP.truckLady.y + cb.off.truck), Math.PI / 2 + 0.3); A.apply(lady, P('sit', t, { slump: 0.15 }, { lRf: 1.57, lLf: 1.57, aRo: 2.3, aRf: 0.3, eR: 0.3 })); settle(lady, SP.truckLady.y - 0.05 + cb.off.truck); lady.rig.setFace('smiling'); }
+    if (C === 'babysit') { const lt = t - s.t0, x = 17.5 + lt * 1.25;
+      put(juno, V3(x, 0.01, 3.6), Math.PI / 2); A.apply(juno, P('walk', t, { phase: lt * 5.6 }, { aRf: 0.25, aRo: -0.25 })); juno.rig.setFace('smiling');
+      put(tilly, V3(x + 0.15, 0.12, 5.0), Math.PI / 2); A.apply(tilly, P('walk', t, { phase: lt * 7.5 + 1 }, { aLf: 0.25, aLo: -0.2 })); tilly.rig.setFace('grin'); }
+    if (C === 'tillyGrin') { put(tilly, V3(43.6, 0.12, 4.7), -2.57); A.apply(tilly, P('idle', t, null, { aLf: 1.0, eL: 1.1, aLt: 0.3 })); juice.visible = true; tilly.rig.setFace('grin'); }
+    if (C === 'wallRun') { const lt = t - s.t0; put(tilly, V3(8.6 + lt * 2.2, SP.fenceTop, 6.6), Math.PI / 2); A.apply(tilly, P('run', t, { phase: lt * 11 }, { aLo: 0.9, aRo: 0.9 })); tilly.rig.setFace('grin');
+      put(juno, V3(6.4 + lt * 1.8, 0.12, 4.9), Math.PI / 2 - 0.3); A.apply(juno, P('run', t, { phase: lt * 9 }, { aLf: 1.4, aRf: 1.4, eL: 0.1, eR: 0.1 })); juno.rig.setFace('scared'); }
+    if (C === 'door') { put(nara, V3(-55.0, 0.12, -5.35), 0.2); put(juno, V3(-54.6, 0.12, -4.1), Math.PI + 0.25);
+      const fr = t > W(5, 'want') + 0.1; A.apply(nara, P('idle', t, null, { aLo: 0.15, hx: -0.05 })); nara.rig.setFace(fr ? 'smirk' : 'neutral');
+      A.apply(juno, fr ? P('idle', t, null, { aRf: 2.4, eR: 2.0, aRt: 0.3, hx: 0.15 }) : P('talk', t)); juno.rig.setFace(fr ? 'flustered' : 'smiling'); talk(juno, t, W(5, 'hey') - 0.05, W(5, 'to') + 0.25); }
+    if (C === 'bench') { const B0 = V3(62, 0, 14), ry = -0.3, fw = V3(Math.sin(ry), 0, Math.cos(ry)), rt = V3(Math.cos(ry), 0, -Math.sin(ry));
+      put(nara, B0.clone().addScaledVector(rt, -0.92).addScaledVector(fw, 0.05), ry); put(juno, B0.clone().addScaledVector(rt, 0.92).addScaledVector(fw, 0.05), ry);
+      const pt = t > W(5, 'never') - 0.1; A.apply(nara, P('sit', t, { slump: 0.15 })); A.apply(juno, pt ? P('sit', t, { slump: 0.1 }, { aRf: 2.6, eR: 0.1, aRo: 0.2, hx: -0.4, hy: 0.3 }) : P('sitTalk', t)); settle(nara, 0.9); settle(juno, 0.9);
+      nara.rig.setFace(pt ? 'unimpressed' : 'smiling'); juno.rig.setFace(pt ? 'smiling' : 'neutral'); talk(juno, t, s.t0, W(5, 'never') - 0.2); }
+    if (C === 'porch') { put(nara, V3(-55.0, 0.12, -5.35), 0.1); put(tilly, V3(-54.7, 0.12, -4.05), Math.PI + 0.1); put(juno, V3(-50.2, 0.01, -2.6), -1.3);
+      A.apply(tilly, P('handsOnHips', t - s.t0)); tilly.rig.setFace(s.pretend ? 'sideEye' : 'smug'); talk(tilly, t, W(6, 'do') - 0.05, W(6, 'cousin') + 0.35);
+      if (s.pretend) { binoNeck.visible = false; binoHand.visible = true; A.apply(nara, P('readSlip', t - s.t0, null, { hy: 0.5, hx: 0.35 })); nara.rig.setFace('smirk'); }
+      else { A.apply(nara, P('idle', t, null, { hx: 0.35 })); nara.rig.setFace('shocked'); }
+      A.apply(juno, P('idle', t + 3)); juno.rig.setFace('neutral'); }
+    if (C === 'chairs') { const seat = (ch, c) => { put(ch, c.seat.clone(), c.yaw); A.apply(ch, P('sit', t, { slump: 0.25 }, { lRf: 1.5, lLf: 1.5 })); settle(ch, c.seat.y); };
+      seat(nara, CH[0]); seat(juno, CH[1]); nara.rig.setFace('smiling'); juno.rig.setFace('smiling');
+      if (s.turn) { const tt = clamp((t - W(7, 'turned') + 0.1) / 0.45, 0, 1); A.apply(juno, P('sit', t, { slump: 0.1 }, { lRf: 1.5, lLf: 1.5, hy: -1.1 * tt, wy: -0.35 * tt })); settle(juno, CH[1].seat.y);
+        juno.rig.setFace(t > W(7, "where's") - 0.2 ? 'worried' : 'neutral'); talk(juno, t, W(7, "where's") - 0.05, W(7, 'tilly') + 0.4); nara.rig.setFace(t > W(7, "where's") ? 'worried' : 'smiling'); } }
+    if (C === 'peek') { put(nara, V3(-53.0, ROOF, -6.85), 0); put(juno, V3(-51.2, ROOF, -6.85), 0);
+      A.apply(nara, P('idle', t, null, { hx: 0.55, lean: 0.12, aLf: 0.3, aRf: 0.3 })); A.apply(juno, P('idle', t + 1, null, { hx: 0.6, lean: 0.1, aLf: 0.25, aRf: 0.25 })); nara.rig.setFace('shocked'); juno.rig.setFace('scared'); }
+    if (C === 'walkieClip' || C === 'walkieTalk') { put(juno, V3(-50.2, ROOF, -7.6), -1.2); put(nara, V3(-51.95, ROOF, -7.1), 1.2);
+      const wl = juno.rig.props.walkieClip.userData.led; if (wl) wl.visible = Math.sin(t * 22) > 0;
+      if (C === 'walkieClip') { A.apply(juno, P('idle', t)); A.apply(nara, P('idle', t + 1)); juno.rig.setFace('worried'); nara.rig.setFace('worried'); }
+      else { juno.rig.props.walkieClip.visible = false; walkieHand.visible = true; A.apply(juno, P('idle', t, null, { aRf: 2.05, eR: 1.7, aRo: -0.15, hx: -0.05 })); A.apply(nara, P('leanIn', t - s.t0, { silent: true })); juno.rig.setFace('shocked'); nara.rig.setFace('scared'); } }
+    if (C === 'bino') { put(nara, V3(-49.3, ROOF, -9.1), 1.38); const up = clamp((t - shotOf(29).t0 - 0.35) / 0.45, 0, 1);
+      A.apply(nara, P('idle', t, null, { aLf: 2.0 * up, aRf: 2.0 * up, eL: 1.95 * up, eR: 1.95 * up, aLo: -0.35 * up, aRo: -0.35 * up, hx: -0.05 })); binoEyes.visible = up > 0.85; binoNeck.visible = up <= 0.85; nara.rig.setFace('determined');
+      put(juno, V3(-50.6, ROOF, -7.6), 1.2); A.apply(juno, P('idle', t + 2)); juno.rig.setFace('worried'); }
+    if (C === 'binoPOV') { tillyBounce(t, TC.clone().add(V3(0.1, 0, 0.6)), { yaw: -1.35 }); tillyWalkie.visible = true; tilly.rig.setFace('grin'); TR.setSag(0.25 * (bounceY(t).contact ? 1 : 0), 0.1, 0.6); }
+    if (C === 'scared') { const lt = t - s.t0, back = clamp((lt - 0.7) / 0.5, 0, 1); put(juno, V3(-48.25 - back * 1.2, ROOF, -9.5), Math.PI / 2);
+      A.apply(juno, P('idle', t, null, { hx: 0.55 * (1 - back), lean: 0.18 * (1 - back), aLf: 0.4, aRf: 0.4, aLt: 0.6 })); juno.rig.setFace('scared'); put(nara, V3(-50.4, ROOF, -7.6), 1.9); A.apply(nara, P('crossArms', lt)); nara.rig.setFace('smirk'); }
+    if (C === 'cooler') { const lt = t - s.t0; puffs.push({ p: V3(-49.0, 0.4, -4.6), t0: s.t0 + 0.15, size: 1.3, rise: 2.2, n: 7, col: '#ffb070' });
+      if (lt > 0.75) { put(juno, CH[1].seat.clone(), CH[1].yaw); A.apply(juno, P('sit', t, { slump: 0 }, { lRf: 1.9, lLf: 1.9, kL: 0.6, kR: 0.6, aLf: 1.0, aRf: 1.0, aLo: -0.35, aRo: -0.35, eL: 1.0, eR: 1.0, hx: 0.15 })); settle(juno, CH[1].seat.y); coolerHug.visible = true; juno.rig.setFace('scared'); }
+      put(nara, V3(-50.4, ROOF, -7.6), -1.9); A.apply(nara, P('facepalm', Math.max(0, lt - 0.9))); nara.rig.setFace('smirk'); }
+    if (C === 'holdHand') { const tk = t > W(14, 'hand') + 0.2; put(nara, V3(-49.6, ROOF, -10.55), -Math.PI / 2); put(juno, V3(-51.4, ROOF, -10.55), Math.PI / 2);
+      A.apply(nara, P('idle', t, null, { aRf: 1.3, eR: 0.2 })); A.apply(juno, P('idle', t + 1, null, { aLf: tk ? 1.3 : 0.3, eL: 0.2, hx: 0.1 })); nara.rig.setFace('determined'); juno.rig.setFace(tk ? 'worried' : 'scared'); talk(nara, t, W(14, 'hold') - 0.05, W(14, 'hand') + 0.3); }
+    if (C === 'chase' || C === 'busTalk' || C === 'busRun' || C === 'truck' || C === 'cafe' || C === 'grab' || C === 'leap') {
+      const hold = (C === 'grab' && t > W(21, 'grabbed') + 0.1) || C === 'leap';
+      const rn = playRoute(nara, NAV, t, { P: hold ? { aLf: 0.25, aLo: -0.32 } : null }), rj = playRoute(juno, JUV, t, { P: hold ? { aRf: 0.25, aRo: -0.32 } : null });
+      if (C === 'chase' && sc === 36 && t < 67.45) { const up = clamp((t - W(14, 'and')) / 0.6, 0, 1); A.apply(nara, P('idle', t, null, { aRo: -0.55, aRf: 0.2 })); A.apply(juno, P('idle', t + 1, null, { aLo: -0.55, aLf: 0.2, hx: 0.4 * up })); }
+      if (C === 'busTalk') { nara.rotation.y = juno.rotation.y = Math.PI; juno.rig.props.walkieClip.visible = false; walkieHand.visible = true; const look = RT.smooth(W(16, 'go'), W(16, 'over') + 0.3, t);
+        A.apply(juno, P('idle', t, null, { aRf: 2.05, eR: 1.7, hy: 0.5 * look })); A.apply(nara, P('idle', t + 1, null, { hy: -0.4 * look, aLo: 0.1 })); juno.rig.setFace('shocked'); nara.rig.setFace('worried'); }
+      if (C === 'busRun') { const lk = t < W(17, 'scared'); if (lk) { nara.rotation.y = juno.rotation.y = Math.PI; A.apply(nara, P('idle', t, null, { hy: -0.7, hx: t > W(17, 'so') ? 0.25 : 0 })); A.apply(juno, P('idle', t + 1, null, { hy: 0.7, hx: t > W(17, 'so') ? 0.25 : 0 })); }
+        nara.rig.setFace('determined'); juno.rig.setFace('worried'); }
+      if (C === 'chase') { nara.rig.setFace(rn.air ? 'determined' : 'determined'); juno.rig.setFace(rj.air ? 'scream' : 'scared'); }
+      if (C === 'truck' || C === 'cafe' || C === 'grab' || C === 'leap') { nara.rig.setFace('determined'); juno.rig.setFace(C === 'leap' ? 'scream' : C === 'grab' ? 'determined' : 'scared'); }
+      if (C === 'grab' && hold) { juno.rig.setFace('determined'); nara.rig.setFace('smiling'); talk(juno, t, W(21, 'together') - 0.05, W(21, 'together') + 0.55); }
+      if (C === 'chase' && sc === 39) { const d = t - NAV[7][0]; cb.setAwning(d > 0 && d < 0.6 ? Math.sin(d / 0.6 * Math.PI) * 0.35 : 0, (rn.p.x - HS.bakery.x)); }
+      if (s.busKids) { put(folk[10], SP.BUS.clone().add(V3(4.0, cb.off.bus, 0.1)), -Math.PI / 2); put(folk[11], SP.BUS.clone().add(V3(2.6, cb.off.bus, -0.1)), -Math.PI / 2 + 0.3); A.apply(folk[10], P('cheer', t)); A.apply(folk[11], P('cheer', t + 0.4)); folk[10].rig.setFace('grin'); folk[11].rig.setFace('smiling'); }
+      if (C === 'truck') { const d = t - NAV[13][0] - 0.55; put(lady, SP.truckLady.clone().setY(SP.truckLady.y + cb.off.truck), Math.PI / 2 + 0.3); const wv = s.music;
+        A.apply(lady, P('sit', t, { slump: 0.1 }, { lRf: 1.57, lLf: 1.57, aRo: wv ? 2.3 + Math.sin(t * 9) * 0.3 : 0.1, aRf: wv ? 0.3 : 0.7, aLf: wv ? 1.1 : 0.7, eL: 0.6 })); settle(lady, SP.truckLady.y - 0.05 + cb.truck.position.y); lady.rig.setFace(wv ? 'smiling' : 'shocked');
+        const bump = d > 0 && d < 0.5 ? Math.sin(d / 0.5 * Math.PI) * 0.12 : 0; cb.truck.position.y = cb.off.truck - bump; cb.truck.userData.umbrella.rotation.z = Math.sin(t * 14) * 0.15 * Math.exp(-Math.max(0, d) * 2);
+        const sp2 = cb.truck.userData.speaker; sp2.scale.setScalar(wv ? 1 + Math.abs(Math.sin(t * 18)) * 0.15 : 1); if (wv) notes.push({ p: SP.TRUCK.clone().add(V3(3.4, 0.4, 0)), t0: s.t0 + 0.1 }, { p: SP.TRUCK.clone().add(V3(3.4, 0.4, 0)), t0: s.t0 + 0.9 }); }
+    }
+    if (C === 'wash') { const lt = t - s.t0, y = 4.95; hangAt(nara, -20.9 + lt * 0.8, y, -12.5, Math.PI / 2, t); hangAt(juno, -22.65 + lt * 0.6, y, -12.5, Math.PI / 2, t + 0.4);
+      nara.rig.setFace('determined'); juno.rig.setFace('scared'); puffs.push({ p: V3(-19.6, 0.4, -12.4), t0: s.t0 + 0.9, size: 0.6, n: 4 }); }
+    if (C === 'rope') {
+      const placeOn = (ch, span, tt, tf) => { const tq = clamp((tt - span[0]) / (span[1] - span[0]), 0, 1);
+        if (tt < span[0]) { put(ch, SP.TOWER.top.clone().add(V3(ch === nara ? 0.9 : -0.9, 0, 1.0)), 0.9); A.apply(ch, P('idle', tt, null, { aRf: 2.8, aLf: 2.8 })); return; }
+        if (tq >= 1) { put(ch, SP.H7.clone().add(V3(ch === nara ? -2.0 : -3.8, 0, -1.0)), 0.75); A.apply(ch, P('idle', tt)); return; }
+        const p = SP.TOWER.rope.getPoint(ropeU(span, tt, 0.2)), tg = SP.TOWER.rope.getTangent(ropeU(span, tt, 0.2)); hangAt(ch, p.x, p.y, p.z, Math.atan2(tg.x, tg.z), tt * 1.6); };
+      placeOn(nara, ROPE_N, ts); placeOn(juno, ROPE_J, ts); nara.rig.setFace('determined'); juno.rig.setFace(ts > SHOE_DROP ? 'shocked' : 'scream');
+      if (ts > SHOE_DROP && !s.replay) { const f = ts - SHOE_DROP; const p0 = SHOE_P0, y = p0.y - 4.9 * f * f;
+        shoe.visible = y > -0.2; shoe.position.set(p0.x - f * 1.4, Math.max(0.0, y), p0.z + f * 0.6); shoe.rotation.set(f * 5, f * 3, 0);
+        if (y < 0.15) { shoe.position.y = 0.15 - clamp((0.15 - y) * 0.4, 0, 0.4); }
+        const tHit = SHOE_DROP + Math.sqrt((p0.y - 0.15) / 4.9); puffs.push({ p: V3(p0.x - (tHit - SHOE_DROP) * 1.4, 0.3, p0.z + (tHit - SHOE_DROP) * 0.6), t0: tHit, size: 0.9, rise: 1.6, n: 7 }); } }
+    if (C === 'tramp') {
+      const lb = landBounce(t), nP = TC.clone().add(V3(-0.75, 0, -0.35)), jP = TC.clone().add(V3(1.05, 0, -0.25));
+      if (t < TL) { const rn = playRoute(nara, NAV, t, { P: { aLf: 0.25, aLo: -0.32 } }), rj = playRoute(juno, JUV, t, { P: { aRf: 0.25, aRo: -0.32 } }); nara.rig.setFace('determined'); juno.rig.setFace('scream'); }
+      else {
+        const faceS = sc >= 64 ? 0 : 0; put(nara, nP.clone().setY(MATY + cb.off.tramp + lb.h - lb.sag * 0.6), faceS); put(juno, jP.clone().setY(MATY + cb.off.tramp + lb.h * 0.92 - lb.sag * 0.6), faceS);
+        const flail = sc === 56; const jl = flail ? clamp((t - shotOf(56).t0) / 0.5, 0, 1) * (1 - clamp((t - shotOf(56).t0 - 0.8) / 0.4, 0, 1)) : 0; juno.position.x += jl * 0.35; juno.rotation.z = -jl * 0.2;
+        A.apply(nara, lb.h > 0.05 ? { aLf: 0.25, aLo: -0.32, aRo: 0.6, lLf: 0.15, kL: 0.3, kR: 0.3 } : P('idle', t, null, { aLf: 0.25, aLo: -0.32 }));
+        A.apply(juno, flail ? { aLf: 2.2 + Math.sin(t * 17) * 0.6, aRf: 0.25, aRo: -0.32, aLo: 0.9, lLf: 0.4 + Math.sin(t * 13) * 0.3, lRf: -0.2, hx: -0.2 } : lb.h > 0.05 ? { aRf: 0.25, aRo: -0.32, aLo: 0.6, lRf: 0.15, kL: 0.3, kR: 0.3 } : P('idle', t + 1, null, { aRf: 0.25, aRo: -0.32 }));
+        nara.rig.setFace(sc >= 62 ? 'sideEye' : 'shocked'); juno.rig.setFace(flail ? 'scream' : 'shocked');
+        TR.setSag(Math.max(lb.sag, 0), 0.15, -0.3);
+      }
+      // Tilly: bouncing (front right); the sign; later at the back holding it higher
+      const tB = sc >= 66 ? TC.clone().add(V3(0.1, 0, -1.4)) : TC.clone().add(V3(1.2, 0, 1.15));
+      const signOn = t >= W(24, 'cardboard') + 0.55, hiSign = sc >= 66, low = sc >= 60;
+      const sagT = tillyBounce(t, tB, { yaw: sc >= 66 ? 0 : sc >= 60 ? -0.6 : -0.25, H: low ? 0.35 : 1.15, period: low ? 0.6 : 0.92,
+        P: signOn ? { aLf: hiSign ? 2.9 : 2.5, aRf: hiSign ? 2.9 : 2.5, aLo: 0.1, aRo: 0.1, eL: 0.2, eR: 0.2 } : sc === 57 ? { aRo: 2.3 + Math.sin(t * 10) * 0.35, aRf: 0.3 } : t >= W(24, 'holding') && !signOn ? { aRf: 2.7, eR: 1.6, aRo: -0.3 } : null });
+      if (!(t < TL && t >= TL - 0.6)) TR.setSag(Math.max(sagT, t >= TL ? landBounce(t).sag : 0), (tB.x - TC.x), (tB.z - TC.z));
+      tilly.rig.setFace(sc >= 62 ? 'smug' : 'grin'); juice.visible = (sc >= 57 && sc <= 59) || sc >= 69; if (sc === 59) A.apply(tilly, Object.assign(A.pose('idle', t), { aLf: 1.4, eL: 1.6, aLt: 0.3, hx: -0.1 }));
+      if (sc === 62) { tilly.rig.setFace('smug'); }
+      if (t >= W(24, 'holding') && !signOn) { rollHand.visible = true; rollHand.position.copy(handW(tilly, 'R')).add(V3(0, 0.1, 0)); }
+      if (signOn && sc < 69) { sign.visible = true; tilly.updateMatrixWorld(true); const hm = mid(handW(tilly, 'L'), handW(tilly, 'R')); sign.position.copy(hm).add(V3(0, 0.72, 0)); sign.rotation.set(0, tilly.rotation.y, 0);
+        const op = clamp((t - W(24, 'cardboard') - 0.55) / 0.35, 0, 1); sign.scale.set(lerp(0.15, 1, op), 1, 1); }
+      if (sc === 65 || sc === 66) { juno.rig.setFace('flustered'); nara.rig.setFace(sc === 66 ? 'smiling' : 'smirk'); juno.rotation.y = -0.65; nara.rotation.y = 0.45; talk(juno, t, W(26, 'do') - 0.05, W(26, 'tonight') + 0.4); }
+      if (sc >= 68) { juno.rotation.y = 0; nara.rotation.y = 0; nara.rig.setFace('smiling'); juno.rig.setFace('grin'); }
+      if (sc === 69) { const nod = Math.sin(clamp((t - W(27, 'said')) / 0.6, 0, 1) * Math.PI * 2) * 0.25; A.apply(nara, P('idle', t, null, { hx: nod })); A.apply(juno, P('cheer', t)); juno.rig.setFace('grin'); }
+      if (sc === 70) { A.apply(nara, P('idle', t, null, { hy: 0.5, hx: -0.05 })); nara.rig.setFace('smirk'); }
+    }
+    if (C === 'night') {
+      // the crowd in the square, faces up to the volcano
+      const crowd = [[-6.5, -7.5], [-4.2, -6.8], [9.6, -4.4], [12.6, -8.4], [-7.0, -20.0], [-5.0, -22.5], [8.2, -20.5], [10.5, -23.0], [12.0, -16.5], [-8.0, -12.5], [7.0, -25.5], [-3.5, -25.5], [12.5, -26.0]];
+      crowd.forEach(([x, z], i) => { const f = folk[i + 1]; if (!f) return; put(f, V3(x, z > -6 && z < -4 ? 0.12 : 0.01, z), Math.PI + (x > 2 ? 0.35 : -0.35)); const duck = t > MAYOR_T1 - 0.2 && t < MAYOR_T1 + 1.6 && Math.hypot(x - FT.x, z - FT.z) < 9;
+        A.apply(f, duck ? P('kneel', t - MAYOR_T1 + 0.2, null, { aLf: 2.4, aRf: 2.4, eL: 1.6, eR: 1.6 }) : P('idle', t + i, null, { hx: -0.35 })); f.rig.setFace(t > MAYOR_T1 ? 'shocked' : 'smiling'); });
+      const NP = V3(3.6, 0.01, -9.4), JP = V3(5.4, 0.01, -9.4), TP = V3(6.8, 0.01, -9.1);
+      put(nara, NP, Math.PI); put(juno, JP, Math.PI); put(tilly, TP, Math.PI - 0.2);
+      const lookUp = { hx: -0.4 }, atShoe = t > SHOE_T1 - 0.1, atFount = t > MAYOR_T1 - 0.3;
+      let nP = P('idle', t, null, lookUp), jP = P('idle', t + 1, null, lookUp), tP = P('idle', t + 2, null, { hx: -0.3, aLf: 1.1, eL: 1.2 });
+      if (atShoe && !atFount) { nP = P('idle', t, null, { hx: 0.45 }); jP = P('idle', t + 1, null, { hx: 0.5 }); }
+      if (sc === 75) { const kd = clamp((t - W(29, 'a') - 0.1) / 0.5, 0, 1); jP = P('kneel', 0.6 * kd + (kd >= 1 ? t - W(29, 'a') - 0.6 : 0), null, { aRf: 0.9, eR: 0.4, hx: 0.35 }); if (t > W(29, 'a') + 0.55) { shoeHand.visible = true; jP = P('idle', t, null, { aRf: 1.3, eR: 1.1, hx: 0.2 }); } }
+      if (sc >= 76 && sc < 82) { nP = P('idle', t, null, { hy: -0.35 }); jP = P('idle', t + 1, null, { hy: -0.4, aRf: 1.0, eR: 1.0 }); shoeHand.visible = true; juno.rotation.y = Math.PI - 0.4; nara.rotation.y = Math.PI - 0.5; tilly.rotation.y = Math.PI - 0.5; }
+      if (sc >= 82) { shoeHand.visible = true; const ph = clamp((t - shotOf(82).t0) / 0.8, 0, 1); nP = P('idle', t, null, { hy: -0.6 * (1 - ph) + 0.0, hx: ph * 0.3 }); jP = P('idle', t + 1, null, { hy: 0.6 * (1 - ph), aRf: 1.1, eR: 1.0, hx: ph * 0.35 }); juno.rotation.y = nara.rotation.y = Math.PI; }
+      if (sc >= 83) { const hit = t - BALL_HIT; if (hit > 0) jP = P('idle', t, null, { hx: hit < 0.4 ? 0.5 * Math.sin(hit / 0.4 * Math.PI) : 0, aRf: 1.1, eR: 1.0 }); }
+      A.apply(nara, nP); A.apply(juno, jP); A.apply(tilly, tP);
+      nara.rig.setFace(sc >= 82 ? 'smiling' : sc >= 76 ? 'shocked' : atShoe ? 'shocked' : 'smiling'); juno.rig.setFace(sc >= 83 && t > BALL_HIT ? 'squeeze' : sc >= 82 ? 'smirk' : sc >= 76 ? 'shocked' : atShoe ? 'shocked' : 'smiling'); tilly.rig.setFace(sc >= 76 ? 'shocked' : 'grin');
+      if (sc >= 84) { juno.rig.setFace('smiling'); nara.rig.setFace('smiling'); tilly.rig.setFace('grin'); }
+      // the shoe falls out of the sky (glowing, smoking), lands at their feet, keeps smoking
+      if (t > SHOE_T0 && sc < 75 || (sc === 75 && t < W(29, 'a') + 0.55)) { const q = clamp((t - SHOE_T0) / (SHOE_T1 - SHOE_T0), 0, 1); shoe.visible = true;
+        const from = SHOE_END.clone().add(V3(-2, 70, -30)); shoe.position.copy(from.lerp(SHOE_END, q * q)).setY(lerp(70, SHOE_END.y, q * q)); shoe.rotation.set(q * 12, q * 5, 0);
+        shoeGlow.visible = true; shoeGlow.position.copy(shoe.position); shoeGlow.scale.setScalar(q < 1 ? 4.5 : 0.8); shoeGlow.material.opacity = q < 1 ? 1 : 0.5;
+        for (let k2 = 0; k2 < 6; k2++) puffs.push({ p: SHOE_END.clone().add(V3(0, 0.2, 0)), t0: SHOE_T1 + k2 * 0.35, size: 0.5, rise: 1.4, n: 2, col: '#b8b8b8', alpha: 0.6 }); }
+      // the mayor: falls out of the sky into the fountain, climbs out, stands in front of his poster
+      if (t > MAYOR_T0) { mayor.visible = true; mayor.rig.props.mic.visible = true;
+        if (t < MAYOR_T1) { const q = clamp((t - MAYOR_T0) / (MAYOR_T1 - MAYOR_T0), 0, 1); put(mayor, V3(FT.x - 1.5, lerp(46, 0.3, q * q), FT.z + 1.0), 0); A.apply(mayor, { aLf: 2.6 + Math.sin(t * 20) * 0.4, aRf: 2.4 - Math.sin(t * 20) * 0.4, aLo: 0.6, aRo: 0.6, lLf: 0.4, lRf: -0.3 }); mayor.rig.setFace('scream'); }
+        else if (t < S(31)) { put(mayor, V3(FT.x, -3, FT.z), 0); mayor.visible = false; }
+        else { const rim = V3(FT.x, 0, FT.z).lerp(MAYOR_AT, 3.35 / MAYOR_AT.distanceTo(V3(FT.x, 0, FT.z))), q = clamp((t - S(31) + 0.1) / 0.9, 0, 1), yawOut = yawTo(V3(FT.x, 0, FT.z), MAYOR_AT);
+          const C0 = V3(FT.x, 0, FT.z), dirO = MAYOR_AT.clone().sub(C0).normalize(), at = (r) => C0.clone().addScaledVector(dirO, r);
+          if (q < 0.4) { const w = q / 0.4; put(mayor, at(2.55).setY(lerp(-0.6, 1.12, w)), yawOut); A.apply(mayor, P('climb', t)); }
+          else if (q < 0.6) { const w = (q - 0.4) / 0.2; put(mayor, at(lerp(2.55, 3.75, w)).setY(1.12), yawOut); A.apply(mayor, P('walk', t, { phase: w * 3 })); }
+          else if (q < 1) { const w = (q - 0.6) / 0.4; put(mayor, at(3.75).lerp(MAYOR_AT, w).setY(1.12 * (1 - w) * (1 - w) + 0.01), yawOut); A.apply(mayor, P('walk', t, { phase: w * 4 })); }
+          else { put(mayor, MAYOR_AT.clone().setY(0.01), sc >= 80 ? SP.BOARD.yaw : yawOut); A.apply(mayor, sc >= 80 ? P('present', t - shotOf(80).t0, null, { aRf: 1.45, eR: 1.35 }) : sc === 79 ? P('idle', t, null, { aRf: 1.35, eR: 1.3, aRo: -0.1 }) : P('idle', t, null, { aRf: 0.9, eR: 1.0 })); }
+          mayor.rig.setFace('sooty'); if (sc === 80) { const on = (t > S(32) - 0.05 && t < W(32, 'saying') + 0.45) || (t > W(32, 'safety') - 0.05 && t < W(32, 'first') + 0.45); mayor.rig.setMouth(on && Math.sin(t * 13) > -0.1); }
+          for (let k2 = 0; k2 < 8; k2++) puffs.push({ p: head(mayor, 0.6), t0: S(31) + k2 * 0.6, size: 0.45, rise: 1.0, n: 2, col: '#9a9a9a', alpha: 0.5 }); }
+        splash = { t0: MAYOR_T1, p: V3(FT.x - 1.5, SP.FOUNTAIN.waterY, FT.z + 1.0) }; }
+      // the beach ball comes back too
+      if (t > BALL_T0) { const hd = head(juno, 0.5); ball.visible = true;
+        if (t < BALL_HIT) { const q = (t - BALL_T0) / (BALL_HIT - BALL_T0); ball.position.copy(hd.clone().add(V3(0, (1 - q * q) * 14, 0))); }
+        else { const f = t - BALL_HIT; ball.position.copy(hd).add(V3(f * 2.2, 3.2 * f - 4.9 * f * f, f * 1.2)); if (ball.position.y < 0.45) ball.position.y = 0.45; }
+        ball.rotation.set(t * 4, t * 3, 0); }
+    }
+    for (const c of CAST) { c.rig.update(t); if (!c.visible) c.position.y = -999; }
+    fx.puffs(t, puffs); fx.notes(t, notes); fx.splash(t, splash);
+    fx.embers(t, day && k > 0.5 ? (k - 0.5) * 2 * (1 - (sc >= 67 ? cool : 0)) : 0, camera);
+    fx.fireworks(t, night ? FW : []);
+    if (noCam) return;
+    placeCamera(s, t);
+    fx.rings(t, s.siren ? { t0: s.siren, p: SP.SIREN, dur: 3.0, size: 6 } : null, camera);
+    if (mask.visible) { const h = 2 * 0.2 * Math.tan((camera.fov * Math.PI) / 360); mask.scale.set(h * camera.aspect * 1.02, h * 1.02, 1); }
+    camera.getWorldDirection(tmpV);
+    env.follow(camera); env.shadowFocus(camera.position.x + tmpV.x * 8, Math.max(0, camera.position.y + tmpV.y * 8), camera.position.z + tmpV.z * 8, [1, 7, 30, 32, 42, 51, 63, 68, 71, 81, 84].includes(sc) ? 70 : 18);
+  }
+
+  // ---------- the camera: glides within a place, dissolves between places, gentle drift, faces never too close ----------
+  const GLIDE = 0.5, XF = 0.36, MAX_FACE = 0.2, tmpCam = new THREE.PerspectiveCamera(45, 9 / 16, 0.05, 2400);
+  const prevOf = (s) => (s.i > 0 ? shots.shots[s.i - 1] : null);
+  const still = (s) => Array.isArray(s.pos) && s.pos.length === 1 && (typeof s.look === 'function' || s.look.length === 1);
+  function camAt(cam, s, t) {
+    const r = RT.camera.apply(cam, s, t);
+    if (still(s)) { r.pos.lerp(r.look, 0.04 * RT.ease((t - s.t0) / Math.max(0.5, s.t1 - s.t0))); cam.position.copy(r.pos); cam.lookAt(r.look); }
+    return r;
+  }
+  function transOf(s) {
+    if (s.trans) return s.trans;
+    const pr = prevOf(s);
+    if (!pr || s.cut) return (s.trans = 'cut');
+    if (pr.set !== s.set || s.memory !== pr.memory || s.map !== pr.map || s.mask || pr.mask || s.dissolve) return (s.trans = 'fade');
+    frame(s.t0, s, true); tmpCam.aspect = camera.aspect;
+    const a = camAt(tmpCam, pr, s.t0), b = camAt(tmpCam, s, s.t0);
+    const oa = a.pos.clone().sub(a.look).normalize(), ob = b.pos.clone().sub(b.look).normalize();
+    const da = a.pos.distanceTo(a.look), db = b.pos.distanceTo(b.look);
+    const far = a.look.distanceTo(b.look) > 2.5 * Math.max(1, Math.min(da, db)) || a.pos.distanceTo(b.pos) > 10;
+    return (s.trans = oa.dot(ob) < 0.35 || far ? 'fade' : 'glide');
+  }
+  function limitFace(s) {
+    const lim = s.maxFace ?? MAX_FACE; if (!lim) return;
+    camera.updateMatrixWorld(); camera.getWorldDirection(_v3);
+    let best = 0, depth = 0;
+    for (const ch of CAST) { if (!ch.visible || ch.position.y < -500) continue;
+      ch.rig.head.updateWorldMatrix(true, false); _bb.setFromObject(ch.rig.head); const c = _bb.getCenter(_v1);
+      const cc = _v2.copy(c).project(camera); if (cc.z > 1 || cc.z < -1 || Math.abs(cc.x) > 0.62 || Math.abs(cc.y) > 0.9) continue;
+      const f = Math.abs(_v2.set(c.x, _bb.max.y, c.z).project(camera).y - _v2.set(c.x, _bb.min.y, c.z).project(camera).y) / 2;
+      if (f > best) { best = f; depth = c.clone().sub(camera.position).dot(_v3); } }
+    if (!(best > lim && depth > 0)) return;
+    const want = depth * (best / lim - 1), room = s.maxBack ?? (s.set === 'kitchen' ? 1.0 : 99), back = Math.min(want, room);
+    camera.position.addScaledVector(_v3, -back); camera.updateMatrixWorld();
+    const rest = (best * depth / (depth + back)) / lim;
+    if (rest > 1.001) { camera.fov = Math.min(72, 2 * Math.atan(Math.tan((camera.fov * Math.PI) / 360) * rest) * 180 / Math.PI); camera.updateProjectionMatrix(); }
+  }
+  const ROOMS = { kitchen: [596.7, 603.3, 0.3, 4.0, -2.5, 2.6] };
+  function keepInside(s) { const b = ROOMS[s.set]; if (!b) return; const p = camera.position; p.set(clamp(p.x, b[0], b[1]), clamp(p.y, b[2], b[3]), clamp(p.z, b[4], b[5])); }
+  function placeCamera(s, t) {
+    tmpCam.aspect = camera.aspect;
+    const r = camAt(camera, s, t), pr = prevOf(s), lt = t - s.t0, BL = Math.min(GLIDE, (s.t1 - s.t0) * 0.6);
+    if (pr && lt < BL && transOf(s) === 'glide') {
+      const a = camAt(tmpCam, pr, t), k = RT.ease(lt / BL);
+      const Lk = a.look.clone().lerp(r.look, k), oa = a.pos.clone().sub(a.look), ob = r.pos.clone().sub(r.look), da = oa.length(), db = ob.length();
+      const dir = oa.normalize().clone().lerp(ob.normalize(), k); if (dir.lengthSq() < 1e-4) dir.copy(ob);
+      camera.position.copy(Lk).addScaledVector(dir.normalize(), lerp(da, db, k)); camera.lookAt(Lk);
+      camera.fov = lerp(a.fov, r.fov, k); camera.updateProjectionMatrix();
+    }
+    limitFace(s); keepInside(s);
+  }
+
+  // natural colours; the old-photo flashback; memory shots slightly faded; lava glow blooms
+  function fxAt(t, so) {
+    const s = so || shots.at(t), fx2 = Object.assign({ grade: 0, bloom: s.set === 'night' ? 0.85 : 0.5, bloomThreshold: 0.78, vignette: 0.28, grain: 0.035, aperture: 0.5, t }, s.fx);
+    if (s.focusOn) fx2.focus = camera.position.distanceTo(s.focusOn()); else if (s.focusDist) fx2.focus = s.focusDist;
+    if (s.set === 'flash') { fx2.sepia = 0.85; fx2.vignette = 0.6; fx2.grain = 0.12; }
+    return fx2;
+  }
+  function drawShot(s, t) {
+    const dt = 1 / 30;
+    if (t - dt >= s.t0 - 0.001 && t - dt >= 0) { frame(t - dt, s); post.capturePrev(camera); } else post.clearPrev();
+    frame(t, s); post.render(scene, camera, fxAt(t, s));
+  }
+  let fadeCv = null, decided = false;
+  function fadeLayer() {
+    if (fadeCv) return fadeCv;
+    if (!renderer.domElement.parentNode) return null;
+    fadeCv = document.createElement('canvas'); fadeCv.width = renderer.domElement.width; fadeCv.height = renderer.domElement.height;
+    fadeCv.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:0;';
+    renderer.domElement.after(fadeCv); return fadeCv;
+  }
+  function render(t) {
+    window.__t = t;
+    if (!decided) { decided = true; shots.shots.forEach(transOf); }
+    const s = shots.at(t), pr = prevOf(s), lt = t - s.t0, fv = fadeLayer(), XL = Math.min(XF, (s.t1 - s.t0) * 0.6);
+    if (fv) {
+      if (pr && lt < XL && transOf(s) === 'fade') {
+        drawShot(pr, t);
+        if (fv.width !== renderer.domElement.width || fv.height !== renderer.domElement.height) { fv.width = renderer.domElement.width; fv.height = renderer.domElement.height; }
+        const c = fv.getContext('2d'); c.clearRect(0, 0, fv.width, fv.height); c.drawImage(renderer.domElement, 0, 0, fv.width, fv.height);
+        fv.style.opacity = (1 - RT.ease(lt / XL)).toFixed(3);
+      } else fv.style.opacity = '0';
+    }
+    drawShot(s, t);
+  }
+  const flashCuts = () => shots.shots.filter((x, i) => i && ((x.set === 'flash') !== (shots.shots[i - 1].set === 'flash'))).map((x) => x.t0);
+  const white = (t) => { let w = 0; for (const c of flashCuts()) w = Math.max(w, clamp(1 - Math.abs(t - c) / 0.18, 0, 1) * 0.5); return w; };
+  const black = (t) => Math.max(clamp(1 - t / 0.3, 0, 1), t > TITLE_T ? 0.45 * clamp((t - TITLE_T) / 0.5, 0, 1) : 0);
+
+  window.__clip = { scene, cast: CAST, frame: (t) => { if (!decided) { decided = true; shots.shots.forEach(transOf); } frame(t); }, camera, shotAt: (t) => shots.at(t), duration: DURATION };
+  window.__shots = () => shots.shots.map((x) => [x.sc + (x.sub ? '.' + x.sub : ''), +x.t0.toFixed(2), +x.t1.toFixed(2), transOf(x)]);
+  RT.player.start({
+    name: 'lava', duration: DURATION, renderer, scene, camera, frame, render, narration: NAR, speakers: {},
+    black, white, audio: '../audio/mix/lava_mix.mp3',
+    title: { t0: TITLE_T + 0.1, html: '<div class="t1" style="color:#ffe2b8;text-shadow:0 0 calc(var(--u)*6) rgba(255,120,30,.6),0 calc(var(--u)*.6) calc(var(--u)*1.2) #000">LAVA HOUR</div><div class="t3" style="color:#ffe45c">Follow for more.</div>' },
+    menu: { title: 'Lava Hour', sub: 'In this town, for one hour every year, the floor is lava. For real.' },
+    thumbnail(n) {
+      render(n === '2' ? 122.1 : 95.55);
+      const d = document.createElement('div');
+      d.style.cssText = 'position:absolute;left:4%;right:4%;top:' + (n === '2' ? '7%' : '60%') + ';text-align:center;font:900 calc(var(--u)*12) Montserrat,Arial Black,sans-serif;line-height:1.02;color:#fff;-webkit-text-stroke:calc(var(--u)*1.3) #000;paint-order:stroke fill;text-shadow:0 calc(var(--u)*.9) 0 #000';
+      d.innerHTML = n === '2' ? 'SHE PLANNED<br><span style="color:#ffb02e">ALL OF IT</span>' : 'THE FLOOR IS<br><span style="color:#ff7a1a">LAVA</span><br>FOR REAL';
+      document.getElementById('stage').appendChild(d);
+    },
+  });
+})();
+</script>
+</body>
+</html>

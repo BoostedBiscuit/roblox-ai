@@ -6,6 +6,8 @@
 // writes (same files as the Kokoro version, so the rest of the skill is unchanged):
 //   public/<ep>/voice.wav       the whole narration, no dead air (gap between lines from voice.json)
 //   episodes/<ep>/timing.json   per shot: start, end (s) + per word: start, end (for one-word captions), from ElevenLabs' own timestamps
+// Per shot (read from the first shot of each scene): "voice" = another ElevenLabs voice_id for that scene (a second speaker),
+//   "pitch" = semitones to shift that scene's clip after generation (no credits; length and timestamps unchanged).
 // Every clip is cached in episodes/<ep>/voice/ (keyed by text + voice + settings): re-running never spends credits on unchanged lines.
 // Credit guard: characters sent are logged in ../credits.json (repo root, shared with the other series); stops before MAX_CHARS (default 5000).
 import fs from "node:fs";
@@ -39,9 +41,10 @@ if (cur.length) groups.push(cur);
 const jobs = groups.map((g) => {
   const parts = g.map((s) => ({ s, tokens: (s.say ?? s.text).trim().split(/\s+/) }));
   const tokens = parts.flatMap((p) => p.tokens), spoken = tokens.map((t) => t.replace(/_/g, " ")).join(" ");
-  const key = crypto.createHash("sha1").update(JSON.stringify({ spoken, voiceId, settings })).digest("hex").slice(0, 10);
+  const vid = g[0].voice || voiceId, pitch = Number(g[0].pitch || 0);   // a second speaker / a pitch shift for this scene (see the header)
+  const key = crypto.createHash("sha1").update(JSON.stringify({ spoken, voiceId: vid, settings })).digest("hex").slice(0, 10);
   const id = (n) => String(n).padStart(2, "0"), base = path.join(clipDir, byScene ? `scene${id(g[0].scene)}_${key}` : `s${id(g[0].id)}${g.length > 1 ? "-" + id(g[g.length - 1].id) : ""}_${key}`);
-  return { parts, tokens, spoken, mp3: base + ".mp3", al: base + ".json", label: byScene ? "scene " + g[0].scene : g.map((s) => s.id).join("+"), scene: g[0].scene };
+  return { parts, tokens, spoken, mp3: base + ".mp3", al: base + ".json", label: byScene ? "scene " + g[0].scene : g.map((s) => s.id).join("+"), scene: g[0].scene, vid, pitch };
 });
 const missing = jobs.filter((j) => !fs.existsSync(j.mp3) || !fs.existsSync(j.al));
 const todo = ONLY.length ? missing.filter((j) => ONLY.includes(String(j.scene))) : missing;
@@ -56,7 +59,7 @@ for (const j of todo) {
   const key = process.env.ELEVENLABS_API_KEY;
   if (!key) throw new Error("No ELEVENLABS_API_KEY. Nothing was generated.");
   const { model_id, ...vs } = settings;
-  const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}/with-timestamps`, {
+  const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(j.vid)}/with-timestamps`, {
     method: "POST", headers: { "xi-api-key": key, "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({ text: j.spoken, model_id, voice_settings: vs }),
   });
@@ -71,7 +74,8 @@ for (const j of todo) {
 }
 
 // clip → mono float samples (tempo applied), trimmed of silence; word times from ElevenLabs' character timestamps
-const decode = (f) => { const b = ffmpeg(["-i", f, ...(tempo !== 1 ? ["-af", `atempo=${tempo}`] : []), "-ac", "1", "-ar", String(SR), "-f", "f32le", "-"]); return new Float32Array(b.buffer, b.byteOffset, b.length / 4); };
+const decode = (f, pitch = 0) => { const k = 2 ** (pitch / 12), af = [...(pitch ? [`aresample=${SR},asetrate=${SR}*${k},aresample=${SR},atempo=${1 / k}`] : []), ...(tempo !== 1 ? [`atempo=${tempo}`] : [])];
+  const b = ffmpeg(["-i", f, ...(af.length ? ["-af", af.join(",")] : []), "-ac", "1", "-ar", String(SR), "-f", "f32le", "-"]); return new Float32Array(b.buffer, b.byteOffset, b.length / 4); };
 const trimRange = (x) => { const F = SR / 100, n = Math.floor(x.length / F), e = new Float32Array(n);
   for (let i = 0; i < n; i++) { let s = 0; for (let k = 0; k < F; k++) s += x[i * F + k] ** 2; e[i] = Math.sqrt(s / F); }
   const th = Math.max(...e) * 0.04; let a = 0, b = n - 1; while (a < b && e[a] < th) a++; while (b > a && e[b] < th) b--;
@@ -97,7 +101,7 @@ if (missing.some((j) => !fs.existsSync(j.mp3) || !fs.existsSync(j.al))) {
 }
 const parts = [], timing = []; let t = 0;
 for (const j of jobs) {
-  const raw = decode(j.mp3), [a, b] = trimRange(raw), x = raw.slice(a, b), dur = x.length / SR, off = a / SR;
+  const raw = decode(j.mp3, j.pitch), [a, b] = trimRange(raw), x = raw.slice(a, b), dur = x.length / SR, off = a / SR;
   const tt = tokenTimes(j, JSON.parse(fs.readFileSync(j.al, "utf8")).alignment).map((o) => (o ? { start: Math.max(0, o.start / tempo - off), end: o.end / tempo - off } : null));
   let k = 0;   // first token of each shot
   const firstWord = (k0, n) => tt.slice(k0, k0 + n).find((o) => o);

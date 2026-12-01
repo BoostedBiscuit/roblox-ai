@@ -1,168 +1,194 @@
 [
  {
   "id": 1,
+  "scene": 0.1,
+  "text": "This is Berting!!",
+  "say": "[excited] This is Berting!!",
+  "pitch": 5
+ },
+ {
+  "id": 2,
+  "scene": 0.2,
+  "text": "Lo, hindi ka si LANS.",
+  "say": "[deadpan] Lo, hindi ka si LANS.",
+  "voice": "APO_VOICE_ID_PENDING"
+ },
+ {
+  "id": 3,
+  "scene": 0.3,
+  "text": "Ay, ganern??",
+  "say": "[confused] Ay, ganern??"
+ },
+ {
+  "id": 4,
+  "scene": 0.3,
+  "text": "Oh sya,",
+  "say": "[sighs] Oh sya,"
+ },
+ {
+  "id": 5,
   "scene": 1,
   "text": "Hoy, mga apo!",
   "say": "[angry] Hoy, mga apo! [coughs]"
  },
  {
-  "id": 2,
+  "id": 6,
   "scene": 1,
   "text": "Araw-araw kayong sumasakay ng jeep,",
   "say": "Araw-araw kayong sumasakay ng jeep,"
  },
  {
-  "id": 3,
+  "id": 7,
   "scene": 1,
   "text": "pero alam n'yo ba kung saan galing 'yan?!",
   "say": "pero alam n'yo ba kung saan galing 'yan?! [sighs]"
  },
  {
-  "id": 4,
+  "id": 8,
   "scene": 1,
   "text": "Hindi! Kasi puro cellphone kayo!",
   "say": "Hindi! Kasi puro cellphone kayo!"
  },
  {
-  "id": 5,
+  "id": 9,
   "scene": 2,
   "text": "Bago ang World War II,",
   "say": "[annoyed] Bago ang World War Two,"
  },
  {
-  "id": 6,
+  "id": 10,
   "scene": 2,
   "text": "may tinatawag nang auto calesa sa Maynila.",
   "say": "may tinatawag nang auto calesa sa Maynila. [wheezing]"
  },
  {
-  "id": 7,
+  "id": 11,
   "scene": 2,
   "text": "Maliliit na sasakyang pampasahero.",
   "say": "Maliliit na sasakyang pampasahero."
  },
  {
-  "id": 8,
+  "id": 12,
   "scene": 3,
   "text": "Tapos dumating ang giyera!",
   "say": "[shouting] Tapos dumating ang giyera!"
  },
  {
-  "id": 9,
+  "id": 13,
   "scene": 3,
   "text": "Halos lahat nawasak!",
   "say": "Halos lahat nawasak! [coughs]"
  },
  {
-  "id": 10,
+  "id": 14,
   "scene": 3,
   "text": "Pagkatapos ng giyera, wala nang masakyan ang mga tao!",
   "say": "Pagkatapos ng giyera, wala nang masakyan ang mga tao!"
  },
  {
-  "id": 11,
+  "id": 15,
   "scene": 3,
   "text": "Leche!",
   "say": "Leche!"
  },
  {
-  "id": 12,
+  "id": 16,
   "scene": 4,
   "text": "Pero may naiwan ang mga Amerikano:",
   "say": "[annoyed] Pero may naiwan ang mga Amerikano:"
  },
  {
-  "id": 13,
+  "id": 17,
   "scene": 4,
   "text": "daan-daang military jeep.",
   "say": "daan-daang military jeep. [sighs]"
  },
  {
-  "id": 14,
+  "id": 18,
   "scene": 4,
   "text": "Kaya ang ginawa ng mga Pinoy…",
   "say": "Kaya ang ginawa ng mga Pinoy…"
  },
  {
-  "id": 15,
+  "id": 19,
   "scene": 5,
   "text": "Pinahaba!",
   "say": "[angry] Pinahaba!"
  },
  {
-  "id": 16,
+  "id": 20,
   "scene": 5,
   "text": "Nilagyan ng upuan, bubong, palamuti!",
   "say": "Nilagyan ng upuan, bubong, palamuti! [coughs]"
  },
  {
-  "id": 17,
+  "id": 21,
   "scene": 5,
   "text": "Ginawang pampasahero!",
   "say": "Ginawang pampasahero!"
  },
  {
-  "id": 18,
+  "id": 22,
   "scene": 5,
   "text": "'Yan ang diskarte ng Pinoy!",
   "say": "'Yan ang diskarte ng Pinoy!"
  },
  {
-  "id": 19,
+  "id": 23,
   "scene": 6,
   "text": "Noong 1953, isang dating kutsero,",
   "say": "[annoyed] Noong nineteen_fifty-three, isang dating kutsero,"
  },
  {
-  "id": 20,
+  "id": 24,
   "scene": 6,
   "text": "si Leonardo Sarao, nagtayo ng talyer.",
   "say": "si Leonardo Sarao, nagtayo ng talyer. [wheezing]"
  },
  {
-  "id": 21,
+  "id": 25,
   "scene": 6,
   "text": "Doon nagsimula ang mga sikat na Sarao jeepney,",
   "say": "Doon nagsimula ang mga sikat na Sarao jeepney,"
  },
  {
-  "id": 22,
+  "id": 26,
   "scene": 6,
   "text": "may kabayo pa sa harap!",
   "say": "may kabayo pa sa harap!"
  },
  {
-  "id": 23,
+  "id": 27,
   "scene": 7,
   "text": "Umabot pa 'yan sa New York World's Fair",
   "say": "[sighs] Umabot pa 'yan sa New York World's Fair"
  },
  {
-  "id": 24,
+  "id": 28,
   "scene": 7,
   "text": "noong 1964, bilang simbolo ng Pilipino.",
   "say": "noong nineteen_sixty-four, bilang simbolo ng Pilipino."
  },
  {
-  "id": 25,
+  "id": 29,
   "scene": 8,
   "text": "Kaya sa susunod na sasakay kayo…",
   "say": "[shouting] Kaya sa susunod na sasakay kayo… [coughs]"
  },
  {
-  "id": 26,
+  "id": 30,
   "scene": 8,
   "text": "igalang n'yo ang jeep!",
   "say": "igalang n'yo ang jeep!"
  },
  {
-  "id": 27,
+  "id": 31,
   "scene": 8,
   "text": "At magbayad kayo nang tama!",
   "say": "At magbayad kayo nang tama!"
  },
  {
-  "id": 28,
+  "id": 32,
   "scene": 8,
   "text": "Bayad po! Putik!",
   "say": "Bayad po! Putik!"

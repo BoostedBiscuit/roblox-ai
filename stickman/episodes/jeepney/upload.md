@@ -14,5 +14,5 @@ Alternative (47): Saan galing ang jeepney? Galing pala sa giyera!
 **Before posting:**
 - Confirm the facts from the source links in `story.md`: they were checked from search summaries; the pages themselves were blocked here. The script says "daan-daang" military jeeps (the sources say hundreds).
 - The opening "This is Lans!… Biro lang" is a light nod to the content creator LANS ("This is Lans!"). The captions don't use her name or tags, so the post doesn't ride on her audience; add a mention only if you want to.
-- The apo jokes that Lolo got sick from smoking ("nasobrahan ata sa yosi 'to"); platforms are usually fine with that as a joke, but it's your call.
+- The apo jokes that Lolo got a fever from too much cellphone ("kaka-cellphone n'ya 'yan, hihi").
 - Length: about 82 s, longer than the usual 60 s Short; check YouTube's current Shorts length limit.

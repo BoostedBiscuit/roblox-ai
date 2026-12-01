@@ -33,8 +33,8 @@ const Table: React.FC<{ lolo?: Pose; b1?: Pose; b2?: Pose; apo?: boolean | Pose 
 const laughing: Pose = { eyes: "happy", mouth: "grin" };
 
 // the apo hosts from Lolo's bedside (Lolo is sick: the owner's change). She stands (or sits) to the right of his bed.
-const Bedside: React.FC<{ apo?: Pose; apoPos?: V3; lolo?: Pose }> = ({ apo, apoPos = [0.95, 0, 1.0], lolo }) => (
-  <Bedroom lolo={lolo}><P who="apo" pos={apoPos} pose={{ talk: true, ...apo }} seed={4} /></Bedroom>
+const Bedside: React.FC<{ apo?: Pose; apoPos?: V3; lolo?: Pose; thermo?: boolean }> = ({ apo, apoPos = [0.95, 0, 1.0], lolo, thermo }) => (
+  <Bedroom lolo={lolo} thermo={thermo}><P who="apo" pos={apoPos} pose={{ talk: true, ...apo }} seed={4} /></Bedroom>
 );
 
 export const SHOTS: Record<number, Shot> = {
@@ -47,9 +47,9 @@ export const SHOTS: Record<number, Shot> = {
   4: { look: L.bedroom, focus: 3.4, cam: { from: [0.1, 1.75, 4.4], to: [0.15, 1.65, 3.7], lookFrom: [-0.2, 0.95, 0.3], fov: 50 },
     Body: B(() => <Bedside apoPos={[0.4, 0, 1.25]} apo={{ armL: "point", armR: "down", prop: "none", eyes: "happy", mouth: "smile", look: -1 }} />) },
   5: { look: L.bedroom, focus: 2.1, cam: { from: [-0.45, 1.45, 2.4], to: [-0.5, 1.4, 2.05], lookFrom: [-0.55, 0.95, 0], fov: 48 },
-    Body: B(() => <Bedside />) },
+    Body: B(() => <Bedside thermo />) },
   6: { look: L.bedroom, focus: 2.5, cam: { from: [0.0, 1.55, 3.6], to: [-0.05, 1.5, 3.2], lookFrom: [-0.2, 1.05, 0.5], fov: 54 },
-    Body: B(() => <Bedside apoPos={[0.3, 0, 1.3]} apo={{ armL: "shush", armR: "down", prop: "none", eyes: "half", mouth: "smile", look: -1 }} lolo={{ fx: "cough", mouth: "open" }} />) },
+    Body: B(() => <Bedside apoPos={[0.3, 0, 1.3]} apo={{ armL: "point", armR: "down", prop: "none", eyes: "happy", mouth: "grin", look: -1 }} lolo={{ eyes: "half", mouth: "smile" }} />) },
   7: { look: L.bedroom, focus: 2.2, cam: { from: [1.6, 1.4, 3.0], to: [1.3, 1.35, 2.5], lookFrom: [0.5, 1.0, 0.6], fov: 48 },
     Body: B(() => <Bedside apoPos={[0.95, 0.45, 0.95]} apo={{ sit: true, armL: "wave", armR: "down", prop: "none", eyes: "happy", mouth: "grin" }} />) },
   8: { look: L.bedroom, focus: 2.2, dir: [0, 1], cam: { from: [0.95, 1.45, 3.5], to: [0.95, 1.45, 3.0], lookFrom: [0.95, 1.28, 1.0], fov: 46, ease: "out" },

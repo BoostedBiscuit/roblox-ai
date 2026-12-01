@@ -417,7 +417,7 @@ export const LyingLolo: React.FC<{ pose?: Omit<ToonPose, "t"> }> = ({ pose }) =>
 };
 LOOKS.bedroom = { fog: "#2a2230", fogNear: 8, fogFar: 30, sun: { pos: [3, 8, 6], color: "#ffd9a8", intensity: 0.9, shadow: 10 },
   hemi: { sky: "#ffd2a0", ground: "#2a2038", intensity: 0.7 }, ambient: 0.14, exposure: 1.45, aperture: 0.45, warm: "#ffb050", cool: "#4a3a8a", vignette: 0.62, saturation: 1.0, ink: 0.22 };
-export const Bedroom: React.FC<{ lolo?: Omit<ToonPose, "t">; children?: React.ReactNode }> = ({ lolo, children }) => {
+export const Bedroom: React.FC<{ lolo?: Omit<ToonPose, "t">; thermo?: boolean; phone?: boolean; children?: React.ReactNode }> = ({ lolo, thermo = false, phone = true, children }) => {   // thermo: a thermometer in his mouth (fever); phone: his phone glowing on the blanket ("kaka-cellphone")
   const t = useT();
   return (
     <group>
@@ -437,6 +437,13 @@ export const Bedroom: React.FC<{ lolo?: Omit<ToonPose, "t">; children?: React.Re
       <LyingLolo pose={lolo} />
       <Box size={[1.5, 0.44, 1.18]} pos={[0.27, 0.93, 0]} map={painted("#3a6a9a", [2, 1], 300)} />
       <Box size={[0.13, 0.34, 0.04]} pos={[-0.95, 1.0, 0.05]} color="#ffffff" />
+      {thermo ? <group position={[-0.5, 1.05, 0.06]} rotation={[0, 0, -1.05]}><Cyl r={0.012} h={0.24} color="#f4f4f8" seg={8} /><Cyl r={0.016} h={0.04} pos={[0, -0.12, 0]} color="#d8282a" seg={8} /></group> : null}
+      {phone ? <group position={[-0.3, 1.27, 0.6]} rotation={[-0.25, 0.2, 0.08]}>
+        <Box size={[0.11, 0.2, 0.014]} color="#141418" />
+        <mesh position={[0, 0, 0.008]} layers={LAYER_FX}><planeGeometry args={[0.092, 0.175]} /><meshBasicMaterial color="#9fdcff" /></mesh>
+        <mesh position={[0, 0.03, 0.009]} layers={LAYER_FX}><planeGeometry args={[0.06, 0.03]} /><meshBasicMaterial color="#ffd36a" /></mesh>
+        <pointLight position={[0, 0, 0.25]} intensity={1.2 + Math.sin(t * 5) * 0.2} distance={1.4} color="#9fdcff" />
+      </group> : null}
       {/* side table: medicine, a glass of water, a basin with a towel; Lolo's cane against the bed */}
       <group position={[-1.75, 0, 0.1]}>
         <Box size={[0.6, 0.7, 0.5]} pos={[0, 0.35, 0]} map={planks("#7a5233")} />

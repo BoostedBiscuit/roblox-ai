@@ -8,7 +8,7 @@ Hook text (first 2 s): "GALING 'YAN SA GIYERA!" · Title: "Ang Jeep ng Giyera na
 ## The owner's change (2026-12-01): the apo tells it, Lolo Berting is sick in bed
 Lolo Berting is sick (shown in bed with a towel on his forehead), so his apo (a girl, voice CWpzLXHBYenYIGc9s6Eb) narrates.
 Her intro (the owner's lines): "[excited] This is Lans!" (only "Lans!" pitched up, in post) · "Biro lang, apo lang ako ni Lolo Berting! [laughing]" (was "Joke joke joke,"; owner's change) ·
-"May sakit ang lolo ko, nasobrahan ata sa yosi 'to, kaya ako muna ang magkukwento sa inyo, hihi!"
+"May lagnat si Lolo e, kaka-cellphone n'ya 'yan, hihi! Kaya ako muna ang magkukwento sa inyo!" (owner's change: was "May sakit ang lolo ko, nasobrahan ata sa yosi 'to…")
 The story lines are the owner's script #4 in her voice, approved by the owner: "Hoy, mga apo!" → "Hoy, guys!"; Lolo's tags ([coughs], [wheezing], [sighs]…) → hers
 ([excited], [giggles], [curious], [dramatic]); "Leche!" → "Grabe!"; "Putik!" → [giggles]. The exact lines sent to the voice are in shots.json ("say").
 (Lolo's own jeepney clips, generated earlier, are kept in voice/ but no longer used.)

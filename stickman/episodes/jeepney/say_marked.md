@@ -6,7 +6,7 @@ Marked by Claude, 2026-12-01; NOT verified by a native speaker yet. Less certain
 
 0.1  [excited] This is Lans!
 0.2  Biro lang, apó lang akó ni Lolo Berting! [laughing]
-0.3  May sakít ang lolo ko, nasobrahan atà sa yosi 'tó, kayâ akó muna ang magkukwento sa inyó, hihi!
+0.3  May lagnát si Lolo e, kaka-cellphone n'ya 'yán, hihi! Kayâ akó muna ang magkukwento sa inyó!
 1    [excited] Hoy, guys! Araw-araw kayóng sumasakáy ng jeep, pero alám n'yo ba kung saán galing 'yán?! [giggles] Hindî! Kasí puro cellphone kayó!
 2    [curious] Bago ang World War Two, may tinatawag nang auto calesa sa Maynilà. Maliliít na sasakyáng pampasahero.
 3    [dramatic] Tapos dumatíng ang giyera! Halos lahát nawasák! Pagkatapos ng giyera, walâ nang masakyán ang mga tao! Grabe!

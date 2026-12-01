@@ -1,0 +1,10 @@
+{
+  "_note": "Lolo Berting, the very old, grumpy Filipino lolo of the Balete Drive and Biringan Shorts (the owner's choice, 2026-11-30). ElevenLabs Eleven v3 so the audio tags ([coughs], [angry]…) are performed. Key from ELEVENLABS_API_KEY, never stored here.",
+  "narrator": { "name": "Lolo Berting", "voice_id": "grK1yPBFfxnBMCVO5jbS" },
+  "model_id": "eleven_v3",
+  "voice_settings": { "stability": 0.5 },
+  "_stability": "Eleven v3 names three stability modes (Creative, Natural, Robust); the API takes a number 0–1. 0.5 is assumed to be Natural (the docs we could read don't state the mapping).",
+  "speed": 1.0,
+  "tempo": 1.0,
+  "gap": 0.2
+}

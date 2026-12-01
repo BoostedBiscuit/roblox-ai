@@ -2,7 +2,7 @@
  "voice": "Apo ni Lolo Berting (ElevenLabs CWpzLXHBYenYIGc9s6Eb)",
  "speed": 1,
  "tempo": 1,
- "total": 78.97,
+ "total": 78.31,
  "shots": [
   {
    "id": 1,
@@ -36,1046 +36,1041 @@
   {
    "id": 3,
    "start": 1.46,
-   "end": 2.61,
+   "end": 2.16,
    "words": [
     {
-     "w": "Joke",
+     "w": "Biro",
      "start": 1.46,
-     "end": 1.774
+     "end": 1.824
     },
     {
-     "w": "joke",
-     "start": 1.774,
-     "end": 2.126
-    },
-    {
-     "w": "joke,",
-     "start": 2.126,
-     "end": 2.61
+     "w": "lang,",
+     "start": 1.824,
+     "end": 2.16
     }
    ]
   },
   {
    "id": 4,
-   "start": 2.61,
-   "end": 5.23,
+   "start": 2.16,
+   "end": 4.57,
    "words": [
     {
      "w": "apo",
-     "start": 2.65,
-     "end": 2.862
+     "start": 2.2,
+     "end": 2.352
     },
     {
      "w": "lang",
-     "start": 2.862,
-     "end": 3.05
+     "start": 2.352,
+     "end": 2.52
     },
     {
      "w": "ako",
-     "start": 3.05,
-     "end": 3.283
+     "start": 2.52,
+     "end": 2.693
     },
     {
      "w": "ni",
-     "start": 3.283,
-     "end": 3.43
+     "start": 2.693,
+     "end": 2.84
     },
     {
      "w": "Lolo",
-     "start": 3.43,
-     "end": 3.71
+     "start": 2.84,
+     "end": 3.12
     },
     {
      "w": "Berting!",
-     "start": 3.71,
-     "end": 5.23
+     "start": 3.12,
+     "end": 4.57
     }
    ]
   },
   {
    "id": 5,
-   "start": 5.43,
-   "end": 6.78,
+   "start": 4.77,
+   "end": 6.12,
    "words": [
     {
      "w": "May",
-     "start": 5.43,
-     "end": 5.54
+     "start": 4.77,
+     "end": 4.88
     },
     {
      "w": "sakit",
-     "start": 5.54,
-     "end": 5.84
+     "start": 4.88,
+     "end": 5.18
     },
     {
      "w": "ang",
-     "start": 5.84,
-     "end": 6
+     "start": 5.18,
+     "end": 5.34
     },
     {
      "w": "lolo",
-     "start": 6,
-     "end": 6.36
+     "start": 5.34,
+     "end": 5.7
     },
     {
      "w": "ko,",
-     "start": 6.36,
-     "end": 6.78
+     "start": 5.7,
+     "end": 6.12
     }
    ]
   },
   {
    "id": 6,
-   "start": 6.78,
-   "end": 8.48,
+   "start": 6.12,
+   "end": 7.82,
    "words": [
     {
      "w": "nasobrahan",
-     "start": 6.82,
-     "end": 7.54
+     "start": 6.16,
+     "end": 6.88
     },
     {
      "w": "ata",
-     "start": 7.54,
-     "end": 7.747
+     "start": 6.88,
+     "end": 7.087
     },
     {
      "w": "sa",
-     "start": 7.747,
-     "end": 7.88
+     "start": 7.087,
+     "end": 7.22
     },
     {
      "w": "yosi",
-     "start": 7.88,
-     "end": 8.28
+     "start": 7.22,
+     "end": 7.62
     },
     {
      "w": "'to,",
-     "start": 8.28,
-     "end": 8.48
+     "start": 7.62,
+     "end": 7.82
     }
    ]
   },
   {
    "id": 7,
-   "start": 8.48,
-   "end": 11.28,
+   "start": 7.82,
+   "end": 10.62,
    "words": [
     {
      "w": "kaya",
-     "start": 8.52,
-     "end": 8.9
+     "start": 7.86,
+     "end": 8.24
     },
     {
      "w": "ako",
-     "start": 8.9,
-     "end": 9.12
+     "start": 8.24,
+     "end": 8.46
     },
     {
      "w": "muna",
-     "start": 9.12,
-     "end": 9.42
+     "start": 8.46,
+     "end": 8.76
     },
     {
      "w": "ang",
-     "start": 9.42,
-     "end": 9.52
+     "start": 8.76,
+     "end": 8.86
     },
     {
      "w": "magkukwento",
-     "start": 9.52,
-     "end": 10.147
+     "start": 8.86,
+     "end": 9.487
     },
     {
      "w": "sa",
-     "start": 10.147,
-     "end": 10.28
+     "start": 9.487,
+     "end": 9.62
     },
     {
      "w": "inyo,",
-     "start": 10.28,
-     "end": 10.68
+     "start": 9.62,
+     "end": 10.02
     },
     {
      "w": "hihi!",
-     "start": 10.68,
-     "end": 11.28
+     "start": 10.02,
+     "end": 10.62
     }
    ]
   },
   {
    "id": 8,
-   "start": 11.48,
-   "end": 12.8,
+   "start": 10.82,
+   "end": 12.14,
    "words": [
     {
      "w": "Hoy,",
-     "start": 11.604,
-     "end": 11.848
+     "start": 10.944,
+     "end": 11.188
     },
     {
      "w": "guys!",
-     "start": 11.848,
-     "end": 12.8
+     "start": 11.188,
+     "end": 12.14
     }
    ]
   },
   {
    "id": 9,
-   "start": 12.8,
-   "end": 15.264,
+   "start": 12.14,
+   "end": 14.604,
    "words": [
     {
      "w": "Araw-araw",
-     "start": 12.84,
-     "end": 13.52
+     "start": 12.18,
+     "end": 12.86
     },
     {
      "w": "kayong",
-     "start": 13.52,
-     "end": 13.78
+     "start": 12.86,
+     "end": 13.12
     },
     {
      "w": "sumasakay",
-     "start": 13.78,
-     "end": 14.333
+     "start": 13.12,
+     "end": 13.673
     },
     {
      "w": "ng",
-     "start": 14.333,
-     "end": 14.52
+     "start": 13.673,
+     "end": 13.86
     },
     {
      "w": "jeep,",
-     "start": 14.52,
-     "end": 15.264
+     "start": 13.86,
+     "end": 14.604
     }
    ]
   },
   {
    "id": 10,
-   "start": 15.264,
-   "end": 18.5,
+   "start": 14.604,
+   "end": 17.84,
    "words": [
     {
      "w": "pero",
-     "start": 15.304,
-     "end": 15.693
+     "start": 14.644,
+     "end": 15.033
     },
     {
      "w": "alam",
-     "start": 15.693,
-     "end": 16.08
+     "start": 15.033,
+     "end": 15.42
     },
     {
      "w": "n'yo",
-     "start": 16.08,
-     "end": 16.253
+     "start": 15.42,
+     "end": 15.593
     },
     {
      "w": "ba",
-     "start": 16.253,
-     "end": 16.4
+     "start": 15.593,
+     "end": 15.74
     },
     {
      "w": "kung",
-     "start": 16.4,
-     "end": 16.573
+     "start": 15.74,
+     "end": 15.913
     },
     {
      "w": "saan",
-     "start": 16.573,
-     "end": 16.8
+     "start": 15.913,
+     "end": 16.14
     },
     {
      "w": "galing",
-     "start": 16.8,
-     "end": 17.16
+     "start": 16.14,
+     "end": 16.5
     },
     {
      "w": "'yan?!",
-     "start": 17.16,
-     "end": 18.5
+     "start": 16.5,
+     "end": 17.84
     }
    ]
   },
   {
    "id": 11,
-   "start": 18.5,
-   "end": 21.08,
+   "start": 17.84,
+   "end": 20.42,
    "words": [
     {
      "w": "Hindi!",
-     "start": 18.54,
-     "end": 19.207
+     "start": 17.88,
+     "end": 18.547
     },
     {
      "w": "Kasi",
-     "start": 19.207,
-     "end": 19.567
+     "start": 18.547,
+     "end": 18.907
     },
     {
      "w": "puro",
-     "start": 19.567,
-     "end": 19.863
+     "start": 18.907,
+     "end": 19.203
     },
     {
      "w": "cellphone",
-     "start": 19.863,
-     "end": 20.447
+     "start": 19.203,
+     "end": 19.787
     },
     {
      "w": "kayo!",
-     "start": 20.447,
-     "end": 21.08
+     "start": 19.787,
+     "end": 20.42
     }
    ]
   },
   {
    "id": 12,
-   "start": 21.28,
-   "end": 23.14,
+   "start": 20.62,
+   "end": 22.48,
    "words": [
     {
      "w": "Bago",
-     "start": 21.347,
-     "end": 21.66
+     "start": 20.687,
+     "end": 21
     },
     {
      "w": "ang",
-     "start": 21.66,
-     "end": 21.893
+     "start": 21,
+     "end": 21.233
     },
     {
      "w": "World",
-     "start": 21.893,
-     "end": 22.22
+     "start": 21.233,
+     "end": 21.56
     },
     {
      "w": "War",
-     "start": 22.22,
-     "end": 22.52
+     "start": 21.56,
+     "end": 21.86
     },
     {
      "w": "II,",
-     "start": 22.52,
-     "end": 23.14
+     "start": 21.86,
+     "end": 22.48
     }
    ]
   },
   {
    "id": 13,
-   "start": 23.14,
-   "end": 26.42,
+   "start": 22.48,
+   "end": 25.76,
    "words": [
     {
      "w": "may",
-     "start": 23.18,
-     "end": 23.42
+     "start": 22.52,
+     "end": 22.76
     },
     {
      "w": "tinatawag",
-     "start": 23.42,
-     "end": 24.04
+     "start": 22.76,
+     "end": 23.38
     },
     {
      "w": "nang",
-     "start": 24.04,
-     "end": 24.416
+     "start": 23.38,
+     "end": 23.756
     },
     {
      "w": "auto",
-     "start": 24.416,
-     "end": 24.853
+     "start": 23.756,
+     "end": 24.193
     },
     {
      "w": "calesa",
-     "start": 24.853,
-     "end": 25.307
+     "start": 24.193,
+     "end": 24.647
     },
     {
      "w": "sa",
-     "start": 25.307,
-     "end": 25.42
+     "start": 24.647,
+     "end": 24.76
     },
     {
      "w": "Maynila.",
-     "start": 25.42,
-     "end": 26.42
+     "start": 24.76,
+     "end": 25.76
     }
    ]
   },
   {
    "id": 14,
-   "start": 26.42,
-   "end": 28.73,
+   "start": 25.76,
+   "end": 28.07,
    "words": [
     {
      "w": "Maliliit",
-     "start": 26.46,
-     "end": 27.013
+     "start": 25.8,
+     "end": 26.353
     },
     {
      "w": "na",
-     "start": 27.013,
-     "end": 27.16
+     "start": 26.353,
+     "end": 26.5
     },
     {
      "w": "sasakyang",
-     "start": 27.16,
-     "end": 27.8
+     "start": 26.5,
+     "end": 27.14
     },
     {
      "w": "pampasahero.",
-     "start": 27.8,
-     "end": 28.73
+     "start": 27.14,
+     "end": 28.07
     }
    ]
   },
   {
    "id": 15,
-   "start": 28.93,
-   "end": 30.54,
+   "start": 28.27,
+   "end": 29.88,
    "words": [
     {
      "w": "Tapos",
-     "start": 29.16,
-     "end": 29.32
+     "start": 28.5,
+     "end": 28.66
     },
     {
      "w": "dumating",
-     "start": 29.32,
-     "end": 29.76
+     "start": 28.66,
+     "end": 29.1
     },
     {
      "w": "ang",
-     "start": 29.76,
-     "end": 29.9
+     "start": 29.1,
+     "end": 29.24
     },
     {
      "w": "giyera!",
-     "start": 29.9,
-     "end": 30.54
+     "start": 29.24,
+     "end": 29.88
     }
    ]
   },
   {
    "id": 16,
-   "start": 30.54,
-   "end": 32.43,
+   "start": 29.88,
+   "end": 31.77,
    "words": [
     {
      "w": "Halos",
-     "start": 30.58,
-     "end": 31.153
+     "start": 29.92,
+     "end": 30.493
     },
     {
      "w": "lahat",
-     "start": 31.153,
-     "end": 31.48
+     "start": 30.493,
+     "end": 30.82
     },
     {
      "w": "nawasak!",
-     "start": 31.48,
-     "end": 32.43
+     "start": 30.82,
+     "end": 31.77
     }
    ]
   },
   {
    "id": 17,
-   "start": 32.43,
-   "end": 36.233,
+   "start": 31.77,
+   "end": 35.573,
    "words": [
     {
      "w": "Pagkatapos",
-     "start": 32.47,
-     "end": 33.073
+     "start": 31.81,
+     "end": 32.413
     },
     {
      "w": "ng",
-     "start": 33.073,
-     "end": 33.26
+     "start": 32.413,
+     "end": 32.6
     },
     {
      "w": "giyera,",
-     "start": 33.26,
-     "end": 34.02
+     "start": 32.6,
+     "end": 33.36
     },
     {
      "w": "wala",
-     "start": 34.02,
-     "end": 34.34
+     "start": 33.36,
+     "end": 33.68
     },
     {
      "w": "nang",
-     "start": 34.34,
-     "end": 34.58
+     "start": 33.68,
+     "end": 33.92
     },
     {
      "w": "masakyan",
-     "start": 34.58,
-     "end": 35.22
+     "start": 33.92,
+     "end": 34.56
     },
     {
      "w": "ang",
-     "start": 35.22,
-     "end": 35.4
+     "start": 34.56,
+     "end": 34.74
     },
     {
      "w": "mga",
-     "start": 35.4,
-     "end": 35.62
+     "start": 34.74,
+     "end": 34.96
     },
     {
      "w": "tao!",
-     "start": 35.62,
-     "end": 36.233
+     "start": 34.96,
+     "end": 35.573
     }
    ]
   },
   {
    "id": 18,
-   "start": 36.233,
-   "end": 37.23,
+   "start": 35.573,
+   "end": 36.57,
    "words": [
     {
      "w": "Grabe!",
-     "start": 36.273,
-     "end": 37.23
+     "start": 35.613,
+     "end": 36.57
     }
    ]
   },
   {
    "id": 19,
-   "start": 37.43,
-   "end": 40.1,
+   "start": 36.77,
+   "end": 39.44,
    "words": [
     {
      "w": "Pero",
-     "start": 37.43,
-     "end": 37.72
+     "start": 36.77,
+     "end": 37.06
     },
     {
      "w": "may",
-     "start": 37.72,
-     "end": 37.94
+     "start": 37.06,
+     "end": 37.28
     },
     {
      "w": "naiwan",
-     "start": 37.94,
-     "end": 38.56
+     "start": 37.28,
+     "end": 37.9
     },
     {
      "w": "ang",
-     "start": 38.56,
-     "end": 38.68
+     "start": 37.9,
+     "end": 38.02
     },
     {
      "w": "mga",
-     "start": 38.68,
-     "end": 38.917
+     "start": 38.02,
+     "end": 38.257
     },
     {
      "w": "Amerikano:",
-     "start": 38.917,
-     "end": 40.1
+     "start": 38.257,
+     "end": 39.44
     }
    ]
   },
   {
    "id": 20,
-   "start": 40.1,
-   "end": 42.46,
+   "start": 39.44,
+   "end": 41.8,
    "words": [
     {
      "w": "daan-daang",
-     "start": 40.14,
-     "end": 41.029
+     "start": 39.48,
+     "end": 40.369
     },
     {
      "w": "military",
-     "start": 41.029,
-     "end": 41.82
+     "start": 40.369,
+     "end": 41.16
     },
     {
      "w": "jeep.",
-     "start": 41.82,
-     "end": 42.46
+     "start": 41.16,
+     "end": 41.8
     }
    ]
   },
   {
    "id": 21,
-   "start": 42.46,
-   "end": 44.77,
+   "start": 41.8,
+   "end": 44.11,
    "words": [
     {
      "w": "Kaya",
-     "start": 42.5,
-     "end": 43.06
+     "start": 41.84,
+     "end": 42.4
     },
     {
      "w": "ang",
-     "start": 43.06,
-     "end": 43.22
+     "start": 42.4,
+     "end": 42.56
     },
     {
      "w": "ginawa",
-     "start": 43.22,
-     "end": 43.633
+     "start": 42.56,
+     "end": 42.973
     },
     {
      "w": "ng",
-     "start": 43.633,
-     "end": 43.8
+     "start": 42.973,
+     "end": 43.14
     },
     {
      "w": "mga",
-     "start": 43.8,
-     "end": 44.06
+     "start": 43.14,
+     "end": 43.4
     },
     {
      "w": "Pinoy…",
-     "start": 44.06,
-     "end": 44.77
+     "start": 43.4,
+     "end": 44.11
     }
    ]
   },
   {
    "id": 22,
-   "start": 44.97,
-   "end": 45.72,
+   "start": 44.31,
+   "end": 45.06,
    "words": [
     {
      "w": "Pinahaba!",
-     "start": 45.044,
-     "end": 45.72
+     "start": 44.384,
+     "end": 45.06
     }
    ]
   },
   {
    "id": 23,
-   "start": 45.72,
-   "end": 48.68,
+   "start": 45.06,
+   "end": 48.02,
    "words": [
     {
      "w": "Nilagyan",
-     "start": 45.76,
-     "end": 46.413
+     "start": 45.1,
+     "end": 45.753
     },
     {
      "w": "ng",
-     "start": 46.413,
-     "end": 46.573
+     "start": 45.753,
+     "end": 45.913
     },
     {
      "w": "upuan,",
-     "start": 46.573,
-     "end": 47.32
+     "start": 45.913,
+     "end": 46.66
     },
     {
      "w": "bubong,",
-     "start": 47.32,
-     "end": 47.97
+     "start": 46.66,
+     "end": 47.31
     },
     {
      "w": "palamuti!",
-     "start": 47.97,
-     "end": 48.68
+     "start": 47.31,
+     "end": 48.02
     }
    ]
   },
   {
    "id": 24,
-   "start": 48.68,
-   "end": 50.88,
+   "start": 48.02,
+   "end": 50.22,
    "words": [
     {
      "w": "Ginawang",
-     "start": 48.72,
-     "end": 49.36
+     "start": 48.06,
+     "end": 48.7
     },
     {
      "w": "pampasahero!",
-     "start": 49.36,
-     "end": 50.88
+     "start": 48.7,
+     "end": 50.22
     }
    ]
   },
   {
    "id": 25,
-   "start": 50.88,
-   "end": 52.89,
+   "start": 50.22,
+   "end": 52.23,
    "words": [
     {
      "w": "'Yan",
-     "start": 50.92,
-     "end": 51.12
+     "start": 50.26,
+     "end": 50.46
     },
     {
      "w": "ang",
-     "start": 51.12,
-     "end": 51.32
+     "start": 50.46,
+     "end": 50.66
     },
     {
      "w": "diskarte",
-     "start": 51.32,
-     "end": 52.04
+     "start": 50.66,
+     "end": 51.38
     },
     {
      "w": "ng",
-     "start": 52.04,
-     "end": 52.26
+     "start": 51.38,
+     "end": 51.6
     },
     {
      "w": "Pinoy!",
-     "start": 52.26,
-     "end": 52.89
+     "start": 51.6,
+     "end": 52.23
     }
    ]
   },
   {
    "id": 26,
-   "start": 53.09,
-   "end": 55.943,
+   "start": 52.43,
+   "end": 55.283,
    "words": [
     {
      "w": "Noong",
-     "start": 53.09,
-     "end": 53.254
+     "start": 52.43,
+     "end": 52.594
     },
     {
      "w": "1953,",
-     "start": 53.254,
-     "end": 54.623
+     "start": 52.594,
+     "end": 53.963
     },
     {
      "w": "isang",
-     "start": 54.623,
-     "end": 54.867
+     "start": 53.963,
+     "end": 54.207
     },
     {
      "w": "dating",
-     "start": 54.867,
-     "end": 55.27
+     "start": 54.207,
+     "end": 54.61
     },
     {
      "w": "kutsero,",
-     "start": 55.27,
-     "end": 55.943
+     "start": 54.61,
+     "end": 55.283
     }
    ]
   },
   {
    "id": 27,
-   "start": 55.943,
-   "end": 59.09,
+   "start": 55.283,
+   "end": 58.43,
    "words": [
     {
      "w": "si",
-     "start": 55.983,
-     "end": 56.152
+     "start": 55.323,
+     "end": 55.492
     },
     {
      "w": "Leonardo",
-     "start": 56.152,
-     "end": 56.73
+     "start": 55.492,
+     "end": 56.07
     },
     {
      "w": "Sarao,",
-     "start": 56.73,
-     "end": 57.35
+     "start": 56.07,
+     "end": 56.69
     },
     {
      "w": "nagtayo",
-     "start": 57.35,
-     "end": 57.93
+     "start": 56.69,
+     "end": 57.27
     },
     {
      "w": "ng",
-     "start": 57.93,
-     "end": 58.17
+     "start": 57.27,
+     "end": 57.51
     },
     {
      "w": "talyer.",
-     "start": 58.17,
-     "end": 59.09
+     "start": 57.51,
+     "end": 58.43
     }
    ]
   },
   {
    "id": 28,
-   "start": 59.09,
-   "end": 62.59,
+   "start": 58.43,
+   "end": 61.93,
    "words": [
     {
      "w": "Doon",
-     "start": 59.13,
-     "end": 59.61
+     "start": 58.47,
+     "end": 58.95
     },
     {
      "w": "nagsimula",
-     "start": 59.61,
-     "end": 60.37
+     "start": 58.95,
+     "end": 59.71
     },
     {
      "w": "ang",
-     "start": 60.37,
-     "end": 60.55
+     "start": 59.71,
+     "end": 59.89
     },
     {
      "w": "mga",
-     "start": 60.55,
-     "end": 60.81
+     "start": 59.89,
+     "end": 60.15
     },
     {
      "w": "sikat",
-     "start": 60.81,
-     "end": 61.263
+     "start": 60.15,
+     "end": 60.603
     },
     {
      "w": "na",
-     "start": 61.263,
-     "end": 61.43
+     "start": 60.603,
+     "end": 60.77
     },
     {
      "w": "Sarao",
-     "start": 61.43,
-     "end": 61.914
+     "start": 60.77,
+     "end": 61.254
     },
     {
      "w": "jeepney,",
-     "start": 61.914,
-     "end": 62.59
+     "start": 61.254,
+     "end": 61.93
     }
    ]
   },
   {
    "id": 29,
-   "start": 62.59,
-   "end": 64.05,
+   "start": 61.93,
+   "end": 63.39,
    "words": [
     {
      "w": "may",
-     "start": 62.63,
-     "end": 62.87
+     "start": 61.97,
+     "end": 62.21
     },
     {
      "w": "kabayo",
-     "start": 62.87,
-     "end": 63.343
+     "start": 62.21,
+     "end": 62.683
     },
     {
      "w": "pa",
-     "start": 63.343,
-     "end": 63.503
+     "start": 62.683,
+     "end": 62.843
     },
     {
      "w": "sa",
-     "start": 63.503,
-     "end": 63.65
+     "start": 62.843,
+     "end": 62.99
     },
     {
      "w": "harap!",
-     "start": 63.65,
-     "end": 64.05
+     "start": 62.99,
+     "end": 63.39
     }
    ]
   },
   {
    "id": 30,
-   "start": 64.25,
-   "end": 66.773,
+   "start": 63.59,
+   "end": 66.113,
    "words": [
     {
      "w": "Umabot",
-     "start": 64.25,
-     "end": 64.813
+     "start": 63.59,
+     "end": 64.153
     },
     {
      "w": "pa",
-     "start": 64.813,
-     "end": 65.04
+     "start": 64.153,
+     "end": 64.38
     },
     {
      "w": "'yan",
-     "start": 65.04,
-     "end": 65.24
+     "start": 64.38,
+     "end": 64.58
     },
     {
      "w": "sa",
-     "start": 65.24,
-     "end": 65.46
+     "start": 64.58,
+     "end": 64.8
     },
     {
      "w": "New",
-     "start": 65.46,
-     "end": 65.72
+     "start": 64.8,
+     "end": 65.06
     },
     {
      "w": "York",
-     "start": 65.72,
-     "end": 66.093
+     "start": 65.06,
+     "end": 65.433
     },
     {
      "w": "World's",
-     "start": 66.093,
-     "end": 66.504
+     "start": 65.433,
+     "end": 65.844
     },
     {
      "w": "Fair",
-     "start": 66.504,
-     "end": 66.773
+     "start": 65.844,
+     "end": 66.113
     }
    ]
   },
   {
    "id": 31,
-   "start": 66.773,
-   "end": 70.51,
+   "start": 66.113,
+   "end": 69.85,
    "words": [
     {
      "w": "noong",
-     "start": 66.813,
-     "end": 67.124
+     "start": 66.153,
+     "end": 66.464
     },
     {
      "w": "1964,",
-     "start": 67.124,
-     "end": 68.5
+     "start": 66.464,
+     "end": 67.84
     },
     {
      "w": "bilang",
-     "start": 68.5,
-     "end": 68.84
+     "start": 67.84,
+     "end": 68.18
     },
     {
      "w": "simbolo",
-     "start": 68.84,
-     "end": 69.56
+     "start": 68.18,
+     "end": 68.9
     },
     {
      "w": "ng",
-     "start": 69.56,
-     "end": 69.78
+     "start": 68.9,
+     "end": 69.12
     },
     {
      "w": "Pilipino.",
-     "start": 69.78,
-     "end": 70.51
+     "start": 69.12,
+     "end": 69.85
     }
    ]
   },
   {
    "id": 32,
-   "start": 70.71,
-   "end": 73.267,
+   "start": 70.05,
+   "end": 72.607,
    "words": [
     {
      "w": "Kaya",
-     "start": 70.79,
-     "end": 71.2
+     "start": 70.13,
+     "end": 70.54
     },
     {
      "w": "sa",
-     "start": 71.2,
-     "end": 71.44
+     "start": 70.54,
+     "end": 70.78
     },
     {
      "w": "susunod",
-     "start": 71.44,
-     "end": 71.947
+     "start": 70.78,
+     "end": 71.287
     },
     {
      "w": "na",
-     "start": 71.947,
-     "end": 72.04
+     "start": 71.287,
+     "end": 71.38
     },
     {
      "w": "sasakay",
-     "start": 72.04,
-     "end": 72.54
+     "start": 71.38,
+     "end": 71.88
     },
     {
      "w": "kayo…",
-     "start": 72.54,
-     "end": 73.267
+     "start": 71.88,
+     "end": 72.607
     }
    ]
   },
   {
    "id": 33,
-   "start": 73.267,
-   "end": 74.627,
+   "start": 72.607,
+   "end": 73.967,
    "words": [
     {
      "w": "igalang",
-     "start": 73.307,
-     "end": 73.8
+     "start": 72.647,
+     "end": 73.14
     },
     {
      "w": "n'yo",
-     "start": 73.8,
-     "end": 73.94
+     "start": 73.14,
+     "end": 73.28
     },
     {
      "w": "ang",
-     "start": 73.94,
-     "end": 74.08
+     "start": 73.28,
+     "end": 73.42
     },
     {
      "w": "jeep!",
-     "start": 74.08,
-     "end": 74.627
+     "start": 73.42,
+     "end": 73.967
     }
    ]
   },
   {
    "id": 34,
-   "start": 74.627,
-   "end": 76.56,
+   "start": 73.967,
+   "end": 75.9,
    "words": [
     {
      "w": "At",
-     "start": 74.667,
-     "end": 74.86
+     "start": 74.007,
+     "end": 74.2
     },
     {
      "w": "magbayad",
-     "start": 74.86,
-     "end": 75.4
+     "start": 74.2,
+     "end": 74.74
     },
     {
      "w": "kayo",
-     "start": 75.4,
-     "end": 75.68
+     "start": 74.74,
+     "end": 75.02
     },
     {
      "w": "nang",
-     "start": 75.68,
-     "end": 75.92
+     "start": 75.02,
+     "end": 75.26
     },
     {
      "w": "tama!",
-     "start": 75.92,
-     "end": 76.56
+     "start": 75.26,
+     "end": 75.9
     }
    ]
   },
   {
    "id": 35,
-   "start": 76.56,
-   "end": 78.77,
+   "start": 75.9,
+   "end": 78.11,
    "words": [
     {
      "w": "Bayad",
-     "start": 76.6,
-     "end": 77.387
+     "start": 75.94,
+     "end": 76.727
     },
     {
      "w": "po!",
-     "start": 77.387,
-     "end": 78.77
+     "start": 76.727,
+     "end": 78.11
     }
    ]
   }

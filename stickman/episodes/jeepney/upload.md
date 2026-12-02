@@ -10,6 +10,8 @@ Alternative (47): Saan galing ang jeepney? Galing pala sa giyera!
 **Tags:** jeepney, Sarao, Philippine history, Lolo Berting, Pinoy
 
 **Cover:** `cover.png` (the jeepney up close on a Manila street, from shot 33, with "SAAN GALING ANG JEEP? · GALING 'YAN SA GIYERA!" inside the safe zone).
+Option B: `cover-apo.png` (the apo laughing in the jeepney with her fare, shot 35, the title below her face).
+**Pinned comments:** in `captions.md` (Facebook, TikTok).
 
 **Before posting:**
 - Confirm the facts from the source links in `story.md`: they were checked from search summaries; the pages themselves were blocked here. The script says "daan-daang" military jeeps (the sources say hundreds).
